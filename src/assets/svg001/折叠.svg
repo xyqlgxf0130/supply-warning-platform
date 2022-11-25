@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="30px" height="30px" viewBox="0 0 30 30" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>折叠</title>
+    <g id="页面-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="svg-修改" transform="translate(-339.000000, -225.000000)" fill="currentColor" fill-rule="nonzero">
+            <g id="折叠" transform="translate(339.000000, 225.000000)">
+                <path d="M24,4.8 L1.2,4.8 C0.53625,4.8 0,5.33625 0,6 L0,28.8 C0,29.46375 0.53625,30 1.2,30 L24,30 C24.66375,30 25.2,29.46375 25.2,28.8 L25.2,6 C25.2,5.33625 24.66375,4.8 24,4.8 Z M22.5,27.3 L2.7,27.3 L2.7,7.5 L22.5,7.5 L22.5,27.3 Z M28.8,0 L5.7,0 C5.535,0 5.4,0.135 5.4,0.3 L5.4,2.4 C5.4,2.565 5.535,2.7 5.7,2.7 L27.3,2.7 L27.3,24.3 C27.3,24.465 27.435,24.6 27.6,24.6 L29.7,24.6 C29.865,24.6 30,24.465 30,24.3 L30,1.2 C30,0.53625 29.46375,0 28.8,0 Z M7.05,16.425 L18.15,16.425 L18.15,18.825 L7.05,18.825 L7.05,16.425 Z" id="形状"></path>
+            </g>
+        </g>
+    </g>
+</svg>

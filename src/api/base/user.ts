@@ -1,0 +1,159 @@
+import request from "@/utils/net/request"
+import { respFace } from "@/interface/indexFace"
+
+//用户开始
+export function getUserList<T>(data:object,params:object) {
+	return request<respFace<T>>(
+		{
+			url:"baseUser/query",
+			method: "post",
+			data,
+            params,
+		}
+	)
+}
+
+export function getUserInfo<T>(params:object) {
+	return request<T>(
+		{
+			url:"baseUser/userInfo",
+			method: "get",
+			params,
+		}
+	)
+}
+
+export function addUser(data:object) {
+	return request(
+		{
+			url:"baseUser/addUser",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function editUser(data:object) {
+	return request(
+		{
+			url:"baseUser/updateUser",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function delUser(params:object) {
+	return request(
+		{
+			url:"baseUser/delUser",
+			method: "get",
+			params,
+		}
+	)
+}
+
+export function editUserPwd(data:object) {
+	return request(
+		{
+			url:"baseUser/chPwd",
+			method: "post",
+			data,
+		}
+	)
+}
+
+
+
+export function resetUserPwd(params:object) {
+	return request(
+		{
+			url:"baseUser/resetPwd",
+			method: "get",
+			params,
+		}
+	)
+}
+
+export const userLogout = <T>(data:object)=>{
+    return request<T>({
+        url: "/auth/logout",
+        method: 'post',
+        data
+    });
+}
+//用户结束
+
+// 角色开始
+export function getRoleList<T>(data:object,params:object) {
+	return request<respFace<T>>(
+		{
+			url:"baseRole/query",
+			method: "post",
+			data,
+            params,
+		}
+	)
+}
+
+export function getRoleByOrg<T>(params:object) {
+	return request<T>(
+		{
+			url:"baseRole/queryByOrg",
+			method: "get",
+            params,
+		}
+	)
+}
+
+export function addRole(data:object) {
+	return request(
+		{
+			url:"baseRole/addRole",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function editRole(data:object) {
+	return request(
+		{
+			url:"baseRole/updateRole",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function setRoleAuth(data:object) {
+	return request(
+		{
+			url:"baseRole/updateRoleFunc",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function delRole(params:object) {
+	return request(
+		{
+			url:"baseRole/deleteRole",
+			method: "get",
+			params,
+		}
+	)
+}
+
+export function getRoleAuth<T>(params:any) {
+	return request<respFace<T>>(
+		{
+			url:"baseRole/getCheckedMenuList",
+			method: "get",
+			params,
+		}
+	)
+}
+//角色结束
+

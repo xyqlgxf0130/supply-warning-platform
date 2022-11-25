@@ -1,0 +1,96 @@
+<template>
+<!-- :append-to-body="true" destroy-on-close :close-on-click-modal="false" -->
+    <el-dialog :title="title"  append-to-body     
+         @close="onCancel"
+        v-model="visible" :width="width">
+        <slot></slot>
+        <template #footer > 
+          <!-- @cancel="onCancel"   @ok="onOk"  -->
+            <slot name="footer">                
+              <!-- <button-grp v-bind="props" ></button-grp> -->
+                <cu-button @click="onOk" type="primary" size="default" v-if="props.okText">{{okText}}</cu-button>
+                <cu-button @click="onCancel" size="default" v-if="props.cancelText">{{cancelText}}</cu-button>
+            </slot>
+        </template>
+      </el-dialog>
+</template>
+<script lang="ts">
+import { computed, defineComponent, ref, PropType } from 'vue'
+import {BtnFace}  from '@/components/types/uiFace'
+
+export default defineComponent({
+  name:'cuDialog'
+})
+</script>
+
+<script lang="ts" setup>
+const props = defineProps({
+      title:{
+          type: String ,
+          default:'弹出操作'
+      },
+      /** 是否显示 */
+      visible: {
+        type: Boolean,
+        default: false
+      },
+      width:{
+        type: String,
+        default: '800px'
+      },
+      okText:{
+        type: String,
+        default: '确 定'
+      },
+      cancelText:{
+        type: String,
+        default: '取 消'
+      },
+      footer:{
+        type: Array as PropType<BtnFace[]>,
+      },
+      fieldNames:{
+        type:Object,
+        default:()=>{
+          return {
+            name: 'name',
+            label:'label'
+          }
+        }
+      }
+  })
+
+  let btnOptions = new Map()
+  function getOption(key:any ){
+      return btnOptions.get(key)
+   }
+  props.footer?.forEach((item:any)=>{
+       btnOptions.set(item[props.fieldNames.name],item)
+       //console.log("=======tagOptions===========>", item)
+  })
+  const emits=defineEmits(['ok','cancel'])
+  function onOk(evt:any){
+    emits('ok', evt)
+  }
+  function onCancel(evt:any){
+    emits('cancel', evt)
+  }
+</script>
+
+<style scoped lang="less">
+  /** 操作提示样式 */
+  .tips-info {
+    background: #fff;
+    color: #31708f;
+    padding: 1px 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    h4 {
+      font-weight: 500;
+      line-height: 5px;
+    }
+    li{
+      font-size:12px;
+    }
+  }
+</style>
