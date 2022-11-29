@@ -9,6 +9,7 @@
     "force": "vite --force"
   },
   "dependencies": {
+    "@tinymce/tinymce-vue": "^5.0.0",
     "@types/js-cookie": "^3.0.1",
     "@types/moment": "^2.13.0",
     "@vue/compiler-sfc": "^3.2.30",
@@ -21,6 +22,7 @@
     "node-sass": "^7.0.1",
     "pinia": "^2.0.13",
     "qrcode.vue": "^3.3.3",
+    "tinymce": "^5.10.3",
     "ts-md5": "^1.2.11",
     "vue": "^3.2.32",
     "vue-router": "^4.0.12",

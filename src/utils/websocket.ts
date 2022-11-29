@@ -1,27 +1,42 @@
 /**
  * websocket
  */
-const wsUrl = "wss://gssyyw.woyeepay.com:50443/ws"; // websocket 默认连接地址
+const wsUrl = "ws://127.0.0.1:18080/abc-trans/yinQi/websocket/1"; // websocket 默认连接地址
 let websocket: any; // 用于存储实例化后websocket
 let isConnect = false; // 连接标识 避免重复连接
 let rec: any; // 断线重连后，延迟5秒重新创建WebSocket连接  rec用来存储延迟请求的代码
 let timeoutObj: any = null
 let serverTimeoutObj: any = null
 
+let messageCallback:any = null
+let errorCallback:any = null
+
+
+export function sendWebsocket(agentData:any, successCallback:any, errCallback:any){
+    initWebSocket()
+    messageCallback = successCallback
+    errorCallback = errCallback
+    websocketSend(agentData)
+}
+
+function websocketSend(agentData:any) {
+    // 加延迟是为了尽量让ws连接状态变为OPEN   
+    setTimeout(() => {
+        if (websocket.readyState === websocket.OPEN) {
+            console.log('agentData',agentData)
+            websocket.send(JSON.stringify(agentData))
+        }
+        if (websocket.readyState === websocket.CLOSED) {
+            errorCallback()
+        }
+    }, 500)
+}
+
 
 // 创建websocket
 export function creatWebSocket() {
-    console.log("websocket==================");
-    // 判断当前浏览器是否支持WebSocket
-    if ("WebSocket" in window) {
-        console.log("当前浏览器 windows");
-    } else if ("MozWebSocket" in window) {
-        console.log("当前浏览器 windows");
-    } else {
-        console.log("当前浏览器 Not support websocket");
-    }
-
     try {
+        websocket = new WebSocket(wsUrl);
         initWebSocket(); // 初始化websocket连接
     } catch (e) {
         console.log("尝试创建连接失败");
@@ -32,17 +47,15 @@ export function creatWebSocket() {
 // 初始化websocket
 function initWebSocket() {
     websocket = new WebSocket(wsUrl);
-    console.log("websocket:", websocket);
 
     websocket.onopen = function (e: any) {
-        console.log("连接成功");
-        // websocketOpen(e);
         heartCheck()
     };
 
     // 接收
     websocket.onmessage = function (e: any) {
         websocketonmessage(e);
+        heartCheck();
     };
 
     // 连接发生错误
@@ -50,10 +63,12 @@ function initWebSocket() {
         console.log("WebSocket连接发生错误");
         isConnect = false; // 连接断开修改标识
         reConnect(); // 连接错误 需要重连
+        errorCallback()
     };
 
     websocket.onclose = function (e: any) {
         websocketclose(e);
+        reConnect()
     };
 }
 
@@ -72,6 +87,7 @@ function heartCheck() {
     let timeout = 20000;
     timeoutObj && clearTimeout(timeoutObj);
     serverTimeoutObj && clearTimeout(serverTimeoutObj);
+    //console.log("===ws heartCheck===============>")
     timeoutObj = setTimeout(function () {
         //这里发送一个心跳，后端收到后，返回一个心跳消息，
         console.log('心跳监测发送');
@@ -88,40 +104,13 @@ function websocketOpen(e: any) {
 }
 // 数据接收
 export function websocketonmessage(e: any) {
-    // let {
-    //     data
-    // } = e;
-    // let orderData = JSON.parse(data);
-    // console.log('orderData', orderData);
+    let {
+        data
+    } = e;
+    messageCallback(data)
 }
 // 关闭
 function websocketclose(e: any) {
-    console.log(e);
     isConnect = false; // 断开后修改标识
-    console.log("connection closed (" + e.code + ")");
+    errorCallback()
 }
-
-// 数据发送
-function websocketsend(data: any) {
-    console.log("发送的数据", data, JSON.stringify(data));
-    websocket.send(JSON.stringify(data));
-}
-
-// 实际调用的方法==============
-
-// 发送
-export function sendWebSocket(data: any) {
-    console.log('123123', websocket)
-    if (websocket.readyState === websocket.OPEN) { // 开启状态
-        websocketsend(data);
-    } else { // 若 未开启 / 正在开启 状态 ，则等待1s后重新调用
-        setTimeout(function () {
-            sendWebSocket(data);
-        }, 1000);
-    }
-}
-
-// 关闭
-export let closeWebSocket = () => {
-    websocket.close();
-};

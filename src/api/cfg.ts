@@ -1,336 +1,353 @@
 //会员类型
 export const vipType = [
-  {value:'2',label:'微信小程序', color:'green'},
-  {value:'9',label:'企业会员', color:'blue'},
+  { value: '2', label: '微信小程序', color: 'green' },
+  { value: '9', label: '企业会员', color: 'blue' },
 ]
 
 //会员状态
 export const vipStatus = [
-  {value:'1',label:'正常',color:'green'},
-  {value:'2',label:'停用',color:'gray'},
+  { value: '1', label: '正常', color: 'green' },
+  { value: '2', label: '停用', color: 'gray' },
 ]
 
 //券类型
-export const couponsType =[
-  {value:"1" , label:'礼品券', color:'green'},
-  {value:"2" , label:'立减券', color:'gray'},
-  {value:"3" , label:'折扣券', color:'blue'},
+export const couponsType = [
+  { value: "1", label: '礼品券', color: 'green' },
+  { value: "2", label: '立减券', color: 'gray' },
+  { value: "3", label: '折扣券', color: 'blue' },
 ]
 
 //券状态
-export const couponsStatus =[
-  {value:"O" , label:'初始', color:''},
-  {value:"R" , label:'准备完成', color:''},
-  {value:"T" , label:'交易中', color:''},
-  {value:"S" , label:'成功', color:''},
-  {value:"N" , label:'未知', color:''},
-  {value:"U" , label:'未知', color:''},
-  {value:"E" , label:'失败', color:''},
-  {value:"C" , label:'订单关闭', color:''},
-  {value:"CK" , label:'已核销', color:''},
-  {value:"P" , label:'退款中', color:''},
+export const couponsStatus = [
+  { value: "O", label: '初始', color: '' },
+  { value: "R", label: '准备完成', color: '' },
+  { value: "T", label: '交易中', color: '' },
+  { value: "S", label: '成功', color: '' },
+  { value: "N", label: '未知', color: '' },
+  { value: "U", label: '未知', color: '' },
+  { value: "E", label: '失败', color: '' },
+  { value: "C", label: '订单关闭', color: '' },
+  { value: "CK", label: '已核销', color: '' },
+  { value: "P", label: '退款中', color: '' },
 ]
 
 //券的适用状态
-export const useSubFlagType =[
-  {value:'F' , label:'仅限本机构', color:'green'},
-  {value:'Y' , label:'适用下属机构', color:'gray'},
+export const useSubFlagType = [
+  { value: 'F', label: '仅限本机构', color: 'green' },
+  { value: 'Y', label: '适用下属机构', color: 'gray' },
 ]
 
 //是否支持活动叠加
-export const useMultiFlagType =[
-  {value:'Y' , label:'是', color:'green'},
-  {value:'N' , label:'否', color:'gray'},
+export const useMultiFlagType = [
+  { value: 'Y', label: '是', color: 'green' },
+  { value: 'N', label: '否', color: 'gray' },
 ]
 
 //发票状态
-export const invoiceStatus =[
-  {value:'0' , label:'未开票', color:'green'},
-  {value:'1' , label:'开票中', color:'gray'},
-  {value:'2' , label:'开票失败', color:'res'},
-  {value:'3' , label:'开票成功', color:'blue'},
+export const invoiceStatus = [
+  { value: '0', label: '未开票', color: 'green' },
+  { value: '1', label: '开票中', color: 'gray' },
+  { value: '2', label: '开票失败', color: 'res' },
+  { value: '3', label: '开票成功', color: 'blue' },
 ]
 
 //企业类型
-export const enterpriseType =[
-  {value:1 , label:'企业', color:'green'},
-  {value:2 , label:'个人', color:'gray'},
+export const enterpriseType = [
+  { value: 1, label: '企业', color: 'green' },
+  { value: 2, label: '个人', color: 'gray' },
 ]
 
 //渠道类型
-export const  channelTypes =[
-  {value:'cups' , label:'银联商户',color:'red'},
-  {value:'o2o' , label:'O2O商户', color:'blue'},
+export const channelTypes = [
+  { value: 'cups', label: '银联商户', color: 'red' },
+  { value: 'o2o', label: 'O2O商户', color: 'blue' },
 ]
 
 //pos机激活状态
-export const posStatus =[
-  {value:'0' , label:'录入', color:''},
-  {value:'1' , label:'激活', color:'green'},
-  {value:'2', label:'注销', color:'red'},
+export const posStatus = [
+  { value: '0', label: '录入', color: '' },
+  { value: '1', label: '激活', color: 'green' },
+  { value: '2', label: '注销', color: 'red' },
 ]
 
 // 商户是不是默认商户
-export const shopIsDefault =[
-  {value:"0" , label:'不是', color:''},
-  {value:"1" , label:'是', color:'green'},
+export const shopIsDefault = [
+  { value: "0", label: '不是', color: '' },
+  { value: "1", label: '是', color: 'green' },
+]
+
+// 银行是不是默认商户
+export const bankDefault = [
+  { value: "", label: '不是', color: '' },
+  { value: "1", label: '是', color: 'green' },
 ]
 
 
 //法人有效证件种类
 export const certType = [
-  {value:'1',label:'身份证'},
-  {value:'2',label:'其他证件'}
+  { value: '1', label: '身份证' },
+  { value: '2', label: '其他证件' }
 ]
 
 //该商户交易信息是否放入到异步队列中
 export const asyncQueueType = [
-  {value:'0',label:'不放队列'},
-  {value:'1',label:'放入队列'}
+  { value: '0', label: '不放队列' },
+  { value: '1', label: '放入队列' }
 ]
 
 //商户终端验证标志
 export const macFlagType = [
-  {value:'0',label:'不验证'},
-  {value:'1',label:'验证'}
+  { value: '0', label: '不验证' },
+  { value: '1', label: '验证' }
 ]
 
 //签名类型
 export const signType = [
-  {value:'1',label:'MD5'}
+  { value: '1', label: 'MD5' }
 ]
 
 //启用状态
 export const openType = [
-  {value:'1',label:'启用',color:'green', active:true},
-  {value:'2',label:'禁用',color:'red'}
+  { value: '1', label: '启用', color: 'green', active: true },
+  { value: '2', label: '禁用', color: 'red' }
+]
+
+//图片类型
+export const imgType = [
+  { value: '1', label: '联系我们'},
+  { value: '2', label: '公司简介'}
 ]
 
 //子母站
 export const gradeStaus = [
-  {value:'1',label:'母站',color:'green'},
-  {value:'2',label:'子站',color:'red'}
+  { value: '1', label: '母站', color: 'green' },
+  { value: '2', label: '子站', color: 'red' }
 ]
 
 
 //油品类型
 export const oilType = [
-  {value:'0#',label:'0#',color:'green'},
-  {value:'92#',label:'92#',color:'red'},
-  {value:'95#',label:'95#',color:'blue'},
-  {value:'98#',label:'98#',color:'gray'}
+  { value: '0#', label: '0#', color: 'green' },
+  { value: '92#', label: '92#', color: 'red' },
+  { value: '95#', label: '95#', color: 'blue' },
+  { value: '98#', label: '98#', color: 'gray' }
 ]
 
 //站点建筑
 export const orgBuildType = [
-  {value:'car',label:'car',color:'green'},
-  {value:'eat',label:'eat',color:'green'},
-  {value:'oil',label:'oil',color:'green'},
-  {value:'park',label:'park',color:'green'},
-  {value:'wc',label:'wc',color:'green'},
-  {value:'shop',label:'shop',color:'green'}
+  { value: 'car', label: 'car', color: 'green' },
+  { value: 'eat', label: 'eat', color: 'green' },
+  { value: 'oil', label: 'oil', color: 'green' },
+  { value: 'park', label: 'park', color: 'green' },
+  { value: 'wc', label: 'wc', color: 'green' },
+  { value: 'shop', label: 'shop', color: 'green' }
 ]
 
 //乡镇居民状态
 export const statusType = [
-  {value:'1',label:'正常',color:'green'},
-  {value:'2',label:'注销',color:'red'},
+  { value: '1', label: '正常', color: 'green' },
+  { value: '2', label: '注销', color: 'red' },
 ]
 
 //参保居民状态
 export const statusJoinType = [
-  {value:'1',label:'正常',color:'green'},
-  {value:'2',label:'过期',color:'red'},
+  { value: '1', label: '正常', color: 'green' },
+  { value: '2', label: '过期', color: 'red' },
 ]
 
 //交易类型
-export const  txnTypes =[
-  { value: '31', label:'银行卡',color:'cyan'},
+export const txnTypes = [
+  { value: '31', label: '银行卡', color: 'cyan' },
   { value: '32', label: '商户主扫', color: 'green' },
   { value: '33', label: '商户被扫', color: 'blue' },
   { value: '34', label: '二码合一', color: 'pink' },
   { value: '35', label: '网通消费', color: 'yellow' },
   { value: '40', label: '撤销订单', color: 'red' },
-  { value: '60' , label: '退款', color:'red'},
+  { value: '60', label: '退款', color: 'red' },
 ]
 
 // 支付方式
 export const paySubTypes = [
   { value: '01', label: '支付宝扫码', color: 'blue' },
   { value: '02', label: '小程序扫码', color: 'green' },
-  { value: '03', label: 'pos刷卡', color:'green'},
+  { value: '03', label: 'pos刷卡', color: 'green' },
   { value: '04', label: 'pos主动扫码微信', color: 'green' },
   { value: '05', label: 'pos主动扫码支付宝', color: 'green' },
   { value: '06', label: '微信小程序', color: 'green' },
 ]
 
 //对账类型
-export const chkFlags =[
-  { value: '0', label: '未对账', color:'purple'},
-  { value: '1', label: '对账成功', color:'green'},
-  { value: '2', label: '长款', color:'orange'},
-  { value: '3', label: '短款', color:'blue'},
-  { value: '4', label: '错账', color:'red'},
+export const chkFlags = [
+  { value: '0', label: '未对账', color: 'purple' },
+  { value: '1', label: '对账成功', color: 'green' },
+  { value: '2', label: '长款', color: 'orange' },
+  { value: '3', label: '短款', color: 'blue' },
+  { value: '4', label: '错账', color: 'red' },
 ]
 
 //报销类型
-export const voidFlags =[
-  { value: '0', label: '初始'},
-  { value: '1', label: '通过'},
-  { value: '2', label: '作废', color:'red'},
-  { value: '3', label: '放款中'},
-  { value: '4', label: '放款完成', color:'green'},
-  { value: '5', label: '放款异常', color:'orange'},
+export const voidFlags = [
+  { value: '0', label: '初始' },
+  { value: '1', label: '通过' },
+  { value: '2', label: '作废', color: 'red' },
+  { value: '3', label: '放款中' },
+  { value: '4', label: '放款完成', color: 'green' },
+  { value: '5', label: '放款异常', color: 'orange' },
 ]
 
 //账户类型
-export const accTypes =[
-  { value: '0', label: '基本存款账户'},
-  { value: '1', label: '辅助存后账户'},
-  { value: '2', label: '专用存款账户'},
-  { value: '3', label: '一般存款账户'},
-  { value: '4', label: '个人支票户'},
-  { value: '5', label: '可透支户'},
-  { value: '6', label: '临时存款账户'},
-  { value: '7', label: '注册验资临时存款户'},
-  { value: '8', label: '保证金户'},
+export const accTypes = [
+  { value: '0', label: '基本存款账户' },
+  { value: '1', label: '辅助存后账户' },
+  { value: '2', label: '专用存款账户' },
+  { value: '3', label: '一般存款账户' },
+  { value: '4', label: '个人支票户' },
+  { value: '5', label: '可透支户' },
+  { value: '6', label: '临时存款账户' },
+  { value: '7', label: '注册验资临时存款户' },
+  { value: '8', label: '保证金户' },
 ]
 
 //账户状态
-export const accStss =[
-  { value: '0', label: '正常'},
-  { value: '1', label: '全封'},
-  { value: '2', label: '只收不付'},
-  { value: '3', label: '部分冻结'},
-  { value: '4', label: '销户'},
+export const accStss = [
+  { value: '0', label: '正常' },
+  { value: '1', label: '全封' },
+  { value: '2', label: '只收不付' },
+  { value: '3', label: '部分冻结' },
+  { value: '4', label: '销户' },
 ]
 
-export const othBankFlags =[
-  { value: '0', label: '本行'},
-  { value: '1', label: '他行'},
+export const othBankFlags = [
+  { value: '0', label: '本行' },
+  { value: '1', label: '他行' },
 ]
 
-export const statuss =[
-  {value:'1',label:'有效',color:'green'},
-  {value:'2',label:'无效',color:'red'},
+export const statuss = [
+  { value: '1', label: '有效', color: 'green' },
+  { value: '2', label: '无效', color: 'red' },
+]
+
+export const sysBankstatus = [
+  { value: 'S', label: '正常', color: 'green' },
+  { value: 'F', label: '禁止', color: 'red' },
 ]
 
 // ---------上面为新的---------------分割-------------------
 
 
 //通用状态
-export const statusOpts =[
-  {value:'1' , label:'新建', color:''},
-  {value:'2' , label:'有效', color:'green', active:true},
-  {value:'3' , label:'禁用', color:'red'},
+export const statusOpts = [
+  { value: '1', label: '新建', color: '' },
+  { value: '2', label: '有效', color: 'green', active: true },
+  { value: '3', label: '禁用', color: 'red' },
   //{value:'4' , label:'注销', color:''},
 ]
 export const statusSwitch = [
-  {value:'1', label:'新建', color:''},
-  {value:'2', label:'有效', color:'green', active:true},
-  {value:'3', label:'禁用', color:'red'},
+  { value: '1', label: '新建', color: '' },
+  { value: '2', label: '有效', color: 'green', active: true },
+  { value: '3', label: '禁用', color: 'red' },
 ]
 
 //交易状态
-export const txnStatus =[
-    {value:'S' , label:'成功', color:'green'},
-    {value:'E' , label:'失败', color:'red'},
-    {value:'O' , label:'初始', color:''},
-    {value:'T' , label:'交易中', color:'blue'},
-    {value:'U' , label:'未知', color:''},
-	  {value:'V' , label:'待审核', color:''},
-  ]
+export const txnStatus = [
+  { value: 'S', label: '成功', color: 'green' },
+  { value: 'E', label: '失败', color: 'red' },
+  { value: 'O', label: '初始', color: '' },
+  { value: 'T', label: '交易中', color: 'blue' },
+  { value: 'U', label: '未知', color: '' },
+  { value: 'V', label: '待审核', color: '' },
+]
 //交易场景
-export const  sceneTypes =[
-	{value:'1' , label:'支付宝JSAPI', color:'green' },
-	{value:'2' , label:'JSAPI', color:'green' },
-	{value:'4' , label:'小程序JSAPI', color:'green' },
-	{value:'5' , label:'预下单聚合', color:'blue'},
+export const sceneTypes = [
+  { value: '1', label: '支付宝JSAPI', color: 'green' },
+  { value: '2', label: 'JSAPI', color: 'green' },
+  { value: '4', label: '小程序JSAPI', color: 'green' },
+  { value: '5', label: '预下单聚合', color: 'blue' },
 ]
 //订单类型
-export const  orderTypes =[
-  {value:'02',label:'支付',color:'blue'},
-  {value:'03',label:'退款',color:'red'},
+export const orderTypes = [
+  { value: '02', label: '支付', color: 'blue' },
+  { value: '03', label: '退款', color: 'red' },
   //{value:'01',label:'预定',color:'green'},
 ]
 
 //门店状态
 export const shopStatus = [
-  {value:1,label:'新建',color:''},
-  {value:2,label:'激活',color:'blue', active:true},
-  {value:3,label:'禁用',color:'red'},
+  { value: 1, label: '新建', color: '' },
+  { value: 2, label: '激活', color: 'blue', active: true },
+  { value: 3, label: '禁用', color: 'red' },
 ]
 
 //支付类型
-export const  payTypes =[
-  {value:'3' , label:'微信',color:'green'},
-  {value:'2' , label:'支付宝', color:'blue'},
-  {value:'32' , label:'农行掌银', color:'green'},
+export const payTypes = [
+  { value: '3', label: '微信', color: 'green' },
+  { value: '2', label: '支付宝', color: 'blue' },
+  { value: '32', label: '农行掌银', color: 'green' },
 ]
 //代缴类型 
-export const  replacePays =[
-  {value:'01' , label:'代付',color:'green'},
-  {value:'02' , label:'自付', color:'blue'},
+export const replacePays = [
+  { value: '01', label: '代付', color: 'green' },
+  { value: '02', label: '自付', color: 'blue' },
 ]
 
 //对账状态
-export const  checkFlags =[
-  {value:'0' , label:'未对账',color:'red'},
-  {value:'1' , label:'已对账', color:'blue'},
+export const checkFlags = [
+  { value: '0', label: '未对账', color: 'red' },
+  { value: '1', label: '已对账', color: 'blue' },
 ]
 
 //用户功能权限
-export const  tellerFuncStr =[
-  {value:'1' , label:'退款权限',color:'red'},
-  {value:'2' , label:'无退款权限', color:'blue'},
+export const tellerFuncStr = [
+  { value: '1', label: '退款权限', color: 'red' },
+  { value: '2', label: '无退款权限', color: 'blue' },
 ]
 
 //二维码类型
-export const  qrcodeTypeStr =[
-  {value:'0' , label:'普通二维码',color:'red'},
-  {value:'1' , label:'金额二维码', color:'blue'},
-  {value:'2' , label:'产品二维码',color:'green'},
-  {value:'3' , label:'预定二维码', color:'gray'},
+export const qrcodeTypeStr = [
+  { value: '0', label: '普通二维码', color: 'red' },
+  { value: '1', label: '金额二维码', color: 'blue' },
+  { value: '2', label: '产品二维码', color: 'green' },
+  { value: '3', label: '预定二维码', color: 'gray' },
 ]
 
 //上下架状态
 export const uppStatusStr = [
-  {value:'0',label:'下架',color:'green'},
-  {value:'1',label:'上架',color:'blue'},
+  { value: '0', label: '下架', color: 'green' },
+  { value: '1', label: '上架', color: 'blue' },
 ]
 
 //合作伙伴状态
 export const validStatusStr = [
-  {value:'1',label:'有效',color:'green'},
-  {value:'2',label:'无效',color:'red'},
+  { value: '1', label: '有效', color: 'green' },
+  { value: '2', label: '无效', color: 'red' },
 ]
 
 
 //APP类型
 export const appTypeStr = [
-  {value:'1',label:'公众号', color:'orange'},
-  {value:'2',label:'小程序', color:'green'},
-  {value:'3',label:'支付宝', color:'blue'},
-  {value:'4',label:'APP', color:'pink'},
+  { value: '1', label: '公众号', color: 'orange' },
+  { value: '2', label: '小程序', color: 'green' },
+  { value: '3', label: '支付宝', color: 'blue' },
+  { value: '4', label: 'APP', color: 'pink' },
 ]
 
 //性别
 export const sexStr = [
-  {value:'1', label:'男', color:'blue'},
-  {value:'2', label:'女', color:'pink'}
+  { value: '1', label: '男', color: 'blue' },
+  { value: '2', label: '女', color: 'pink' }
 ]
 
 //性别
 //性别
 export const genderStr = [
-  {value:'1', label:'男', color:'blue'},
-  {value:'2', label:'女', color:'pink'}
+  { value: '1', label: '男', color: 'blue' },
+  { value: '2', label: '女', color: 'pink' }
 ]
 
 //证件类型
 export const idType = [
-  {value:'1',label:'身份证'},
-  {value:'2',label:'护照'}
+  { value: '1', label: '身份证' },
+  { value: '2', label: '护照' }
 ]
 
 
@@ -339,61 +356,61 @@ export const idType = [
 //活动类型
 export const actTypes = [
   { value: 'register', label: '注册', color: 'orange' },
-  {value:'sign',label:'签到', color:'blue'},
-  {value:'pay',label:'消费', color:'green'},
-  {value:'birthday',label:'生日', color:'pink'},
-  {value:'invitation',label:'邀请', color:'blue'},
+  { value: 'sign', label: '签到', color: 'blue' },
+  { value: 'pay', label: '消费', color: 'green' },
+  { value: 'birthday', label: '生日', color: 'pink' },
+  { value: 'invitation', label: '邀请', color: 'blue' },
 ]
 
 //活动状态status
 export const actStatus = [
-  {value:'O',label:'初始', color:'orange'},
-  {value:'S',label:'启用', color:'green', active:true },
-  {value:'F',label:'禁用', color:'red'},
-  {value:'E',label:'审核不通过', color:'orange'},
+  { value: 'O', label: '初始', color: 'orange' },
+  { value: 'S', label: '启用', color: 'green', active: true },
+  { value: 'F', label: '禁用', color: 'red' },
+  { value: 'E', label: '审核不通过', color: 'orange' },
 ]
 
 //showFlag动展示
 export const showFlags = [
-  {value:'Y',label:'是',active:true},
-  {value:'N',label:'否'},
+  { value: 'Y', label: '是', active: true },
+  { value: 'N', label: '否' },
 ]
 
 //subFlag活动范围
 export const subFlag = [
-  {value:'F',label:'仅限本机构', color:'blue'},
-  {value:'Y',label:'适用下属机构', color:'green'},
+  { value: 'F', label: '仅限本机构', color: 'blue' },
+  { value: 'Y', label: '适用下属机构', color: 'green' },
 ]
 
 //支持活动叠加
 export const multiFlag = [
-  {value:'Y',label:'是',color:'green'},
-  {value:'N',label:'否',color:'red'},
+  { value: 'Y', label: '是', color: 'green' },
+  { value: 'N', label: '否', color: 'red' },
 ]
 
 //商户控制类型
 export const merFlags = [
-  {value:'1',label:'商户组',color:'green'},
-  {value: '2', label: '商户号', color: 'blue' },
-  {value:'-1',label:'不限', color:'purple'},
+  { value: '1', label: '商户组', color: 'green' },
+  { value: '2', label: '商户号', color: 'blue' },
+  { value: '-1', label: '不限', color: 'purple' },
 ]
 
 //sumType数量类型
 export const sumTypes = [
-  {value:'1',label:'次数',color:'blue'},
-  {value: '2', label: '金额', color: 'red' },
-  {value: '3', label: '混合', color: 'orange' },
-  {value:'-1',label:'不限', color:'green'},
+  { value: '1', label: '次数', color: 'blue' },
+  { value: '2', label: '金额', color: 'red' },
+  { value: '3', label: '混合', color: 'orange' },
+  { value: '-1', label: '不限', color: 'green' },
 ]
 
 //martekType营销模式
 export const martekTypes = [
-  {value:'other',label:'第三方',color:'blue'},
+  { value: 'other', label: '第三方', color: 'blue' },
   { value: 'self', label: '自身', color: 'green' }
 ]
 //活动针对类型
 export const vehicleTypes = [
-  {value:'A',label:'all',color:'green'},
+  { value: 'A', label: 'all', color: 'green' },
   { value: 'P', label: '个人', color: 'blue' },
   { value: 'E', label: '企业', color: 'cyan' }
 ]
@@ -411,65 +428,65 @@ export const rightsTypes = [
 
 //算法
 export const calcTypes = [
-  {value:'fixValue',label:'固定值',color:'cyan'},
+  { value: 'fixValue', label: '固定值', color: 'cyan' },
   { value: 'fixPoint', label: '固定积分', color: 'blue' },
   { value: 'stepPoint', label: '阶梯积', color: 'purple' },
   { value: 'discount', label: '打折', color: 'red' },
   { value: 'randomReduce', label: '随机立减', color: 'green' },
-  { value: 'stairAmt', label: '优惠券金额-订单金额换算', color: 'pink' }, 
+  { value: 'stairAmt', label: '优惠券金额-订单金额换算', color: 'pink' },
 ]
 //权益周期
 export const hdCycleFlags = [
   { value: 'Y', label: '控制', color: 'cyan' },
-  {value:'N',label:'不控制',color:'cyan'},
+  { value: 'N', label: '不控制', color: 'cyan' },
 ]
 
 //giveTypes赠送有效期标识
 export const giveTypes = [
-  { value:'1',label:'天', color:'cyan'},
+  { value: '1', label: '天', color: 'cyan' },
   { value: '2', label: '月', color: 'blue' },
   { value: '3', label: '年', color: 'purple' },
 ]
 
 //cycleType周期类型
 export const cycleTypes = [
-  { value:'all',label:'整个活动周期', color:'green'},
+  { value: 'all', label: '整个活动周期', color: 'green' },
   { value: 'user', label: '单个用户周期', color: 'orange' },
   { value: 'mch', label: '商户活动周期', color: 'blue' },
 ]
 
 // actCycle
 export const actCycles = [
-  { value:'all',label:'不限', color:'green'},
+  { value: 'all', label: '不限', color: 'green' },
   { value: 'day', label: '日', color: 'cyan' },
   { value: 'week', label: '周', color: 'blue' },
   { value: 'month', label: '月', color: 'purple' },
 ]
 //calcParam 换算条件
 export const calcParams = [
-  { value:'txnAmt',label:'金额', color:'green'},
+  { value: 'txnAmt', label: '金额', color: 'green' },
 ]
 
 //设备状态
 export const deviceStatus = [
-  {value:'1', label:'正常', color:'green',active:true},
-  {value:'2', label:'报废', color:'red'},
+  { value: '1', label: '正常', color: 'green', active: true },
+  { value: '2', label: '报废', color: 'red' },
 ]
 //设备类型
 export const deviceTypes = [
-  {value:'1', label:'空调', color:'green'},
-  {value:'2', label:'零部件', color:'orange'},
+  { value: '1', label: '空调', color: 'green' },
+  { value: '2', label: '零部件', color: 'orange' },
 ]
 
 //供应商类型
 export const companyTypes = [
-  {value: '1', label: '类型1', color: 'green'},
-  {value: '2', label: '类型2', color: 'orange' },
-  {value: '3', label: '类型2', color: 'blue'},
+  { value: '1', label: '类型1', color: 'green' },
+  { value: '2', label: '类型2', color: 'orange' },
+  { value: '3', label: '类型2', color: 'blue' },
 ]
 
 //身份类别
 export const typeStr = [
-  {value:'1', label:'户主', color:'green'},
-  {value:'2', label:'成员', color:'orange'}
+  { value: '1', label: '户主', color: 'green' },
+  { value: '2', label: '成员', color: 'orange' }
 ]
