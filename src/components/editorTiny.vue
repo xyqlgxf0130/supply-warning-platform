@@ -163,3 +163,8 @@ watch(
   }
 );
 </script>
+<style>
+.tox-tinymce-aux {
+  z-index: 9999 !important;
+}
+</style>

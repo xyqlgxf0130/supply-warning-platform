@@ -30,6 +30,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "公告内容",
     propName: "noticeContent",
+    overflow: true,
   },
   {
     label: "状态",
