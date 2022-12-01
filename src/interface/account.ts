@@ -65,3 +65,13 @@ export interface sysAccTypeFace {
   updTime: Date
   updName: string
 }
+
+export interface sysPaySequenceFace {
+  id: string
+  accType: string
+  sequence: number | string
+  crtTime: Date
+  crtName: string
+  updTime: Date
+  updName: string
+}

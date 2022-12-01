@@ -277,6 +277,11 @@ export const accProperty = [
   { value: '2', label: '返利' }
 ]
 
+export const accSeries = [
+  { value: '1', label: '主账户' },
+  { value: '2', label: '礼品卡' }
+]
+
 export const carProperty = [
   { value: '1', label: '私车' },
   { value: '2', label: '公车' }
@@ -288,6 +293,8 @@ export const transStatus = [
   { value: 'C', label: '取消',color: 'orange'},
   { value: 'CK', label: '核销' }
 ]
+
+
 
 // ---------上面为新的---------------分割-------------------
 

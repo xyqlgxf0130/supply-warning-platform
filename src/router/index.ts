@@ -237,6 +237,14 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/account/sysAccType.vue'),
       },
+      {
+        path: '/sys-paySequence',
+        name: 'sysPaySequence',
+        meta: {
+          title: '账户支付顺序',
+        },
+        component: () => import('@/view/account/sysPaySequence.vue'),
+      },
     ]
   },
   // 收单管理
