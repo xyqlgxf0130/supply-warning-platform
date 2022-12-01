@@ -57,6 +57,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "更新人",
     propName: "updName",
+    width: "180px",
   },
   {
     label: "更新时间",

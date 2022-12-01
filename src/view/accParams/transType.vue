@@ -147,6 +147,18 @@ const searchFiled = refdata.itemsRef([
   },
 ]);
 const fieldData = refdata.itemsRef([
+{
+    label: "交易编码",
+    propName: "id",
+    placeholder: "请输入交易编码",
+    rules: [
+      {
+        required: true,
+        message: "请输入交易编码",
+      },
+    ],
+    span: 12,
+  },
   {
     label: "类型名称",
     propName: "name",
@@ -327,6 +339,11 @@ function add() {
 }
 
 function edit(row: transDataFace) {
+  fieldData.value.forEach(item => {
+        if (item.propName == "id") {
+            item.disabled = true
+        }
+    })
   let { id, name, balanceDir, lockBalanceDir,clearFlag,billFlag,transAccFlag,transLockFlag,showFlag,settleFlag,chargeFlag } = row;
   form.value.operType = false;
   dlgVisible.value = true;

@@ -3,7 +3,10 @@ import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
 import { carProperty,vipStatus } from "@/api/cfg";
 import { userAccountList } from "@/api/account/userAccount";
-import { userAccountDataFace } from "@/interface/account";
+import { sysAccTypeList } from "@/api/account/sysAccType";
+import { userAccountDataFace,sysAccTypeFace } from "@/interface/account";
+import jsonTool from "@/utils/jsonTool";
+
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -50,13 +53,13 @@ const tableCols = refdata.columnsRef([
     label: "上日余额",
     propName: "lastAmt",
     precision: 2,
-    width: "100px",
+    width: "100px", 
   },
   {
     label: "上日锁定金额",
     propName: "lastLockAmt",
     precision: 2,
-    width: "100px",
+    width: "120px",
   },
   {
     label: "清算余额",
@@ -68,7 +71,7 @@ const tableCols = refdata.columnsRef([
     label: "清算锁定金额",
     propName: "clearLockAmt",
     precision: 2,
-    width: "100px",
+    width: "120px",
   },
   {
     label: "状态",
@@ -122,6 +125,9 @@ const searchFiled = refdata.itemsRef([
 
 const tableData = ref([] as userAccountDataFace[]);
 let seach = ref({} as { [key: string]: any });
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
+const tableColsItems = jsonTool.arrayToJson(tableCols.value, "propName");
+
 
 async function getTableData() {
   loading.value = true;
@@ -150,6 +156,26 @@ function searchChange(searchParams: userAccountDataFace) {
   pageOptions.current = 1;
   getTableData();
 }
+
+async function getAccType() {
+  const acctype = await sysAccTypeList<sysAccTypeFace>(
+    {},
+    {
+      page: 1,
+      pageSize: 99,
+    }
+  );
+  searchFormItems.accType.options = tableColsItems.accType.options = acctype.rows.map((item) => {
+    return {
+      label: item.name,
+      value: item.id,
+    };
+  });
+}
+
+onMounted(() => {
+  getAccType();
+});
 </script>
 
 <template>

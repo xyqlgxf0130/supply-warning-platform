@@ -4,6 +4,9 @@ import { refdata } from "@/hooks/refdata";
 import { accTxnType, accProperty, carProperty } from "@/api/cfg";
 import { transAccLockList } from "@/api/account/transAccLock";
 import { transAccFace } from "@/interface/account";
+import { sysTransList } from "@/api/merchant/transType";
+import { transDataFace } from "@/interface/merchant";
+import jsonTool from "@/utils/jsonTool";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -27,7 +30,6 @@ const tableCols = refdata.columnsRef([
   {
     label: "交易类型",
     propName: "txnType",
-    options: accTxnType,
   },
   {
     label: "帐户性质",
@@ -124,7 +126,6 @@ const searchFiled = refdata.itemsRef([
     selectProps: {},
     label: "交易类型",
     propName: "txnType",
-    options: accTxnType,
     placeholder: "请选择交易类型",
   },
   {
@@ -138,6 +139,8 @@ const searchFiled = refdata.itemsRef([
 
 const tableData = ref([] as transAccFace[]);
 let seach = ref({} as { [key: string]: any });
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
+const tableColsItems = jsonTool.arrayToJson(tableCols.value, "propName");
 
 async function getTableData() {
   loading.value = true;
@@ -163,6 +166,26 @@ function searchChange(searchParams: transAccFace) {
   pageOptions.current = 1;
   getTableData();
 }
+
+async function getAccType() {
+  const txnType = await sysTransList<transDataFace>(
+    {},
+    {
+      page: 1,
+      pageSize: 99,
+    }
+  );
+  searchFormItems.txnType.options = tableColsItems.txnType.options = txnType.rows.map((item) => {
+    return {
+      label: item.name,
+      value: item.id,
+    };
+  });
+}
+
+onMounted(() => {
+  getAccType();
+});
 </script>
 
 <template>

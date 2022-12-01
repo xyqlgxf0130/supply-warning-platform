@@ -83,6 +83,19 @@ const fieldData = refdata.itemsRef([
         message: "请选择机构名称",
       },
     ],
+    span: 12,
+  },
+  {
+    label: "银行编码",
+    propName: "id",
+    placeholder: "请输入银行编码",
+    rules: [
+      {
+        required: true,
+        message: "请输入银行编码",
+      },
+    ],
+    span: 12,
   },
   {
     label: "银行名称",
@@ -118,6 +131,12 @@ const fieldData = refdata.itemsRef([
     label: "钱包名称",
     propName: "walletName",
     placeholder: "请输入钱包名称",
+    rules: [
+      {
+        required: true,
+        message: "请输入钱包名称",
+      },
+    ],
     span: 12,
   },
   {
@@ -132,6 +151,12 @@ const fieldData = refdata.itemsRef([
     propName: "defaultFlag",
     placeholder: "请选择",
     options: bankDefault,
+    rules: [
+      {
+        required: true,
+        message: "请选择",
+      },
+    ],
     span: 12,
   },
 ]);
@@ -167,6 +192,11 @@ function searchChange(searchParams: lssuBankDataFace) {
 }
 
 function edit(row: lssuBankDataFace) {
+  fieldData.value.forEach(item => {
+        if (item.propName == "orgCode" || item.propName == "id") {
+            item.disabled = true
+        }
+    })
   let {
     id,
     orgCode,

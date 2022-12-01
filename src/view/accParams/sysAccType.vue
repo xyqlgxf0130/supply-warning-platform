@@ -70,6 +70,18 @@ const searchFiled = refdata.itemsRef([
   },
 ]);
 const fieldData = refdata.itemsRef([
+{
+    label: "帐户编码",
+    propName: "id",
+    placeholder: "请输入帐户编码",
+    rules: [
+      {
+        required: true,
+        message: "请输入帐户编码",
+      },
+    ],
+    span: 12,
+  },
   {
     label: "帐户名称",
     propName: "name",
@@ -78,19 +90,6 @@ const fieldData = refdata.itemsRef([
       {
         required: true,
         message: "请输入帐户名称",
-      },
-    ],
-    span: 12,
-  },
-  {
-    selectProps: {},
-    label: "帐户类型",
-    propName: "id",
-    placeholder: "请选择帐户类型",
-    rules: [
-      {
-        required: true,
-        message: "请选择帐户类型",
       },
     ],
     span: 12,
@@ -164,6 +163,11 @@ function add() {
 }
 
 function edit(row: sysAccTypeFace) {
+  fieldData.value.forEach(item => {
+        if (item.propName == "id") {
+            item.disabled = true
+        }
+    })
   let { id, name, property, series } = row;
   form.value.operType = false;
   dlgVisible.value = true;

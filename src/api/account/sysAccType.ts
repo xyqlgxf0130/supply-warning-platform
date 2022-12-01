@@ -15,7 +15,7 @@ export function sysAccTypeList<T>(data:object,params:object) {
 export function addAccType(data: object) {
 	return request(
 		{
-			url: "sysAccType/add",
+			url: "sysAccType",
 			method: "post",
 			data,
 		}

@@ -81,7 +81,7 @@ export const shopIsDefault = [
 
 // 银行是不是默认商户
 export const bankDefault = [
-  { value: "", label: '不是', color: '' },
+  { value: "2", label: '不是', color: '' },
   { value: "1", label: '是', color: 'green' },
 ]
 

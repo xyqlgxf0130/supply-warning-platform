@@ -43,7 +43,6 @@ const searchFiled = refdata.itemsRef([
     selectProps: {},
     label: "账户类型",
     propName: "accType",
-    // options: openType,
     placeholder: "请选择账户类型",
   },
   {

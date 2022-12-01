@@ -15,7 +15,7 @@ export function sysTransList<T>(data:object,params:object) {
 export function addType(data: object) {
 	return request(
 		{
-			url: "sysTxnType/add",
+			url: "sysTxnType",
 			method: "post",
 			data,
 		}
