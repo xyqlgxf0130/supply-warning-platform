@@ -1,15 +1,14 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { openType } from "@/api/cfg";
+import { cashFlag } from "@/api/cfg";
 import {
-  sysNoticeList,
-  addNotice,
-  editNotice,
-  delNotice,
-} from "@/api/basicInformation/notice";
-import { noticeDataFace } from "@/interface/basicInformation";
-import richEditor from "@/components/editorTiny.vue";
+  sysIssuAccTypeList,
+  addIssuAccType,
+  editIssuAccType,
+  delIssuAccType,
+} from "@/api/account/sysIssuAccType";
+import { sysIssuAccTypeFace } from "@/interface/account";
 import { message, Modal } from "@/utils/ui";
 
 const loading = ref(false);
@@ -23,25 +22,15 @@ const tableCols = refdata.columnsRef([
     width: "200px",
   },
   {
-    label: "公告标题",
-    propName: "noticeTitle",
+    label: "账户类型",
+    propName: "accType",
     width: "300px",
   },
   {
-    label: "公告内容",
-    propName: "noticeContent",
-    overflow: true,
-  },
-  {
-    label: "状态",
-    propName: "status",
-    options: openType,
-    switchProps: {
-      name: "notice:switch",
-      onChange: statusChg,
-      title: (scope: any) => (scope.status == '1' ? '停用' : '启用')
-    },
-    width: "100px",
+    label: "体现标志",
+    propName: "cashFlag",
+    options: cashFlag,
+    width: "80px",
   },
   {
     label: "创建人",
@@ -66,17 +55,24 @@ const tableCols = refdata.columnsRef([
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    inputProps: {},
-    label: "公告标题",
-    propName: "noticeTitle",
-    placeholder: "请填写公告标题",
+    label: "机构",
+    orgSelect: {},
+    propName: "orgCode",
+    placeholder: "请选择机构",
   },
   {
     selectProps: {},
-    label: "状态",
-    propName: "status",
-    options: openType,
-    placeholder: "请选择状态",
+    label: "账户类型",
+    propName: "accType",
+    // options: openType,
+    placeholder: "请选择账户类型",
+  },
+  {
+    selectProps: {},
+    label: "体现标志",
+    propName: "cashFlag",
+    options: cashFlag,
+    placeholder: "请选择体现标志",
   },
 ]);
 const fieldData = refdata.itemsRef([
@@ -93,62 +89,51 @@ const fieldData = refdata.itemsRef([
     ],
   },
   {
-    label: "公告标题",
-    propName: "noticeTitle",
-    placeholder: "请输入公告标题",
-    rules: [
-      {
-        required: true,
-        message: "请输入公告标题",
-      },
-    ],
-  },
-  {
     selectProps: {},
-    label: "状态",
-    propName: "status",
-    placeholder: "请选择状态",
-    options: openType,
+    label: "帐户类型",
+    propName: "accType",
+    placeholder: "请选择帐户类型",
+    // options: openType,
     rules: [
       {
         required: true,
-        message: "请选择状态",
+        message: "请选择帐户类型",
       },
     ],
-    defaultValue: "1",
     span: 12,
   },
   {
-    label: "公告内容",
-    propName: "noticeContent",
-    slot: "noticeMemo",
-    placeholder: "请输入公告内容",
+    selectProps: {},
+    label: "体现标志",
+    propName: "cashFlag",
+    placeholder: "请选择体现标志",
+    options: cashFlag,
     rules: [
       {
         required: true,
-        message: "请输入公告内容",
+        message: "请选择体现标志",
       },
     ],
+    span: 12,
   },
 ]);
 
-const tableData = ref([] as noticeDataFace[]);
+const tableData = ref([] as sysIssuAccTypeFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
-const rtext = ref("");
 
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await sysNoticeList<noticeDataFace>(seach.value, params);
+  let data = await sysIssuAccTypeList<sysIssuAccTypeFace>(seach.value, params);
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
 }
 
-function searchChange(searchParams: noticeDataFace) {
+function searchChange(searchParams: sysIssuAccTypeFace) {
   if (searchParams) {
     // 执行查询
     seach.value = searchParams;
@@ -171,14 +156,13 @@ function add() {
   dlgVisible.value = true;
 }
 
-function edit(row: noticeDataFace) {
-  let { id, orgCode, noticeTitle, status } = row;
+function edit(row: sysIssuAccTypeFace) {
+  let { id, orgCode, accType, cashFlag } = row;
   form.value.operType = false;
-  rtext.value = row.noticeContent;
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ id, orgCode, noticeTitle, status });
+      editForm.value.setFormVal({ id, orgCode, accType, cashFlag });
     }
   });
 }
@@ -193,19 +177,17 @@ function handleCancel() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
-  rtext.value = "";
   dlgVisible.value = false;
 }
 
-function editFormChange(queryParams: noticeDataFace) {
+function editFormChange(queryParams: sysIssuAccTypeFace) {
   if (!queryParams) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
-  params.noticeContent = rtext.value;
   if (form.value.operType) {
     // delete params.id;
-    addNotice(params).then((res) => {
+    addIssuAccType(params).then((res) => {
       dlgVisible.value = false;
       message.success("新增成功");
       setTimeout(() => {
@@ -213,7 +195,7 @@ function editFormChange(queryParams: noticeDataFace) {
       }, 1000);
     });
   } else {
-    editNotice(params.id, params).then((res) => {
+    editIssuAccType(params.id, params).then((res) => {
       dlgVisible.value = false;
       message.success("修改成功");
       setTimeout(() => {
@@ -224,12 +206,12 @@ function editFormChange(queryParams: noticeDataFace) {
 }
 
 //删除操作
-function del(row: noticeDataFace) {
+function del(row: sysIssuAccTypeFace) {
   console.log("row", row);
   Modal.confirm({
     title: "确定删除操作？",
     onOk() {
-      delNotice(row.id).then(() => {
+      delIssuAccType(row.id).then(() => {
         message.success("删除成功");
         setTimeout(() => {
           getTableData();
@@ -238,15 +220,6 @@ function del(row: noticeDataFace) {
     },
     onCancel() {},
   });
-}
-
-function statusChg(checked: Boolean, row: any) {
-    console.log('checked',checked)
-    row.status = checked ? "1" : "2"
-    editNotice(row.id, row).then(() => {
-        getTableData()
-        message.success('状态切换成功');
-    })
 }
 </script>
 
@@ -258,7 +231,7 @@ function statusChg(checked: Boolean, row: any) {
       @search="searchChange"
       ref="searchForm"
     >
-      <cu-button name="notice:add" type="primary" @click="add">
+      <cu-button name="sysIssuAccType:add" type="primary" @click="add">
         新 增
       </cu-button>
     </cu-action>
@@ -277,7 +250,7 @@ function statusChg(checked: Boolean, row: any) {
             @click="edit(scope)"
             size="small"
             shape="round"
-            name="notice:edit"
+            name="sysIssuAccType:edit"
             iconName="edit"
             color="blue"
           >
@@ -286,7 +259,7 @@ function statusChg(checked: Boolean, row: any) {
             @click="del(scope)"
             size="small"
             shape="round"
-            name="notice:del"
+            name="sysIssuAccType:del"
             iconName="del"
             color="red"
           >
@@ -301,22 +274,14 @@ function statusChg(checked: Boolean, row: any) {
       @ok="handleOk"
       @cancel="handleCancel"
     >
-      <cu-form :form-items="fieldData" ref="editForm" :span="24">
-        <template #noticeMemo>
-          <rich-Editor
-            v-model="rtext"
-            v-if="dlgVisible"
-            :height="800"
-          ></rich-Editor>
-        </template>
-      </cu-form>
+      <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
     </cu-dialog>
   </div>
 </template>
-
-
-
-<style lang="less" scoped>
+  
+  
+  
+  <style lang="less" scoped>
 .action-btn {
   margin-right: 10px;
 

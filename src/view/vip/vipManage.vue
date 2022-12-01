@@ -2,7 +2,7 @@
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
 import { vipType, vipstatus, idType, sexStr } from "@/api/cfg";
-import { vipInfoList } from "@/api/vip/vipInfo";
+import { vipInfoList } from "@/api/vip/vipManage";
 import { vipInfoFace } from "@/interface/vip";
 
 const loading = ref(false);

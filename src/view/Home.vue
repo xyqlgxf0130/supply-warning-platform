@@ -59,7 +59,7 @@ const merNo = ref('')
     </a-col> -->
     
     <el-col :span="24">
-      <span style="font-weight:600; font-size: 20pt;color:lightblue">农村医疗互助平台</span>
+      <span style="font-weight:600; font-size: 20pt;color:lightblue">会员缴费中心</span>
     </el-col>
   </el-row>  
     

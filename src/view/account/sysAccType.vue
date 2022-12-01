@@ -23,7 +23,6 @@ const tableCols = refdata.columnsRef([
   {
     label: "帐户类型",
     propName: "id",
-    overflow: true,
   },
   {
     label: "资金属性",
@@ -248,7 +247,7 @@ function del(row: sysAccTypeFace) {
       @search="searchChange"
       ref="searchForm"
     >
-      <cu-button name="notice:add" type="primary" @click="add">
+      <cu-button name="sysAccType:add" type="primary" @click="add">
         新 增
       </cu-button>
     </cu-action>
@@ -267,7 +266,7 @@ function del(row: sysAccTypeFace) {
             @click="edit(scope)"
             size="small"
             shape="round"
-            name="notice:edit"
+            name="sysAccType:edit"
             iconName="edit"
             color="blue"
           >
@@ -276,7 +275,7 @@ function del(row: sysAccTypeFace) {
             @click="del(scope)"
             size="small"
             shape="round"
-            name="notice:del"
+            name="sysAccType:del"
             iconName="del"
             color="red"
           >

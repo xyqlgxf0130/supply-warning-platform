@@ -16,7 +16,7 @@ export function sysCompanyImgList<T>(data:object,params:object) {
 export function addCompanyImg(data: object) {
 	return request(
 		{
-			url: "sysCompany/add",
+			url: "sysCompany",
 			method: "post",
 			data,
 		}

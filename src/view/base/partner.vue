@@ -44,7 +44,6 @@ const tableCols = refdata.columnsRef([
         label: '密钥',
         propName: 'partnerKey',
         width: '130px',
-        overflow: true,
     },
     {
         label: '过期时间',

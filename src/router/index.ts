@@ -1,7 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import layout from '@/components/layout/index.vue'
 
-export const sysName = "农村医疗互助平台"
+export const sysName = "会员缴费中心"
 export const moduleIds = ['basicInformation']
 /***
  * showItem: true,   not show subMenu, will only show children MenuItem
@@ -100,10 +100,10 @@ export const asyncRouterMap = [
       },
     ]
   },
-  // 基本参数
+  // 会员中心
   {
-    path: "/basicInformation",
-    name: "basicInformation",
+    path: "/vipInfo",
+    name: "vipInfo",
     title: "基本参数",
     component: layout,
     children: [
@@ -111,9 +111,9 @@ export const asyncRouterMap = [
         path: '/sys-notice',
         name: 'sysNotice',
         meta: {
-          title: '公告信息',
+          title: '公告管理',
         },
-        component: () => import('@/view/basicInformation/sysNotice.vue'),
+        component: () => import('@/view/vipInfo/sysNotice.vue'),
       },
       {
         path: '/sys-img',
@@ -121,7 +121,7 @@ export const asyncRouterMap = [
         meta: {
           title: '轮播图',
         },
-        component: () => import('@/view/basicInformation/sysImg.vue'),
+        component: () => import('@/view/vipInfo/sysImg.vue'),
       },
       {
         path: '/company-img',
@@ -129,7 +129,7 @@ export const asyncRouterMap = [
         meta: {
           title: '公司简介',
         },
-        component: () => import('@/view/basicInformation/companyImg.vue'),
+        component: () => import('@/view/vipInfo/companyImg.vue'),
       },
       {
         path: '/sys-bank',
@@ -137,7 +137,7 @@ export const asyncRouterMap = [
         meta: {
           title: '渠道方/银行',
         },
-        component: () => import('@/view/basicInformation/sysBank.vue'),
+        component: () => import('@/view/vipInfo/sysBank.vue'),
       }
     ]
   },
@@ -238,6 +238,14 @@ export const asyncRouterMap = [
         component: () => import('@/view/account/sysAccType.vue'),
       },
       {
+        path: '/sys-issuAccType',
+        name: 'sysIssuAccType',
+        meta: {
+          title: '账户支付顺序',
+        },
+        component: () => import('@/view/account/sysIssuAccType.vue'),
+      },
+      {
         path: '/sys-paySequence',
         name: 'sysPaySequence',
         meta: {
@@ -280,12 +288,12 @@ export const asyncRouterMap = [
     component: layout,
     children: [
       {
-        path: '/vip-info',
-        name: 'vipInfo',
+        path: '/vip-manage',
+        name: 'vipManage',
         meta: {
           title: '会员信息',
         },
-        component: () => import('@/view/vip/vipInfo.vue'),
+        component: () => import('@/view/vip/vipManage.vue'),
       },
       {
         path: '/vip-point',

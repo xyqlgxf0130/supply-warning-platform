@@ -57,16 +57,6 @@ const tableCols = refdata.columnsRef([
     width: "100px",
   },
   {
-    label: "创建人",
-    propName: "crtName",
-    width: "100px",
-  },
-  {
-    label: "创建时间",
-    propName: "crtTime",
-    width: "180px",
-  },
-  {
     label: "更新人",
     propName: "updName",
     width: "100px",

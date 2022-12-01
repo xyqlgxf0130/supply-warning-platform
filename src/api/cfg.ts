@@ -294,6 +294,11 @@ export const transStatus = [
   { value: 'CK', label: '核销' }
 ]
 
+export const cashFlag = [
+  { value: '1', label: '可提现' },
+  { value: '0', label: '不可体现' }
+]
+
 
 
 // ---------上面为新的---------------分割-------------------

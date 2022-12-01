@@ -15,7 +15,7 @@ export function sysNoticeList<T>(data:object,params:object) {
 export function addNotice(data: object) {
 	return request(
 		{
-			url: "sysNotice/add",
+			url: "sysNotice",
 			method: "post",
 			data,
 		}

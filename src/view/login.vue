@@ -160,7 +160,7 @@ makeCode(4)
             </el-col>
             <el-col :span="12" class="content-rt">
                 <div class="login-box">
-                    <div class="title">农村医疗互助平台</div>
+                    <div class="title">会员缴费中心</div>
                     <el-form :model="form" :rules="rules" ref="formRef">
                         <el-form-item prop="loginName">
                             <el-input placeholder="请输入登录账号" 
