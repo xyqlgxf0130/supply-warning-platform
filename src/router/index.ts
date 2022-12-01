@@ -2,7 +2,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import layout from '@/components/layout/index.vue'
 
 export const sysName = "农村医疗互助平台"
-export const moduleIds = ['adminSys', 'basicInformation']
+export const moduleIds = ['basicInformation']
 /***
  * showItem: true,   not show subMenu, will only show children MenuItem
  * hidden: true      if set true, item will not show in the sidebar(default is false)
@@ -143,8 +143,8 @@ export const asyncRouterMap = [
   },
   // 商户管理
   {
-    path: "/merchant",
-    name: "merchant",
+    path: "/mer",
+    name: "mer",
     title: "商户管理",
     component: layout,
     children: [
@@ -160,9 +160,140 @@ export const asyncRouterMap = [
         path: '/trans-type',
         name: 'transType',
         meta: {
-          title: '银行信息',
+          title: '交易类型',
         },
         component: () => import('@/view/merchant/transType.vue'),
+      },
+      {
+        path: '/trans-operation',
+        name: 'transOperation',
+        meta: {
+          title: '操作记录',
+        },
+        component: () => import('@/view/merchant/transOperation.vue'),
+      },
+      {
+        path: '/user-walletInfo',
+        name: 'userWalletInfo',
+        meta: {
+          title: '钱包管理',
+        },
+        component: () => import('@/view/merchant/userWalletInfo.vue'),
+      },
+      {
+        path: '/user-walletTotal',
+        name: 'userWalletTotal',
+        meta: {
+          title: '钱包总数管理',
+        },
+        component: () => import('@/view/merchant/userWalletTotal.vue'),
+      },
+      {
+        path: '/wx-app',
+        name: 'wxApp',
+        meta: {
+          title: 'appId管理',
+        },
+        component: () => import('@/view/merchant/wxApp.vue'),
+      },
+    ]
+  },
+  // 账户管理
+  {
+    path: "/account",
+    name: "account",
+    title: "账户管理",
+    component: layout,
+    children: [
+      {
+        path: '/user-account',
+        name: 'userAccount',
+        meta: {
+          title: '账户管理',
+        },
+        component: () => import('@/view/account/userAccount.vue'),
+      },
+      {
+        path: '/trans-acc',
+        name: 'transAcc',
+        meta: {
+          title: '账户流水',
+        },
+        component: () => import('@/view/account/transAcc.vue'),
+      },
+      {
+        path: '/trans-accLock',
+        name: 'transAccLock',
+        meta: {
+          title: '账户锁定流水',
+        },
+        component: () => import('@/view/account/transAccLock.vue'),
+      },
+      {
+        path: '/sys-accType',
+        name: 'sysAccType',
+        meta: {
+          title: '账户类型',
+        },
+        component: () => import('@/view/account/sysAccType.vue'),
+      },
+    ]
+  },
+  // 收单管理
+  {
+    path: "/order",
+    name: "order",
+    title: "收单管理",
+    component: layout,
+    children: [
+      {
+        path: '/trans',
+        name: 'trans',
+        meta: {
+          title: '交易流水',
+        },
+        component: () => import('@/view/order/trans.vue'),
+      },
+      {
+        path: '/trans-order',
+        name: 'transOrder',
+        meta: {
+          title: '交易单据',
+        },
+        component: () => import('@/view/order/transOrder.vue'),
+      },
+    ]
+  },
+  // 会员管理
+  {
+    path: "/vip",
+    name: "vip",
+    title: "会员管理",
+    component: layout,
+    children: [
+      {
+        path: '/vip-info',
+        name: 'vipInfo',
+        meta: {
+          title: '会员信息',
+        },
+        component: () => import('@/view/vip/vipInfo.vue'),
+      },
+      {
+        path: '/vip-point',
+        name: 'vipPoint',
+        meta: {
+          title: '会员积分',
+        },
+        component: () => import('@/view/vip/vipPoint.vue'),
+      },
+      {
+        path: '/vip-coupon',
+        name: 'vipCoupon',
+        meta: {
+          title: '会员优惠券',
+        },
+        component: () => import('@/view/vip/vipCoupon.vue'),
       },
     ]
   },

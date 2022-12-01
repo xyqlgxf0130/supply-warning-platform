@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { openType } from "@/api/cfg";
+import { balanceDirs,clearFlags,billFlags } from "@/api/cfg";
 import {
   sysTransList,
   addType,
@@ -13,8 +13,59 @@ import { transDataFace } from "@/interface/merchant";
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
+const tableCols = refdata.columnsRef([
+  {
+    label: "类型名称",
+    propName: "name",
+    width: "300px",
+  },
+  {
+    label: "平衡方向",
+    propName: "balanceDir",
+    options: balanceDirs,
+    width: "100px",
+  },
+  {
+    label: "清算类型",
+    propName: "clearFlag",
+    options: clearFlags,
+    width: "100px",
+  },
+  {
+    label: "账单类型",
+    propName: "billFlag",
+    options: billFlags,
+    width: "100px",
+  },
+]);
 const searchFiled = refdata.itemsRef([
-
+{
+    inputProps: {},
+    label: "类型名称",
+    propName: "name",
+    placeholder: "请填写类型名称",
+  },
+  {
+    selectProps: {},
+    label: "平衡方向",
+    propName: "balanceDir",
+    options: balanceDirs,
+    placeholder: "请选择",
+  },
+  {
+    selectProps: {},
+    label: "清算类型",
+    propName: "clearFlag",
+    options: clearFlags,
+    placeholder: "请选择",
+  },
+  {
+    selectProps: {},
+    label: "账单类型",
+    propName: "billFlag",
+    options: billFlags,
+    placeholder: "请选择",
+  },
 ]);
 
 const tableData = ref([] as transDataFace[]);

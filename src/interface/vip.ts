@@ -1,0 +1,73 @@
+// 表格数据
+export interface vipInfoFace {
+    vipNo: string
+    vipType: string
+    orgCode: string
+    mobilePhone: string
+    vipRec: string
+    status: string
+    remark: string
+    crtTime: Date
+    updTime: Date
+    openId: string
+    vipName: string
+    idType: string
+    idNum: string
+    nickName: string
+    email: string
+    sex: string
+    avatarUrl: string
+    orgName: string
+}
+
+// 表格数据
+export interface vipPointFace {
+    pointNo: string
+    vipNo: string
+    orgCode: string
+    pointPer: Date
+    pointEnd: Date
+    expDate: Date
+    pointTotal: string | number
+    point: string | number
+    pointUse: string | number
+    pointLast: string | number
+    crtTime: Date
+    crtName: string
+    updTime: Date
+    updName: string
+    actId: string
+    status: string
+    orgName: string
+}
+
+// 表格数据
+export interface vipCouponFace {
+    couponNo: string
+    couponName: string
+    orgCode: string
+    vipNo: string
+    actId: string
+    actSubId: string
+    couponType: string
+    faceAmt: number
+    startTime: Date
+    expTime: Date
+    useCondition: string
+    useSubFlag: string
+    useMultiFlag: string
+    usePriority: string | number
+    payAmt: number
+    merOrderNo: string
+    status: string
+    crtTime: Date
+    crtName: string
+    updTime: Date
+    updName: string
+    acqOrgCode: string
+    ckOrderNo: string
+    couponCnt: number
+    useCnt: number
+    surplusCnt: number
+    orgName: string
+}

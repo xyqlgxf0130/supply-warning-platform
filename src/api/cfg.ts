@@ -1,6 +1,8 @@
 //会员类型
 export const vipType = [
+  { value: '1', label: '微信公众号', color: 'green' },
   { value: '2', label: '微信小程序', color: 'green' },
+  { value: '3', label: 'app'},
   { value: '9', label: '企业会员', color: 'blue' },
 ]
 
@@ -12,9 +14,10 @@ export const vipStatus = [
 
 //券类型
 export const couponsType = [
-  { value: "1", label: '礼品券', color: 'green' },
-  { value: "2", label: '立减券', color: 'gray' },
+  { value: "1", label: '优惠券', color: 'green' },
+  { value: "2", label: '礼品券', color: 'gray' },
   { value: "3", label: '折扣券', color: 'blue' },
+  { value: "4", label: '计次券', color: 'pink' },
 ]
 
 //券状态
@@ -47,7 +50,7 @@ export const useMultiFlagType = [
 export const invoiceStatus = [
   { value: '0', label: '未开票', color: 'green' },
   { value: '1', label: '开票中', color: 'gray' },
-  { value: '2', label: '开票失败', color: 'res' },
+  { value: '2', label: '开票失败', color: 'red' },
   { value: '3', label: '开票成功', color: 'blue' },
 ]
 
@@ -112,10 +115,17 @@ export const openType = [
   { value: '2', label: '禁用', color: 'red' }
 ]
 
-//图片类型
+//上传图片图片类型
+export const upimgType = [
+  { value: '1', label: '首页静态图' },
+  { value: '2', label: '个人静态图' },
+  { value: '3', label: '轮播图' }
+]
+
+//公司简介图片类型
 export const imgType = [
-  { value: '1', label: '联系我们'},
-  { value: '2', label: '公司简介'}
+  { value: '1', label: '联系我们' },
+  { value: '2', label: '公司简介' }
 ]
 
 //子母站
@@ -143,10 +153,11 @@ export const orgBuildType = [
   { value: 'shop', label: 'shop', color: 'green' }
 ]
 
-//乡镇居民状态
-export const statusType = [
-  { value: '1', label: '正常', color: 'green' },
-  { value: '2', label: '注销', color: 'red' },
+export const vipstatus = [
+  { value: '1', label: '初始', color: 'blue' },
+  { value: '2', label: '正常', color: 'green' },
+  { value: '3', label: '停用', color: 'red' },
+  { value: '4', label: '注销', color: 'gray' },
 ]
 
 //参保居民状态
@@ -230,6 +241,52 @@ export const statuss = [
 export const sysBankstatus = [
   { value: 'S', label: '正常', color: 'green' },
   { value: 'F', label: '禁止', color: 'red' },
+]
+
+export const balanceDirs = [
+  { value: '0', label: '不计入账务平衡检查' },
+  { value: '1', label: '充值' },
+  { value: '-1', label: '消费' },
+]
+
+export const clearFlags = [
+  { value: '0', label: '延迟清算' },
+  { value: '1', label: '立即清算' },
+]
+
+export const billFlags = [
+  { value: '0', label: '非账单交易' },
+  { value: '1', label: '账单交易' },
+]
+
+
+//流水交易类型
+export const accTxnType = [
+  { value: '1', label: '充值' },
+  { value: '2', label: '消费' },
+  { value: '3', label: '提现' },
+  { value: '4', label: '退款' },
+  { value: '5', label: '预授权' },
+  { value: '6', label: '预授权取消' },
+  { value: '7', label: '预授权完成' },
+  { value: '8', label: '开户' },
+]
+
+export const accProperty = [
+  { value: '1', label: '储值' },
+  { value: '2', label: '返利' }
+]
+
+export const carProperty = [
+  { value: '1', label: '私车' },
+  { value: '2', label: '公车' }
+]
+
+export const transStatus = [
+  { value: 'S', label: '成功',color: 'green' },
+  { value: 'T', label: '处理中' },
+  { value: 'C', label: '取消',color: 'orange'},
+  { value: 'CK', label: '核销' }
 ]
 
 // ---------上面为新的---------------分割-------------------
@@ -333,13 +390,6 @@ export const appTypeStr = [
 
 //性别
 export const sexStr = [
-  { value: '1', label: '男', color: 'blue' },
-  { value: '2', label: '女', color: 'pink' }
-]
-
-//性别
-//性别
-export const genderStr = [
   { value: '1', label: '男', color: 'blue' },
   { value: '2', label: '女', color: 'pink' }
 ]

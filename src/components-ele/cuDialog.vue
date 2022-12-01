@@ -2,7 +2,7 @@
 <!-- :append-to-body="true" destroy-on-close :close-on-click-modal="false" -->
     <el-dialog :title="title"  append-to-body     
          @close="onCancel"
-        v-model="visible" :width="width">
+        v-model="props.visible" :width="width">
         <slot></slot>
         <template #footer > 
           <!-- @cancel="onCancel"   @ok="onOk"  -->

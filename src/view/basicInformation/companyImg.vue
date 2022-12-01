@@ -14,8 +14,8 @@ const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
     label: "机构",
-    propName: "orgName",
-    propCode: "orgCode",
+    propName: "orgCode",
+    propCode: "orgName",
   },
   {
     label: "名称",

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { openType, imgType } from "@/api/cfg";
+import { openType, upimgType } from "@/api/cfg";
 import {
   sysImgList,
   addImg,
@@ -11,6 +11,7 @@ import {
 } from "@/api/basicInformation/img";
 import { imgDataFace } from "@/interface/basicInformation";
 import { message, Modal } from "@/utils/ui";
+import richEditor from "@/components/editorTiny.vue";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -18,8 +19,8 @@ const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
     label: "机构",
-    propName: "orgName",
-    propCode: "orgCode",
+    propName: "orgCode",
+    propCode: "orgName",
     width: "200px",
   },
   {
@@ -36,6 +37,7 @@ const tableCols = refdata.columnsRef([
     label: "轮播内容",
     propName: "imageContent",
     width: "200px",
+    overflow: true
   },
   {
     label: "状态",
@@ -51,7 +53,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "图片类型",
     propName: "type",
-    options: imgType,
+    options: upimgType,
     width: "100px",
   },
   {
@@ -93,7 +95,7 @@ const searchFiled = refdata.itemsRef([
     selectProps: {},
     label: "类型",
     propName: "type",
-    options: imgType,
+    options: upimgType,
     placeholder: "请选择类型",
   },
 ]);
@@ -109,6 +111,7 @@ const fieldData = refdata.itemsRef([
         message: "请选择机构名称",
       },
     ],
+    span: 12,
   },
   {
     label: "轮播抬头",
@@ -120,12 +123,6 @@ const fieldData = refdata.itemsRef([
         message: "请输入轮播抬头",
       },
     ],
-    span: 12,
-  },
-  {
-    label: "轮播内容",
-    propName: "imageContent",
-    placeholder: "请输入/轮播内容",
     span: 12,
   },
   {
@@ -148,7 +145,7 @@ const fieldData = refdata.itemsRef([
     label: "图片类型",
     propName: "type",
     placeholder: "请选择图片类型",
-    options: imgType,
+    options: upimgType,
     rules: [
       {
         required: true,
@@ -173,12 +170,25 @@ const fieldData = refdata.itemsRef([
     ],
     visible: dlgVisible,
   },
+  {
+    label: "轮播内容",
+    propName: "imageContent",
+    slot: "noticeMemo",
+    placeholder: "请输入轮播内容",
+    rules: [
+      {
+        required: true,
+        message: "请输入轮播内容",
+      },
+    ],
+  },
 ]);
 
 const form = refdata.formOper();
 const editForm = ref<null | HTMLFormElement>(null);
 const tableData = ref([] as imgDataFace[]);
 let seach = ref({} as { [key: string]: any });
+const rtext = ref("");
 
 async function getTableData() {
   loading.value = true;
@@ -216,6 +226,7 @@ function handleCancel() {
     editForm.value.resetForm();
   }
   dlgVisible.value = false;
+  rtext.value = "";
 }
 
 function editFormChange(queryParams: imgDataFace) {
@@ -223,6 +234,7 @@ function editFormChange(queryParams: imgDataFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
+  params.imageContent = rtext.value;
   if (form.value.operType) {
     // delete params.id;
     addImg(params).then((res) => {
@@ -254,6 +266,7 @@ function add() {
 function edit(row: imgDataFace) {
   let { id, orgCode, imageTitle, status,imagePath,type,imageContent } = row;
   form.value.operType = false;
+  rtext.value = row.imageContent;
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
@@ -336,7 +349,14 @@ function statusChg(checked: Boolean, row: any) {
       @ok="handleOk"
       @cancel="handleCancel"
     >
-      <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
+      <cu-form :form-items="fieldData" ref="editForm" :span="24">
+        <template #noticeMemo>
+          <rich-Editor
+            v-model="rtext"
+            v-if="dlgVisible"
+            :height="800"
+          ></rich-Editor>
+        </template></cu-form>
     </cu-dialog>
   </div>
 </template>
