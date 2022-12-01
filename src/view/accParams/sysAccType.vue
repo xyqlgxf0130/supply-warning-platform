@@ -1,14 +1,14 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { bankDefault } from "@/api/cfg";
+import { accProperty, accSeries } from "@/api/cfg";
 import {
-  sysIssuBankList,
-  addBank,
-  editBank,
-  delBank,
-} from "@/api/merchant/lssuBank";
-import { lssuBankDataFace } from "@/interface/merchant";
+  sysAccTypeList,
+  addAccType,
+  editAccType,
+  delAccType,
+} from "@/api/account/sysAccType";
+import { sysAccTypeFace } from "@/interface/account";
 import { message, Modal } from "@/utils/ui";
 
 const loading = ref(false);
@@ -16,150 +16,131 @@ const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: "机构",
-    propName: "orgCode",
-    propCode: "orgName",
-    width: "200px",
-  },
-  {
-    label: "银行名称",
+    label: "账户名称",
     propName: "name",
+    width: "300px",
   },
   {
-    label: "银行编号",
-    propName: "bankId",
+    label: "帐户类型",
+    propName: "id",
   },
   {
-    label: "银行描述",
-    propName: "description",
+    label: "资金属性",
+    propName: "property",
+    options: accProperty,
+    width: "100px",
   },
   {
-    label: "钱包名称",
-    propName: "walletName",
-  },
-  {
-    label: "是否默认",
-    propName: "defaultFlag",
-    options: bankDefault,
-  },
-  {
-    label: "创建人",
-    propName: "crtName",
-  },
-  {
-    label: "创建时间",
-    propName: "crtTime",
+    label: "账户系列",
+    propName: "series",
+    options: accSeries,
+    width: "100px",
   },
   {
     label: "更新人",
     propName: "updName",
+    width: "100px",
   },
   {
     label: "更新时间",
     propName: "updTime",
+    width: "180px",
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: "机构",
-    orgSelect: {},
-    propName: "orgCode",
-    placeholder: "请选择机构",
-  },
-  {
     inputProps: {},
-    label: "银行编号",
-    propName: "bankId",
-    placeholder: "请填写银行编号",
-  },
-  {
-    inputProps: {},
-    label: "银行名称",
+    label: "账户名称",
     propName: "name",
-    placeholder: "请填写银行名称",
+    placeholder: "请填写账户名称",
+  },
+  {
+    selectProps: {},
+    label: "资金属性",
+    propName: "property",
+    options: accProperty,
+    placeholder: "请选择资金属性",
+  },
+  {
+    selectProps: {},
+    label: "账户系列",
+    propName: "series",
+    options: accSeries,
+    placeholder: "请选择账户系列",
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: "机构名称",
-    propName: "orgCode",
-    placeholder: "请选择机构名称",
-    orgSelect: {},
-    rules: [
-      {
-        required: true,
-        message: "请选择机构名称",
-      },
-    ],
-  },
-  {
-    label: "银行名称",
+    label: "帐户名称",
     propName: "name",
-    placeholder: "请输入银行名称",
+    placeholder: "请输入帐户名称",
     rules: [
       {
         required: true,
-        message: "请输入银行名称",
+        message: "请输入帐户名称",
       },
     ],
-    span: 12,
-  },
-  {
-    label: "银行编号",
-    propName: "bankId",
-    placeholder: "请输入银行编号",
-    rules: [
-      {
-        required: true,
-        message: "请输入银行编号",
-      },
-    ],
-    span: 12,
-  },
-  {
-    label: "银行描述",
-    propName: "description",
-    placeholder: "请输入银行描述",
-    span: 12,
-  },
-  {
-    label: "钱包名称",
-    propName: "walletName",
-    placeholder: "请输入钱包名称",
-    span: 12,
-  },
-  {
-    label: "显示顺序",
-    propName: "displayOrder",
-    placeholder: "请输入显示顺序",
     span: 12,
   },
   {
     selectProps: {},
-    label: "是否默认",
-    propName: "defaultFlag",
-    placeholder: "请选择",
-    options: bankDefault,
+    label: "帐户类型",
+    propName: "id",
+    placeholder: "请选择帐户类型",
+    rules: [
+      {
+        required: true,
+        message: "请选择帐户类型",
+      },
+    ],
+    span: 12,
+  },
+  {
+    selectProps: {},
+    label: "资金属性",
+    propName: "property",
+    placeholder: "请选择资金属性",
+    options: accProperty,
+    rules: [
+      {
+        required: true,
+        message: "请选择资金属性",
+      },
+    ],
+    span: 12,
+  },
+  {
+    selectProps: {},
+    label: "账户系列",
+    propName: "series",
+    placeholder: "请选择账户系列",
+    options: accSeries,
+    rules: [
+      {
+        required: true,
+        message: "请选择账户系列",
+      },
+    ],
     span: 12,
   },
 ]);
 
-const tableData = ref([] as lssuBankDataFace[]);
-let seach = ref({} as { [key: string]: any });
+const tableData = ref([] as sysAccTypeFace[]);
 const form = refdata.formOper();
+let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
 
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await sysIssuBankList<lssuBankDataFace>(seach.value, params);
+  let data = await sysAccTypeList<sysAccTypeFace>(seach.value, params);
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
 }
 
-function searchChange(searchParams: lssuBankDataFace) {
+function searchChange(searchParams: sysAccTypeFace) {
   if (searchParams) {
     // 执行查询
     seach.value = searchParams;
@@ -174,41 +155,23 @@ function searchChange(searchParams: lssuBankDataFace) {
   getTableData();
 }
 
-function edit(row: lssuBankDataFace) {
-  let {
-    id,
-    orgCode,
-    name,
-    bankId,
-    description,
-    walletName,
-    displayOrder,
-    defaultFlag,
-  } = row;
-  form.value.operType = false;
-  dlgVisible.value = true;
-  nextTick(() => {
-    if (editForm.value) {
-      editForm.value.setFormVal({
-        id,
-        orgCode,
-        name,
-        bankId,
-        description,
-        walletName,
-        displayOrder,
-        defaultFlag,
-      });
-    }
-  });
-}
-
 function add() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
   form.value.operType = true;
   dlgVisible.value = true;
+}
+
+function edit(row: sysAccTypeFace) {
+  let { id, name, property, series } = row;
+  form.value.operType = false;
+  dlgVisible.value = true;
+  nextTick(() => {
+    if (editForm.value) {
+      editForm.value.setFormVal({ id, name, property, series });
+    }
+  });
 }
 
 function handleOk(e: HTMLElement) {
@@ -224,14 +187,14 @@ function handleCancel() {
   dlgVisible.value = false;
 }
 
-function editFormChange(queryParams: lssuBankDataFace) {
+function editFormChange(queryParams: sysAccTypeFace) {
   if (!queryParams) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
   if (form.value.operType) {
     // delete params.id;
-    addBank(params).then((res) => {
+    addAccType(params).then((res) => {
       dlgVisible.value = false;
       message.success("新增成功");
       setTimeout(() => {
@@ -239,7 +202,7 @@ function editFormChange(queryParams: lssuBankDataFace) {
       }, 1000);
     });
   } else {
-    editBank(params.id, params).then((res) => {
+    editAccType(params.id, params).then((res) => {
       dlgVisible.value = false;
       message.success("修改成功");
       setTimeout(() => {
@@ -250,11 +213,11 @@ function editFormChange(queryParams: lssuBankDataFace) {
 }
 
 //删除操作
-function del(row: lssuBankDataFace) {
+function del(row: sysAccTypeFace) {
   Modal.confirm({
     title: "确定删除操作？",
     onOk() {
-      delBank(row.id).then(() => {
+      delAccType(row.id).then(() => {
         message.success("删除成功");
         setTimeout(() => {
           getTableData();
@@ -274,7 +237,9 @@ function del(row: lssuBankDataFace) {
       @search="searchChange"
       ref="searchForm"
     >
-      <cu-button name="bank:add" type="primary" @click="add"> 新 增 </cu-button>
+      <cu-button name="sysAccType:add" type="primary" @click="add">
+        新 增
+      </cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"
@@ -291,7 +256,7 @@ function del(row: lssuBankDataFace) {
             @click="edit(scope)"
             size="small"
             shape="round"
-            name="bank:edit"
+            name="sysAccType:edit"
             iconName="edit"
             color="blue"
           >
@@ -300,7 +265,7 @@ function del(row: lssuBankDataFace) {
             @click="del(scope)"
             size="small"
             shape="round"
-            name="bank:del"
+            name="sysAccType:del"
             iconName="del"
             color="red"
           >
@@ -315,7 +280,8 @@ function del(row: lssuBankDataFace) {
       @ok="handleOk"
       @cancel="handleCancel"
     >
-      <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
+      <cu-form :form-items="fieldData" ref="editForm" :span="24">
+      </cu-form>
     </cu-dialog>
   </div>
 </template>

@@ -43,16 +43,6 @@ const tableCols = refdata.columnsRef([
     width: "100px",
   },
   {
-    label: "创建人",
-    propName: "crtName",
-    width: "100px",
-  },
-  {
-    label: "创建时间",
-    propName: "crtTime",
-    width: "180px",
-  },
-  {
     label: "更新人",
     propName: "updName",
     width: "100px",
@@ -231,6 +221,11 @@ function add() {
 }
 
 function edit(row: companyimgDataFace) {
+  fieldData.value.forEach(item => {
+        if (item.propName == "orgCode") {
+            item.disabled = true
+        }
+    })
   let { id, orgCode, sysName, status,sysContant,type } = row;
   form.value.operType = false;
   rtext.value = row.sysContant;

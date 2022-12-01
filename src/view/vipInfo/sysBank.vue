@@ -18,14 +18,6 @@ const tableCols = refdata.columnsRef([
     options: sysBankstatus,
   },
   {
-    label: "创建人",
-    propName: "crtName",
-  },
-  {
-    label: "创建时间",
-    propName: "crtTime",
-  },
-  {
     label: "更新人",
     propName: "updName",
   },

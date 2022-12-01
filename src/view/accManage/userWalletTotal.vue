@@ -2,8 +2,8 @@
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
 import { carProperty, vipStatus } from "@/api/cfg";
-import { userWalletInfoList } from "@/api/merchant/userWallet";
-import { userWalletInfoDataFace } from "@/interface/merchant";
+import { userWalletTotalList } from "@/api/merchant/userWallet";
+import { userWalletTotalDataFace } from "@/interface/merchant";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -15,11 +15,6 @@ const tableCols = refdata.columnsRef([
     width: "200px",
   },
   {
-    label: "钱包名称",
-    propName: "name",
-    width: "200px",
-  },
-  {
     label: "银行编号",
     propName: "bankId",
     width: "200px",
@@ -28,52 +23,6 @@ const tableCols = refdata.columnsRef([
     label: "用户编号",
     propName: "vipNo",
     width: "200px",
-  },
-  {
-    label: "状态",
-    propName: "status",
-    options: vipStatus,
-    width: "200px",
-  },
-  {
-    label: "手机号",
-    propName: "phone",
-    width: "200px",
-  },
-  {
-    label: "营销活动编号",
-    propName: "actId",
-    width: "200px",
-  },
-  {
-    label: "通知次数",
-    propName: "lowAmtNotifyNum",
-    precision: 2,
-    width: "100px",
-  },
-  {
-    label: "可用金额",
-    propName: "avaAmt",
-    precision: 2,
-    width: "100px",
-  },
-  {
-    label: "所有金额",
-    propName: "amt",
-    precision: 2,
-    width: "100px",
-  },
-  {
-    label: "锁定金额",
-    propName: "lockAmt",
-    precision: 2,
-    width: "100px",
-  },
-  {
-    label: "服务费金额",
-    propName: "feeAmt",
-    precision: 2,
-    width: "150px",
   },
   {
     label: "商户已优惠金额",
@@ -100,21 +49,10 @@ const tableCols = refdata.columnsRef([
     width: "150px",
   },
   {
-    label: "时间单位",
-    propName: "timeUnit",
-  },
-  {
-    label: "时间间隔",
-    propName: "timeNum",
-  },
-  {
-    label: "创建人",
-    propName: "crtName",
-  },
-  {
-    label: "创建时间",
-    propName: "crtTime",
-    width: "180px",
+    label: "会员费扣费统计",
+    propName: "vipFeeAmt",
+    precision: 2,
+    width: "150px",
   },
   {
     label: "更新人",
@@ -132,12 +70,6 @@ const searchFiled = refdata.itemsRef([
     orgSelect: {},
     propName: "issuId",
     placeholder: "请选择机构",
-  },
-  {
-    inputProps: {},
-    label: "钱包名称",
-    propName: "name",
-    placeholder: "请填写钱包名称",
   },
   {
     inputProps: {},
@@ -172,20 +104,20 @@ const searchFiled = refdata.itemsRef([
   },
 ]);
 
-const tableData = ref([] as userWalletInfoDataFace[]);
+const tableData = ref([] as userWalletTotalDataFace[]);
 let seach = ref({} as { [key: string]: any });
 
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await userWalletInfoList<userWalletInfoDataFace>(seach.value, params);
+  let data = await userWalletTotalList<userWalletTotalDataFace>(seach.value, params);
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
 }
 
-function searchChange(searchParams: userWalletInfoDataFace) {
+function searchChange(searchParams: userWalletTotalDataFace) {
   if (searchParams) {
     // 执行查询
     seach.value = searchParams;

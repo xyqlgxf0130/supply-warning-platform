@@ -254,6 +254,11 @@ function add() {
 }
 
 function edit(row: imgDataFace) {
+  fieldData.value.forEach(item => {
+        if (item.propName == "orgCode") {
+            item.disabled = true
+        }
+    })
   let { id, orgCode, imageTitle, status,imagePath,type,imageContent } = row;
   form.value.operType = false;
   rtext.value = row.imageContent;

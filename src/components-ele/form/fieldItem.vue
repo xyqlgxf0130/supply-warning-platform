@@ -41,7 +41,7 @@
             v-model="formVal[formItem.propName]" @change="formItem.onChange" />
         <el-select v-else-if="formItem.selectProps" v-bind="formItem.selectProps" :size="formItem.size"
             :placeholder="formItem.placeholder" :disabled="getDisabled" :clearable="formItem.allowClear" filterable
-            :style="{ 'width': props.inline ? (formItem.width || '90px') : 'atuo', }" v-model="formVal[formItem.propName]"
+            :style="{ 'width': props.inline ? (formItem.width || '150px') : 'atuo', }" v-model="formVal[formItem.propName]"
             @change="formItem.onChange">
             <el-option v-for="option in formItem.options" :value="option.value" :label="option.label" />
         </el-select>

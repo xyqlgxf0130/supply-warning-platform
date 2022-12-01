@@ -79,15 +79,6 @@ const tableCols = refdata.columnsRef([
     propName: "openId",
   },
   {
-    label: "创建人",
-    propName: "crtName",
-  },
-  {
-    label: "创建时间",
-    propName: "crtTime",
-    width: "180px",
-  },
-  {
     label: "更新人",
     propName: "updName",
   },

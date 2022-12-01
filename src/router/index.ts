@@ -141,11 +141,11 @@ export const asyncRouterMap = [
       }
     ]
   },
-  // 商户管理
+  // 账户参数
   {
-    path: "/mer",
-    name: "mer",
-    title: "商户管理",
+    path: "/acc-params",
+    name: "accParams",
+    title: "账户参数",
     component: layout,
     children: [
       {
@@ -154,7 +154,7 @@ export const asyncRouterMap = [
         meta: {
           title: '银行信息',
         },
-        component: () => import('@/view/merchant/sysIssuBank.vue'),
+        component: () => import('@/view/accParams/sysIssuBank.vue'),
       },
       {
         path: '/trans-type',
@@ -162,8 +162,90 @@ export const asyncRouterMap = [
         meta: {
           title: '交易类型',
         },
-        component: () => import('@/view/merchant/transType.vue'),
+        component: () => import('@/view/accParams/transType.vue'),
       },
+      {
+        path: '/sys-accType',
+        name: 'sysAccType',
+        meta: {
+          title: '账户类型',
+        },
+        component: () => import('@/view/accParams/sysAccType.vue'),
+      },
+      {
+        path: '/sys-issuAccType',
+        name: 'sysIssuAccType',
+        meta: {
+          title: '账户支付顺序',
+        },
+        component: () => import('@/view/accParams/sysIssuAccType.vue'),
+      },
+      {
+        path: '/sys-paySequence',
+        name: 'sysPaySequence',
+        meta: {
+          title: '账户支付顺序',
+        },
+        component: () => import('@/view/accParams/sysPaySequence.vue'),
+      },
+    ]
+  },
+  // 账户管理
+  {
+    path: "/acc-manage",
+    name: "accManage",
+    title: "账户管理",
+    component: layout,
+    children: [
+      {
+        path: '/user-walletInfo',
+        name: 'userWalletInfo',
+        meta: {
+          title: '钱包管理',
+        },
+        component: () => import('@/view/accManage/userWalletInfo.vue'),
+      },
+      {
+        path: '/user-walletTotal',
+        name: 'userWalletTotal',
+        meta: {
+          title: '钱包总数管理',
+        },
+        component: () => import('@/view/accManage/userWalletTotal.vue'),
+      },
+      {
+        path: '/user-account',
+        name: 'userAccount',
+        meta: {
+          title: '账户管理',
+        },
+        component: () => import('@/view/accManage/userAccount.vue'),
+      },
+      {
+        path: '/trans-acc',
+        name: 'transAcc',
+        meta: {
+          title: '账户流水',
+        },
+        component: () => import('@/view/accManage/transAcc.vue'),
+      },
+      {
+        path: '/trans-accLock',
+        name: 'transAccLock',
+        meta: {
+          title: '账户锁定流水',
+        },
+        component: () => import('@/view/accManage/transAccLock.vue'),
+      },
+    ]
+  },
+  // 商户管理
+  {
+    path: "/mer",
+    name: "mer",
+    title: "商户管理",
+    component: layout,
+    children: [
       {
         path: '/trans-operation',
         name: 'transOperation',
@@ -173,85 +255,12 @@ export const asyncRouterMap = [
         component: () => import('@/view/merchant/transOperation.vue'),
       },
       {
-        path: '/user-walletInfo',
-        name: 'userWalletInfo',
-        meta: {
-          title: '钱包管理',
-        },
-        component: () => import('@/view/merchant/userWalletInfo.vue'),
-      },
-      {
-        path: '/user-walletTotal',
-        name: 'userWalletTotal',
-        meta: {
-          title: '钱包总数管理',
-        },
-        component: () => import('@/view/merchant/userWalletTotal.vue'),
-      },
-      {
         path: '/wx-app',
         name: 'wxApp',
         meta: {
           title: 'appId管理',
         },
         component: () => import('@/view/merchant/wxApp.vue'),
-      },
-    ]
-  },
-  // 账户管理
-  {
-    path: "/account",
-    name: "account",
-    title: "账户管理",
-    component: layout,
-    children: [
-      {
-        path: '/user-account',
-        name: 'userAccount',
-        meta: {
-          title: '账户管理',
-        },
-        component: () => import('@/view/account/userAccount.vue'),
-      },
-      {
-        path: '/trans-acc',
-        name: 'transAcc',
-        meta: {
-          title: '账户流水',
-        },
-        component: () => import('@/view/account/transAcc.vue'),
-      },
-      {
-        path: '/trans-accLock',
-        name: 'transAccLock',
-        meta: {
-          title: '账户锁定流水',
-        },
-        component: () => import('@/view/account/transAccLock.vue'),
-      },
-      {
-        path: '/sys-accType',
-        name: 'sysAccType',
-        meta: {
-          title: '账户类型',
-        },
-        component: () => import('@/view/account/sysAccType.vue'),
-      },
-      {
-        path: '/sys-issuAccType',
-        name: 'sysIssuAccType',
-        meta: {
-          title: '账户支付顺序',
-        },
-        component: () => import('@/view/account/sysIssuAccType.vue'),
-      },
-      {
-        path: '/sys-paySequence',
-        name: 'sysPaySequence',
-        meta: {
-          title: '账户支付顺序',
-        },
-        component: () => import('@/view/account/sysPaySequence.vue'),
       },
     ]
   },

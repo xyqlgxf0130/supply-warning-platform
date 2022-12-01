@@ -244,9 +244,9 @@ export const sysBankstatus = [
 ]
 
 export const balanceDirs = [
-  { value: '0', label: '不计入账务平衡检查' },
-  { value: '1', label: '充值' },
-  { value: '-1', label: '消费' },
+  { value: 0, label: '不计入账务平衡检查' },
+  { value: 1, label: '充值' },
+  { value: -1, label: '消费' },
 ]
 
 export const clearFlags = [

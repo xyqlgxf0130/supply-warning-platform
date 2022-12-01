@@ -1,50 +1,31 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { accProperty, accSeries } from "@/api/cfg";
 import {
-  sysAccTypeList,
-  addAccType,
-  editAccType,
-  delAccType,
-} from "@/api/account/sysAccType";
-import { sysAccTypeFace } from "@/interface/account";
+  sysPaySequenceList,
+  addPaySequence,
+  editPaySequence,
+  delPaySequence,
+} from "@/api/account/sysPaySequence";
+import { sysAccTypeList } from "@/api/account/sysAccType";
+import { sysPaySequenceFace,sysAccTypeFace } from "@/interface/account";
 import { message, Modal } from "@/utils/ui";
+import jsonTool from "@/utils/jsonTool";
+
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: "账户名称",
-    propName: "name",
+    label: "帐户类型",
+    propName: "accType",
     width: "300px",
   },
   {
-    label: "帐户类型",
-    propName: "id",
-  },
-  {
-    label: "资金属性",
-    propName: "property",
-    options: accProperty,
-    width: "100px",
-  },
-  {
-    label: "账户系列",
-    propName: "series",
-    options: accSeries,
-    width: "100px",
-  },
-  {
-    label: "创建人",
-    propName: "crtName",
-    width: "100px",
-  },
-  {
-    label: "创建时间",
-    propName: "crtTime",
-    width: "180px",
+    label: "序号",
+    propName: "sequence",
+    width: "80px",
   },
   {
     label: "更新人",
@@ -59,44 +40,26 @@ const tableCols = refdata.columnsRef([
 ]);
 const searchFiled = refdata.itemsRef([
   {
+    selectProps: {},
+    label: "账户类型",
+    propName: "accType",
+    // options: openType,
+    placeholder: "请选择账户类型",
+  },
+  {
     inputProps: {},
-    label: "账户名称",
-    propName: "name",
-    placeholder: "请填写账户名称",
-  },
-  {
-    selectProps: {},
-    label: "资金属性",
-    propName: "property",
-    options: accProperty,
-    placeholder: "请选择资金属性",
-  },
-  {
-    selectProps: {},
-    label: "账户系列",
-    propName: "series",
-    options: accSeries,
-    placeholder: "请选择账户系列",
+    label: "序号",
+    propName: "sequence",
+    placeholder: "请填写序号",
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: "帐户名称",
-    propName: "name",
-    placeholder: "请输入帐户名称",
-    rules: [
-      {
-        required: true,
-        message: "请输入帐户名称",
-      },
-    ],
-    span: 12,
-  },
-  {
     selectProps: {},
     label: "帐户类型",
-    propName: "id",
+    propName: "accType",
     placeholder: "请选择帐户类型",
+    // options: openType,
     rules: [
       {
         required: true,
@@ -106,51 +69,38 @@ const fieldData = refdata.itemsRef([
     span: 12,
   },
   {
-    selectProps: {},
-    label: "资金属性",
-    propName: "property",
-    placeholder: "请选择资金属性",
-    options: accProperty,
+    label: "序号",
+    propName: "sequence",
+    placeholder: "请输入序号",
     rules: [
       {
         required: true,
-        message: "请选择资金属性",
-      },
-    ],
-    span: 12,
-  },
-  {
-    selectProps: {},
-    label: "账户系列",
-    propName: "series",
-    placeholder: "请选择账户系列",
-    options: accSeries,
-    rules: [
-      {
-        required: true,
-        message: "请选择账户系列",
+        message: "请输入序号",
       },
     ],
     span: 12,
   },
 ]);
 
-const tableData = ref([] as sysAccTypeFace[]);
+const tableData = ref([] as sysPaySequenceFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
+  const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
+const tableColsItems = jsonTool.arrayToJson(tableCols.value, "propName");
+const fieldItems = jsonTool.arrayToJson(fieldData.value, "propName");
 
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await sysAccTypeList<sysAccTypeFace>(seach.value, params);
+  let data = await sysPaySequenceList<sysPaySequenceFace>(seach.value, params);
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
 }
 
-function searchChange(searchParams: sysAccTypeFace) {
+function searchChange(searchParams: sysPaySequenceFace) {
   if (searchParams) {
     // 执行查询
     seach.value = searchParams;
@@ -173,13 +123,13 @@ function add() {
   dlgVisible.value = true;
 }
 
-function edit(row: sysAccTypeFace) {
-  let { id, name, property, series } = row;
+function edit(row: sysPaySequenceFace) {
+  let { id, accType, sequence } = row;
   form.value.operType = false;
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ id, name, property, series });
+      editForm.value.setFormVal({ id, accType, sequence });
     }
   });
 }
@@ -197,14 +147,14 @@ function handleCancel() {
   dlgVisible.value = false;
 }
 
-function editFormChange(queryParams: sysAccTypeFace) {
+function editFormChange(queryParams: sysPaySequenceFace) {
   if (!queryParams) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
   if (form.value.operType) {
     // delete params.id;
-    addAccType(params).then((res) => {
+    addPaySequence(params).then((res) => {
       dlgVisible.value = false;
       message.success("新增成功");
       setTimeout(() => {
@@ -212,7 +162,7 @@ function editFormChange(queryParams: sysAccTypeFace) {
       }, 1000);
     });
   } else {
-    editAccType(params.id, params).then((res) => {
+    editPaySequence(params.id, params).then((res) => {
       dlgVisible.value = false;
       message.success("修改成功");
       setTimeout(() => {
@@ -223,11 +173,12 @@ function editFormChange(queryParams: sysAccTypeFace) {
 }
 
 //删除操作
-function del(row: sysAccTypeFace) {
+function del(row: sysPaySequenceFace) {
+  console.log("row", row);
   Modal.confirm({
     title: "确定删除操作？",
     onOk() {
-      delAccType(row.id).then(() => {
+      delPaySequence(row.id).then(() => {
         message.success("删除成功");
         setTimeout(() => {
           getTableData();
@@ -237,6 +188,26 @@ function del(row: sysAccTypeFace) {
     onCancel() {},
   });
 }
+
+async function getAccType() {
+  const acctype = await sysAccTypeList<sysAccTypeFace>(
+    {},
+    {
+      page: 1,
+      pageSize: 99,
+    }
+  );
+  searchFormItems.accType.options = tableColsItems.accType.options = fieldItems.accType.options = acctype.rows.map((item) => {
+    return {
+      label: item.name,
+      value: item.id,
+    };
+  });
+}
+
+onMounted(() => {
+  getAccType();
+});
 </script>
 
 
@@ -247,7 +218,7 @@ function del(row: sysAccTypeFace) {
       @search="searchChange"
       ref="searchForm"
     >
-      <cu-button name="sysAccType:add" type="primary" @click="add">
+      <cu-button name="sysPaySequence:add" type="primary" @click="add">
         新 增
       </cu-button>
     </cu-action>
@@ -266,7 +237,7 @@ function del(row: sysAccTypeFace) {
             @click="edit(scope)"
             size="small"
             shape="round"
-            name="sysAccType:edit"
+            name="sysPaySequence:edit"
             iconName="edit"
             color="blue"
           >
@@ -275,7 +246,7 @@ function del(row: sysAccTypeFace) {
             @click="del(scope)"
             size="small"
             shape="round"
-            name="sysAccType:del"
+            name="sysPaySequence:del"
             iconName="del"
             color="red"
           >
@@ -290,8 +261,7 @@ function del(row: sysAccTypeFace) {
       @ok="handleOk"
       @cancel="handleCancel"
     >
-      <cu-form :form-items="fieldData" ref="editForm" :span="24">
-      </cu-form>
+      <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
     </cu-dialog>
   </div>
 </template>

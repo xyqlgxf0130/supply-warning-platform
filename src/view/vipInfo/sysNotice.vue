@@ -168,6 +168,11 @@ function add() {
 }
 
 function edit(row: noticeDataFace) {
+  fieldData.value.forEach(item => {
+        if (item.propName == "orgCode") {
+            item.disabled = true
+        }
+    })
   let { id, orgCode, noticeTitle, status } = row;
   form.value.operType = false;
   rtext.value = row.noticeContent;
