@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { carProperty,vipStatus } from "@/api/cfg";
+import { carProperty,accStatus } from "@/api/cfg";
 import { userAccountList } from "@/api/account/userAccount";
 import { sysAccTypeList } from "@/api/account/sysAccType";
 import { userAccountDataFace,sysAccTypeFace } from "@/interface/account";
@@ -13,7 +13,7 @@ const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
     label: "机构",
-    propName: "issuId",
+    propName: "orgCode",
     propCode: "orgName",
     width: "200px",
   },
@@ -32,16 +32,16 @@ const tableCols = refdata.columnsRef([
     propName: "accType",
     width: "200px",
   },
-  {
-    label: "车辆类型",
-    propName: "carProperty",
-    options: carProperty,
-  },
+  // {
+  //   label: "车辆类型",
+  //   propName: "carProperty",
+  //   options: carProperty,
+  // },
   {
     label: "余额",
     propName: "amt",
     precision: 2,
-    width: "100px",
+    width: "200px",
   },
   {
     label: "锁定金额",
@@ -76,7 +76,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "状态",
     propName: "status",
-    options: vipStatus,
+    options: accStatus,
     width: "200px",
   },
   {
@@ -93,7 +93,7 @@ const searchFiled = refdata.itemsRef([
   {
     label: "机构",
     orgSelect: {},
-    propName: "issuId",
+    propName: "orgCode",
     placeholder: "请选择机构",
   },
   {
@@ -118,7 +118,7 @@ const searchFiled = refdata.itemsRef([
     selectProps: {},
     label: "状态",
     propName: "status",
-    options: vipStatus,
+    options: accStatus,
     placeholder: "请选择状态",
   },
 ]);

@@ -18,34 +18,28 @@ const tableCols = refdata.columnsRef([
 {
     label: "账户编码",
     propName: "id",
-    width: "150px",
   },
   {
     label: "账户名称",
     propName: "name",
-    width: "300px",
   },
   {
     label: "资金属性",
     propName: "property",
     options: accProperty,
-    width: "100px",
   },
   {
     label: "账户系列",
     propName: "series",
     options: accSeries,
-    width: "100px",
   },
   {
     label: "更新人",
     propName: "updName",
-    width: "100px",
   },
   {
     label: "更新时间",
     propName: "updTime",
-    width: "180px",
   },
 ]);
 const searchFiled = refdata.itemsRef([

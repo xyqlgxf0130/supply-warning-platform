@@ -156,12 +156,12 @@ const searchFiled = refdata.itemsRef([
     propName: "phone",
     placeholder: "请填写手机号",
   },
-  {
-    inputProps: {},
-    label: "营销活动编号",
-    propName: "actId",
-    placeholder: "请填写营销活动编号",
-  },
+  // {
+  //   inputProps: {},
+  //   label: "营销活动编号",
+  //   propName: "actId",
+  //   placeholder: "请填写营销活动编号",
+  // },
 ]);
 
 const tableData = ref([] as userWalletInfoDataFace[]);

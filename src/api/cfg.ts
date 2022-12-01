@@ -12,6 +12,12 @@ export const vipStatus = [
   { value: '2', label: '停用', color: 'gray' },
 ]
 
+//账户状态
+export const accStatus = [
+  { value: 'S', label: '正常', color: 'green' },
+  { value: 'F', label: '停用', color: 'gray' },
+]
+
 //券类型
 export const couponsType = [
   { value: "1", label: '优惠券', color: 'green' },
@@ -274,7 +280,8 @@ export const accTxnType = [
 
 export const accProperty = [
   { value: '1', label: '储值' },
-  { value: '2', label: '返利' }
+  { value: '2', label: '返利' },
+  { value: '3', label: '押金' }
 ]
 
 export const accSeries = [

@@ -41,6 +41,7 @@ export interface companyimgDataFace {
 }
 
 export interface sysBankDataFace {
+  id:string
   status: string
   name: string
   crtTime: Date

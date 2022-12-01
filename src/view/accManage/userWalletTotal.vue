@@ -12,57 +12,51 @@ const tableCols = refdata.columnsRef([
     label: "机构",
     propName: "orgCode",
     propCode: "orgName",
-    width: "200px",
+    width:'250px'
   },
   {
     label: "银行编号",
     propName: "bankId",
-    width: "200px",
   },
   {
     label: "用户编号",
     propName: "vipNo",
-    width: "200px",
   },
-  {
-    label: "商户已优惠金额",
-    propName: "merYhAmt",
-    precision: 2,
-    width: "150px",
-  },
-  {
-    label: "营销已优惠金额",
-    propName: "marketingYhAmt",
-    precision: 2,
-    width: "150px",
-  },
+  // {
+  //   label: "商户已优惠金额",
+  //   propName: "merYhAmt",
+  //   precision: 2,
+  //   width: "150px",
+  // },
+  // {
+  //   label: "营销已优惠金额",
+  //   propName: "marketingYhAmt",
+  //   precision: 2,
+  //   width: "150px",
+  // },
   {
     label: "累计充值金额",
     propName: "chargeAmt",
     precision: 2,
-    width: "150px",
   },
   {
     label: "累计消费金额",
     propName: "saleAmt",
     precision: 2,
-    width: "150px",
   },
-  {
-    label: "会员费扣费统计",
-    propName: "vipFeeAmt",
-    precision: 2,
-    width: "150px",
-  },
+  // {
+  //   label: "会员费扣费统计",
+  //   propName: "vipFeeAmt",
+  //   precision: 2,
+  //   width: "150px",
+  // },
   {
     label: "更新人",
     propName: "updName",
-    width: "180px",
   },
   {
     label: "更新时间",
     propName: "updTime",
-    width: "180px",
   },
 ]);
 const searchFiled = refdata.itemsRef([

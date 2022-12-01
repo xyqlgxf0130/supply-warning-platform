@@ -2,10 +2,12 @@
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
 import { sysBankstatus } from "@/api/cfg";
-import { sysBankList } from "@/api/basicInformation/sysBank";
+import { sysBankList,addBankInfo,editBankInfo,delBankInfo } from "@/api/basicInformation/sysBank";
 import { sysBankDataFace } from "@/interface/basicInformation";
+import { message, Modal } from "@/utils/ui";
 
 const loading = ref(false);
+const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
@@ -41,9 +43,40 @@ const searchFiled = refdata.itemsRef([
     placeholder: "请选择状态",
   },
 ]);
+const fieldData = refdata.itemsRef([
+  {
+    label: "银行名称",
+    propName: "name",
+    placeholder: "请输入银行名称",
+    rules: [
+      {
+        required: true,
+        message: "请输入银行名称",
+      },
+    ],
+    span: 12,
+  },
+  {
+    selectProps: {},
+    label: "状态",
+    propName: "status",
+    placeholder: "请选择状态",
+    options: sysBankstatus,
+    rules: [
+      {
+        required: true,
+        message: "请选择状态",
+      },
+    ],
+    span: 12,
+  },
+]);
 
 const tableData = ref([] as sysBankDataFace[]);
 let seach = ref({} as { [key: string]: any });
+const form = refdata.formOper();
+const editForm = ref<null | HTMLFormElement>(null);
+
 
 async function getTableData() {
   loading.value = true;
@@ -69,6 +102,80 @@ function searchChange(searchParams: sysBankDataFace) {
   pageOptions.current = 1;
   getTableData();
 }
+
+function add() {
+  if (editForm.value) {
+    editForm.value.resetForm();
+  }
+  form.value.operType = true;
+  dlgVisible.value = true;
+}
+
+function edit(row: sysBankDataFace) {
+  let { id, name, status } = row;
+  form.value.operType = false;
+  dlgVisible.value = true;
+  nextTick(() => {
+    if (editForm.value) {
+      editForm.value.setFormVal({ id, name, status });
+    }
+  });
+}
+
+function handleOk(e: HTMLElement) {
+  //启动from表单里的提交editFormChange回调处理方法
+  if (editForm.value) {
+    editForm.value.submitForm(editFormChange);
+  }
+}
+function handleCancel() {
+  if (editForm.value) {
+    editForm.value.resetForm();
+  }
+  dlgVisible.value = false;
+}
+
+function editFormChange(queryParams: sysBankDataFace) {
+  if (!queryParams) {
+    return;
+  }
+  let params = Object.assign(queryParams, form.value);
+  if (form.value.operType) {
+    // delete params.id;
+    addBankInfo(params).then((res) => {
+      dlgVisible.value = false;
+      message.success("新增成功");
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
+  } else {
+    editBankInfo(params.id, params).then((res) => {
+      dlgVisible.value = false;
+      message.success("修改成功");
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
+  }
+}
+
+//删除操作
+function del(row: sysBankDataFace) {
+  console.log("row", row);
+  Modal.confirm({
+    title: "确定删除操作？",
+    onOk() {
+      delBankInfo(row.id).then(() => {
+        message.success("删除成功");
+        setTimeout(() => {
+          getTableData();
+        }, 1000);
+      });
+    },
+    onCancel() {},
+  });
+}
 </script>
 
 
@@ -79,6 +186,9 @@ function searchChange(searchParams: sysBankDataFace) {
       @search="searchChange"
       ref="searchForm"
     >
+    <cu-button name="sysBank:add" type="primary" @click="add">
+        新 增
+      </cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"
@@ -89,7 +199,39 @@ function searchChange(searchParams: sysBankDataFace) {
       :defaultExpandAll="true"
       @pagechange="getTableData"
     >
+    <template #action="{ scope }">
+        <button-grp>
+          <cu-button
+            @click="edit(scope)"
+            size="small"
+            shape="round"
+            name="sysBank:edit"
+            iconName="edit"
+            color="blue"
+          >
+          </cu-button>
+          <cu-button
+            @click="del(scope)"
+            size="small"
+            shape="round"
+            name="sysBank:del"
+            iconName="del"
+            color="red"
+          >
+          </cu-button>
+        </button-grp>
+      </template>
     </cu-table>
+    <cu-dialog
+      width="960px"
+      :title="form.operType ? '新增' : '修改'"
+      :visible="dlgVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+    >
+      <cu-form :form-items="fieldData" ref="editForm" :span="24">
+      </cu-form>
+    </cu-dialog>
   </div>
 </template>
 

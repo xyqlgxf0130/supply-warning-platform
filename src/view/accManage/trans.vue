@@ -4,6 +4,10 @@ import { refdata } from "@/hooks/refdata";
 import { accTxnType, transStatus, carProperty } from "@/api/cfg";
 import { transList } from "@/api/order/trans";
 import { transFace } from "@/interface/order";
+import { sysTransList } from "@/api/merchant/transType";
+import { transDataFace } from "@/interface/merchant";
+import jsonTool from "@/utils/jsonTool";
+
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -19,15 +23,14 @@ const tableCols = refdata.columnsRef([
     propName: "orderNo",
     width:'200px'
   },
-  {
-    label: "单据号",
-    propName: "transOrderId",
-    width:'200px'
-  },
+  // {
+  //   label: "单据号",
+  //   propName: "transOrderId",
+  //   width:'200px'
+  // },
   {
     label: "交易类型",
     propName: "txnType",
-    options: accTxnType,
   },
   {
     label: "钱包编号",
@@ -43,11 +46,11 @@ const tableCols = refdata.columnsRef([
     propName: "vipNo",
     width:'180px'
   },
-  {
-    label: "车辆类型",
-    propName: "carProperty",
-    options: carProperty,
-  },
+  // {
+  //   label: "车辆类型",
+  //   propName: "carProperty",
+  //   options: carProperty,
+  // },
   {
     label: "交易金额",
     propName: "txnAmt",
@@ -72,18 +75,18 @@ const tableCols = refdata.columnsRef([
     precision: 2,
     width:'100px'
   },
-  {
-    label: "商户优惠金额",
-    propName: "merYhAmt",
-    precision: 2,
-    width:'120px'
-  },
-  {
-    label: "营销优惠金额",
-    propName: "marketingYhAmt",
-    precision: 2,
-    width:'120px'
-  },
+  // {
+  //   label: "商户优惠金额",
+  //   propName: "merYhAmt",
+  //   precision: 2,
+  //   width:'120px'
+  // },
+  // {
+  //   label: "营销优惠金额",
+  //   propName: "marketingYhAmt",
+  //   precision: 2,
+  //   width:'120px'
+  // },
   {
     label: "余额",
     propName: "balAmt",
@@ -104,10 +107,10 @@ const tableCols = refdata.columnsRef([
     propName: "checkedAmt",
     precision: 2,
   },
-  {
-    label: "交易种类",
-    propName: "category",
-  },
+  // {
+  //   label: "交易种类",
+  //   propName: "category",
+  // },
   {
     label: "订单状态",
     propName: "status",
@@ -126,24 +129,24 @@ const tableCols = refdata.columnsRef([
     label: "结算日期",
     propName: "settleDate",
   },
+  // {
+  //   label: "平台订单号",
+  //   propName: "platformTransId1",
+  // },
+  // {
+  //   label: "平台状态",
+  //   propName: "platformStatus1",
+  // },
+  // {
+  //   label: "平台信息",
+  //   propName: "platformMsg1",
+  // },
+  // {
+  //   label: "更新人",
+  //   propName: "updName",
+  // },
   {
-    label: "平台订单号",
-    propName: "platformTransId1",
-  },
-  {
-    label: "平台状态",
-    propName: "platformStatus1",
-  },
-  {
-    label: "平台信息",
-    propName: "platformMsg1",
-  },
-  {
-    label: "更新人",
-    propName: "updName",
-  },
-  {
-    label: "更新时间",
+    label: "交易时间",
     propName: "updTime",
     width:'180px'
   },
@@ -171,7 +174,6 @@ const searchFiled = refdata.itemsRef([
     selectProps: {},
     label: "交易类型",
     propName: "txnType",
-    options: accTxnType,
     placeholder: "请选择交易类型",
   },
   {
@@ -185,6 +187,8 @@ const searchFiled = refdata.itemsRef([
 
 const tableData = ref([] as transFace[]);
 let seach = ref({} as { [key: string]: any });
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
+const tableColsItems = jsonTool.arrayToJson(tableCols.value, "propName");
 
 async function getTableData() {
   loading.value = true;
@@ -210,6 +214,27 @@ function searchChange(searchParams: transFace) {
   pageOptions.current = 1;
   getTableData();
 }
+
+async function getTxnType() {
+  const txnType = await sysTransList<transDataFace>(
+    {},
+    {
+      page: 1,
+      pageSize: 99,
+    }
+  );
+  searchFormItems.txnType.options = tableColsItems.txnType.options = txnType.rows.map((item) => {
+    return {
+      label: item.name,
+      value: item.id,
+    };
+  });
+}
+
+
+onMounted(() => {
+  getTxnType();
+});
 </script>
 
 <template>

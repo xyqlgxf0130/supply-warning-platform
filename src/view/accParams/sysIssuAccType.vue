@@ -21,28 +21,23 @@ const tableCols = refdata.columnsRef([
     label: "机构",
     propName: "orgCode",
     propCode: "orgName",
-    width: "200px",
   },
   {
     label: "账户类型",
     propName: "accType",
-    width: "300px",
   },
   {
     label: "体现标志",
     propName: "cashFlag",
     options: cashFlag,
-    width: "150px",
   },
   {
     label: "更新人",
     propName: "updName",
-    width: "100px",
   },
   {
     label: "更新时间",
     propName: "updTime",
-    width: "180px",
   },
 ]);
 const searchFiled = refdata.itemsRef([

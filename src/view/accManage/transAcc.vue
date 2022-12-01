@@ -3,8 +3,9 @@ import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
 import { accTxnType, accProperty, carProperty } from "@/api/cfg";
 import { transAccList } from "@/api/account/transAcc";
-import { transAccFace } from "@/interface/account";
+import { transAccFace,sysAccTypeFace } from "@/interface/account";
 import { sysTransList } from "@/api/merchant/transType";
+import { sysAccTypeList } from "@/api/account/sysAccType";
 import { transDataFace } from "@/interface/merchant";
 import jsonTool from "@/utils/jsonTool";
 
@@ -32,24 +33,36 @@ const tableCols = refdata.columnsRef([
     propName: "txnType",
   },
   {
+    label: "帐户类型",
+    propName: "accType",
+  },
+  {
     label: "帐户性质",
     propName: "accProperty",
     options: accProperty,
+  },
+  {
+    label: "交易金额",
+    propName: "txnAmt",
+    precision: 2,
+    width: "200px",
+  },
+  {
+    label: "余额",
+    propName: "balAmt", 
+    precision: 2,
+    width: "200px",
   },
   {
     label: "钱包编号",
     propName: "walletId",
     width: "200px",
   },
-  {
-    label: "车辆类型",
-    propName: "carProperty",
-    options: carProperty,
-  },
-  {
-    label: "银行编号",
-    propName: "bankId",
-  },
+  // {
+  //   label: "车辆类型",
+  //   propName: "carProperty",
+  //   options: carProperty,
+  // },
   {
     label: "银行编号",
     propName: "bankId",
@@ -62,18 +75,6 @@ const tableCols = refdata.columnsRef([
   {
     label: "商户信息",
     propName: "mch",
-  },
-  {
-    label: "交易金额",
-    propName: "txnAmt",
-    precision: 2,
-    width: "100px",
-  },
-  {
-    label: "余额",
-    propName: "balAmt",
-    precision: 2,
-    width: "100px",
   },
   {
     label: "原消费单号",
@@ -92,44 +93,44 @@ const tableCols = refdata.columnsRef([
     label: "结算日期",
     propName: "settleDate",
   },
+  // {
+  //   label: "服务费商户",
+  //   propName: "serviceChargeMch",
+  // },
+  // {
+  //   label: "服务费金额",
+  //   propName: "serviceCharge",
+  // },
+  // {
+  //   label: "服务费业务批次号",
+  //   propName: "serviceChargeBizBatchNo",
+  // },
+  // {
+  //   label: "服务费业务流水",
+  //   propName: "serviceChargeBizNo",
+  // },
+  // {
+  //   label: "服务费业务处理结果",
+  //   propName: "serviceChargeBizStatus",
+  // },
+  // {
+  //   label: "石化业务批次号",
+  //   propName: "sinopecBizBatchNo",
+  // },
+  // {
+  //   label: "石化业务流水",
+  //   propName: "sinopecBizNo",
+  // },
+  // {
+  //   label: "石化业务处理结果",
+  //   propName: "sinopecBizStatus",
+  // },
+  // {
+  //   label: "更新人",
+  //   propName: "updName",
+  // },
   {
-    label: "服务费商户",
-    propName: "serviceChargeMch",
-  },
-  {
-    label: "服务费金额",
-    propName: "serviceCharge",
-  },
-  {
-    label: "服务费业务批次号",
-    propName: "serviceChargeBizBatchNo",
-  },
-  {
-    label: "服务费业务流水",
-    propName: "serviceChargeBizNo",
-  },
-  {
-    label: "服务费业务处理结果",
-    propName: "serviceChargeBizStatus",
-  },
-  {
-    label: "石化业务批次号",
-    propName: "sinopecBizBatchNo",
-  },
-  {
-    label: "石化业务流水",
-    propName: "sinopecBizNo",
-  },
-  {
-    label: "石化业务处理结果",
-    propName: "sinopecBizStatus",
-  },
-  {
-    label: "更新人",
-    propName: "updName",
-  },
-  {
-    label: "更新时间",
+    label: "交易时间",
     propName: "updTime",
     width: "180px",
   },
@@ -158,6 +159,12 @@ const searchFiled = refdata.itemsRef([
     label: "交易类型",
     propName: "txnType",
     placeholder: "请选择交易类型",
+  },
+  {
+    selectProps: {},
+    label: "账户类型",
+    propName: "accType",
+    placeholder: "请选择账户类型",
   },
   {
     selectProps: {},
@@ -198,7 +205,7 @@ function searchChange(searchParams: transAccFace) {
   getTableData();
 }
 
-async function getAccType() {
+async function getTxnType() {
   const txnType = await sysTransList<transDataFace>(
     {},
     {
@@ -214,7 +221,24 @@ async function getAccType() {
   });
 }
 
+async function getAccType() {
+  const acctype = await sysAccTypeList<sysAccTypeFace>(
+    {},
+    {
+      page: 1,
+      pageSize: 99,
+    }
+  );
+  searchFormItems.accType.options = tableColsItems.accType.options = acctype.rows.map((item) => {
+        return {
+          label: item.name,
+          value: item.id,
+        };
+      });
+}
+
 onMounted(() => {
+  getTxnType();
   getAccType();
 });
 </script>

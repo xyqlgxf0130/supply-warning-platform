@@ -11,3 +11,32 @@ export function sysBankList<T>(data:object,params:object) {
 		}
 	)
 }
+
+export function addBankInfo(data: object) {
+	return request(
+		{
+			url: "sysBankInfo",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function editBankInfo(id: string, data: object) {
+	return request(
+		{
+			url: "sysBankInfo/" + id,
+			method: "PUT",
+			data,
+		}
+	)
+}
+
+export function delBankInfo(id: string) {
+	return request(
+		{
+			url: "sysBankInfo/" + id,
+			method: "DELETE",
+		}
+	)
+}

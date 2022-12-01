@@ -29,55 +29,46 @@ const tableCols = refdata.columnsRef([
     label: "平衡标志",
     propName: "balanceDir",
     options: balanceDirs,
-    width: "180px",
   },
   {
     label: "锁定金额标志",
     propName: "lockBalanceDir",
     options: balanceDirs,
-    width: "180px",
   },
   {
     label: "清算类型",
     propName: "clearFlag",
     options: clearFlags,
-    width: "100px",
   },
   {
     label: "账单类型",
     propName: "billFlag",
     options: billFlags,
-    width: "100px",
   },
   {
     label: "是否记录明细",
     propName: "transAccFlag",
     options: shopIsDefault,
-    width: "180px",
   },
   {
     label: "是否记录锁定明细",
     propName: "transLockFlag",
     options: shopIsDefault,
-    width: "180px",
   },
   {
     label: "是否展示",
     propName: "showFlag",
     options: shopIsDefault,
-    width: "100px",
   },
   {
     label: "是否结算",
     propName: "settleFlag",
     options: shopIsDefault,
-    width: "100px",
   },
   {
     label: "是否充值",
     propName: "chargeFlag",
     options: shopIsDefault,
-    width: "100px",
   },
 ]);
 const searchFiled = refdata.itemsRef([

@@ -14,10 +14,10 @@ const tableCols = refdata.columnsRef([
     propCode: "orgName",
     width: "200px",
   },
-  {
-    label: "会员名称",
-    propName: "vipName",
-  },
+  // {
+  //   label: "会员名称",
+  //   propName: "vipName",
+  // },
   {
     label: "手机号",
     propName: "mobilePhone",
@@ -33,42 +33,42 @@ const tableCols = refdata.columnsRef([
     propName: "vipType",
     options: vipType,
   },
-  {
-    label: "证件类型",
-    propName: "idType",
-    options: idType,
-  },
-  {
-    label: "证件编号",
-    propName: "idNum",
-    width: "150px",
-  },
+  // {
+  //   label: "证件类型",
+  //   propName: "idType",
+  //   options: idType,
+  // },
+  // {
+  //   label: "证件编号",
+  //   propName: "idNum",
+  //   width: "150px",
+  // },
   {
     label: "昵称",
     propName: "nickName",
   },
-  {
-    label: "电子邮箱",
-    propName: "email",
-  },
-  {
-    label: "性别",
-    propName: "sex",
-    options: sexStr,
-  },
-  {
-    label: "头像地址",
-    propName: "avatarUrl",
-  },
-  {
-    label: "会员状态",
-    propName: "status",
-    options: vipstatus,
-  },
-  {
-    label: "推荐人编号",
-    propName: "vipRec",
-  },
+  // {
+  //   label: "电子邮箱",
+  //   propName: "email",
+  // },
+  // {
+  //   label: "性别",
+  //   propName: "sex",
+  //   options: sexStr,
+  // },
+  // {
+  //   label: "头像地址",
+  //   propName: "avatarUrl",
+  // },
+  // {
+  //   label: "会员状态",
+  //   propName: "status",
+  //   options: vipstatus,
+  // },
+  // {
+  //   label: "推荐人编号",
+  //   propName: "vipRec",
+  // },
   {
     label: "备注",
     propName: "remark",
@@ -78,10 +78,10 @@ const tableCols = refdata.columnsRef([
     label: "openId",
     propName: "openId",
   },
-  {
-    label: "更新人",
-    propName: "updName",
-  },
+  // {
+  //   label: "更新人",
+  //   propName: "updName",
+  // },
   {
     label: "更新时间",
     propName: "updTime",

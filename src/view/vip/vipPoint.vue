@@ -54,14 +54,14 @@ const tableCols = refdata.columnsRef([
     propName: "pointLast",
     width:'150px'
   },
-  {
-    label: "营销活动",
-    propName: "actId",
-  },
-  {
-    label: "状态",
-    propName: "status",
-  },
+  // {
+  //   label: "营销活动",
+  //   propName: "actId",
+  // },
+  // {
+  //   label: "状态",
+  //   propName: "status",
+  // },
   {
     label: "更新人",
     propName: "updName",

@@ -222,6 +222,14 @@ export const asyncRouterMap = [
         component: () => import('@/view/accManage/userAccount.vue'),
       },
       {
+        path: '/trans',
+        name: 'trans',
+        meta: {
+          title: '账户交易',
+        },
+        component: () => import('@/view/accManage/trans.vue'),
+      },
+      {
         path: '/trans-acc',
         name: 'transAcc',
         meta: {
@@ -271,22 +279,6 @@ export const asyncRouterMap = [
     title: "收单管理",
     component: layout,
     children: [
-      {
-        path: '/trans',
-        name: 'trans',
-        meta: {
-          title: '交易流水',
-        },
-        component: () => import('@/view/order/trans.vue'),
-      },
-      {
-        path: '/trans-order',
-        name: 'transOrder',
-        meta: {
-          title: '交易单据',
-        },
-        component: () => import('@/view/order/transOrder.vue'),
-      },
     ]
   },
   // 会员管理

@@ -19,22 +19,18 @@ const tableCols = refdata.columnsRef([
   {
     label: "帐户类型",
     propName: "accType",
-    width: "300px",
   },
   {
     label: "序号",
     propName: "sequence",
-    width: "80px",
   },
   {
     label: "更新人",
     propName: "updName",
-    width: "100px",
   },
   {
     label: "更新时间",
     propName: "updTime",
-    width: "180px",
   },
 ]);
 const searchFiled = refdata.itemsRef([

@@ -3,8 +3,9 @@ import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
 import { accTxnType, accProperty, carProperty } from "@/api/cfg";
 import { transAccLockList } from "@/api/account/transAccLock";
-import { transAccFace } from "@/interface/account";
+import { transAccFace,sysAccTypeFace } from "@/interface/account";
 import { sysTransList } from "@/api/merchant/transType";
+import { sysAccTypeList } from "@/api/account/sysAccType";
 import { transDataFace } from "@/interface/merchant";
 import jsonTool from "@/utils/jsonTool";
 
@@ -32,6 +33,10 @@ const tableCols = refdata.columnsRef([
     propName: "txnType",
   },
   {
+    label: "帐户类型",
+    propName: "accType",
+  },
+  {
     label: "帐户性质",
     propName: "accProperty",
     options: accProperty,
@@ -41,15 +46,11 @@ const tableCols = refdata.columnsRef([
     propName: "walletId",
     width:'200px'
   },
-  {
-    label: "车辆类型",
-    propName: "carProperty",
-    options: carProperty,
-  },
-  {
-    label: "银行编号",
-    propName: "bankId",
-  },
+  // {
+  //   label: "车辆类型",
+  //   propName: "carProperty",
+  //   options: carProperty,
+  // },
   {
     label: "银行编号",
     propName: "bankId",
@@ -62,6 +63,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "商户信息",
     propName: "mch",
+    width:'250px'
   },
   {
     label: "交易金额",
@@ -93,12 +95,12 @@ const tableCols = refdata.columnsRef([
     label: "结算日期",
     propName: "settleDate",
   },
+  // {
+  //   label: "更新人",
+  //   propName: "updName",
+  // },
   {
-    label: "更新人",
-    propName: "updName",
-  },
-  {
-    label: "更新时间",
+    label: "交易时间",
     propName: "updTime",
     width:'200px'
   },
@@ -127,6 +129,12 @@ const searchFiled = refdata.itemsRef([
     label: "交易类型",
     propName: "txnType",
     placeholder: "请选择交易类型",
+  },
+  {
+    selectProps: {},
+    label: "账户类型",
+    propName: "accType",
+    placeholder: "请选择账户类型",
   },
   {
     selectProps: {},
@@ -167,7 +175,7 @@ function searchChange(searchParams: transAccFace) {
   getTableData();
 }
 
-async function getAccType() {
+async function getTxnType() {
   const txnType = await sysTransList<transDataFace>(
     {},
     {
@@ -183,8 +191,25 @@ async function getAccType() {
   });
 }
 
+async function getAccType() {
+  const acctype = await sysAccTypeList<sysAccTypeFace>(
+    {},
+    {
+      page: 1,
+      pageSize: 99,
+    }
+  );
+  searchFormItems.accType.options = tableColsItems.accType.options = acctype.rows.map((item) => {
+        return {
+          label: item.name,
+          value: item.id,
+        };
+      });
+}
+
 onMounted(() => {
-  getAccType();
+  getTxnType();
+  getAccType()
 });
 </script>
 

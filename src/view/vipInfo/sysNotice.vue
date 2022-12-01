@@ -160,6 +160,11 @@ function searchChange(searchParams: noticeDataFace) {
 }
 
 function add() {
+  fieldData.value.forEach(item => {
+        if (item.propName == "orgCode") {
+            item.disabled = false
+        }
+    })
   if (editForm.value) {
     editForm.value.resetForm();
   }
