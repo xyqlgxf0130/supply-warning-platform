@@ -15,14 +15,15 @@ const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
+{
+    label: "账户编码",
+    propName: "id",
+    width: "150px",
+  },
   {
     label: "账户名称",
     propName: "name",
     width: "300px",
-  },
-  {
-    label: "帐户类型",
-    propName: "id",
   },
   {
     label: "资金属性",
@@ -155,6 +156,11 @@ function searchChange(searchParams: sysAccTypeFace) {
 }
 
 function add() {
+  fieldData.value.forEach(item => {
+        if (item.propName == "id") {
+            item.disabled = false
+        }
+    })
   if (editForm.value) {
     editForm.value.resetForm();
   }

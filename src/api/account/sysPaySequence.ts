@@ -15,7 +15,7 @@ export function sysPaySequenceList<T>(data:object,params:object) {
 export function addPaySequence(data: object) {
 	return request(
 		{
-			url: "sysPaySequence/add",
+			url: "sysPaySequence",
 			method: "post",
 			data,
 		}

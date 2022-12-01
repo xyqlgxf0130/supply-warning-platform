@@ -131,14 +131,6 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/vipInfo/companyImg.vue'),
       },
-      {
-        path: '/sys-bank',
-        name: 'sysBank',
-        meta: {
-          title: '渠道方/银行',
-        },
-        component: () => import('@/view/vipInfo/sysBank.vue'),
-      }
     ]
   },
   // 账户参数
@@ -188,6 +180,14 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/accParams/sysPaySequence.vue'),
       },
+      {
+        path: '/sys-bank',
+        name: 'sysBank',
+        meta: {
+          title: '渠道方/银行',
+        },
+        component: () => import('@/view/accParams/sysBank.vue'),
+      }
     ]
   },
   // 账户管理

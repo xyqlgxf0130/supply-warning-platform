@@ -142,6 +142,11 @@ function searchChange(searchParams: sysIssuAccTypeFace) {
 }
 
 function add() {
+  fieldData.value.forEach(item => {
+        if (item.propName == "orgCode") {
+            item.disabled = false
+        }
+    })
   if (editForm.value) {
     editForm.value.resetForm();
   }
@@ -150,6 +155,11 @@ function add() {
 }
 
 function edit(row: sysIssuAccTypeFace) {
+  fieldData.value.forEach(item => {
+        if (item.propName == "orgCode") {
+            item.disabled = true
+        }
+    })
   let { id, orgCode, accType, cashFlag } = row;
   form.value.operType = false;
   dlgVisible.value = true;

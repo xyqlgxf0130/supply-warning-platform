@@ -8,10 +8,9 @@ import {
   delPaySequence,
 } from "@/api/account/sysPaySequence";
 import { sysAccTypeList } from "@/api/account/sysAccType";
-import { sysPaySequenceFace,sysAccTypeFace } from "@/interface/account";
+import { sysPaySequenceFace, sysAccTypeFace } from "@/interface/account";
 import { message, Modal } from "@/utils/ui";
 import jsonTool from "@/utils/jsonTool";
-
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -77,6 +76,7 @@ const fieldData = refdata.itemsRef([
         message: "请输入序号",
       },
     ],
+    numberProps: {},
     span: 12,
   },
 ]);
@@ -85,7 +85,7 @@ const tableData = ref([] as sysPaySequenceFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
-  const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
 const tableColsItems = jsonTool.arrayToJson(tableCols.value, "propName");
 const fieldItems = jsonTool.arrayToJson(fieldData.value, "propName");
 
@@ -115,6 +115,11 @@ function searchChange(searchParams: sysPaySequenceFace) {
 }
 
 function add() {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "accType") {
+      item.disabled = false;
+    }
+  });
   if (editForm.value) {
     editForm.value.resetForm();
   }
@@ -123,6 +128,11 @@ function add() {
 }
 
 function edit(row: sysPaySequenceFace) {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "accType") {
+      item.disabled = true;
+    }
+  });
   let { id, accType, sequence } = row;
   form.value.operType = false;
   dlgVisible.value = true;
@@ -196,12 +206,15 @@ async function getAccType() {
       pageSize: 99,
     }
   );
-  searchFormItems.accType.options = tableColsItems.accType.options = fieldItems.accType.options = acctype.rows.map((item) => {
-    return {
-      label: item.name,
-      value: item.id,
-    };
-  });
+  searchFormItems.accType.options =
+    tableColsItems.accType.options =
+    fieldItems.accType.options =
+      acctype.rows.map((item) => {
+        return {
+          label: item.name,
+          value: item.id,
+        };
+      });
 }
 
 onMounted(() => {

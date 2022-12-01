@@ -279,7 +279,8 @@ export const accProperty = [
 
 export const accSeries = [
   { value: '1', label: '主账户' },
-  { value: '2', label: '礼品卡' }
+  { value: '2', label: '礼品卡' },
+  { value: '3', label: '押金' }
 ]
 
 export const carProperty = [

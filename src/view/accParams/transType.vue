@@ -15,6 +15,11 @@ const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
+{
+    label: "交易编码",
+    propName: "id",
+    width: "150px",
+  },
   {
     label: "类型名称",
     propName: "name",
@@ -331,6 +336,11 @@ function searchChange(searchParams: transDataFace) {
 }
 
 function add() {
+  fieldData.value.forEach(item => {
+        if (item.propName == "id") {
+            item.disabled = false
+        }
+    })
   if (editForm.value) {
     editForm.value.resetForm();
   }

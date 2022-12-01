@@ -86,18 +86,6 @@ const fieldData = refdata.itemsRef([
     span: 12,
   },
   {
-    label: "银行编码",
-    propName: "id",
-    placeholder: "请输入银行编码",
-    rules: [
-      {
-        required: true,
-        message: "请输入银行编码",
-      },
-    ],
-    span: 12,
-  },
-  {
     label: "银行名称",
     propName: "name",
     placeholder: "请输入银行名称",
@@ -143,6 +131,7 @@ const fieldData = refdata.itemsRef([
     label: "显示顺序",
     propName: "displayOrder",
     placeholder: "请输入显示顺序",
+    numberProps: {},
     span: 12,
   },
   {
@@ -193,7 +182,7 @@ function searchChange(searchParams: lssuBankDataFace) {
 
 function edit(row: lssuBankDataFace) {
   fieldData.value.forEach(item => {
-        if (item.propName == "orgCode" || item.propName == "id") {
+        if (item.propName == "orgCode") {
             item.disabled = true
         }
     })
@@ -226,6 +215,11 @@ function edit(row: lssuBankDataFace) {
 }
 
 function add() {
+  fieldData.value.forEach(item => {
+        if (item.propName == "orgCode") {
+            item.disabled = false
+        }
+    })
   if (editForm.value) {
     editForm.value.resetForm();
   }
