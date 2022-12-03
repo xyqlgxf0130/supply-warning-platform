@@ -89,7 +89,7 @@ const fieldData = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: "体现标志",
+    label: "提现标志",
     propName: "cashFlag",
     placeholder: "请选择体现标志",
     options: cashFlag,

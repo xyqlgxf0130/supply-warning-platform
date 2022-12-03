@@ -304,7 +304,7 @@ export const transStatus = [
 
 export const cashFlag = [
   { value: '1', label: '可提现' },
-  { value: '0', label: '不可体现' }
+  { value: '0', label: '不可提现' }
 ]
 
 

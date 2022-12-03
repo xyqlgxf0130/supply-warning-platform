@@ -34,7 +34,7 @@ export function chargeBatch<T>(data:object) {
 export function adjust<T>(data:object) {
 	return request<respFace<T>>(
 		{
-			url:"userAccount/adjust",
+			url:"userAccount/adjustAcc",
 			method: "post",
 			data,
 		}

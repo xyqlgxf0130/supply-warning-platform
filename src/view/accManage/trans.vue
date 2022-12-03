@@ -38,15 +38,6 @@ const tableCols = refdata.columnsRef([
     propName: "txnType",
   },
   {
-    label: "钱包编号",
-    propName: "walletId",
-    width:'200px'
-  },
-  {
-    label: "银行编号",
-    propName: "bankId",
-  },
-  {
     label: "会员号",
     propName: "vipNo",
     width:'180px'
@@ -63,7 +54,7 @@ const tableCols = refdata.columnsRef([
     width:'100px'
   },
   {
-    label: "实际支付金额",
+    label: "实付金额",
     propName: "payAmt",
     precision: 2,
     width:'120px'
@@ -74,12 +65,12 @@ const tableCols = refdata.columnsRef([
     precision: 2,
     width:'100px'
   },
-  {
-    label: "账单金额",
-    propName: "orderAmt",
-    precision: 2,
-    width:'100px'
-  },
+  // {
+  //   label: "账单金额",
+  //   propName: "orderAmt",
+  //   precision: 2,
+  //   width:'100px'
+  // },
   // {
   //   label: "商户优惠金额",
   //   propName: "merYhAmt",
@@ -97,11 +88,20 @@ const tableCols = refdata.columnsRef([
     propName: "balAmt",
     precision: 2,
     width:'100px'
-  },
+  },  
   {
     label: "订单状态",
     propName: "status",
     options: transStatus,
+  },
+  {
+    label: "钱包编号",
+    propName: "walletId",
+    width:'200px'
+  },
+  {
+    label: "银行编号",
+    propName: "bankId",
   },
   {
     label: "商户信息",

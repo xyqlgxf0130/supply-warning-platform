@@ -151,18 +151,10 @@ export const asyncRouterMap = [
         component: () => import('@/view/accManage/userWalletChg.vue'),
       },
       {
-        path: '/user-walletInfo',
-        name: 'userWalletInfo',
-        meta: {
-          title: '钱包查询',
-        },
-        component: () => import('@/view/accManage/userWalletInfo.vue'),
-      },
-      {
         path: '/user-account',
         name: 'userAccount',
         meta: {
-          title: '子账户管理',
+          title: '账户资金查询',
         },
         component: () => import('@/view/accManage/userAccount.vue'),
       },
@@ -170,9 +162,17 @@ export const asyncRouterMap = [
         path: '/user-walletTotal',
         name: 'userWalletTotal',
         meta: {
-          title: '钱包资金统计',
+          title: '资金统计',
         },
         component: () => import('@/view/accManage/userWalletTotal.vue'),
+      },      
+      {
+        path: '/user-walletInfo',
+        name: 'userWalletInfo',
+        meta: {
+          title: '钱包信息查询',
+        },
+        component: () => import('@/view/accManage/userWalletInfo.vue'),
       },
       {
         path: '/trans',

@@ -38,11 +38,23 @@ const tableCols = refdata.columnsRef([
     propName: "txnType",
   },
   {
+    label: "交易金额",
+    propName: "txnAmt",
+    precision: 2,
+    width:'100px'
+  },
+  {
+    label: "余额",
+    propName: "balAmt",
+    precision: 2,
+    width:'100px'
+  },
+  {
     label: "帐户类型",
     propName: "accType",
   },
   {
-    label: "帐户性质",
+    label: "资金属性",
     propName: "accProperty",
     options: accProperty,
   },
@@ -69,18 +81,6 @@ const tableCols = refdata.columnsRef([
     label: "商户信息",
     propName: "mch",
     width:'250px'
-  },
-  {
-    label: "交易金额",
-    propName: "txnAmt",
-    precision: 2,
-    width:'100px'
-  },
-  {
-    label: "余额",
-    propName: "balAmt",
-    precision: 2,
-    width:'100px'
   },
   {
     label: "原消费单号",

@@ -22,10 +22,9 @@ const tableCols = refdata.columnsRef([
     label: "交易时间",
     propName: "updTime",
     width: "180px",
-  },
-  {
-    label: "账号",
-    propName: "account",
+  },{
+    label: "交易流水号",
+    propName: "id",
     width: "200px",
   },
   {
@@ -38,30 +37,37 @@ const tableCols = refdata.columnsRef([
     propName: "txnType",
   },
   {
-    label: "帐户类型",
-    propName: "accType",
-  },
-  {
-    label: "帐户性质",
-    propName: "accProperty",
-    options: accProperty,
-  },
-  {
     label: "交易金额",
     propName: "txnAmt",
     precision: 2,
-    width: "200px",
+    width: "120px",
   },
   {
     label: "余额",
     propName: "balAmt", 
     precision: 2,
+    width: "120px",
+  },  
+  {
+    label: "帐户类型",
+    propName: "accType",
+  },
+  {
+    label: "账号",
+    propName: "account",
     width: "200px",
+  },
+  {
+    label: "资金属性",
+    propName: "accProperty",
+    options: accProperty,
+    width: "90px",
   },
   {
     label: "钱包编号",
     propName: "walletId",
-    width: "200px",
+    width: "120px",
+    expand: true,
   },
   // {
   //   label: "车辆类型",
@@ -71,6 +77,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "银行编号",
     propName: "bankId",
+    expand: true,
   },
   {
     label: "会员号",
@@ -84,6 +91,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "原消费单号",
     propName: "srcId",
+    expand: true,
   },
   {
     label: "已处理金额",
@@ -251,13 +259,12 @@ onMounted(() => {
       ref="searchForm"
     >
     </cu-action>
-    <cu-table
+    <cu-table rowKey="id"
       :columns="tableCols"
       actionWidth="120px"
       :dataList="tableData"
       :pagination="pageOptions"
       :loading="loading"
-      :defaultExpandAll="true"
       @pagechange="getTableData"
     >
     </cu-table>
