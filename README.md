@@ -15,8 +15,7 @@ Since TypeScript cannot handle type information for `.vue` imports, they are shi
 运行 yarn dev
 
 接口 
-https://docs.apipost.cn/preview/35dfbb83c50eacf5/6ab10dc9bdcc7040?target_id=a7ef6f12-5429-4ec3-8766-b8dc0e561c2d#a2c862d5-9cd9-475e-83f3-5a8932743fdc
-
+https://docs.apipost.cn/preview/d3fdf63a912b3e05/75404a6fa0a84f21?target_id=6fd4fd9e-8096-458f-86d2-e045fb99365e
 
 yarn add vite-plugin-svg-icons -D
  npm i fast-glob@3.x -D 

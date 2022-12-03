@@ -19,6 +19,11 @@ const tableCols = refdata.columnsRef([
     width:'200px'
   },
   {
+    label: "交易时间",
+    propName: "updTime",
+    width:'180px'
+  },
+  {
     label: "订单号",
     propName: "orderNo",
     width:'200px'
@@ -94,6 +99,11 @@ const tableCols = refdata.columnsRef([
     width:'100px'
   },
   {
+    label: "订单状态",
+    propName: "status",
+    options: transStatus,
+  },
+  {
     label: "商户信息",
     propName: "mch",
   },
@@ -111,11 +121,6 @@ const tableCols = refdata.columnsRef([
   //   label: "交易种类",
   //   propName: "category",
   // },
-  {
-    label: "订单状态",
-    propName: "status",
-    options: transStatus,
-  },
   {
     label: "清算日期",
     propName: "clearDate",
@@ -145,11 +150,6 @@ const tableCols = refdata.columnsRef([
   //   label: "更新人",
   //   propName: "updName",
   // },
-  {
-    label: "交易时间",
-    propName: "updTime",
-    width:'180px'
-  },
 ]);
 const searchFiled = refdata.itemsRef([
   {

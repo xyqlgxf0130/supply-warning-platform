@@ -29,15 +29,15 @@ const tableCols = refdata.columnsRef([
     propName: "vipNo",
     width:'200px'
   },
-  {
-    label: "活动编号",
-    propName: "actId",
-    width:'200px'
-  },
-  {
-    label: "权益编号",
-    propName: "actSubId",
-  },
+  // {
+  //   label: "活动编号",
+  //   propName: "actId",
+  //   width:'200px'
+  // },
+  // {
+  //   label: "权益编号",
+  //   propName: "actSubId",
+  // },
   {
     label: "券类型",
     propName: "couponType",

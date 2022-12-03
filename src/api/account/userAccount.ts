@@ -11,3 +11,33 @@ export function userAccountList<T>(data:object,params:object) {
 		}
 	)
 }
+
+export function charge<T>(data:object) {
+	return request<respFace<T>>(
+		{
+			url:"userAccount/charge",
+			method: "post",
+			data,
+		}
+	)
+}
+export function chargeBatch<T>(data:object) {
+	return request<respFace<T>>(
+		{
+			url:"userAccount/charge",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function adjust<T>(data:object) {
+	return request<respFace<T>>(
+		{
+			url:"userAccount/adjust",
+			method: "post",
+			data,
+		}
+	)
+}
+

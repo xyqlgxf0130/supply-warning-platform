@@ -46,6 +46,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "昵称",
     propName: "nickName",
+    width: "200px",
   },
   // {
   //   label: "电子邮箱",

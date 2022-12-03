@@ -19,12 +19,17 @@ const tableCols = refdata.columnsRef([
     width: "200px",
   },
   {
+    label: "交易时间",
+    propName: "updTime",
+    width: "180px",
+  },
+  {
     label: "账号",
     propName: "account",
     width: "200px",
   },
   {
-    label: "交易编号",
+    label: "交易流水号",
     propName: "transId",
     width: "200px",
   },
@@ -129,11 +134,6 @@ const tableCols = refdata.columnsRef([
   //   label: "更新人",
   //   propName: "updName",
   // },
-  {
-    label: "交易时间",
-    propName: "updTime",
-    width: "180px",
-  },
 ]);
 const searchFiled = refdata.itemsRef([
   {
