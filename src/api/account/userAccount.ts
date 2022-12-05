@@ -12,6 +12,16 @@ export function userAccountList<T>(data:object,params:object) {
 	)
 }
 
+export function queryVip<T>(data:object) {
+	return request<respFace<T>>(
+		{
+			url:"vipInfo/queryVip",
+			method: "post",
+			data,
+		}
+	)
+}
+
 export function charge<T>(data:object) {
 	return request<respFace<T>>(
 		{

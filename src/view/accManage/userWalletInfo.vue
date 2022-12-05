@@ -20,11 +20,6 @@ const tableCols = refdata.columnsRef([
     width: "200px",
   },
   {
-    label: "银行编号",
-    propName: "bankId",
-    width: "200px",
-  },
-  {
     label: "用户编号",
     propName: "vipNo",
     width: "200px",
@@ -33,6 +28,15 @@ const tableCols = refdata.columnsRef([
     label: "状态",
     propName: "status",
     options: vipStatus,
+    width: "80px",
+  },  
+  {
+    label: "钱包编号",
+    propName: "id",
+  },
+  {
+    label: "银行编号",
+    propName: "bankId",
     width: "200px",
   },
   {

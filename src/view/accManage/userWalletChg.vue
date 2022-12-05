@@ -1,30 +1,42 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { carProperty, vipStatus } from "@/api/cfg";
+import { carProperty, vipStatus, vipType } from "@/api/cfg";
 import { userWalletInfoList } from "@/api/merchant/userWallet";
 import { userWalletInfoDataFace } from "@/interface/merchant";
 import { file } from "@/api/fileApi";
-import { charge,adjust } from "@/api/account/userAccount";
+import { charge,adjust,queryVip } from "@/api/account/userAccount";
 import {downloadTemp} from "@/api/export/xls"
+import {message}  from '@/utils/ui/'
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
-const tableCols = refdata.columnsRef([
+const resultCols = refdata.columnsRef([
+  {
+    label: "交易类型",
+    propName: "txnType",
+    width: "200px",
+  }, 
+  {
+    label: "交易金额",
+    propName: "txnAmt",
+    width: "200px",
+  }, 
+  {
+    label: "交易信息",
+    propName: "message",
+  }, 
+])
+const vipCols = refdata.columnsRef([
   {
     label: "机构",
     propName: "orgCode",
     propCode: "orgName",
     width: "200px",
-  },
+  }, 
   {
-    label: "钱包名称",
-    propName: "name",
-    width: "200px",
-  },
-  {
-    label: "银行编号",
-    propName: "bankId",
+    label: "手机号",
+    propName: "mobilePhone",
     width: "200px",
   },
   {
@@ -39,28 +51,34 @@ const tableCols = refdata.columnsRef([
     width: "200px",
   },
   {
-    label: "手机号",
-    propName: "phone",
+    label: "用户类型",
+    propName: "vipType",
+    options: vipType,
+    width: "200px",
+  }, 
+  
+  {
+    label: "钱包名称",
+    propName: "name",
     width: "200px",
   },
+  // {
+  //   label: "银行编号",
+  //   propName: "bankId",
+  //   width: "200px",
+  // },
   {
-    label: "通知次数",
-    propName: "lowAmtNotifyNum",
-    precision: 2,
+    label: "可用金额",
+    propName: "avaAmt",
+    // precision: 2,
     width: "100px",
   },
-  // {
-  //   label: "可用金额",
-  //   propName: "avaAmt",
-  //   precision: 2,
-  //   width: "100px",
-  // },
-  // {
-  //   label: "所有金额",
-  //   propName: "amt",
-  //   precision: 2,
-  //   width: "100px",
-  // },
+  {
+    label: "账户金额",
+    propName: "amt",
+    // precision: 2,
+    width: "100px",
+  },
   // {
   //   label: "锁定金额",
   //   propName: "lockAmt",
@@ -105,65 +123,19 @@ const tableCols = refdata.columnsRef([
   //   label: "时间间隔",
   //   propName: "timeNum",
   // },
-  {
-    label: "更新人",
-    propName: "updName",
-    width: "180px",
-  },
-  {
-    label: "更新时间",
-    propName: "updTime",
-    width: "180px",
-  },
-]);
-const searchFiled = refdata.itemsRef([
-  {
-    label: "机构",
-    orgSelect: {},
-    propName: "issuId",
-    placeholder: "请选择机构",
-  },
-  {
-    inputProps: {},
-    label: "钱包名称",
-    propName: "name",
-    placeholder: "请填写钱包名称",
-  },
-  {
-    inputProps: {},
-    label: "银行编号",
-    propName: "bankId",
-    placeholder: "请填写银行编号",
-  },
-  {
-    inputProps: {},
-    label: "用户编号",
-    propName: "vipNo",
-    placeholder: "请填写用户编号",
-  },
-  {
-    selectProps: {},
-    label: "状态",
-    propName: "status",
-    options: vipStatus,
-    placeholder: "请选择状态",
-  },
-  {
-    inputProps: {},
-    label: "手机号",
-    propName: "phone",
-    placeholder: "请填写手机号",
-  },
   // {
-  //   inputProps: {},
-  //   label: "营销活动编号",
-  //   propName: "actId",
-  //   placeholder: "请填写营销活动编号",
+  //   label: "更新人",
+  //   propName: "updName",
+  //   width: "180px",
+  // },
+  // {
+  //   label: "更新时间",
+  //   propName: "updTime",
+  //   width: "180px",
   // },
 ]);
-
-const walletChgData = refdata.itemsRef([
-  {
+const searchField = refdata.itemsRef([
+{
     label: "机构",
     orgSelect: {},
     propName: "orgCode",
@@ -175,7 +147,7 @@ const walletChgData = refdata.itemsRef([
       },
     ],
     onChange: onOrgSelect,
-    span: 8,
+    span: 10,
   },
   {
     label: "批量充值",
@@ -193,14 +165,18 @@ const walletChgData = refdata.itemsRef([
     label: "会员号",
     propName: "vipNo",
     placeholder: "请填写会员编号",
-    span: 8,
-    rules: [
-      {
-        required: true,
-        message: "请选择机构",
-      },
-    ],
+    span: 10,
   },
+  {
+    inputProps: {},
+    label: "手机号",
+    propName: "mobilePhone",
+    placeholder: "请填手机号",
+    span: 10,
+  },
+]);
+
+const walletChgField = refdata.itemsRef([
   {
     numberProps: {},
     label: "交易额度",
@@ -213,7 +189,6 @@ const walletChgData = refdata.itemsRef([
       },
     ],
   },
-
 ]);
 
 const tableData = ref([] as userWalletInfoDataFace[]);
@@ -244,20 +219,64 @@ function searchChange(searchParams: userWalletInfoDataFace) {
   getTableData();
 }
 
+let vipData = ref()
+async function queryVipInfo(searchParams:any){
+  let data:any = await queryVip(searchParams);  
+  if(data.code === '-1') return
+  dlgVisible.value= (data.code === undefined)
+  vipData.value = {
+    orgCode: data.vipInfo.orgCode,
+    vipNo: data.vipInfo.vipNo, //可用金额    
+    mobilePhone: data.vipInfo.mobilePhone,
+    nickName: data.vipInfo.nickName,
+    name: data.acc.name,
+    amt: data.acc.amt, //金额
+    avaAmt: data.acc.avaAmt, //可用金额
+
+    vipType: data.vipInfo.vipType,
+    status: data.acc.status
+
+
+  }
+  // console.log('==>', dlgVisible.value )
+}
 const walletForm =  ref()
 const oper = ref()
+const operTitle = ref('')
+const dlgVisible = ref(false)
+
 function chargeTap(){
   oper.value = charge
-  walletForm?.value.submitForm(handleOk)
+  operTitle.value = '充值'
+  walletForm?.value.submitForm(queryVipInfo)
 }
 function adjustTap(){
   oper.value = adjust
-  walletForm?.value.submitForm(handleOk)
+  operTitle.value = '调账'
+  walletForm?.value.submitForm(queryVipInfo)
 }
 
-async function handleOk(searchParams: userWalletInfoDataFace) {
-  let data = await oper.value(searchParams);
+const chgForm=ref()
+function handleOk() {
+  chgForm.value.submitForm(submitChgForm)
+}
+function handleCancel(){
+  dlgVisible.value= false
+}
 
+const res = ref()
+async function submitChgForm(searchParams: any){
+  let params =  Object.assign(searchParams, vipData.value)
+  let data = await oper.value(params);
+  // console.log('==>', data )
+  // if(data.code === '0')
+  message.success('交易成功！')
+    dlgVisible.value= false
+  res.value = {
+    txnType: operTitle.value,
+    txnAmt: params.txnAmt,
+    message: '交易成功'
+  }
 }
 
 function downloadBatchTemp(){
@@ -265,14 +284,14 @@ function downloadBatchTemp(){
 }
 
 function onOrgSelect(code: String) {
-  let uploadItem = walletChgData.value[1];
+  let uploadItem = searchField.value[1];
   uploadItem.disabled = !code;
   uploadItem.uploadProps.query = {
     orgCode: code,
   };
 }
 async function chargeUpload(data: FormData, params: any) {
-  let uploadItem = walletChgData.value[1];
+  let uploadItem = searchField.value[1];
   params = uploadItem.uploadProps.query;
   let url = "/userAccount/chargeBatch";
   const res = await file.upload(data, params, url);
@@ -287,16 +306,28 @@ async function chargeUpload(data: FormData, params: any) {
 <template>
   <div>
     <cu-card>
-      <cu-form :form-items="walletChgData" ref="walletForm"></cu-form>
+      <cu-form :form-items="searchField" ref="walletForm"></cu-form>
     </cu-card>  
     
     <cu-card>
-      <div style="text-align: right" >
-        <cu-button size="default" color="#409eff" @click="downloadBatchTemp">批量充值模版</cu-button>
+      <div>
         <cu-button size="default" color="#409eff" @click="chargeTap">充值</cu-button>
         <cu-button size="default" color="#409eff" @click="adjustTap">账户调整</cu-button>
+        <cu-button size="default" color="#409eff" @click="downloadBatchTemp">批量充值模版</cu-button>
       </div> 
     </cu-card>
+
+    <cu-dialog
+      width="660px"
+      :title="operTitle"
+      :visible="dlgVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+    >
+      <cu-descriptions :items="vipCols" :value="vipData" ></cu-descriptions><br/>
+      <cu-form :form-items="walletChgField" ref="chgForm" :span="12"></cu-form>
+    </cu-dialog>
+    <cu-descriptions :items="resultCols" :value="res"  :column="2"></cu-descriptions><br/>
   </div>
 </template>
 

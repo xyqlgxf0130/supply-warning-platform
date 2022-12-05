@@ -18,11 +18,6 @@ const tableCols = refdata.columnsRef([
     width: "200px",
   },
   {
-    label: "银行编号",
-    propName: "bankId",
-    width: "200px",
-  },
-  {
     label: "钱包编号",
     propName: "walletId",
     width: "200px",
@@ -30,7 +25,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "账户类型",
     propName: "accType",
-    width: "200px",
+    width: "100px",
   },
   // {
   //   label: "车辆类型",
@@ -41,12 +36,17 @@ const tableCols = refdata.columnsRef([
     label: "余额",
     propName: "amt",
     precision: 2,
-    width: "200px",
+    width: "100px",
   },
   {
     label: "锁定金额",
     propName: "lockAmt",
     precision: 2,
+    width: "100px",
+  },  
+  {
+    label: "银行编号",
+    propName: "bankId",
     width: "100px",
   },
   {
@@ -77,7 +77,7 @@ const tableCols = refdata.columnsRef([
     label: "状态",
     propName: "status",
     options: accStatus,
-    width: "200px",
+    width: "80px",
   },
   {
     label: "更新人",

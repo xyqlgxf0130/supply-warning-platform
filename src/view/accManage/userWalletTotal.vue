@@ -21,6 +21,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "用户编号",
     propName: "vipNo",
+    width:'180px'
   },
   // {
   //   label: "商户已优惠金额",
@@ -35,12 +36,12 @@ const tableCols = refdata.columnsRef([
   //   width: "150px",
   // },
   {
-    label: "累计充值金额",
+    label: "累计充值",
     propName: "chargeAmt",
     precision: 2,
   },
   {
-    label: "累计消费金额",
+    label: "累计消费",
     propName: "saleAmt",
     precision: 2,
   },
