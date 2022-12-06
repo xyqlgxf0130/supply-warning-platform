@@ -17,7 +17,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "钱包名称",
     propName: "name",
-    width: "200px",
+    width: "160px",
   },
   {
     label: "用户编号",
@@ -33,6 +33,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "钱包编号",
     propName: "id",
+    width: "180px",
   },
   {
     label: "银行编号",

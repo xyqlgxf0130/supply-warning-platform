@@ -174,6 +174,22 @@ const searchField = refdata.itemsRef([
     placeholder: "请填手机号",
     span: 10,
   },
+  {
+    selectProps: {},
+    label: "注册渠道",
+    propName: "vipType",
+    options: vipType,
+    placeholder: "用户来源",
+    span: 10,
+    defaultValue: '2',
+  },
+  // {
+  //   inputProps: {},
+  //   label: "银行编号",
+  //   propName: "bankId",
+  //   placeholder: "银行编号",
+  //   span: 10,
+  // },
 ]);
 
 const walletChgField = refdata.itemsRef([

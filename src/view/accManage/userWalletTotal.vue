@@ -15,8 +15,9 @@ const tableCols = refdata.columnsRef([
     width:'250px'
   },
   {
-    label: "银行编号",
-    propName: "bankId",
+    label: "钱包编号",
+    propName: "id", 
+    width:'180px'
   },
   {
     label: "用户编号",
@@ -44,6 +45,10 @@ const tableCols = refdata.columnsRef([
     label: "累计消费",
     propName: "saleAmt",
     precision: 2,
+  },  
+  {
+    label: "银行编号",
+    propName: "bankId",
   },
   // {
   //   label: "会员费扣费统计",
@@ -58,6 +63,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "更新时间",
     propName: "updTime",
+    width:'180px'
   },
 ]);
 const searchFiled = refdata.itemsRef([
