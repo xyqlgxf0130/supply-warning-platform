@@ -176,10 +176,10 @@ const searchField = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: "注册渠道",
+    label: "应用渠道",
     propName: "vipType",
     options: vipType,
-    placeholder: "用户来源",
+    placeholder: "应用渠道",
     span: 10,
     defaultValue: '2',
   },
@@ -334,7 +334,7 @@ async function chargeUpload(data: FormData, params: any) {
     </cu-card>
 
     <cu-dialog
-      width="660px"
+      width="680px"
       :title="operTitle"
       :visible="dlgVisible"
       @ok="handleOk"

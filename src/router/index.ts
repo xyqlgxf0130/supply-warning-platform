@@ -288,6 +288,14 @@ export const asyncRouterMap = [
           title: '渠道方/银行',
         },
         component: () => import('@/view/accParams/sysBank.vue'),
+      },
+      {
+        path: '/sys-batch',
+        name: 'sysBatch',
+        meta: {
+          title: '批处理',
+        },
+        component: () => import('@/view/accParams/sysBatch.vue'),
       }
     ]
   },

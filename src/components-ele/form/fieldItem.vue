@@ -69,11 +69,17 @@
                 {{ option.label }}
             </el-checkbox>
         </el-checkbox-group>
-        <el-date-picker v-else-if="formItem.datePicker?.showTime" v-bind="formItem.datePicker"
+        <el-date-picker v-else-if="formItem.datePicker?.showTime && formItem.datePicker?.isRange "
+             v-bind="formItem.datePicker"
             v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled"
             :type="formItem.datePicker.isRange ? 'datetimerange' : 'datetime'" value-format="YYYY-MM-DD HH:mm:ss"
-            :default-time="formItem.datePicker.isRange ? defaultTime2 : '00:00:00'"
+            :default-time="formItem.datePicker.isRange ? defaultTime2 : defaultTime1 "
             :rangeSeparator="formItem.rangeSeparator" start-placeholder="开始时间" end-placeholder="结束时间"
+            :placeholder="formItem.datePicker?.isRange ? '选择时间' : formItem.placeholder" @change="dateChange" />
+        <el-date-picker v-else-if="formItem.datePicker?.showTime" v-bind="formItem.datePicker"
+            v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled"
+            type = 'datetime' value-format="YYYY-MM-DD HH:mm:ss"
+            :default-time="defaultTime1"
             :placeholder="formItem.datePicker?.isRange ? '选择时间' : formItem.placeholder" @change="dateChange" />
         <el-date-picker v-else-if="formItem.datePicker" v-bind="formItem.datePicker"
             v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled"
@@ -138,11 +144,16 @@ const defaultTime2: [Date, Date] = [
     new Date(2000, 2, 1, 23, 59, 59),
 ]
 
+const defaultTime1 = [
+    new Date(2000, 1, 1, 0, 0, 0),
+]
+
 //  console.log(props.formItem.propName,props.formVal[props.formItem.propName])
 
 function dateChange(curDate: any) {
-    console.log('datechange', curDate)
-    if (curDate?.length) {
+    console.log('datechange', curDate, '===>', curDate?.length)
+    if(!props.formItem.propNames) return
+    if (curDate?.length ) {
         props.formVal[props.formItem.propNames.start] = curDate[0]
         props.formVal[props.formItem.propNames.end] = curDate[1]
     } else {
