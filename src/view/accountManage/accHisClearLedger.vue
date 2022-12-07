@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { accHisClearLedgerList } from "@/api/accountManage/accHisClearLedger"; //接口
+import { accHisClearLedgerList } from "@/api/accountManage/accountManage"; //接口
 import { accPersonalChargeFace } from "@/interface/accountManage";
 import { sysAccTypeList } from "@/api/account/sysAccType";
 import { sysAccTypeFace } from "@/interface/account";

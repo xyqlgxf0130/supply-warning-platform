@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { accMerOrderList } from "@/api/accountManage/accMerOrder"; //接口
+import { accMerOrderList } from "@/api/accountManage/accountManage"; //接口
 import { accMerOrderFace } from "@/interface/accountManage";
 import { transstatus } from "@/api/cfg";
 import { sysTransList } from "@/api/merchant/transType"; //交易类型

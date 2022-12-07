@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { accSysIssuAccTypeList } from "@/api/accountManage/accRptMchSettle"; //接口
+import { accSysIssuAccTypeList } from "@/api/accountManage/accountManage"; //接口
 import { accSysIssuAccTypeFace } from "@/interface/accountManage";
 
 const loading = ref(false);

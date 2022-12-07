@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { accRptCompanyLedgerList } from "@/api/accountManage/accRptCompanyLedger"; //接口
+import { accRptCompanyLedgerList } from "@/api/accountManage/accountManage"; //接口
 import { accRptCompanyLedgerFace } from "@/interface/accountManage";
 
 const loading = ref(false);

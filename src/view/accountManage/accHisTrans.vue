@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { accHisTransList } from "@/api/accountManage/accHisTrans"; //接口
+import { accHisTransList } from "@/api/accountManage/accountManage"; //接口
 import { accHisTransFace } from "@/interface/accountManage";
 import { userWalletInfoList } from "@/api/merchant/userWallet"; //钱包
 import { userWalletInfoDataFace } from "@/interface/merchant";

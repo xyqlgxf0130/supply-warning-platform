@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { accRptMchSettleList } from "@/api/accountManage/accRptMchSettle"; //接口
+import { accRptMchSettleList } from "@/api/accountManage/accountManage"; //接口
 import { accRptMchSettleFace } from "@/interface/accountManage";
 import { settleStatus } from "@/api/cfg"
 

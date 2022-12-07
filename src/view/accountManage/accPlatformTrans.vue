@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { accPlatformTransList } from "@/api/accountManage/accRptMchSettle"; //接口
+import { accPlatformTransList } from "@/api/accountManage/accountManage"; //接口
 import { accPlatformTransFace } from "@/interface/accountManage";
 import { txnStatus } from "@/api/cfg";
 import { sysTransList } from "@/api/merchant/transType"; //交易类型

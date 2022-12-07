@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { accMerInfoList } from "@/api/accountManage/accMerInfo"; //接口
+import { accMerInfoList } from "@/api/accountManage/accountManage"; //接口
 import { accMerInfoFace } from "@/interface/accountManage";
 import {
   openSign,

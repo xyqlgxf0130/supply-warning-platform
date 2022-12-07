@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { accRptPersonalClearList } from "@/api/accountManage/accRptMchSettle"; //接口
+import { accRptPersonalClearList } from "@/api/accountManage/accountManage"; //接口
 import { accRptCompanyBillFace } from "@/interface/accountManage";
 import { clearStatus } from "@/api/cfg"
 
