@@ -30,7 +30,7 @@ export default defineComponent({
 })
 </script>
 <script lang="ts" setup>
-import { getMchPayList as getMchList } from "@/api/merchant/mchPay"//接口
+import { mchPayList as getMchList } from "@/api/merchant/mchPay"//接口
 // import { mchList as getMchList } from "@/api/basicInformation/mch"
 import { MchPayDataFace } from "@/interface/merchant"
 import {onMounted, ref,watch, computed,PropType } from 'vue'

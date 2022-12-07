@@ -1,0 +1,226 @@
+<script lang="ts" setup>
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { orderTypes, payTypes, txnStatus } from "@/api/cfg";
+import { orderList,auditOrder, orderCols } from "@/api/order/order";
+import { orderFace,OrderAuditFace } from "@/interface/order";
+import { message, Modal } from "@/utils/ui";
+import datetool from '@/utils/dateTool'
+const txnSearchDate = datetool.dayRange(-7)
+
+const loading = ref(false);
+const dlgVisible = ref(false);
+const pageOptions = refdata.pageOptions();
+const searchFiled = refdata.itemsRef([
+  {
+    label: "机构",
+    orgSelect: {},
+    propName: "orgCode",
+    placeholder: "请选择机构",
+  },
+  {
+    datePicker: {
+      isRange: true,
+      showTime: true,
+    },
+    label: "交易时间",
+    propName: "txntimeRange",
+    propNames: {
+      start: "startTime",
+      end: "endTime",
+    },
+    defaultValue: txnSearchDate,
+    placeholder: "交易时间",
+  },
+  {
+    selectProps: {},
+    label: "订单类型",
+    propName: "orderType",
+    options: orderTypes,
+    placeholder: "请选择订单类型",
+  },
+  {
+    inputProps: {},
+    label: "支付商户编号",
+    propName: "merNo",
+    placeholder: "请填写支付商户编号",
+  },
+  {
+    inputProps: {},
+    label: "商户订单编号",
+    propName: "merOrderNo",
+    placeholder: "请填写商户订单编号",
+  },
+  {
+    inputProps: {},
+    label: "平台商户订单号",
+    propName: "txnOrderNo",
+    placeholder: "请填写平台商户订单号",
+  },
+  {
+    inputProps: {},
+    label: "银行订单编号",
+    propName: "platOrderNo",
+    placeholder: "请填写平银行订单编号",
+  },
+  {
+    selectProps: {},
+    label: "付款渠道",
+    propName: "payType",
+    options: payTypes,
+    placeholder: "请选择付款渠道",
+  },
+  {
+    inputProps: {},
+    label: "会员号",
+    propName: "vipNo",
+    placeholder: "请填写会员号",
+  },
+  {
+    selectProps: {},
+    label: "支付状态",
+    propName: "status",
+    options: txnStatus,
+    defaultValue: 'V',
+    placeholder: "请选择支付状态",
+  },
+  {
+    inputProps: {},
+    label: "pos编号",
+    propName: "posNo",
+    placeholder: "请填写pos编号",
+  },
+  {
+    inputProps: {},
+    label: "操作员",
+    propName: "posTeller",
+    placeholder: "请填写操作员",
+  },
+]);
+
+const descCols = refdata.columnsRef([
+    {label:"机构", propName:'orgName'},
+    {label:"商户订单号", propName:'merOrderNo'},
+    {label:"付款渠道", propName:'payType', options:payTypes },
+    {label:"交易时间", propName:'txnTime'},
+    {label:"交易金额", propName:'txnAmt',},
+    {label:"实付金额", propName:'payAmt'},
+    {label:"应缴人", propName:'replaceName', propCode: 'phone'},
+    {label:"状态", propName:'status',  options:txnStatus },    
+    {label:"入账商户", propName:'merName',propCode: 'merNo', span:2},
+])
+
+const tableCols = refdata.columnsRef(orderCols);
+const refundInfo = ref({} as orderFace)
+const tableData = ref([] as orderFace[]);
+let seach = ref({} as { [key: string]: any });
+const editForm = ref<null | HTMLFormElement>(null);
+
+async function getTableData() {
+  loading.value = true;
+  let { pageSize, current } = pageOptions;
+  let params = { pageSize, page: current };
+  tableData.value = [];
+  let data = await orderList<orderFace>(seach.value, params);
+  tableCols.value = refdata.filterCols(orderCols, data.showCol);
+  tableData.value = data.rows;
+  pageOptions.total = data.total;
+  loading.value = false;
+}
+
+function searchChange(searchParams: orderFace) {
+  if (searchParams) {
+    // 执行查询
+    seach.value = searchParams
+    seach.value.orderType = '03'
+  } else {
+    // 执行了重置，一般默认重新请求整个不带参数的列表
+    seach.value = {
+      orderType: '03'
+    }
+  }
+  pageOptions.current = 1;
+  getTableData();
+}
+
+//审核
+async function handleAudit(row: orderFace) {
+  refundInfo.value = row
+  dlgVisible.value = true
+}
+
+async function handleAuditOk() {
+  let { merOrderNo, status, txnTime } = refundInfo.value
+  let info: OrderAuditFace = {
+    merOrderNo,
+    status,
+    txnTime
+  }
+  let data = await auditOrder(info)
+  message.success('审核成功');
+  dlgVisible.value = false
+}
+function handleAuditNot(e: HTMLElement) {
+  console.log("您已经拒绝申请");
+}
+function handleCancel() {
+  if (editForm.value) {
+    editForm.value.resetForm()
+  }
+  dlgVisible.value = false
+}
+
+
+const exmButtons = [
+  { name: 'refundAudit:close', label: "取消", onClick: handleCancel },
+  { name: 'refundAudit:ok', label: "通过", onClick: handleAuditOk, danger: true },
+  { name: 'refundAudit:refuse', label: "拒绝", onClick: handleAuditNot, type: 'primary' },
+]
+
+</script>
+
+
+<template>
+  <div>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+    >
+      <!-- <cu-button name="notice:add" type="primary" @click="add">
+        新 增
+      </cu-button> -->
+    </cu-action>
+    <cu-table
+      :columns="tableCols"
+      actionWidth="120px"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="getTableData"
+    >
+    <template #action="{ scope }">
+        <cu-button name="refundAudit:check" color="blue" shape="round" @click="handleAudit(scope)"
+          v-if="scope.status === 'V'">
+          审核
+        </cu-button>
+      </template>
+    </cu-table>
+    <cu-dialog title="退款审核" :visible="dlgVisible" :footer="exmButtons" @ok="handleAuditOk" @cancel="handleCancel">
+       <cu-descriptions  width="380px" :value="refundInfo" :items="descCols" />
+    </cu-dialog>
+  </div>
+</template>
+  
+  
+  
+  <style lang="less" scoped>
+.action-btn {
+  margin-right: 10px;
+
+  &:last-child {
+    margin-right: 0px;
+  }
+}
+</style>

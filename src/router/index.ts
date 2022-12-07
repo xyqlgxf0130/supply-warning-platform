@@ -100,41 +100,6 @@ export const asyncRouterMap = [
       },
     ]
   },
-  
-  // 收单管理
-  {
-    path: "/order",
-    name: "order",
-    title: "收单管理",
-    component: layout,
-    children: [
-    ]
-  },
-  // 商户管理
-  {
-    path: "/mer",
-    name: "mer",
-    title: "商户管理",
-    component: layout,
-    children: [
-      {
-        path: '/trans-operation',
-        name: 'transOperation',
-        meta: {
-          title: '操作记录',
-        },
-        component: () => import('@/view/merchant/transOperation.vue'),
-      },
-      {
-        path: '/wx-app',
-        name: 'wxApp',
-        meta: {
-          title: 'appId管理',
-        },
-        component: () => import('@/view/merchant/wxApp.vue'),
-      },
-    ]
-  },
   // 钱包管理
   {
     path: "/acc-manage",
@@ -303,7 +268,7 @@ export const asyncRouterMap = [
   // 基本参数
   {
     path: "/vipInfo",
-    name: "sysBase",
+    name: "vipInfo",
     title: "基本参数",
     component: layout,
     children: [
@@ -333,7 +298,285 @@ export const asyncRouterMap = [
       },
     ]
   },
+
+  // 商户管理
+  {
+    path: "/merchant",
+    name: "merchant",
+    title: "商户管理",
+    component: layout,
+    children: [
+      {
+        path: '/mch-pay',
+        name: 'mchPay',
+        meta: {
+          title: '收单商户',
+        },
+        component: () => import('@/view/merchant/mchPay.vue'),
+      },
+      {
+        path: '/mch-app',
+        name: 'mchApp',
+        meta: {
+          title: '商户应用',
+        },
+        component: () => import('@/view/merchant/mchApp.vue'),
+      },
+      {
+        path: '/print-device',
+        name: 'printDevice',
+        meta: {
+          title: '语音播报设备',
+        },
+        component: () => import('@/view/merchant/printDevice.vue'),
+      },
+      {
+        path: '/qrcode-info',
+        name: 'qrcodeInfo',
+        meta: {
+          title: '二维码信息',
+        },
+        component: () => import('@/view/merchant/qrcodeInfo.vue'),
+      },
+      {
+        path: '/qrcode-url',
+        name: 'qrcodeUrl',
+        meta: {
+          title: '二维码类型',
+        },
+        component: () => import('@/view/merchant/qrcodeUrl.vue'),
+      },
+      {
+        path: '/shop',
+        name: 'shop',
+        meta: {
+          title: '门店管理',
+        },
+        component: () => import('@/view/merchant/shop.vue'),
+      },
+    ]
+  },
+  // 收单管理
+  {
+    path: "/order",
+    name: "order",
+    title: "订单管理",
+    component: layout,
+    children: [
+      {
+        path: '/orders',
+        name: 'orders',
+        meta: {
+          title: '当日交易',
+        },
+        component: () => import('@/view/order/orders.vue'),
+      },
+      {
+        path: '/orders-his',
+        name: 'ordersHis',
+        meta: {
+          title: '历史交易',
+        },
+        component: () => import('@/view/order/ordersHis.vue'),
+      },
+      {
+        path: '/refund-audit',
+        name: 'refundAudit',
+        meta: {
+          title: '退款审核',
+        },
+        component: () => import('@/view/order/refundAudit.vue'),
+      },
+    ]
+  },
+  // 对账管理
+  {
+    path: "/reconcile",
+    name: "reconcile",
+    title: "对账信息",
+    component: layout,
+    children: [
+      {
+        path: '/recon-mer-trans',
+        name: 'reconMerTrans',
+        meta: {
+          title: '商户对账',
+        },
+        component: () => import('@/view/reconcile/reconMerTrans.vue'),
+      },
+      {
+        path: '/recon-acq-trans',
+        name: 'reconAcqTrans',
+        meta: {
+          title: '银行对账',
+        },
+        component: () => import('@/view/reconcile/reconAcqTrans.vue'),
+      },
+      {
+        path: '/recon-result',
+        name: 'reconResult',
+        meta: {
+          title: '对账结果查询',
+        },
+        component: () => import('@/view/reconcile/reconResult.vue'),
+      },
+      {
+        path: '/recon-error',
+        name: 'reconError',
+        meta: {
+          title: '错账汇总',
+        },
+        component: () => import('@/view/reconcile/reconError.vue'),
+      },
+    ]
+  },
+   // 对账管理
+   {
+    path: "/account-manage",
+    name: "accountManage",
+    title: "账户管理",
+    component: layout,
+    children: [
+      {
+        path: '/acc-personal-charge',
+        name: 'accPersonalCharge',
+        meta: {
+          title: '个人账户充值',
+        },
+        component: () => import('@/view/accountManage/accPersonalCharge.vue'),
+      },
+      {
+        path: '/acc-personal-ledger',
+        name: 'accPersonalLedger',
+        meta: {
+          title: '个人账户总账',
+        },
+        component: () => import('@/view/accountManage/accPersonalLedger.vue'),
+      },
+      {
+        path: '/acc-clear-ledger',
+        name: 'accClearLedger',
+        meta: {
+          title: '账户总账',
+        },
+        component: () => import('@/view/accountManage/accClearLedger.vue'),
+      },
+      {
+        path: '/acc-hisClear-ledger',
+        name: 'accHisClearLedger',
+        meta: {
+          title: '历史总账',
+        },
+        component: () => import('@/view/accountManage/accHisClearLedger.vue'),
+      },
+      {
+        path: '/accHis-per-ledger',
+        name: 'accHisPerLedger',
+        meta: {
+          title: '个人历史总账',
+        },
+        component: () => import('@/view/accountManage/accHisPerLedger.vue'),
+      },
+      {
+        path: '/acc-his-acc',
+        name: 'accHisTransAcc',
+        meta: {
+          title: '历史帐户流水',
+        },
+        component: () => import('@/view/accountManage/accHisTransAcc.vue'),
+      },
+      {
+        path: '/acc-his-accLock',
+        name: 'accHisTransAccLock',
+        meta: {
+          title: '历史帐户锁定流水',
+        },
+        component: () => import('@/view/accountManage/accHisTransAccLock.vue'),
+      },
+      {
+        path: '/accHis-trans',
+        name: 'accHisTrans',
+        meta: {
+          title: '历史交易',
+        },
+        component: () => import('@/view/accountManage/accHisTrans.vue'),
+      },
+      {
+        path: '/acc-merInfo',
+        name: 'accMerInfo',
+        meta: {
+          title: '认证商户信息',
+        },
+        component: () => import('@/view/accountManage/accMerInfo.vue'),
+      },
+      {
+        path: '/acc-merOrder',
+        name: 'accMerOrder',
+        meta: {
+          title: '商户订单',
+        },
+        component: () => import('@/view/accountManage/accMerOrder.vue'),
+      },
+      {
+        path: '/accPlatform-mchInfo',
+        name: 'accPlatformMchInfo',
+        meta: {
+          title: '平台商户信息',
+        },
+        component: () => import('@/view/accountManage/accPlatformMchInfo.vue'),
+      },
+      {
+        path: '/accRptCompany-bill',
+        name: 'accRptComBill',
+        meta: {
+          title: '企业账单',
+        },
+        component: () => import('@/view/accountManage/accRptCompanyBill.vue'),
+      },
+      {
+        path: '/accRptCompany-ledger',
+        name: 'accRptComLedger',
+        meta: {
+          title: '企业历史总账',
+        },
+        component: () => import('@/view/accountManage/accRptCompanyLedger.vue'),
+      },
+      {
+        path: '/accRptMch-settle',
+        name: 'accRptMchSettle',
+        meta: {
+          title: '商户结算信息',
+        },
+        component: () => import('@/view/accountManage/accRptMchSettle.vue'),
+      },
+      {
+        path: '/accRptPersonal-clear',
+        name: 'accRptPerClear',
+        meta: {
+          title: '私车清算',
+        },
+        component: () => import('@/view/accountManage/accRptPersonalClear.vue'),
+      },
+      {
+        path: '/accSys-issuAccType',
+        name: 'accSysIssuAccType',
+        meta: {
+          title: '商户结算信息',
+        },
+        component: () => import('@/view/accountManage/accSysIssuAccType.vue'),
+      },
+      {
+        path: '/accPlatform-trans',
+        name: 'accPlatformTrans',
+        meta: {
+          title: '平台订单信息',
+        },
+        component: () => import('@/view/accountManage/accPlatformTrans.vue'),
+      },
+    ]
+  }
 ]
+
 
 // 导出路由
 const router = createRouter({

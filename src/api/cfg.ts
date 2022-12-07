@@ -307,7 +307,47 @@ export const cashFlag = [
   { value: '0', label: '不可提现' }
 ]
 
+export const openSign = [
+  { value: '0', label: '用户（买家）开户' },
+  { value: '1', label: '商户（卖家）开户' },
+]
 
+export const openTypes = [
+  { value: '0', label: '个人开户' },
+  { value: '1', label: '企业开户' },
+]
+
+export const certTypes = [
+  { value: '0', label: '身份证' },
+  { value: '1', label: '营业执照号' },
+]
+
+export const merstatus = [
+  { value: 'T', label: '开户待打款' },
+  { value: 'S', label: '正常' },
+  { value: 'F', label: '销户' },
+  { value: 'OP', label: '开户中' },
+  { value: 'UP', label: '修改信息中' },
+]
+
+export const transstatus = [
+  { value: 'T', label: '交易中' },
+  { value: 'S', label: '交易成功', color: 'green' },
+  { value: 'E', label: '交易失败', color: 'red' },
+  { value: 'C', label: '交易关闭', color: 'gray' },
+]
+
+export const clearStatus = [
+  { value: 'T', label: '清算中' },
+  { value: 'S', label: '清算成功', color: 'green' },
+  { value: 'O', label: '初始' },
+]
+
+export const settleStatus = [
+  { value: 'T', label: '结算中' },
+  { value: 'S', label: '结算成功', color: 'green' },
+  { value: 'O', label: '初始' },
+]
 
 // ---------上面为新的---------------分割-------------------
 
@@ -345,14 +385,14 @@ export const sceneTypes = [
 export const orderTypes = [
   { value: '02', label: '支付', color: 'blue' },
   { value: '03', label: '退款', color: 'red' },
-  //{value:'01',label:'预定',color:'green'},
+  {value:'01',label:'预定',color:'green'},
 ]
 
 //门店状态
 export const shopStatus = [
-  { value: 1, label: '新建', color: '' },
+  { value: 1, label: '录入', color: '' },
   { value: 2, label: '激活', color: 'blue', active: true },
-  { value: 3, label: '禁用', color: 'red' },
+  { value: 3, label: '注销', color: 'red' },
 ]
 
 //支付类型
@@ -381,10 +421,10 @@ export const tellerFuncStr = [
 
 //二维码类型
 export const qrcodeTypeStr = [
-  { value: '0', label: '普通二维码', color: 'red' },
-  { value: '1', label: '金额二维码', color: 'blue' },
-  { value: '2', label: '产品二维码', color: 'green' },
-  { value: '3', label: '预定二维码', color: 'gray' },
+  { value: '1', label: '首页二维码', color: 'red' },
+  { value: '2', label: '金额二维码', color: 'blue' },
+  { value: '3', label: '产品二维码', color: 'green' },
+  { value: '4', label: '增订二维码', color: 'gray' },
 ]
 
 //上下架状态

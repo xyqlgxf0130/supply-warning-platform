@@ -1,0 +1,221 @@
+<script lang="ts" setup>
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { orderTypes, payTypes, txnStatus } from "@/api/cfg";
+import { OrderHisList,getMerOrder, orderCols } from "@/api/order/order";
+import { orderFace,OrderLookupFace } from "@/interface/order";
+import { message, Modal } from "@/utils/ui";
+import refundForm from './refund.vue'
+import datetool from '@/utils/dateTool'
+const txnSearchDate = datetool.dayRange(-7)
+
+const loading = ref(false);
+const dlgVisible = ref(false);
+const pageOptions = refdata.pageOptions();
+const searchFiled = refdata.itemsRef([
+  {
+    label: "机构",
+    orgSelect: {},
+    propName: "orgCode",
+    placeholder: "请选择机构",
+  },
+  {
+    datePicker: {
+      isRange: true,
+      showTime: true,
+    },
+    label: "交易时间",
+    propName: "txntimeRange",
+    propNames: {
+      start: "startTime",
+      end: "endTime",
+    },
+    defaultValue: txnSearchDate,
+    placeholder: "交易时间",
+  },
+  {
+    selectProps: {},
+    label: "订单类型",
+    propName: "orderType",
+    options: orderTypes,
+    placeholder: "请选择订单类型",
+  },
+  {
+    inputProps: {},
+    label: "支付商户编号",
+    propName: "merNo",
+    placeholder: "请填写支付商户编号",
+  },
+  {
+    inputProps: {},
+    label: "商户订单编号",
+    propName: "merOrderNo",
+    placeholder: "请填写商户订单编号",
+  },
+  {
+    inputProps: {},
+    label: "平台商户订单号",
+    propName: "txnOrderNo",
+    placeholder: "请填写平台商户订单号",
+  },
+  {
+    inputProps: {},
+    label: "银行订单编号",
+    propName: "platOrderNo",
+    placeholder: "请填写平银行订单编号",
+  },
+  {
+    selectProps: {},
+    label: "支付类型",
+    propName: "payType",
+    options: payTypes,
+    placeholder: "请选择支付类型",
+  },
+  {
+    inputProps: {},
+    label: "会员号",
+    propName: "vipNo",
+    placeholder: "请填写会员号",
+  },
+  {
+    selectProps: {},
+    label: "支付状态",
+    propName: "status",
+    options: txnStatus,
+    placeholder: "请选择支付状态",
+  },
+  {
+    inputProps: {},
+    label: "pos编号",
+    propName: "posNo",
+    placeholder: "请填写pos编号",
+  },
+  {
+    inputProps: {},
+    label: "操作员",
+    propName: "posTeller",
+    placeholder: "请填写操作员",
+  },
+]);
+
+const tableCols = refdata.columnsRef(orderCols);
+const tableData = ref([] as orderFace[]);
+let seach = ref({} as { [key: string]: any });
+
+async function getTableData() {
+  loading.value = true;
+  let { pageSize, current } = pageOptions;
+  let params = { pageSize, page: current };
+  tableData.value = [];
+  let data = await OrderHisList<orderFace>(seach.value, params);
+  tableCols.value = refdata.filterCols(orderCols, data.showCol);
+  tableData.value = data.rows;
+  pageOptions.total = data.total;
+  loading.value = false;
+}
+
+function searchChange(searchParams: orderFace) {
+  if (searchParams) {
+    // 执行查询
+    seach.value = searchParams;
+    if (!seach.value.orgCode) {
+      delete seach.value.orgCode;
+    }
+  } else {
+    // 执行了重置，一般默认重新请求整个不带参数的列表
+    seach.value = {};
+  }
+  pageOptions.current = 1;
+  getTableData();
+}
+
+const refundRef = ref()
+async function handleRefund(row: orderFace) { 
+    refundRef.value.handleRefund(row,false)
+}
+//退款申请
+async function handleRefundApp(row: orderFace) {
+    if (refundRef.value) {
+        refundRef.value.handleRefund(row,true)
+    }
+}
+
+//查询
+async function handleLookup(row: orderFace) {
+    let { merOrderNo } = row
+    let data: OrderLookupFace = {
+        merOrderNo
+    }
+    let dataList = await getMerOrder(data)
+    message.success('查询成功');
+}
+
+const buttons = [
+  {
+    name: "refundhis:apply",
+    label: "退款申请",
+    onClick: handleRefundApp,
+    type: "default",
+    visible: (scope: orderFace) => {
+      return scope.status == "S" ? true : false;
+    },
+  },
+  {
+    name: "refundhis:refund",
+    label: "退款",
+    onClick: handleRefund,
+    color: "orange",
+    visible: (scope: orderFace) => {
+      return scope.status == "S" ? true : false;
+    },
+  },
+  {
+    name: "orderhis:query",
+    label: "查询",
+    onClick: handleLookup,
+    type: "primary",
+    visible: (scope: orderFace) => {
+      return scope.status == "T" || scope.status == "N" ? true : false;
+    },
+  },
+];
+</script>
+
+
+<template>
+  <div>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+    >
+    </cu-action>
+    <cu-table
+      :columns="tableCols"
+      actionWidth="120px"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="getTableData"
+    >
+      <template #action="{ scope }">
+        <cu-popup :actions="buttons" :scope="scope"></cu-popup>
+      </template>
+    </cu-table>
+
+    <refund-form ref="refundRef"></refund-form>
+  </div>
+</template>
+  
+  
+  
+  <style lang="less" scoped>
+.action-btn {
+  margin-right: 10px;
+
+  &:last-child {
+    margin-right: 0px;
+  }
+}
+</style>

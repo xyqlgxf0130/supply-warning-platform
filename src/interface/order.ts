@@ -52,3 +52,66 @@ export interface transOrderFace {
     updTime: Date
     updName: string
 }
+
+export interface orderFace {
+    id: string
+    orderType: string
+    orgCode: string
+    merNo: string
+    shopNo: string
+    merOrderNo: string
+    txnOrderNo: string
+    platOrderNo: string
+    payType: string
+    txnAmt: number
+    payAmt: number
+    refundAmt: number
+    txnTime: Date
+    reqTime: Date
+    vipNo: string
+    status: string
+    payAccount: string
+    qrcode: string
+    posNo: string
+    posTeller: string
+    srcOrderNo: string
+    info: string
+    errMsg: string
+    payParams: string
+    noticeUrl: string
+    crtTime: Date
+    updTime: Date
+    memo: string
+    orgName: string
+}
+
+//查询提交参数
+export interface OrderLookupFace{
+    merOrderNo: number|string
+}
+
+//退款
+export interface OrderRefundFormFace{
+    addType:boolean
+    merOrderNo: number | string
+    payAmt: number
+    amount: number
+    memo: string
+}
+
+export interface RefundFormFace{
+    addType:boolean
+}
+//退款提交参数
+export interface OrderRefundHandleFace{
+    merOrderNo: number | string
+    amount: number
+    memo?: string
+}
+
+//退款审核参数
+export interface OrderAuditFace{
+    merOrderNo: number | string
+    status: number | string
+    txnTime: Date   
+}

@@ -48,7 +48,7 @@
         <el-cascader v-else-if="formItem.cascaderProps" v-bind="formItem.cascaderProps" :size="formItem.size"
             :placeholder="formItem.placeholder" :options="formItem.options" :props="formItem.cascaderProps"
             :disabled="getDisabled" :clearable="formItem.allowClear" filterable
-            :style="{ 'width': formItem.width || '100px', }" v-model="formVal[formItem.propName]"
+            :style="{ 'width': formItem.width || '200px', }" v-model="formVal[formItem.propName]"
             @change="formItem.onChange" />
         <org-select v-else-if="formItem.orgSelect" v-bind="formItem" v-model="formVal[formItem.propName]"
             :clearable="formItem.allowClear" @change="formItem.onChange" @select="formItem.onChange" />

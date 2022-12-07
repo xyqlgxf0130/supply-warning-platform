@@ -117,3 +117,135 @@ export interface wxAppDataFace {
   appType: string
   appDesc: string
 }
+
+export interface mchAppDataFace {
+  id: string
+  orgCode: string
+  orgName: string
+  appType: string
+  appParam: string
+  crtTime: Date
+  crtName: string
+  updTime: Date
+  updName: string
+  memo: string
+}
+
+// 支付商户查询
+export interface MchPayDataFace {
+  id: string
+  orgCode: string
+  merNo: string
+  merName: string
+  posMd5Key: string
+  merTeller: string
+  status: string | number
+  crtTime: Date
+  crtName: string
+  updTime: Date
+  updName: string
+  payUrl: string
+  notifyUrl: string
+  certName: string
+  merPosNo: number | string
+  certPasswd: string
+  isNew: string
+  channelCode: string
+  transCode: string
+  orgName: string
+}
+
+// 语音播报设备查询
+export interface PrintDeviceDataFace {
+  id: string
+  orgCode: number
+  orgName: string
+  mchNo: string
+  deviceId: number
+  printUserId: string | number
+  printToken: string
+  printVol: string | number
+  printSuffix: string | number
+  printContext: string
+  crtTime: Date
+  crtName: string
+  updTime: Date
+  updName: string
+  shopNo: string
+  printType: string
+  printMethod: string
+  printCnt: number
+  qrCode: string
+}
+
+// 二维码信息查询
+export interface QrcodeDataFace {
+  id: string
+  orgCode: string
+  orgName: string
+  qrcodeId: string
+  shopNo: string
+  merNo: string
+  status: string | number
+  crtTime: Date
+  crtName: string
+  updTime: Date
+  updName: string
+  qrcodeUrl: string
+  qrcodeName: string
+  qrcodeParam: string
+  type: string | number
+}
+
+// 二维码信息查询
+export interface QrcodeUrlDataFace {
+  id: string
+  orgCode: string
+  orgName: string
+  qrcodeUrl: string
+  type: string
+  crtTime: Date
+  crtName: string
+  updTime: Date
+  updName: string
+}
+
+// 门店信息查询
+export interface ShopDataFace {
+  id: string
+  orgCode: string
+  orgName: string
+  shopNo: number
+  shopName: string
+  merNo: number | string
+  regName: string
+  floor: number | string
+  mchAlias: string
+  mchPic: string
+  status: number | string
+  crtTime: Date
+  crtName: string
+  updTime: Date
+  updName: string
+  provinceName: string
+  cityCodeName: string
+  areaCodeName: string
+  province: number | string
+  city: number | string
+  area: number | string
+  maddress: string
+  linkMan: string
+  linkTel: number
+  emall: string
+  merType: number | string
+  signDate: Date | any
+  expDate: Date | any
+  contractNo: number | string
+  settleBank: string
+  bankName: string
+  settleAccno: number | string
+  settleAccnoName: string
+  mchDesc: string
+  merTeller:string
+  provinceCity:number[]|string[]|any[]
+}

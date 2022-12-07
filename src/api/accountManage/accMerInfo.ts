@@ -1,0 +1,13 @@
+import request from "@/utils/net/request"
+import { respFace } from "@/interface/indexFace"
+
+export function accMerInfoList<T>(data:object,params:object) {
+	return request<respFace<T>>(
+		{
+			url:"accMerInfo/query",
+			method: "post",
+			data,
+      		params,
+		}
+	)
+}
