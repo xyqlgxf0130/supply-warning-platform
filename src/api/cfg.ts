@@ -367,12 +367,13 @@ export const statusSwitch = [
 
 //交易状态
 export const txnStatus = [
-  { value: 'S', label: '成功', color: 'green' },
   { value: 'E', label: '失败', color: 'red' },
   { value: 'O', label: '初始', color: '' },
   { value: 'T', label: '交易中', color: 'blue' },
   { value: 'U', label: '未知', color: '' },
+  { value: 'S', label: '成功', color: 'green' },
   { value: 'V', label: '待审核', color: '' },
+  { value: 'C', label: '关闭', color: 'gray' },
 ]
 //交易场景
 export const sceneTypes = [
