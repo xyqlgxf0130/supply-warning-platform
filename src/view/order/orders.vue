@@ -3,16 +3,21 @@ import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
 import { orderTypes, payTypes, txnStatus } from "@/api/cfg";
 import { orderList, getMerOrder, orderCols } from "@/api/order/order";
-import { orderFace,OrderLookupFace } from "@/interface/order";
+import { orderFace, OrderLookupFace } from "@/interface/order";
 import { message, Modal } from "@/utils/ui";
-import refundForm from './refund.vue'
-import datetool from '@/utils/dateTool'
-const txnSearchDate = datetool.dayRange(-7)
+import refundForm from "./refund.vue";
+import datetool from "@/utils/dateTool";
+const txnSearchDate = datetool.dayRange(-7);
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const searchFiled = refdata.itemsRef([
+  {
+    label: "基础筛选",
+    titleProps: {},
+    propName: "title",
+  },
   {
     label: "机构",
     orgSelect: {},
@@ -34,42 +39,56 @@ const searchFiled = refdata.itemsRef([
     placeholder: "交易时间",
   },
   {
+    inputProps: {},
+    label: "商户编号",
+    propName: "merNo",
+    placeholder: "请填写商户编号",
+  },
+  {
+    label: "订单筛选",
+    titleProps: {},
+    propName: "title",
+  },
+  {
+    inputProps: {},
+    label: "商户订单",
+    propName: "merOrderNo",
+    placeholder: "请填写商户订单",
+  },
+  {
+    inputProps: {},
+    label: "平台商户订单",
+    propName: "txnOrderNo",
+    placeholder: "请填写平台商户订单",
+  },
+  {
     selectProps: {},
-    label: "订单类型",
     propName: "orderType",
     options: orderTypes,
     placeholder: "请选择订单类型",
   },
   {
-    inputProps: {},
-    label: "支付商户编号",
-    propName: "merNo",
-    placeholder: "请填写支付商户编号",
-  },
-  {
-    inputProps: {},
-    label: "商户订单编号",
-    propName: "merOrderNo",
-    placeholder: "请填写商户订单编号",
-  },
-  {
-    inputProps: {},
-    label: "平台商户订单号",
-    propName: "txnOrderNo",
-    placeholder: "请填写平台商户订单号",
-  },
-  {
-    inputProps: {},
-    label: "银行订单编号",
-    propName: "platOrderNo",
-    placeholder: "请填写平银行订单编号",
-  },
-  {
     selectProps: {},
-    label: "支付类型",
     propName: "payType",
     options: payTypes,
     placeholder: "请选择支付类型",
+  },
+  {
+    selectProps: {},
+    propName: "status",
+    options: txnStatus,
+    placeholder: "请选择支付状态",
+  },
+  {
+    inputProps: {},
+    label: "银行订单",
+    propName: "platOrderNo",
+    placeholder: "请填写平银行订单",
+  },
+  {
+    label: "会员筛选",
+    titleProps: {},
+    propName: "title",
   },
   {
     inputProps: {},
@@ -77,25 +96,18 @@ const searchFiled = refdata.itemsRef([
     propName: "vipNo",
     placeholder: "请填写会员号",
   },
-  {
-    selectProps: {},
-    label: "支付状态",
-    propName: "status",
-    options: txnStatus,
-    placeholder: "请选择支付状态",
-  },
-  {
-    inputProps: {},
-    label: "pos编号",
-    propName: "posNo",
-    placeholder: "请填写pos编号",
-  },
-  {
-    inputProps: {},
-    label: "操作员",
-    propName: "posTeller",
-    placeholder: "请填写操作员",
-  },
+  // {
+  //   inputProps: {},
+  //   label: "pos编号",
+  //   propName: "posNo",
+  //   placeholder: "请填写pos编号",
+  // },
+  // {
+  //   inputProps: {},
+  //   label: "操作员",
+  //   propName: "posTeller",
+  //   placeholder: "请填写操作员",
+  // },
 ]);
 
 const tableCols = refdata.columnsRef(orderCols);
@@ -130,22 +142,22 @@ function searchChange(searchParams: orderFace) {
 }
 
 async function handleLookup(row: orderFace) {
-    let { merOrderNo } = row
-    let data: OrderLookupFace = {
-        merOrderNo,
-    }
-    let dataList = await getMerOrder(data)
-    message.success('查询成功');
-    getTableData()
+  let { merOrderNo } = row;
+  let data: OrderLookupFace = {
+    merOrderNo,
+  };
+  let dataList = await getMerOrder(data);
+  message.success("查询成功");
+  getTableData();
 }
 
-const refundRef = ref()
+const refundRef = ref();
 async function handleRefund(row: orderFace) {
-    refundRef.value?.handleRefund(row, false)
+  refundRef.value?.handleRefund(row, false);
 }
 //退款申请
 async function handleRefundApp(row: orderFace) {
-    refundRef.value?.handleRefund(row, true)
+  refundRef.value?.handleRefund(row, true);
 }
 
 const buttons = [
