@@ -21,29 +21,34 @@ const tableCols = refdata.columnsRef([
     label: "银行id",
     propName: "bankId",
     width: "180px",
+  },  
+  {
+    label: "清算日期",
+    propName: "clearDate",
+    width: "120px",
   },
   {
     label: "帐户类型",
     propName: "accType",
-    width: "260px",
+    width: "120px",
   },
   {
     label: "帐户性质",
     propName: "accProperty",
     options: accProperty,
-    width: "250px",
+    width: "120px",
   },
   {
     label: "上日充值总账",
     propName: "lastAmt",
     precision: 2,
-    width: "150px",
+    width: "120px",
   },
   {
     label: "充值总账",
     propName: "amt",
     precision: 2,
-    width: "150px",
+    width: "120px",
   },
   {
     label: "差额",
@@ -56,11 +61,6 @@ const tableCols = refdata.columnsRef([
     propName: "cnt",
     precision: 2,
     width: "150px",
-  },
-  {
-    label: "清算日期",
-    propName: "clearDate",
-    width: "180px",
   },
   {
     label: "更新人",

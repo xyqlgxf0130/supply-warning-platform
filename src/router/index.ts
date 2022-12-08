@@ -441,7 +441,7 @@ export const asyncRouterMap = [
         path: '/acc-personal-charge',
         name: 'accPersonalCharge',
         meta: {
-          title: '个人账户充值',
+          title: '个人充值报表',
         },
         component: () => import('@/view/accountManage/accPersonalCharge.vue'),
       },
@@ -452,6 +452,14 @@ export const asyncRouterMap = [
           title: '个人账户总账',
         },
         component: () => import('@/view/accountManage/accPersonalLedger.vue'),
+      },
+      {
+        path: '/accHis-per-ledger',
+        name: 'accHisPerLedger',
+        meta: {
+          title: '个人历史总账',
+        },
+        component: () => import('@/view/accountManage/accHisPerLedger.vue'),
       },
       {
         path: '/acc-clear-ledger',
@@ -469,13 +477,14 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/accountManage/accHisClearLedger.vue'),
       },
+      
       {
-        path: '/accHis-per-ledger',
-        name: 'accHisPerLedger',
+        path: '/accHis-trans',
+        name: 'accHisTrans',
         meta: {
-          title: '个人历史总账',
+          title: '历史交易',
         },
-        component: () => import('@/view/accountManage/accHisPerLedger.vue'),
+        component: () => import('@/view/accountManage/accHisTrans.vue'),
       },
       {
         path: '/acc-his-acc',
@@ -492,38 +501,6 @@ export const asyncRouterMap = [
           title: '历史帐户锁定流水',
         },
         component: () => import('@/view/accountManage/accHisTransAccLock.vue'),
-      },
-      {
-        path: '/accHis-trans',
-        name: 'accHisTrans',
-        meta: {
-          title: '历史交易',
-        },
-        component: () => import('@/view/accountManage/accHisTrans.vue'),
-      },
-      {
-        path: '/acc-merInfo',
-        name: 'accMerInfo',
-        meta: {
-          title: '认证商户信息',
-        },
-        component: () => import('@/view/accountManage/accMerInfo.vue'),
-      },
-      {
-        path: '/acc-merOrder',
-        name: 'accMerOrder',
-        meta: {
-          title: '商户订单',
-        },
-        component: () => import('@/view/accountManage/accMerOrder.vue'),
-      },
-      {
-        path: '/accPlatform-mchInfo',
-        name: 'accPlatformMchInfo',
-        meta: {
-          title: '平台商户信息',
-        },
-        component: () => import('@/view/accountManage/accPlatformMchInfo.vue'),
       },
       {
         path: '/accRptCompany-bill',
@@ -549,6 +526,32 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/accountManage/accRptMchSettle.vue'),
       },
+
+      {
+        path: '/acc-merInfo',
+        name: 'accMerInfo',
+        meta: {
+          title: '认证商户信息',
+        },
+        component: () => import('@/view/accountManage/accMerInfo.vue'),
+      },
+      {
+        path: '/acc-merOrder',
+        name: 'accMerOrder',
+        meta: {
+          title: '商户订单',
+        },
+        component: () => import('@/view/accountManage/accMerOrder.vue'),
+      },
+      {
+        path: '/accPlatform-mchInfo',
+        name: 'accPlatformMchInfo',
+        meta: {
+          title: '平台商户信息',
+        },
+        component: () => import('@/view/accountManage/accPlatformMchInfo.vue'),
+      },
+      
       {
         path: '/accRptPersonal-clear',
         name: 'accRptPerClear',

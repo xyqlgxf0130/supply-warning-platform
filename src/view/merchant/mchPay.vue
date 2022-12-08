@@ -43,6 +43,7 @@ const tableCols = refdata.columnsRef([
     label: "密钥",
     propName: "posMd5Key",
     copy: true,
+    width: "120px",
   },
   {
     label: "支付Url",

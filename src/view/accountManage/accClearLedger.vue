@@ -23,6 +23,11 @@ const tableCols = refdata.columnsRef([
     width: "180px",
   },
   {
+    label: "清算日期",
+    propName: "clearDate",
+    width: "180px",
+  },
+  {
     label: "帐户类型",
     propName: "accType",
     width: "260px",
@@ -56,11 +61,6 @@ const tableCols = refdata.columnsRef([
     propName: "cnt",
     precision: 2,
     width: "150px",
-  },
-  {
-    label: "清算日期",
-    propName: "clearDate",
-    width: "180px",
   },
   {
     label: "更新人",

@@ -51,7 +51,7 @@ const vipCols = refdata.columnsRef([
     width: "200px",
   },
   {
-    label: "用户类型",
+    label: "应用渠道",
     propName: "vipType",
     options: vipType,
     width: "200px",
