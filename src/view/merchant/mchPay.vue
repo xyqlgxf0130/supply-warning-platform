@@ -10,7 +10,7 @@ import { MchPayDataFace } from "@/interface/merchant";
 import { PaginationFace, FormItemFace } from "@/components/types/uiFace";
 import { message, Modal } from "@/utils/ui";
 import { URL } from "@/utils/ui/RegExp";
-import { statusSwitch } from "@/api/cfg";
+import { statusSwitch,bankDefault } from "@/api/cfg";
 import { refdata } from "@/hooks/refdata";
 
 const loading = ref(false);
@@ -42,6 +42,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "密钥",
     propName: "posMd5Key",
+    width: "180px",
     copy: true,
     width: "120px",
   },
@@ -51,9 +52,17 @@ const tableCols = refdata.columnsRef([
     overflow: true,
   },
   {
-    label: "回调Url",
-    propName: "notifyUrl",
-    overflow: true,
+    label: "是否是新平台",
+    propName: "isNew",
+    options:bankDefault
+  },
+  {
+    label: "渠道编码",
+    propName: "channelCode",
+  },
+  {
+    label: "交易码",
+    propName: "transCode",
   },
   {
     label: "证书名称",
@@ -156,6 +165,34 @@ const fieldData = refdata.itemsRef([
     ],
   },
   {
+    selectProps: {},
+    label: "是否是新平台",
+    propName: "isNew",
+    options:bankDefault,
+    placeholder: "请选择是否是新平台",
+    span: 12,
+    rules: [
+      {
+        required: true,
+        message: "请选择是否是新平台",
+      },
+    ],
+  },
+  {
+    inputProps: {},
+    label: "渠道编码",
+    propName: "channelCode",
+    placeholder: "请输入渠道编码",
+    span: 12,
+  },
+  {
+    inputProps: {},
+    label: "交易码",
+    propName: "transCode",
+    placeholder: "请输入交易码",
+    span: 12,
+  },
+  {
     inputProps: {},
     label: "证书名称",
     propName: "certName",
@@ -248,13 +285,13 @@ function edit(row: MchPayDataFace) {
             item.disabled = true
         }
     })
-  let { id, orgCode, merTeller, status, merNo, merName, posMd5Key, payUrl, notifyUrl, certName, merPosNo,certPasswd } = row;
+  let { id, orgCode, merTeller, status, merNo, merName, posMd5Key, payUrl, notifyUrl, certName, merPosNo,certPasswd,isNew,channelCode,transCode } = row;
   form.value.operType = false;
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
       editForm.value.setFormVal({
-        id, orgCode, merTeller, status, merNo, merName, posMd5Key, payUrl, notifyUrl, certName, merPosNo,certPasswd
+        id, orgCode, merTeller, status, merNo, merName, posMd5Key, payUrl, notifyUrl, certName, merPosNo,certPasswd,isNew,channelCode,transCode
       });
     }
   });

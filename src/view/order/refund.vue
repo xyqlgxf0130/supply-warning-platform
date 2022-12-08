@@ -69,16 +69,16 @@ const fieldData = refdata.itemsRef([
     label: "商户名称",
     propName: "merName",
   },
-  {
-    tagProps: {},
-    label: "应缴人",
-    propName: "replaceName",
-  },
-  {
-    tagProps: {},
-    label: "应缴人手机",
-    propName: "replacePhone",
-  },
+  // {
+  //   tagProps: {},
+  //   label: "应缴人",
+  //   propName: "replaceName",
+  // },
+  // {
+  //   tagProps: {},
+  //   label: "应缴人手机",
+  //   propName: "replacePhone",
+  // },
   // {
   //     tagProps:{},
   //     label: '订单类型',
@@ -190,19 +190,6 @@ function searchChange(searchParams: object) {
 }
 const editItems = jsonTool.arrayToProps(fieldData.value);
 
-//查询
-async function handleLookup(row: orderFace) {
-  let { merOrderNo } = row;
-  // console.log("merOrderNo", merOrderNo)
-  let data: OrderLookupFace = {
-    merOrderNo,
-  };
-  // console.log("data",data)
-  let dataList = await getMerOrder(data);
-  message.success("查询成功");
-  // console.log("dataList",dataList);
-}
-
 //退款&&退款申请
 const srcRow: any = ref({});
 const form = ref({} as RefundFormFace);
@@ -213,9 +200,10 @@ function handleRefund(row: orderFace, isApply = true) {
     addType: isApply,
   };
   let info: OrderRefundHandleFace = {
-    merOrderNo: row.merOrderNo,
+    srcMerOrderNo: row.merOrderNo,
     amount: row.payAmt - row.refundAmt,
     memo: "",
+    orgCode: row.orgCode,
   };
   nextTick(() => {
     if (editForm.value) {
@@ -235,11 +223,12 @@ async function onRefundChange(queryParams: OrderRefundFormFace) {
     queryParams.memo = "";
   }
   let params = Object.assign(queryParams, form.value);
-  let { merOrderNo, amount, memo } = params;
+  let { srcMerOrderNo, amount, memo,orgCode } = params;
   let info: OrderRefundHandleFace = {
-    merOrderNo,
+    srcMerOrderNo,
     amount,
     memo,
+    orgCode
   };
   try {
     if (form.value.addType) {

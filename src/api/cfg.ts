@@ -367,12 +367,13 @@ export const statusSwitch = [
 
 //交易状态
 export const txnStatus = [
-  { value: 'S', label: '成功', color: 'green' },
   { value: 'E', label: '失败', color: 'red' },
   { value: 'O', label: '初始', color: '' },
   { value: 'T', label: '交易中', color: 'blue' },
   { value: 'U', label: '未知', color: '' },
+  { value: 'S', label: '成功', color: 'green' },
   { value: 'V', label: '待审核', color: '' },
+  { value: 'C', label: '关闭', color: 'gray' },
 ]
 //交易场景
 export const sceneTypes = [
@@ -442,9 +443,9 @@ export const validStatusStr = [
 
 //APP类型
 export const appTypeStr = [
-  { value: '1', label: '公众号', color: 'orange' },
-  { value: '2', label: '小程序', color: 'green' },
-  { value: '3', label: '支付宝', color: 'blue' },
+  { value: '1', label: '支付宝', color: 'blue' },
+  { value: '2', label: '公众号', color: 'orange' },
+  { value: '3', label: '小程序', color: 'green' },
   { value: '4', label: 'APP', color: 'pink' },
 ]
 

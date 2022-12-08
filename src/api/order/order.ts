@@ -29,7 +29,7 @@ export function OrderHisList<T>(data: object, params: object) {
 export function getMerOrder<T>(data: object) {
     return request<respFace<T>>(
         {
-            url: "order/queryOrder",
+            url: "tOrder/queryOrder",
             method: "post",
             data,
         }
@@ -40,7 +40,7 @@ export function getMerOrder<T>(data: object) {
 export function refund<T>(data: object) {
     return request<respFace<T>>(
         {
-            url: "order/refund",
+            url: "tOrder/refund",
             method: "post",
             data,
         }
@@ -51,7 +51,7 @@ export function refund<T>(data: object) {
 export function refundApply<T>(data: object) {
     return request<respFace<T>>(
         {
-            url: "order/orderRefund",
+            url: "tOrder/orderRefund",
             method: "post",
             data,
         }
@@ -62,7 +62,7 @@ export function refundApply<T>(data: object) {
 export function auditOrder<T>(data: object) {
     return request<respFace<T>>(
         {
-            url: "order/audit",
+            url: "tOrder/audit",
             method: "post",
             data
         }

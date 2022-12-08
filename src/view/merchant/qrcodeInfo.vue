@@ -35,12 +35,16 @@ const tableCols = refdata.columnsRef([
     overflow: true,
   },
   {
-    label: "门店号",
+    label: "门店",
     propName: "shopNo",
+    propCode: "shopName",
+    width: "320px",
   },
   {
-    label: "收款商户",
+    label: "商户",
     propName: "merNo",
+    propCode: "merName",
+    width: "320px",
   },
   {
     label: "状态",
@@ -245,30 +249,28 @@ function statusChg(checked: Boolean, row: QrcodeDataFace) {
 }
 
 function editFormChange(queryParams: QrcodeDataFace) {
-    if (!queryParams) {
-        return
-    }
-    let params = Object.assign(queryParams, form.value)
-    if (form.value.addType) {
-        // delete params.id;
-        addQrcode(params).then(res => {
-            dlgVisible.value = false
-            message.success('新增成功');
-            setTimeout(() => {
-                getTableData()
-            }, 1000)
-
-        })
-    } else {
-        editQrcode(params.qrcodeId, params).then(res => {
-            dlgVisible.value = false
-            message.success('修改成功');
-            setTimeout(() => {
-                getTableData()
-            }, 1000)
-        })
-    }
-
+  if (!queryParams) {
+    return;
+  }
+  let params = Object.assign(queryParams, form.value);
+  if (form.value.addType) {
+    // delete params.id;
+    addQrcode(params).then((res) => {
+      dlgVisible.value = false;
+      message.success("新增成功");
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
+  } else {
+    editQrcode(params.qrcodeId, params).then((res) => {
+      dlgVisible.value = false;
+      message.success("修改成功");
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
+  }
 }
 
 function handleOk(e: HTMLElement) {
@@ -344,9 +346,9 @@ function del(row: QrcodeDataFace) {
   });
 }
 
-function showQr(row: QrcodeDataFace){
-    qrUrl.value = row.qrcodeUrl
-    qrVisible.value = true
+function showQr(row: QrcodeDataFace) {
+  qrUrl.value = row.qrcodeUrl;
+  qrVisible.value = true;
 }
 
 onMounted(() => {
@@ -354,29 +356,29 @@ onMounted(() => {
   getShopNoData();
 });
 
-const buttons = [
-  //
-  {
-    label: "二维码",
-    name: "qrcodeInfo:qrcode",
-    onClick: showQr,
-    iconName: "qrcode",
-  },
-  {
-    label: "修 改",
-    name: "qrcodeInfo:edit",
-    onClick: edit,
-    color: "blue",
-    iconName: "edit",
-  },
-  {
-    label: "删 除",
-    name: "qrcodeInfo:del",
-    onClick: del,
-    color: "red",
-    iconName: "del",
-  },
-];
+// const buttons = [
+//   //
+//   {
+//     label: "二维码",
+//     name: "qrcodeInfo:qrcode",
+//     onClick: showQr,
+//     iconName: "qrcode",
+//   },
+//   {
+//     label: "修 改",
+//     name: "qrcodeInfo:edit",
+//     onClick: edit,
+//     color: "blue",
+//     iconName: "edit",
+//   },
+//   {
+//     label: "删 除",
+//     name: "qrcodeInfo:del",
+//     onClick: del,
+//     color: "red",
+//     iconName: "del",
+//   },
+// ];
 </script>
 
 
@@ -394,19 +396,49 @@ const buttons = [
     </cu-action>
     <cu-table
       :columns="tableCols"
-      actionWidth="120px"
+      actionWidth="180px"
       :dataList="tableData"
       :pagination="pageOptions"
       :loading="loading"
       :defaultExpandAll="true"
       @pagechange="getTableData"
     >
-      <template #action="{ scope }">
+      <!-- <template #action="{ scope }">
         <cu-popup :actions="buttons" :scope="scope"></cu-popup>
+      </template> -->
+      <template #action="{ scope }">
+        <button-grp>
+          <cu-button
+            @click="showQr(scope)"
+            size="small"
+            shape="round"
+            name="qrcodeInfo:qrcode"
+            iconName="qrcode"
+          >
+          </cu-button>
+          <cu-button
+            @click="edit(scope)"
+            size="small"
+            shape="round"
+            name="qrcodeInfo:edit"
+            iconName="edit"
+            color="blue"
+          >
+          </cu-button>
+          <cu-button
+            @click="del(scope)"
+            size="small"
+            shape="round"
+            name="qrcodeInfo:del"
+            iconName="del"
+            color="red"
+          >
+          </cu-button>
+        </button-grp>
       </template>
     </cu-table>
     <cu-dialog
-    width="500px"
+      width="500px"
       :title="form.operType ? '新增' : '修改'"
       :visible="dlgVisible"
       @ok="handleOk"
@@ -420,9 +452,15 @@ const buttons = [
       >
       </cu-form>
     </cu-dialog>
-    <cu-dialog title="二维码图片" :visible="qrVisible"  @cancel="handleCancel" @ok="handleCancel" width="380px">
-           <qrImg :code="qrUrl"></qrImg>
-        </cu-dialog>
+    <cu-dialog
+      title="二维码图片"
+      :visible="qrVisible"
+      @cancel="handleCancel"
+      @ok="handleCancel"
+      width="380px"
+    >
+      <qrImg :code="qrUrl"></qrImg>
+    </cu-dialog>
   </div>
 </template>
         
