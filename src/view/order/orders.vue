@@ -142,9 +142,9 @@ function searchChange(searchParams: orderFace) {
 }
 
 async function handleLookup(row: orderFace) {
-  let { merOrderNo } = row;
+  let { merOrderNo,orgCode } = row;
   let data: OrderLookupFace = {
-    merOrderNo,
+    merOrderNo,orgCode
   };
   let dataList = await getMerOrder(data);
   message.success("查询成功");

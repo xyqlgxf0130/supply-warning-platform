@@ -29,7 +29,7 @@ export function OrderHisList<T>(data: object, params: object) {
 export function getMerOrder<T>(data: object) {
     return request<respFace<T>>(
         {
-            url: "order/queryOrder",
+            url: "tOrder/queryOrder",
             method: "post",
             data,
         }

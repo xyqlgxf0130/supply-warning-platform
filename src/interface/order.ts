@@ -88,15 +88,18 @@ export interface orderFace {
 //查询提交参数
 export interface OrderLookupFace{
     merOrderNo: number|string
+    orgCode:string
 }
 
 //退款
 export interface OrderRefundFormFace{
     addType:boolean
-    merOrderNo: number | string
+    merOrderNo?: number | string
     payAmt: number
     amount: number
     memo: string
+    srcMerOrderNo:string
+    orgCode?:string
 }
 
 export interface RefundFormFace{
@@ -104,14 +107,15 @@ export interface RefundFormFace{
 }
 //退款提交参数
 export interface OrderRefundHandleFace{
-    merOrderNo: number | string
+    merOrderNo?: number | string
     amount: number
     memo?: string
+    srcMerOrderNo:string
+    orgCode?:string
 }
 
 //退款审核参数
 export interface OrderAuditFace{
     merOrderNo: number | string
-    status: number | string
-    txnTime: Date   
+    orgCode:string
 }

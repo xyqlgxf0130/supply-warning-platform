@@ -163,11 +163,10 @@ async function handleAudit(row: orderFace) {
 }
 
 async function handleAuditOk() {
-  let { merOrderNo, status, txnTime } = refundInfo.value;
+  let { merOrderNo, orgCode } = refundInfo.value;
   let info: OrderAuditFace = {
     merOrderNo,
-    status,
-    txnTime,
+    orgCode
   };
   let data = await auditOrder(info);
   message.success("审核成功");

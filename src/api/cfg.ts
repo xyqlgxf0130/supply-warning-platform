@@ -442,9 +442,9 @@ export const validStatusStr = [
 
 //APP类型
 export const appTypeStr = [
-  { value: '1', label: '公众号', color: 'orange' },
-  { value: '2', label: '小程序', color: 'green' },
-  { value: '3', label: '支付宝', color: 'blue' },
+  { value: '1', label: '支付宝', color: 'blue' },
+  { value: '2', label: '公众号', color: 'orange' },
+  { value: '3', label: '小程序', color: 'green' },
   { value: '4', label: 'APP', color: 'pink' },
 ]
 

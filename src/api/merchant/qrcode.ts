@@ -15,7 +15,7 @@ export function qrcodeList<T>(data:object,params:object) {
 export function addQrcode(data: object) {
 	return request(
 		{
-			url: "tQrcode",
+			url: "tQrcode/add",
 			method: "post",
 			data,
 		}
