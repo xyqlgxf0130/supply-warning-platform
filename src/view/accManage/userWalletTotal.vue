@@ -1,28 +1,28 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from "vue";
-import { refdata } from "@/hooks/refdata";
-import { carProperty, vipStatus } from "@/api/cfg";
-import { userWalletTotalList } from "@/api/merchant/userWallet";
-import { userWalletTotalDataFace } from "@/interface/merchant";
+import { onMounted, ref, nextTick } from 'vue';
+import { refdata } from '@/hooks/refdata';
+import { carProperty, vipStatus } from '@/api/cfg';
+import { userWalletTotalList } from '@/api/merchant/userWallet';
+import { userWalletTotalDataFace } from '@/interface/merchant';
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: "机构",
-    propName: "orgCode",
-    propCode: "orgName",
-    width:'250px'
+    label: '机构',
+    propName: 'orgCode',
+    propCode: 'orgName',
+    width: '250px',
   },
   {
-    label: "钱包编号",
-    propName: "id", 
-    width:'180px'
+    label: '钱包编号',
+    propName: 'id',
+    width: '180px',
   },
   {
-    label: "用户编号",
-    propName: "vipNo",
-    width:'180px'
+    label: '用户编号',
+    propName: 'vipNo',
+    width: '180px',
   },
   // {
   //   label: "商户已优惠金额",
@@ -37,18 +37,18 @@ const tableCols = refdata.columnsRef([
   //   width: "150px",
   // },
   {
-    label: "累计充值",
-    propName: "chargeAmt",
+    label: '累计充值',
+    propName: 'chargeAmt',
     precision: 2,
   },
   {
-    label: "累计消费",
-    propName: "saleAmt",
+    label: '累计消费',
+    propName: 'saleAmt',
     precision: 2,
-  },  
+  },
   {
-    label: "银行编号",
-    propName: "bankId",
+    label: '银行编号',
+    propName: 'bankId',
   },
   // {
   //   label: "会员费扣费统计",
@@ -57,52 +57,52 @@ const tableCols = refdata.columnsRef([
   //   width: "150px",
   // },
   {
-    label: "更新人",
-    propName: "updName",
+    label: '更新人',
+    propName: 'updName',
   },
   {
-    label: "更新时间",
-    propName: "updTime",
-    width:'180px'
+    label: '更新时间',
+    propName: 'updTime',
+    width: '180px',
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: "机构",
+    label: '机构',
     orgSelect: {},
-    propName: "issuId",
-    placeholder: "请选择机构",
+    propName: 'issuId',
+    placeholder: '请选择机构',
   },
   {
     inputProps: {},
-    label: "银行编号",
-    propName: "bankId",
-    placeholder: "请填写银行编号",
+    label: '银行编号',
+    propName: 'bankId',
+    placeholder: '请填写银行编号',
   },
   {
     inputProps: {},
-    label: "用户编号",
-    propName: "vipNo",
-    placeholder: "请填写用户编号",
+    label: '用户编号',
+    propName: 'vipNo',
+    placeholder: '请填写用户编号',
   },
   {
     selectProps: {},
-    label: "状态",
-    propName: "status",
+    label: '状态',
+    propName: 'status',
     options: vipStatus,
-    placeholder: "请选择状态",
+    placeholder: '请选择状态',
   },
   {
     inputProps: {},
-    label: "手机号",
-    propName: "phone",
-    placeholder: "请填写手机号",
+    label: '手机号',
+    propName: 'phone',
+    placeholder: '请填写手机号',
   },
   {
     inputProps: {},
-    label: "营销活动编号",
-    propName: "actId",
-    placeholder: "请填写营销活动编号",
+    label: '营销活动编号',
+    propName: 'actId',
+    placeholder: '请填写营销活动编号',
   },
 ]);
 
@@ -113,7 +113,10 @@ async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await userWalletTotalList<userWalletTotalDataFace>(seach.value, params);
+  let data = await userWalletTotalList<userWalletTotalDataFace>(
+    seach.value,
+    params
+  );
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;

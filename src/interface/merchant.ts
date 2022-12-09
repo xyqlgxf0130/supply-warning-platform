@@ -15,6 +15,22 @@ export interface lssuBankDataFace {
   userWalletInfo: string | object
 }
 
+interface BankInfo {
+  id: string,
+  name: string
+}
+export interface lssuBankParamDataFace {
+  id: string
+  orgCode: string
+  bankInfo: BankInfo
+  bankId: string
+  name: string
+  description: string
+  walletName: string
+  displayOrder: string | number
+  defaultFlag: string
+}
+
 export interface transDataFace {
   id: string
   name: string
@@ -246,6 +262,6 @@ export interface ShopDataFace {
   settleAccno: number | string
   settleAccnoName: string
   mchDesc: string
-  merTeller:string
-  provinceCity:number[]|string[]|any[]
+  merTeller: string
+  provinceCity: number[] | string[] | any[]
 }

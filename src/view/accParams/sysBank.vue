@@ -1,74 +1,96 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from "vue";
-import { refdata } from "@/hooks/refdata";
-import { sysBankstatus } from "@/api/cfg";
-import { sysBankList,addBankInfo,editBankInfo,delBankInfo } from "@/api/basicInformation/sysBank";
-import { sysBankDataFace } from "@/interface/basicInformation";
-import { message, Modal } from "@/utils/ui";
+import { onMounted, ref, nextTick } from 'vue';
+import { refdata } from '@/hooks/refdata';
+import { sysBankstatus } from '@/api/cfg';
+import {
+  sysBankList,
+  addBankInfo,
+  editBankInfo,
+  delBankInfo,
+} from '@/api/basicInformation/sysBank';
+import { sysBankDataFace } from '@/interface/basicInformation';
+import { message, Modal } from '@/utils/ui';
+import jsonTool from '@/utils/jsonTool';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: "银行名称",
-    propName: "name",
+    label: '银行编号',
+    propName: 'id',
   },
   {
-    label: "状态",
-    propName: "status",
+    label: '银行名称',
+    propName: 'name',
+  },
+  {
+    label: '状态',
+    propName: 'status',
     options: sysBankstatus,
   },
   {
-    label: "更新人",
-    propName: "updName",
+    label: '更新人',
+    propName: 'updName',
   },
   {
-    label: "更新时间",
-    propName: "updTime",
+    label: '更新时间',
+    propName: 'updTime',
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
     inputProps: {},
-    label: "银行名称",
-    propName: "name",
-    placeholder: "请填写银行名称",
+    label: '银行名称',
+    propName: 'name',
+    placeholder: '请填写银行名称',
   },
   {
     selectProps: {},
-    label: "状态",
-    propName: "status",
+    label: '状态',
+    propName: 'status',
     options: sysBankstatus,
-    placeholder: "请选择状态",
+    placeholder: '请选择状态',
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: "银行名称",
-    propName: "name",
-    placeholder: "请输入银行名称",
+    label: '银行编号',
+    propName: 'id',
+    placeholder: '请输入银行编号',
     rules: [
       {
         required: true,
-        message: "请输入银行名称",
+        message: '请输入银行编号',
       },
     ],
-    span: 12,
+    span: 24,
+  },
+  {
+    label: '银行名称',
+    propName: 'name',
+    placeholder: '请输入银行名称',
+    rules: [
+      {
+        required: true,
+        message: '请输入银行名称',
+      },
+    ],
+    span: 24,
   },
   {
     selectProps: {},
-    label: "状态",
-    propName: "status",
-    placeholder: "请选择状态",
+    label: '状态',
+    propName: 'status',
+    placeholder: '请选择状态',
     options: sysBankstatus,
     rules: [
       {
         required: true,
-        message: "请选择状态",
+        message: '请选择状态',
       },
     ],
-    span: 12,
+    span: 24,
   },
 ]);
 
@@ -76,7 +98,6 @@ const tableData = ref([] as sysBankDataFace[]);
 let seach = ref({} as { [key: string]: any });
 const form = refdata.formOper();
 const editForm = ref<null | HTMLFormElement>(null);
-
 
 async function getTableData() {
   loading.value = true;
@@ -102,17 +123,18 @@ function searchChange(searchParams: sysBankDataFace) {
   pageOptions.current = 1;
   getTableData();
 }
-
+const editFormItems = jsonTool.arrayToProps(fieldData.value);
 function add() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
+  editFormItems.id.disabled = false;
   form.value.operType = true;
   dlgVisible.value = true;
 }
-
 function edit(row: sysBankDataFace) {
   let { id, name, status } = row;
+
   form.value.operType = false;
   dlgVisible.value = true;
   nextTick(() => {
@@ -120,6 +142,7 @@ function edit(row: sysBankDataFace) {
       editForm.value.setFormVal({ id, name, status });
     }
   });
+  editFormItems.id.disabled = true;
 }
 
 function handleOk(e: HTMLElement) {
@@ -144,7 +167,7 @@ function editFormChange(queryParams: sysBankDataFace) {
     // delete params.id;
     addBankInfo(params).then((res) => {
       dlgVisible.value = false;
-      message.success("新增成功");
+      message.success('新增成功');
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -152,7 +175,7 @@ function editFormChange(queryParams: sysBankDataFace) {
   } else {
     editBankInfo(params.id, params).then((res) => {
       dlgVisible.value = false;
-      message.success("修改成功");
+      message.success('修改成功');
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -162,12 +185,12 @@ function editFormChange(queryParams: sysBankDataFace) {
 
 //删除操作
 function del(row: sysBankDataFace) {
-  console.log("row", row);
+  // console.log('row', row);
   Modal.confirm({
-    title: "确定删除操作？",
+    title: '确定删除操作？',
     onOk() {
       delBankInfo(row.id).then(() => {
-        message.success("删除成功");
+        message.success('删除成功');
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -178,7 +201,6 @@ function del(row: sysBankDataFace) {
 }
 </script>
 
-
 <template>
   <div>
     <cu-action
@@ -186,7 +208,7 @@ function del(row: sysBankDataFace) {
       @search="searchChange"
       ref="searchForm"
     >
-    <cu-button name="sysBank:add" type="primary" @click="add">
+      <cu-button name="sysBank:add" type="primary" @click="add">
         新 增
       </cu-button>
     </cu-action>
@@ -199,7 +221,7 @@ function del(row: sysBankDataFace) {
       :defaultExpandAll="true"
       @pagechange="getTableData"
     >
-    <template #action="{ scope }">
+      <template #action="{ scope }">
         <button-grp>
           <cu-button
             @click="edit(scope)"
@@ -223,19 +245,16 @@ function del(row: sysBankDataFace) {
       </template>
     </cu-table>
     <cu-dialog
-      width="960px"
+      width="600px"
       :title="form.operType ? '新增' : '修改'"
       :visible="dlgVisible"
       @ok="handleOk"
       @cancel="handleCancel"
     >
-      <cu-form :form-items="fieldData" ref="editForm" :span="24">
-      </cu-form>
+      <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
     </cu-dialog>
   </div>
 </template>
-
-
 
 <style lang="less" scoped>
 .action-btn {

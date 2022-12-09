@@ -2,7 +2,7 @@
 export const vipType = [
   { value: '1', label: '微信公众号', color: 'green' },
   { value: '2', label: '微信小程序', color: 'green' },
-  { value: '3', label: 'app'},
+  { value: '3', label: 'app' },
   { value: '9', label: '企业会员', color: 'blue' },
 ]
 
@@ -10,6 +10,12 @@ export const vipType = [
 export const vipStatus = [
   { value: '1', label: '正常', color: 'green' },
   { value: '2', label: '停用', color: 'gray' },
+]
+
+//钱包类型
+export const moneyTypes = [
+  { value: '1', label: '个人钱包', color: 'green' },
+  { value: '2', label: '企业钱包', color: 'blue' },
 ]
 
 //账户状态
@@ -296,9 +302,9 @@ export const carProperty = [
 ]
 
 export const transStatus = [
-  { value: 'S', label: '成功',color: 'green' },
+  { value: 'S', label: '成功', color: 'green' },
   { value: 'T', label: '处理中' },
-  { value: 'C', label: '取消',color: 'orange'},
+  { value: 'C', label: '取消', color: 'orange' },
   { value: 'CK', label: '核销' }
 ]
 
@@ -386,7 +392,7 @@ export const sceneTypes = [
 export const orderTypes = [
   { value: '02', label: '支付', color: 'blue' },
   { value: '03', label: '退款', color: 'red' },
-  {value:'01',label:'预定',color:'green'},
+  { value: '01', label: '预定', color: 'green' },
 ]
 
 //门店状态

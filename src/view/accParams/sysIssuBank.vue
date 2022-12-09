@@ -1,149 +1,169 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from "vue";
-import { refdata } from "@/hooks/refdata";
-import { bankDefault } from "@/api/cfg";
+import { onMounted, ref, nextTick } from 'vue';
+import { refdata } from '@/hooks/refdata';
+import { bankDefault } from '@/api/cfg';
 import {
   sysIssuBankList,
   addBank,
   editBank,
   delBank,
-} from "@/api/merchant/lssuBank";
-import { lssuBankDataFace } from "@/interface/merchant";
-import { message, Modal } from "@/utils/ui";
+} from '@/api/merchant/lssuBank';
+import { sysBankList } from '@/api/basicInformation/sysBank';
+import { lssuBankDataFace, lssuBankParamDataFace } from '@/interface/merchant';
+import { sysBankDataFace } from '@/interface/basicInformation';
+import { message, Modal } from '@/utils/ui';
+import jsonTool from '@/utils/jsonTool';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: "机构",
-    propName: "orgCode",
-    propCode: "orgName",
-    width: "200px",
+    label: '机构',
+    propName: 'orgCode',
+    propCode: 'orgName',
+    width: '200px',
   },
   {
-    label: "银行名称",
-    propName: "name",
+    label: '银行编号',
+    propName: 'bankId',
   },
   {
-    label: "银行编号",
-    propName: "bankId",
+    label: '银行名称',
+    propName: 'name',
+  },
+
+  {
+    label: '银行描述',
+    propName: 'description',
+    width: '200px',
   },
   {
-    label: "银行描述",
-    propName: "description",
+    label: '钱包名称',
+    propName: 'walletName',
   },
   {
-    label: "钱包名称",
-    propName: "walletName",
-  },
-  {
-    label: "是否默认",
-    propName: "defaultFlag",
+    label: '是否默认',
+    propName: 'defaultFlag',
     options: bankDefault,
   },
   {
-    label: "更新人",
-    propName: "updName",
+    label: '更新人',
+    propName: 'updName',
   },
   {
-    label: "更新时间",
-    propName: "updTime",
+    label: '更新时间',
+    propName: 'updTime',
+    width: '180px',
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: "机构",
+    label: '机构',
     orgSelect: {},
-    propName: "orgCode",
-    placeholder: "请选择机构",
+    propName: 'orgCode',
+    placeholder: '请选择机构',
   },
   {
-    inputProps: {},
-    label: "银行编号",
-    propName: "bankId",
-    placeholder: "请填写银行编号",
+    selectProps: {},
+    label: '银行',
+    propName: 'bankId',
+    placeholder: '请选择银行',
   },
-  {
-    inputProps: {},
-    label: "银行名称",
-    propName: "name",
-    placeholder: "请填写银行名称",
-  },
+  // {
+  //   inputProps: {},
+  //   label: '银行名称',
+  //   propName: 'name',
+  //   placeholder: '请填写银行名称',
+  // },
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: "机构名称",
-    propName: "orgCode",
-    placeholder: "请选择机构名称",
+    label: '机构名称',
+    propName: 'orgCode',
+    placeholder: '请选择机构名称',
     orgSelect: {},
     rules: [
       {
         required: true,
-        message: "请选择机构名称",
+        message: '请选择机构名称',
       },
     ],
     span: 12,
   },
   {
-    label: "银行名称",
-    propName: "name",
-    placeholder: "请输入银行名称",
+    selectProps: {},
+    label: '银行',
+    propName: 'bankInfo',
+    placeholder: '请选择银行',
     rules: [
       {
         required: true,
-        message: "请输入银行名称",
+        message: '请选择银行',
       },
     ],
     span: 12,
   },
+  // {
+  //   label: '银行名称',
+  //   propName: 'name',
+  //   placeholder: '请输入银行名称',
+  //   rules: [
+  //     {
+  //       required: true,
+  //       message: '请输入银行名称',
+  //     },
+  //   ],
+  //   disabled: true,
+  //   span: 12,
+  // },
+  // {
+  //   label: '银行编号',
+  //   propName: 'bankId',
+  //   placeholder: '请输入银行编号',
+  //   rules: [
+  //     {
+  //       required: true,
+  //       message: '请输入银行编号',
+  //     },
+  //   ],
+  //   span: 12,
+  // },
   {
-    label: "银行编号",
-    propName: "bankId",
-    placeholder: "请输入银行编号",
+    label: '银行描述',
+    propName: 'description',
+    placeholder: '请输入银行描述',
+    span: 24,
+  },
+  {
+    label: '钱包名称',
+    propName: 'walletName',
+    placeholder: '请输入钱包名称',
     rules: [
       {
         required: true,
-        message: "请输入银行编号",
+        message: '请输入钱包名称',
       },
     ],
-    span: 12,
+    span: 24,
   },
   {
-    label: "银行描述",
-    propName: "description",
-    placeholder: "请输入银行描述",
-    span: 12,
-  },
-  {
-    label: "钱包名称",
-    propName: "walletName",
-    placeholder: "请输入钱包名称",
-    rules: [
-      {
-        required: true,
-        message: "请输入钱包名称",
-      },
-    ],
-    span: 12,
-  },
-  {
-    label: "显示顺序",
-    propName: "displayOrder",
-    placeholder: "请输入显示顺序",
+    label: '显示顺序',
+    propName: 'displayOrder',
+    placeholder: '请输入显示顺序',
     numberProps: {},
     span: 12,
   },
   {
     selectProps: {},
-    label: "是否默认",
-    propName: "defaultFlag",
-    placeholder: "请选择",
+    label: '是否默认',
+    propName: 'defaultFlag',
+    placeholder: '请选择',
     options: bankDefault,
     rules: [
       {
         required: true,
-        message: "请选择",
+        message: '请选择',
       },
     ],
     span: 12,
@@ -154,6 +174,41 @@ const tableData = ref([] as lssuBankDataFace[]);
 let seach = ref({} as { [key: string]: any });
 const form = refdata.formOper();
 const editForm = ref<null | HTMLFormElement>(null);
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
+const fieldDataItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+const searchForm = ref<null | HTMLFormElement>(null);
+// 获取银行信息
+async function getBankInfo() {
+  const bankList = await sysBankList<sysBankDataFace>(
+    {},
+    {
+      page: 1,
+      pageSize: 99,
+    }
+  );
+  searchFormItems.bankId.options = bankList.rows.map((item) => {
+    return {
+      label: item.name + `[${item.id}]`,
+      value: item.id,
+    };
+  });
+  fieldDataItems.bankInfo.options = bankList.rows.map((item) => {
+    return {
+      label: item.name + `[${item.id}]`,
+      value: { id: item.id, name: item.name },
+    };
+  });
+}
+
+// async function getBankName() {
+//   const bankInfo = await sysBankList<sysBankDataFace>(
+//     {},
+//     {
+//       page: 1,
+//       pageSize: 99,
+//     }
+//   );
+// }
 
 async function getTableData() {
   loading.value = true;
@@ -181,21 +236,22 @@ function searchChange(searchParams: lssuBankDataFace) {
 }
 
 function edit(row: lssuBankDataFace) {
-  fieldData.value.forEach(item => {
-        if (item.propName == "orgCode") {
-            item.disabled = true
-        }
-    })
+  fieldData.value.forEach((item) => {
+    if (item.propName == 'orgCode') {
+      item.disabled = true;
+    }
+  });
   let {
     id,
     orgCode,
-    name,
-    bankId,
     description,
     walletName,
     displayOrder,
     defaultFlag,
+    bankId,
+    name,
   } = row;
+  let bankInfo = { id: bankId, name: name };
   form.value.operType = false;
   dlgVisible.value = true;
   nextTick(() => {
@@ -203,8 +259,7 @@ function edit(row: lssuBankDataFace) {
       editForm.value.setFormVal({
         id,
         orgCode,
-        name,
-        bankId,
+        bankInfo,
         description,
         walletName,
         displayOrder,
@@ -215,11 +270,11 @@ function edit(row: lssuBankDataFace) {
 }
 
 function add() {
-  fieldData.value.forEach(item => {
-        if (item.propName == "orgCode") {
-            item.disabled = false
-        }
-    })
+  fieldData.value.forEach((item) => {
+    if (item.propName == 'orgCode') {
+      item.disabled = false;
+    }
+  });
   if (editForm.value) {
     editForm.value.resetForm();
   }
@@ -240,16 +295,19 @@ function handleCancel() {
   dlgVisible.value = false;
 }
 
-function editFormChange(queryParams: lssuBankDataFace) {
+function editFormChange(queryParams: lssuBankParamDataFace) {
   if (!queryParams) {
     return;
   }
+
   let params = Object.assign(queryParams, form.value);
+  params.name = params.bankInfo.name;
+  params.bankId = params.bankInfo.id;
   if (form.value.operType) {
     // delete params.id;
     addBank(params).then((res) => {
       dlgVisible.value = false;
-      message.success("新增成功");
+      message.success('新增成功');
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -257,7 +315,7 @@ function editFormChange(queryParams: lssuBankDataFace) {
   } else {
     editBank(params.id, params).then((res) => {
       dlgVisible.value = false;
-      message.success("修改成功");
+      message.success('修改成功');
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -268,10 +326,10 @@ function editFormChange(queryParams: lssuBankDataFace) {
 //删除操作
 function del(row: lssuBankDataFace) {
   Modal.confirm({
-    title: "确定删除操作？",
+    title: '确定删除操作？',
     onOk() {
       delBank(row.id).then(() => {
-        message.success("删除成功");
+        message.success('删除成功');
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -280,8 +338,11 @@ function del(row: lssuBankDataFace) {
     onCancel() {},
   });
 }
-</script>
 
+onMounted(() => {
+  getBankInfo();
+});
+</script>
 
 <template>
   <div>
@@ -325,7 +386,7 @@ function del(row: lssuBankDataFace) {
       </template>
     </cu-table>
     <cu-dialog
-      width="960px"
+      width="680px"
       :title="form.operType ? '新增' : '修改'"
       :visible="dlgVisible"
       @ok="handleOk"
@@ -335,10 +396,8 @@ function del(row: lssuBankDataFace) {
     </cu-dialog>
   </div>
 </template>
-  
-  
-  
-  <style lang="less" scoped>
+
+<style lang="less" scoped>
 .action-btn {
   margin-right: 10px;
 

@@ -1,105 +1,106 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from "vue";
-import { refdata } from "@/hooks/refdata";
-import { cashFlag } from "@/api/cfg";
+import { onMounted, ref, nextTick } from 'vue';
+import { refdata } from '@/hooks/refdata';
+import { cashFlag } from '@/api/cfg';
 import {
   sysIssuAccTypeList,
   addIssuAccType,
   editIssuAccType,
   delIssuAccType,
-} from "@/api/account/sysIssuAccType";
-import { sysAccTypeList } from "@/api/account/sysAccType";
-import { sysIssuAccTypeFace, sysAccTypeFace } from "@/interface/account";
-import { message, Modal } from "@/utils/ui";
-import jsonTool from "@/utils/jsonTool";
+} from '@/api/account/sysIssuAccType';
+import { sysAccTypeList } from '@/api/account/sysAccType';
+import { sysIssuAccTypeFace, sysAccTypeFace } from '@/interface/account';
+import { message, Modal } from '@/utils/ui';
+import jsonTool from '@/utils/jsonTool';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: "机构",
-    propName: "orgCode",
-    propCode: "orgName",
+    label: '机构',
+    propName: 'orgCode',
+    propCode: 'orgName',
   },
   {
-    label: "账户类型",
-    propName: "accType",
+    label: '账户类型',
+    propName: 'accType',
   },
   {
-    label: "体现标志",
-    propName: "cashFlag",
+    label: '提现标识',
+    propName: 'cashFlag',
     options: cashFlag,
   },
   {
-    label: "更新人",
-    propName: "updName",
+    label: '更新人',
+    propName: 'updName',
   },
   {
-    label: "更新时间",
-    propName: "updTime",
+    label: '更新时间',
+    propName: 'updTime',
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: "机构",
+    label: '机构',
     orgSelect: {},
-    propName: "orgCode",
-    placeholder: "请选择机构",
+    propName: 'orgCode',
+    placeholder: '请选择机构',
   },
   {
     selectProps: {},
-    label: "账户类型",
-    propName: "accType",
-    placeholder: "请选择账户类型",
+    label: '账户类型',
+    propName: 'accType',
+    placeholder: '请选择账户类型',
   },
   {
     selectProps: {},
-    label: "体现标志",
-    propName: "cashFlag",
+    label: '体现标志',
+    propName: 'cashFlag',
     options: cashFlag,
-    placeholder: "请选择体现标志",
+    placeholder: '请选择体现标志',
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: "机构名称",
-    propName: "orgCode",
-    placeholder: "请选择机构名称",
+    label: '机构名称',
+    propName: 'orgCode',
+    placeholder: '请选择机构名称',
     orgSelect: {},
     rules: [
       {
         required: true,
-        message: "请选择机构名称",
+        message: '请选择机构名称',
       },
     ],
+    span: 24,
   },
   {
     selectProps: {},
-    label: "帐户类型",
-    propName: "accType",
-    placeholder: "请选择帐户类型",
+    label: '帐户类型',
+    propName: 'accType',
+    placeholder: '请选择帐户类型',
     rules: [
       {
         required: true,
-        message: "请选择帐户类型",
+        message: '请选择帐户类型',
       },
     ],
-    span: 12,
+    span: 24,
   },
   {
     selectProps: {},
-    label: "提现标志",
-    propName: "cashFlag",
-    placeholder: "请选择体现标志",
+    label: '提现标志',
+    propName: 'cashFlag',
+    placeholder: '请选择体现标志',
     options: cashFlag,
     rules: [
       {
         required: true,
-        message: "请选择体现标志",
+        message: '请选择体现标志',
       },
     ],
-    span: 12,
+    span: 24,
   },
 ]);
 
@@ -107,9 +108,9 @@ const tableData = ref([] as sysIssuAccTypeFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
-const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
-const tableColsItems = jsonTool.arrayToJson(tableCols.value, "propName");
-const fieldItems = jsonTool.arrayToJson(fieldData.value, "propName");
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
+const tableColsItems = jsonTool.arrayToJson(tableCols.value, 'propName');
+const fieldItems = jsonTool.arrayToJson(fieldData.value, 'propName');
 
 async function getTableData() {
   loading.value = true;
@@ -137,11 +138,11 @@ function searchChange(searchParams: sysIssuAccTypeFace) {
 }
 
 function add() {
-  fieldData.value.forEach(item => {
-        if (item.propName == "orgCode") {
-            item.disabled = false
-        }
-    })
+  fieldData.value.forEach((item) => {
+    if (item.propName == 'orgCode') {
+      item.disabled = false;
+    }
+  });
   if (editForm.value) {
     editForm.value.resetForm();
   }
@@ -150,11 +151,11 @@ function add() {
 }
 
 function edit(row: sysIssuAccTypeFace) {
-  fieldData.value.forEach(item => {
-        if (item.propName == "orgCode") {
-            item.disabled = true
-        }
-    })
+  fieldData.value.forEach((item) => {
+    if (item.propName == 'orgCode') {
+      item.disabled = true;
+    }
+  });
   let { id, orgCode, accType, cashFlag } = row;
   form.value.operType = false;
   dlgVisible.value = true;
@@ -187,7 +188,7 @@ function editFormChange(queryParams: sysIssuAccTypeFace) {
     // delete params.id;
     addIssuAccType(params).then((res) => {
       dlgVisible.value = false;
-      message.success("新增成功");
+      message.success('新增成功');
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -195,7 +196,7 @@ function editFormChange(queryParams: sysIssuAccTypeFace) {
   } else {
     editIssuAccType(params.id, params).then((res) => {
       dlgVisible.value = false;
-      message.success("修改成功");
+      message.success('修改成功');
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -205,12 +206,12 @@ function editFormChange(queryParams: sysIssuAccTypeFace) {
 
 //删除操作
 function del(row: sysIssuAccTypeFace) {
-  console.log("row", row);
+  console.log('row', row);
   Modal.confirm({
-    title: "确定删除操作？",
+    title: '确定删除操作？',
     onOk() {
       delIssuAccType(row.id).then(() => {
-        message.success("删除成功");
+        message.success('删除成功');
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -228,19 +229,21 @@ async function getAccType() {
       pageSize: 99,
     }
   );
-  searchFormItems.accType.options = tableColsItems.accType.options = fieldItems.accType.options = acctype.rows.map((item) => {
-    return {
-      label: item.name,
-      value: item.id,
-    };
-  });
+  searchFormItems.accType.options =
+    tableColsItems.accType.options =
+    fieldItems.accType.options =
+      acctype.rows.map((item) => {
+        return {
+          label: item.name,
+          value: item.id,
+        };
+      });
 }
 
 onMounted(() => {
   getAccType();
 });
 </script>
-
 
 <template>
   <div>
@@ -286,7 +289,7 @@ onMounted(() => {
       </template>
     </cu-table>
     <cu-dialog
-      width="960px"
+      width="500px"
       :title="form.operType ? '新增' : '修改'"
       :visible="dlgVisible"
       @ok="handleOk"
@@ -296,10 +299,8 @@ onMounted(() => {
     </cu-dialog>
   </div>
 </template>
-  
-  
-  
-  <style lang="less" scoped>
+
+<style lang="less" scoped>
 .action-btn {
   margin-right: 10px;
 
