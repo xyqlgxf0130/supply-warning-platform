@@ -268,7 +268,7 @@ export const asyncRouterMap = [
   // 基本参数
   {
     path: "/vipInfo",
-    name: "vipInfo",
+    name: "sysBase",
     title: "基本参数",
     component: layout,
     children: [
@@ -517,15 +517,7 @@ export const asyncRouterMap = [
           title: '企业账单',
         },
         component: () => import('@/view/accountManage/accRptCompanyBill.vue'),
-      },
-      {
-        path: '/accRptMch-settle',
-        name: 'accRptMchSettle',
-        meta: {
-          title: '商户结算信息',
-        },
-        component: () => import('@/view/accountManage/accRptMchSettle.vue'),
-      },     
+      },    
       {
         path: '/accRptPersonal-clear',
         name: 'accRptPerClear',
@@ -534,6 +526,14 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/accountManage/accRptPersonalClear.vue'),
       },
+      {
+        path: '/accRptMch-settle',
+        name: 'accRptMchSettle',
+        meta: {
+          title: '商户结算信息',
+        },
+        component: () => import('@/view/accountManage/accRptMchSettle.vue'),
+      }, 
 
       {
         path: '/acc-merInfo',

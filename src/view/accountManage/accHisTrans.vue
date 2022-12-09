@@ -23,7 +23,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "订单号",
     propName: "orderNo",
-    width: "180px",
+    width: "220px",
   },
   {
     label: "单据号",
