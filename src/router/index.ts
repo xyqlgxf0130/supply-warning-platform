@@ -460,6 +460,14 @@ export const asyncRouterMap = [
           title: '个人历史总账',
         },
         component: () => import('@/view/accountManage/accHisPerLedger.vue'),
+      },      
+      {
+        path: '/accRptCompany-ledger',
+        name: 'accRptComLedger',
+        meta: {
+          title: '企业历史总账',
+        },
+        component: () => import('@/view/accountManage/accRptCompanyLedger.vue'),
       },
       {
         path: '/acc-clear-ledger',
@@ -511,20 +519,20 @@ export const asyncRouterMap = [
         component: () => import('@/view/accountManage/accRptCompanyBill.vue'),
       },
       {
-        path: '/accRptCompany-ledger',
-        name: 'accRptComLedger',
-        meta: {
-          title: '企业历史总账',
-        },
-        component: () => import('@/view/accountManage/accRptCompanyLedger.vue'),
-      },
-      {
         path: '/accRptMch-settle',
         name: 'accRptMchSettle',
         meta: {
           title: '商户结算信息',
         },
         component: () => import('@/view/accountManage/accRptMchSettle.vue'),
+      },     
+      {
+        path: '/accRptPersonal-clear',
+        name: 'accRptPerClear',
+        meta: {
+          title: '私车清算',
+        },
+        component: () => import('@/view/accountManage/accRptPersonalClear.vue'),
       },
 
       {
@@ -539,27 +547,10 @@ export const asyncRouterMap = [
         path: '/acc-merOrder',
         name: 'accMerOrder',
         meta: {
-          title: '商户订单',
+          title: '二清商户订单',
         },
         component: () => import('@/view/accountManage/accMerOrder.vue'),
-      },
-      {
-        path: '/accPlatform-mchInfo',
-        name: 'accPlatformMchInfo',
-        meta: {
-          title: '平台商户信息',
-        },
-        component: () => import('@/view/accountManage/accPlatformMchInfo.vue'),
-      },
-      
-      {
-        path: '/accRptPersonal-clear',
-        name: 'accRptPerClear',
-        meta: {
-          title: '私车清算',
-        },
-        component: () => import('@/view/accountManage/accRptPersonalClear.vue'),
-      },
+      },      
       {
         path: '/accSys-issuAccType',
         name: 'accSysIssuAccType',
@@ -567,6 +558,14 @@ export const asyncRouterMap = [
           title: '商户结算信息',
         },
         component: () => import('@/view/accountManage/accSysIssuAccType.vue'),
+      }, 
+      {
+        path: '/accPlatform-mchInfo',
+        name: 'accPlatformMchInfo',
+        meta: {
+          title: '平台商户信息',
+        },
+        component: () => import('@/view/accountManage/accPlatformMchInfo.vue'),
       },
       {
         path: '/accPlatform-trans',
