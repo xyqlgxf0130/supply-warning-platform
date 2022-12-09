@@ -188,6 +188,18 @@ function edit(row: noticeDataFace) {
     }
   });
 }
+const preVisible=ref(false)
+function preview(row: noticeDataFace) {
+  // fieldData.value.forEach(item => {
+  //       if (item.propName == "orgCode") {
+  //           item.disabled = true
+  //       }
+  //   })
+  let { id, orgCode, noticeTitle, status } = row;
+  form.value.operType = false;
+  rtext.value = row.noticeContent;
+  preVisible.value = true;
+}
 
 function handleOk(e: HTMLElement) {
   //启动from表单里的提交editFormChange回调处理方法
@@ -201,6 +213,7 @@ function handleCancel() {
   }
   rtext.value = "";
   dlgVisible.value = false;
+  preVisible.value = false;
 }
 
 function editFormChange(queryParams: noticeDataFace) {
@@ -270,7 +283,7 @@ function statusChg(checked: Boolean, row: any) {
     </cu-action>
     <cu-table
       :columns="tableCols"
-      actionWidth="120px"
+      actionWidth="150px"
       :dataList="tableData"
       :pagination="pageOptions"
       :loading="loading"
@@ -285,6 +298,14 @@ function statusChg(checked: Boolean, row: any) {
             shape="round"
             name="notice:edit"
             iconName="edit"
+            color="blue"
+          >
+          </cu-button>
+          <cu-button
+            @click="preview(scope)"
+            size="small"
+            shape="round"
+            iconName="eye"
             color="blue"
           >
           </cu-button>
@@ -316,6 +337,15 @@ function statusChg(checked: Boolean, row: any) {
           ></rich-Editor>
         </template>
       </cu-form>
+    </cu-dialog>
+    <cu-dialog
+      width="375px"      
+      title="预览"
+      :visible="preVisible"
+      @cancel="handleCancel"
+      okText=""
+    >
+      <p v-html='rtext'></p>
     </cu-dialog>
   </div>
 </template>
