@@ -210,17 +210,17 @@ export const asyncRouterMap = [
         path: '/sys-issuBank',
         name: 'sysIssuBank',
         meta: {
-          title: '银行信息',
+          title: '机构钱包定义',
         },
         component: () => import('@/view/accParams/sysIssuBank.vue'),
       },
       {
-        path: '/trans-type',
-        name: 'transType',
+        path: '/sys-issuAccType',
+        name: 'sysIssuAccType',
         meta: {
-          title: '交易类型',
+          title: '机构账户类型',
         },
-        component: () => import('@/view/accParams/transType.vue'),
+        component: () => import('@/view/accParams/sysIssuAccType.vue'),
       },
       {
         path: '/sys-accType',
@@ -229,14 +229,6 @@ export const asyncRouterMap = [
           title: '账户类型',
         },
         component: () => import('@/view/accParams/sysAccType.vue'),
-      },
-      {
-        path: '/sys-issuAccType',
-        name: 'sysIssuAccType',
-        meta: {
-          title: '账户支付顺序',
-        },
-        component: () => import('@/view/accParams/sysIssuAccType.vue'),
       },
       {
         path: '/sys-paySequence',
@@ -250,9 +242,17 @@ export const asyncRouterMap = [
         path: '/sys-bank',
         name: 'sysBank',
         meta: {
-          title: '渠道方/银行',
+          title: '资金管理渠道/银行',
         },
         component: () => import('@/view/accParams/sysBank.vue'),
+      },      
+      {
+        path: '/trans-type',
+        name: 'transType',
+        meta: {
+          title: '交易类型',
+        },
+        component: () => import('@/view/accParams/transType.vue'),
       },
       {
         path: '/sys-batch',

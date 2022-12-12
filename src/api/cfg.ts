@@ -87,13 +87,13 @@ export const posStatus = [
 
 // 商户是不是默认商户
 export const shopIsDefault = [
-  { value: "0", label: '不是', color: '' },
+  { value: "0", label: '否', color: '' },
   { value: "1", label: '是', color: 'green' },
 ]
 
 // 银行是不是默认商户
 export const bankDefault = [
-  { value: "2", label: '不是', color: '' },
+  { value: "2", label: '否', color: '' },
   { value: "1", label: '是', color: 'green' },
 ]
 

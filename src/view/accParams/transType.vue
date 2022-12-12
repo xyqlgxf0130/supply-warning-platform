@@ -23,12 +23,13 @@ const tableCols = refdata.columnsRef([
   {
     label: "类型名称",
     propName: "name",
-    width: "300px",
+    width: "160px",
   },
   {
     label: "平衡标志",
     propName: "balanceDir",
     options: balanceDirs,
+    width: "180px",
   },
   {
     label: "锁定金额标志",
@@ -46,27 +47,27 @@ const tableCols = refdata.columnsRef([
     options: billFlags,
   },
   {
-    label: "是否记录明细",
+    label: "是否记录明细？",
     propName: "transAccFlag",
     options: shopIsDefault,
   },
   {
-    label: "是否记录锁定明细",
+    label: "记录锁定明细？",
     propName: "transLockFlag",
     options: shopIsDefault,
   },
   {
-    label: "是否展示",
+    label: "是否展示？",
     propName: "showFlag",
     options: shopIsDefault,
   },
   {
-    label: "是否结算",
+    label: "是否结算？",
     propName: "settleFlag",
     options: shopIsDefault,
   },
   {
-    label: "是否充值",
+    label: "是否充值？",
     propName: "chargeFlag",
     options: shopIsDefault,
   },
