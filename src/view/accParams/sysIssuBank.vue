@@ -25,20 +25,6 @@ const tableCols = refdata.columnsRef([
     width: '200px',
   },
   {
-    label: '银行编号',
-    propName: 'bankId',
-  },
-  {
-    label: '银行名称',
-    propName: 'name',
-  },
-
-  {
-    label: '银行描述',
-    propName: 'description',
-    width: '200px',
-  },
-  {
     label: '钱包名称',
     propName: 'walletName',
   },
@@ -46,6 +32,21 @@ const tableCols = refdata.columnsRef([
     label: '是否默认',
     propName: 'defaultFlag',
     options: bankDefault,
+  },
+  // {
+  //   label: '银行编号',
+  //   propName: 'bankId',
+  // },
+  {
+    label: '管理渠道',
+    propName: 'name',
+    propCode:'bankId',
+    width: '200px',
+  },
+  {
+    label: '钱包描述',
+    propName: 'description',
+    width: '200px',
   },
   {
     label: '更新人',
@@ -66,7 +67,7 @@ const searchFiled = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: '银行',
+    label: '管理渠道',
     propName: 'bankId',
     placeholder: '请选择银行',
   },
@@ -93,7 +94,7 @@ const fieldData = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: '银行',
+    label: '管理渠道',
     propName: 'bankInfo',
     placeholder: '请选择银行',
     rules: [
@@ -130,12 +131,6 @@ const fieldData = refdata.itemsRef([
   //   span: 12,
   // },
   {
-    label: '银行描述',
-    propName: 'description',
-    placeholder: '请输入银行描述',
-    span: 24,
-  },
-  {
     label: '钱包名称',
     propName: 'walletName',
     placeholder: '请输入钱包名称',
@@ -145,6 +140,12 @@ const fieldData = refdata.itemsRef([
         message: '请输入钱包名称',
       },
     ],
+    span: 24,
+  },
+  {
+    label: '银行描述',
+    propName: 'description',
+    placeholder: '请输入银行描述',
     span: 24,
   },
   {
