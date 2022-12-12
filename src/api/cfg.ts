@@ -146,6 +146,13 @@ export const gradeStaus = [
   { value: '2', label: '子站', color: 'red' }
 ]
 
+//站点类型
+export const stationTypes = [
+  { value: '1', label: '油站', color: 'blue' },
+  { value: '2', label: '充电站', color: 'green' },
+]
+
+
 
 //油品类型
 export const oilType = [
@@ -354,6 +361,9 @@ export const settleStatus = [
   { value: 'S', label: '结算成功', color: 'green' },
   { value: 'O', label: '初始' },
 ]
+
+
+
 
 // ---------上面为新的---------------分割-------------------
 
