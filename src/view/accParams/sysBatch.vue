@@ -286,14 +286,14 @@ function toHis(){
   operTitle.value = '交易转历史'
   searchForm?.value.submitForm(submitChkForm)
 }
-function personalLedger(){
-  oper.value = accBatch.personalLedger
-  operTitle.value = '个人账户总账'
-  searchForm?.value.submitForm(submitChkForm)
-}
 function nextClearReady(){
   oper.value = accBatch.nextClearReady
   operTitle.value = '下一个清算日'
+  searchForm?.value.submitForm(submitChkForm)
+}
+function personalLedger(){
+  oper.value = accBatch.personalLedger
+  operTitle.value = '个人账户总账'
   searchForm?.value.submitForm(submitChkForm)
 }
 function companyLedger(){
@@ -374,10 +374,10 @@ async function chargeUpload(data: FormData, params: any) {
         <cu-button size="default" color="#409eff" @click="checkAccountTrans">交易明细检查</cu-button>
         <cu-button size="default" color="#409eff" @click="checkAllAmt">账户总分平衡</cu-button>
         <cu-button size="default" color="#409eff" @click="toHis">交易转历史</cu-button>
-        <br><br>
-        <cu-button size="default" color="#409eff" @click="personalLedger">个人账户统计</cu-button>
         <cu-button size="default" color="#409eff" @click="nextClearReady">下一个清算日</cu-button>
+        <br><br>
         <cu-button size="default" color="#409eff" @click="companyLedger">企业账户统计</cu-button>
+        <cu-button size="default" color="#409eff" @click="personalLedger">个人账户统计</cu-button>
 
         <cu-button size="default" color="#409eff" @click="companyBillCreate">企业账单</cu-button>
         <cu-button size="default" color="#409eff" @click="personalClearCreate">个人账单</cu-button>

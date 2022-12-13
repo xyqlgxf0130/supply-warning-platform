@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { accTxnType, transStatus, carProperty } from '@/api/cfg';
+import { accTxnType, transStatus, carProperty,moneyTypes } from '@/api/cfg';
 import { transList } from '@/api/order/trans';
 import { transFace } from '@/interface/order';
 import { sysTransList } from '@/api/merchant/transType';
@@ -42,9 +42,16 @@ const tableCols = refdata.columnsRef([
     propName: 'txnType',
   },
   {
+    label: '钱包类型',
+    propName: 'walletType',
+    options: moneyTypes,
+    width: '110px',
+  },
+  {
     label: '会员号',
     propName: 'vipNo',
-    width: '180px',
+    propCode: 'vipName',
+    width: '280px',
   },
   // {
   //   label: "车辆类型",

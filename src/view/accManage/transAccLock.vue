@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { accTxnType, accProperty, carProperty } from '@/api/cfg';
+import { accTxnType, accProperty, carProperty,moneyTypes } from '@/api/cfg';
 import { transAccLockList } from '@/api/account/transAccLock';
 import { transAccFace, sysAccTypeFace } from '@/interface/account';
 import { sysTransList } from '@/api/merchant/transType';
@@ -60,7 +60,12 @@ const tableCols = refdata.columnsRef([
     precision: 2,
     width: '100px',
   },
-
+  {
+    label: '钱包类型',
+    propName: 'walletType',
+    options: moneyTypes,
+    width: '110px',
+  },
   {
     label: '钱包编号',
     propName: 'walletId',
@@ -80,7 +85,8 @@ const tableCols = refdata.columnsRef([
   {
     label: '会员号',
     propName: 'vipNo',
-    width: '150px',
+    propCode: 'vipName',
+    width: '280px',
   },
   {
     label: '商户信息',
@@ -257,7 +263,6 @@ onMounted(() => {
       :dataList="tableData"
       :pagination="pageOptions"
       :loading="loading"
-      :defaultExpandAll="true"
       @pagechange="getTableData"
     >
     </cu-table>

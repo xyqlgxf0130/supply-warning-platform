@@ -14,7 +14,7 @@ const tableCols = refdata.columnsRef([
     label: '机构',
     propName: 'orgCode',
     propCode: 'orgName',
-    width: '200px',
+    width: '280px',
   },
   {
     label: '钱包名称',
@@ -30,7 +30,8 @@ const tableCols = refdata.columnsRef([
   {
     label: '用户编号',
     propName: 'vipNo',
-    width: '200px',
+    propCode: 'vipName',
+    width: '280px',
   },
   {
     label: '状态',
@@ -46,7 +47,7 @@ const tableCols = refdata.columnsRef([
   {
     label: '银行编号',
     propName: 'bankId',
-    width: '200px',
+    width: '120px',
   },
   {
     label: '累计充值',
@@ -68,12 +69,12 @@ const tableCols = refdata.columnsRef([
   //   propName: "actId",
   //   width: "200px",
   // },
-  {
-    label: '通知次数',
-    propName: 'lowAmtNotifyNum',
-    precision: 2,
-    width: '100px',
-  },
+  // {
+  //   label: '通知次数',
+  //   propName: 'lowAmtNotifyNum',
+  //   precision: 2,
+  //   width: '100px',
+  // },
   // {
   //   label: "可用金额",
   //   propName: "avaAmt",
