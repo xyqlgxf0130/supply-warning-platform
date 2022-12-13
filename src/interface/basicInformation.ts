@@ -97,21 +97,24 @@ export interface carParkDataFace {
 
 // 服务区
 export interface serviceDataFace {
-  id: number
+  id: string
   orgCode: string
   orgName: string
+  serviceNo: string
+  serviceName: string
   gradeId: string
   mobilePhone: string
   latitude: number
   longitude: number
   orgAddr: string
-  oilType: string
-  orgJson: string
+  oilType: any
+  orgJson: any
   operNo: string
   status: string
   serviceImgUrl: string
   stationImgUrl: string
   stationName: string
+  stationNo: string
   // terminalCode: string
   // terminalType: string
   // tersecceInfo: string
@@ -137,7 +140,7 @@ export interface stationDataFace {
   stationType: string
   latitude: number
   longitude: number
-  oilType: string
+  oilType: any
   phone: string
   status: string
   distance: number

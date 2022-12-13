@@ -141,7 +141,7 @@ export const imgType = [
 ]
 
 //子母站
-export const gradeStaus = [
+export const gradeStatus = [
   { value: '1', label: '母站', color: 'green' },
   { value: '2', label: '子站', color: 'red' }
 ]

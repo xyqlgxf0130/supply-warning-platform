@@ -1,16 +1,16 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { openType, upimgType } from '@/api/cfg';
+import { openType } from '@/api/cfg';
 import {
   getCarParkList,
   addCarPark,
   editCarPark,
   delCarPark,
+  uploadImage,
 } from '@/api/basicInformation/carPark';
 import { carParkDataFace } from '@/interface/basicInformation';
 import { message, Modal } from '@/utils/ui';
-import richEditor from '@/components/editorTiny.vue';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -57,8 +57,8 @@ const tableCols = refdata.columnsRef([
     propName: 'status',
     options: openType,
     switchProps: {
-      // name: 'scenicSpot:switch',
-      // onChange: statusChg,
+      name: 'carPark:switch',
+      onChange: statusChg,
       title: (scope: any) => (scope.status == '1' ? '停用' : '启用'),
     },
     width: '100px',
@@ -85,6 +85,18 @@ const tableCols = refdata.columnsRef([
   },
 ]);
 const searchFiled = refdata.itemsRef([
+  {
+    label: '机构',
+    orgSelect: {},
+    propName: 'orgCode',
+    placeholder: '请选择机构',
+    replaceFields: {
+      children: 'children',
+      label: 'orgName',
+      key: 'id',
+      value: 'orgCode',
+    },
+  },
   {
     inputProps: {},
     label: '停车场编号',
@@ -138,23 +150,11 @@ const fieldData = refdata.itemsRef([
     span: 12,
   },
   {
-    label: '轮播抬头',
-    propName: 'imageTitle',
-    placeholder: '请输入轮播抬头',
-    rules: [
-      {
-        required: true,
-        message: '请输入轮播抬头',
-      },
-    ],
-    span: 12,
-  },
-  {
-    selectProps: {},
+    radioBtn: {},
     label: '状态',
     propName: 'status',
-    placeholder: '请选择状态',
     options: openType,
+    placeholder: '请选择状态',
     rules: [
       {
         required: true,
@@ -165,31 +165,99 @@ const fieldData = refdata.itemsRef([
     span: 12,
   },
   {
-    selectProps: {},
-    label: '图片类型',
-    propName: 'type',
-    placeholder: '请选择图片类型',
-    options: upimgType,
+    label: '停车场编号',
+    propName: 'parkingNo',
+    placeholder: '请输入停车场编号',
     rules: [
       {
         required: true,
-        message: '请选择图片类型',
+        message: '请输入停车场编号',
+      },
+    ],
+    span: 12,
+  },
+  {
+    label: '停车场名称',
+    propName: 'parkingName',
+    placeholder: '请输入停车场名称',
+    rules: [
+      {
+        required: true,
+        message: '请输入停车场名称',
       },
     ],
     span: 12,
   },
 
   {
-    label: '轮播内容',
-    propName: 'imageContent',
-    slot: 'noticeMemo',
-    placeholder: '请输入轮播内容',
+    label: '经度',
+    propName: 'longitude',
+    placeholder: '请输入经度',
     rules: [
       {
         required: true,
-        message: '请输入轮播内容',
+        message: '请输入经度',
       },
     ],
+    span: 12,
+  },
+  {
+    label: '纬度',
+    propName: 'latitude',
+    placeholder: '请输入纬度',
+    rules: [
+      {
+        required: true,
+        message: '请输入纬度',
+      },
+    ],
+    span: 12,
+  },
+  {
+    label: '停车场地址',
+    propName: 'parkingAddress',
+    placeholder: '请输入停车场地址',
+    rules: [
+      {
+        required: true,
+        message: '请输入停车场地址',
+      },
+    ],
+    span: 24,
+  },
+  {
+    label: '联系电话',
+    propName: 'mobilePhone',
+    placeholder: '请输入联系电话',
+    rules: [
+      {
+        required: true,
+        message: '请输入联系电话',
+      },
+    ],
+    span: 12,
+  },
+  {
+    label: '备注',
+    propName: 'memo',
+    placeholder: '请输入备注',
+    span: 12,
+  },
+  {
+    uploadProps: {
+      uploadMethod: uploadImage,
+      params: { index: '1' },
+    },
+    label: '图片',
+    propName: 'imagePath',
+    placeholder: '请选择图片',
+    // rules: [
+    //   {
+    //     required: true,
+    //     message: '请上传图片',
+    //   },
+    // ],
+    visible: dlgVisible,
   },
 ]);
 
@@ -197,7 +265,6 @@ const form = refdata.formOper();
 const editForm = ref<null | HTMLFormElement>(null);
 const tableData = ref([] as carParkDataFace[]);
 let seach = ref({} as { [key: string]: any });
-const rtext = ref('');
 
 async function getTableData() {
   loading.value = true;
@@ -224,102 +291,118 @@ function searchChange(searchParams: carParkDataFace) {
   getTableData();
 }
 
-// function handleOk(e: HTMLElement) {
-//   //启动from表单里的提交editFormChange回调处理方法
-//   if (editForm.value) {
-//     editForm.value.submitForm(editFormChange);
-//   }
-// }
-// function handleCancel() {
-//   if (editForm.value) {
-//     editForm.value.resetForm();
-//   }
-//   dlgVisible.value = false;
-//   rtext.value = '';
-// }
+function handleOk(e: HTMLElement) {
+  //启动from表单里的提交editFormChange回调处理方法
+  if (editForm.value) {
+    editForm.value.submitForm(editFormChange);
+  }
+}
+function handleCancel() {
+  if (editForm.value) {
+    editForm.value.resetForm();
+  }
+  dlgVisible.value = false;
+}
 
-// function editFormChange(queryParams: imgDataFace) {
-//   if (!queryParams) {
-//     return;
-//   }
-//   let params = Object.assign(queryParams, form.value);
-//   params.imageContent = rtext.value;
-//   if (form.value.operType) {
-//     // delete params.id;
-//     addImg(params).then((res) => {
-//       dlgVisible.value = false;
-//       message.success('新增成功');
-//       setTimeout(() => {
-//         getTableData();
-//       }, 1000);
-//     });
-//   } else {
-//     editImg(params.id, params).then((res) => {
-//       dlgVisible.value = false;
-//       message.success('修改成功');
-//       setTimeout(() => {
-//         getTableData();
-//       }, 1000);
-//     });
-//   }
-// }
+function editFormChange(queryParams: carParkDataFace) {
+  if (!queryParams) {
+    return;
+  }
+  let params = Object.assign(queryParams, form.value);
+  if (form.value.operType) {
+    // delete params.id;
+    addCarPark(params).then((res) => {
+      dlgVisible.value = false;
+      message.success('新增成功');
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
+  } else {
+    editCarPark(params.id, params).then((res) => {
+      dlgVisible.value = false;
+      message.success('修改成功');
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
+  }
+}
 
-// function add() {
-//   if (editForm.value) {
-//     editForm.value.resetForm();
-//   }
-//   form.value.operType = true;
-//   dlgVisible.value = true;
-// }
+function add() {
+  if (editForm.value) {
+    editForm.value.resetForm();
+  }
+  fieldData.value.forEach((item) => {
+    if (item.propName == 'orgCode') {
+      item.disabled = false;
+    }
+  });
+  form.value.operType = true;
+  dlgVisible.value = true;
+}
 
-// function edit(row: imgDataFace) {
-//   fieldData.value.forEach((item) => {
-//     if (item.propName == 'orgCode') {
-//       item.disabled = true;
-//     }
-//   });
-//   let { id, orgCode, imageTitle, status, imagePath, type, imageContent } = row;
-//   form.value.operType = false;
-//   rtext.value = row.imageContent;
-//   dlgVisible.value = true;
-//   nextTick(() => {
-//     if (editForm.value) {
-//       editForm.value.setFormVal({
-//         id,
-//         orgCode,
-//         imageTitle,
-//         status,
-//         imagePath,
-//         type,
-//         imageContent,
-//       });
-//     }
-//   });
-// }
+function edit(row: carParkDataFace) {
+  fieldData.value.forEach((item) => {
+    if (item.propName == 'orgCode') {
+      item.disabled = true;
+    }
+  });
+  let {
+    id,
+    orgCode,
+    status,
+    parkingNo,
+    parkingName,
+    longitude,
+    latitude,
+    parkingAddress,
+    mobilePhone,
+    memo,
+  } = row;
+  form.value.operType = false;
+  dlgVisible.value = true;
+  nextTick(() => {
+    if (editForm.value) {
+      editForm.value.setFormVal({
+        id,
+        orgCode,
+        status,
+        parkingNo,
+        parkingName,
+        longitude,
+        latitude,
+        parkingAddress,
+        mobilePhone,
+        memo,
+      });
+    }
+  });
+}
 
 //删除操作
-// function del(row: imgDataFace) {
-//   Modal.confirm({
-//     title: '确定删除操作？',
-//     onOk() {
-//       delImg(row.id).then(() => {
-//         message.success('删除成功');
-//         setTimeout(() => {
-//           getTableData();
-//         }, 1000);
-//       });
-//     },
-//     onCancel() {},
-//   });
-// }
+function del(row: carParkDataFace) {
+  Modal.confirm({
+    title: '确定删除操作？',
+    onOk() {
+      delCarPark(row.id).then(() => {
+        message.success('删除成功');
+        setTimeout(() => {
+          getTableData();
+        }, 1000);
+      });
+    },
+    onCancel() {},
+  });
+}
 
-// function statusChg(checked: Boolean, row: any) {
-//   row.status = checked ? '1' : '2';
-//   editImg(row.id, row).then(() => {
-//     getTableData();
-//     message.success('状态切换成功');
-//   });
-// }
+function statusChg(checked: Boolean, row: any) {
+  row.status = checked ? '1' : '2';
+  editCarPark(row.id, row).then(() => {
+    getTableData();
+    message.success('状态切换成功');
+  });
+}
 </script>
 
 <template>
@@ -329,7 +412,9 @@ function searchChange(searchParams: carParkDataFace) {
       @search="searchChange"
       ref="searchForm"
     >
-      <!-- <cu-button name="img:add" type="primary" @click="add"> 新 增 </cu-button> -->
+      <cu-button name="carPark:add" type="primary" @click="add">
+        新 增
+      </cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"
@@ -340,13 +425,13 @@ function searchChange(searchParams: carParkDataFace) {
       :defaultExpandAll="true"
       @pagechange="getTableData"
     >
-      <!-- <template #action="{ scope }">
+      <template #action="{ scope }">
         <button-grp>
           <cu-button
             @click="edit(scope)"
             size="small"
             shape="round"
-            name="img:edit"
+            name="carPark:edit"
             iconName="edit"
             color="blue"
           >
@@ -355,30 +440,23 @@ function searchChange(searchParams: carParkDataFace) {
             @click="del(scope)"
             size="small"
             shape="round"
-            name="img:del"
+            name="carPark:del"
             iconName="del"
             color="red"
           >
           </cu-button>
         </button-grp>
-      </template> -->
+      </template>
     </cu-table>
-    <!-- <cu-dialog
+    <cu-dialog
       width="700px"
       :title="form.operType ? '新增' : '修改'"
       :visible="dlgVisible"
       @ok="handleOk"
       @cancel="handleCancel"
     >
-      <cu-form :form-items="fieldData" ref="editForm" :span="24">
-        <template #noticeMemo>
-          <rich-Editor
-            v-model="rtext"
-            v-if="dlgVisible"
-            :height="800"
-          ></rich-Editor> </template
-      ></cu-form>
-    </cu-dialog> -->
+      <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
+    </cu-dialog>
   </div>
 </template>
 

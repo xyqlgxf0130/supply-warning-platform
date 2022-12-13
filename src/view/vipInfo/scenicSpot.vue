@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { openType, upimgType } from '@/api/cfg';
+import { openType } from '@/api/cfg';
 import {
   getScenicSpotList,
   addScenicSpot,
@@ -11,7 +11,6 @@ import {
 } from '@/api/basicInformation/scenicSpot';
 import { scenicSpotDataFace } from '@/interface/basicInformation';
 import { message, Modal } from '@/utils/ui';
-import richEditor from '@/components/editorTiny.vue';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -26,7 +25,7 @@ const tableCols = refdata.columnsRef([
   {
     label: '风景区编号',
     propName: 'attractionsNo',
-    width: '160px',
+    width: '120px',
   },
   {
     label: '风景区名称',
@@ -51,14 +50,14 @@ const tableCols = refdata.columnsRef([
   {
     label: '风景区地址',
     propName: 'attractionsAddress',
-    width: '200px',
+    width: '250px',
   },
   {
     label: '状态',
     propName: 'status',
     options: openType,
     switchProps: {
-      // name: 'scenicSpot:switch',
+      name: 'scenicSpot:switch',
       onChange: statusChg,
       title: (scope: any) => (scope.status == '1' ? '停用' : '启用'),
     },
@@ -86,6 +85,18 @@ const tableCols = refdata.columnsRef([
   },
 ]);
 const searchFiled = refdata.itemsRef([
+  {
+    label: '机构',
+    orgSelect: {},
+    propName: 'orgCode',
+    placeholder: '请选择机构',
+    replaceFields: {
+      children: 'children',
+      label: 'orgName',
+      key: 'id',
+      value: 'orgCode',
+    },
+  },
   {
     inputProps: {},
     label: '风景区编号',
@@ -139,11 +150,11 @@ const fieldData = refdata.itemsRef([
     span: 12,
   },
   {
-    selectProps: {},
+    radioBtn: {},
     label: '状态',
     propName: 'status',
-    placeholder: '请选择状态',
     options: openType,
+    placeholder: '请选择状态',
     rules: [
       {
         required: true,
@@ -254,14 +265,12 @@ const form = refdata.formOper();
 const editForm = ref<null | HTMLFormElement>(null);
 const tableData = ref([] as scenicSpotDataFace[]);
 let seach = ref({} as { [key: string]: any });
-const rtext = ref('');
 
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
   let data = await getScenicSpotList<scenicSpotDataFace>(seach.value, params);
-  console.log('data', data);
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
@@ -293,7 +302,6 @@ function handleCancel() {
     editForm.value.resetForm();
   }
   dlgVisible.value = false;
-  rtext.value = '';
 }
 
 function editFormChange(queryParams: scenicSpotDataFace) {
@@ -301,7 +309,6 @@ function editFormChange(queryParams: scenicSpotDataFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
-  params.imageContent = rtext.value;
   if (form.value.operType) {
     // delete params.id;
     addScenicSpot(params).then((res) => {

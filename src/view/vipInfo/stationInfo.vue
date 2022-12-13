@@ -1,16 +1,11 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { openType, upimgType, stationTypes, gradeStaus } from '@/api/cfg';
-import {
-  getStationList,
-  addStationInfo,
-  editStationInfo,
-  delStationInfo,
-} from '@/api/basicInformation/stationInfo';
+import { openType, upimgType, stationTypes, gradeStatus, oilType } from '@/api/cfg';
+import { getStationList, addStationInfo, editStationInfo, delStationInfo } from '@/api/basicInformation/stationInfo';
+import { getServiceList } from '@/api/basicInformation/serviceInfo';
 import { stationDataFace } from '@/interface/basicInformation';
 import { message, Modal } from '@/utils/ui';
-import richEditor from '@/components/editorTiny.vue';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -28,12 +23,12 @@ const tableCols = refdata.columnsRef([
     propCode: 'stationName',
     width: '220px',
   },
-  {
-    label: '子母站',
-    propName: 'stationGradeId',
-    options: gradeStaus,
-    width: '160px',
-  },
+  // {
+  //   label: '子母站',
+  //   propName: 'stationGradeId',
+  //   options: gradeStatus,
+  //   width: '160px',
+  // },
   {
     label: '站点类型',
     propName: 'stationType',
@@ -41,8 +36,10 @@ const tableCols = refdata.columnsRef([
     width: '100px',
   },
   {
-    label: '油品信息',
+    label: '油品类型',
     propName: 'oilType',
+    options: oilType,
+    width: '180px',
   },
   {
     label: '联系电话',
@@ -64,8 +61,8 @@ const tableCols = refdata.columnsRef([
     propName: 'status',
     options: openType,
     switchProps: {
-      // name: 'scenicSpot:switch',
-      // onChange: statusChg,
+      name: 'station:switch',
+      onChange: statusChg,
       title: (scope: any) => (scope.status == '1' ? '停用' : '启用'),
     },
     width: '100px',
@@ -117,48 +114,86 @@ const searchFiled = refdata.itemsRef([
     selectProps: {},
     label: '子母站',
     propName: 'stationGradeId',
-    options: gradeStaus,
+    options: gradeStatus,
     placeholder: '请选择子母站',
   },
   {
     inputProps: {},
     label: '联系电话',
-    propName: 'mobilePhone',
+    propName: 'phone',
     placeholder: '请填写联系电话',
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: '机构名称',
-    propName: 'orgCode',
-    placeholder: '请选择机构名称',
-    orgSelect: {},
+    label: '服务区编号',
+    propName: 'serviceNo',
+    placeholder: '请输入服务区编号',
     rules: [
       {
         required: true,
-        message: '请选择机构名称',
+        message: '请输入服务区编号',
       },
     ],
     span: 12,
   },
   {
-    label: '轮播抬头',
-    propName: 'imageTitle',
-    placeholder: '请输入轮播抬头',
+    radioBtn: {},
+    label: '站点类型',
+    propName: 'stationType',
+    options: stationTypes,
+    placeholder: '请选择站点类型',
     rules: [
       {
         required: true,
-        message: '请输入轮播抬头',
+        message: '请选择站点类型',
+      },
+    ],
+    // defaultValue: '1',
+    span: 12,
+  },
+  {
+    label: '站点编号',
+    propName: 'stationNo',
+    placeholder: '请输入站点编号',
+    rules: [
+      {
+        required: true,
+        message: '请输入站点编号',
       },
     ],
     span: 12,
   },
   {
-    selectProps: {},
+    label: '站点名称',
+    propName: 'stationName',
+    placeholder: '请输入站点名称',
+    rules: [
+      {
+        required: true,
+        message: '请输入站点名称',
+      },
+    ],
+    span: 12,
+  },
+  {
+    label: '联系电话',
+    propName: 'phone',
+    placeholder: '请输入联系电话',
+    rules: [
+      {
+        required: true,
+        message: '请输入联系电话',
+      },
+    ],
+    span: 12,
+  },
+  {
+    radioBtn: {},
     label: '状态',
     propName: 'status',
-    placeholder: '请选择状态',
     options: openType,
+    placeholder: '请选择状态',
     rules: [
       {
         required: true,
@@ -168,32 +203,53 @@ const fieldData = refdata.itemsRef([
     defaultValue: '1',
     span: 12,
   },
+
+  //  {
+  //   radioBtn: {},
+  //   label: '子母站',
+  //   propName: 'status',
+  //   options: openType,
+  //   placeholder: '请选择状态',
+  //   rules: [
+  //     {
+  //       required: true,
+  //       message: '请选择状态',
+  //     },
+  //   ],
+  //   defaultValue: '1',
+  //   span: 12,
+  // },
+
   {
-    selectProps: {},
-    label: '图片类型',
-    propName: 'type',
-    placeholder: '请选择图片类型',
-    options: upimgType,
+    label: '经度',
+    propName: 'longitude',
+    placeholder: '请输入经度',
     rules: [
       {
         required: true,
-        message: '请选择图片类型',
+        message: '请输入经度',
       },
     ],
     span: 12,
   },
-
   {
-    label: '轮播内容',
-    propName: 'imageContent',
-    slot: 'noticeMemo',
-    placeholder: '请输入轮播内容',
+    label: '纬度',
+    propName: 'latitude',
+    placeholder: '请输入纬度',
     rules: [
       {
         required: true,
-        message: '请输入轮播内容',
+        message: '请输入纬度',
       },
     ],
+    span: 12,
+  },
+  {
+    checkGrpProps: {},
+    label: '油品类型',
+    propName: 'oilType',
+    options: oilType,
+    placeholder: '请选择油品类型',
   },
 ]);
 
@@ -201,7 +257,6 @@ const form = refdata.formOper();
 const editForm = ref<null | HTMLFormElement>(null);
 const tableData = ref([] as stationDataFace[]);
 let seach = ref({} as { [key: string]: any });
-const rtext = ref('');
 
 async function getTableData() {
   loading.value = true;
@@ -228,161 +283,115 @@ function searchChange(searchParams: stationDataFace) {
   getTableData();
 }
 
-// function handleOk(e: HTMLElement) {
-//   //启动from表单里的提交editFormChange回调处理方法
-//   if (editForm.value) {
-//     editForm.value.submitForm(editFormChange);
-//   }
-// }
-// function handleCancel() {
-//   if (editForm.value) {
-//     editForm.value.resetForm();
-//   }
-//   dlgVisible.value = false;
-//   rtext.value = '';
-// }
+function handleOk(e: HTMLElement) {
+  //启动from表单里的提交editFormChange回调处理方法
+  if (editForm.value) {
+    editForm.value.submitForm(editFormChange);
+  }
+}
+function handleCancel() {
+  if (editForm.value) {
+    editForm.value.resetForm();
+  }
+  dlgVisible.value = false;
+}
 
-// function editFormChange(queryParams: imgDataFace) {
-//   if (!queryParams) {
-//     return;
-//   }
-//   let params = Object.assign(queryParams, form.value);
-//   params.imageContent = rtext.value;
-//   if (form.value.operType) {
-//     // delete params.id;
-//     addImg(params).then((res) => {
-//       dlgVisible.value = false;
-//       message.success('新增成功');
-//       setTimeout(() => {
-//         getTableData();
-//       }, 1000);
-//     });
-//   } else {
-//     editImg(params.id, params).then((res) => {
-//       dlgVisible.value = false;
-//       message.success('修改成功');
-//       setTimeout(() => {
-//         getTableData();
-//       }, 1000);
-//     });
-//   }
-// }
+function editFormChange(queryParams: stationDataFace) {
+  if (!queryParams) {
+    return;
+  }
+  let params = Object.assign(queryParams, form.value);
+  params.oilType = JSON.stringify(params.oilType);
+  if (form.value.operType) {
+    // delete params.id;
+    addStationInfo(params).then((res) => {
+      dlgVisible.value = false;
+      message.success('新增成功');
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
+  } else {
+    editStationInfo(params.id, params).then((res) => {
+      dlgVisible.value = false;
+      message.success('修改成功');
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
+  }
+}
 
-// function add() {
-//   if (editForm.value) {
-//     editForm.value.resetForm();
-//   }
-//   form.value.operType = true;
-//   dlgVisible.value = true;
-// }
+function add() {
+  if (editForm.value) {
+    editForm.value.resetForm();
+  }
+  form.value.operType = true;
+  dlgVisible.value = true;
+}
 
-// function edit(row: imgDataFace) {
-//   fieldData.value.forEach((item) => {
-//     if (item.propName == 'orgCode') {
-//       item.disabled = true;
-//     }
-//   });
-//   let { id, orgCode, imageTitle, status, imagePath, type, imageContent } = row;
-//   form.value.operType = false;
-//   rtext.value = row.imageContent;
-//   dlgVisible.value = true;
-//   nextTick(() => {
-//     if (editForm.value) {
-//       editForm.value.setFormVal({
-//         id,
-//         orgCode,
-//         imageTitle,
-//         status,
-//         imagePath,
-//         type,
-//         imageContent,
-//       });
-//     }
-//   });
-// }
+function edit(row: stationDataFace) {
+  // fieldData.value.forEach((item) => {
+  //   if (item.propName == 'orgCode') {
+  //     item.disabled = true;
+  //   }
+  // });
+  let { id, status, serviceNo, stationType, stationNo, stationName, phone, longitude, latitude, oilType } = row;
+  if (oilType && oilType.length > 0) {
+    oilType = JSON.parse(oilType);
+  } else {
+    oilType = [];
+  }
+  form.value.operType = false;
+  dlgVisible.value = true;
+  nextTick(() => {
+    if (editForm.value) {
+      editForm.value.setFormVal({ id, status, serviceNo, stationType, stationNo, stationName, phone, longitude, latitude, oilType });
+    }
+  });
+}
 
 //删除操作
-// function del(row: imgDataFace) {
-//   Modal.confirm({
-//     title: '确定删除操作？',
-//     onOk() {
-//       delImg(row.id).then(() => {
-//         message.success('删除成功');
-//         setTimeout(() => {
-//           getTableData();
-//         }, 1000);
-//       });
-//     },
-//     onCancel() {},
-//   });
-// }
+function del(row: stationDataFace) {
+  Modal.confirm({
+    title: '确定删除操作？',
+    onOk() {
+      delStationInfo(row.id).then(() => {
+        message.success('删除成功');
+        setTimeout(() => {
+          getTableData();
+        }, 1000);
+      });
+    },
+    onCancel() {},
+  });
+}
 
-// function statusChg(checked: Boolean, row: any) {
-//   row.status = checked ? '1' : '2';
-//   editImg(row.id, row).then(() => {
-//     getTableData();
-//     message.success('状态切换成功');
-//   });
-// }
+function statusChg(checked: Boolean, row: any) {
+  row.status = checked ? '1' : '2';
+  editStationInfo(row.id, row).then(() => {
+    getTableData();
+    message.success('状态切换成功');
+  });
+}
 </script>
 
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      @search="searchChange"
-      ref="searchForm"
-    >
-      <!-- <cu-button name="img:add" type="primary" @click="add"> 新 增 </cu-button> -->
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
+      <cu-button name="station:add" type="primary" @click="add"> 新 增 </cu-button>
     </cu-action>
-    <cu-table
-      :columns="tableCols"
-      actionWidth="120px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
-    >
-      <!-- <template #action="{ scope }">
+    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+      <template #action="{ scope }">
         <button-grp>
-          <cu-button
-            @click="edit(scope)"
-            size="small"
-            shape="round"
-            name="img:edit"
-            iconName="edit"
-            color="blue"
-          >
-          </cu-button>
-          <cu-button
-            @click="del(scope)"
-            size="small"
-            shape="round"
-            name="img:del"
-            iconName="del"
-            color="red"
-          >
-          </cu-button>
+          <cu-button @click="edit(scope)" size="small" shape="round" name="station:edit" iconName="edit" color="blue"> </cu-button>
+          <cu-button @click="del(scope)" size="small" shape="round" name="station:del" iconName="del" color="red"> </cu-button>
         </button-grp>
-      </template> -->
+      </template>
     </cu-table>
-    <!-- <cu-dialog
-      width="700px"
-      :title="form.operType ? '新增' : '修改'"
-      :visible="dlgVisible"
-      @ok="handleOk"
-      @cancel="handleCancel"
-    >
-      <cu-form :form-items="fieldData" ref="editForm" :span="24">
-        <template #noticeMemo>
-          <rich-Editor
-            v-model="rtext"
-            v-if="dlgVisible"
-            :height="800"
-          ></rich-Editor> </template
-      ></cu-form>
-    </cu-dialog> -->
+    <cu-dialog width="700px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
+      <cu-form :form-items="fieldData" ref="editForm" :span="24"></cu-form>
+    </cu-dialog>
   </div>
 </template>
 

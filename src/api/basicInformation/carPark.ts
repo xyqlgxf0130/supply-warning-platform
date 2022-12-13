@@ -51,3 +51,7 @@ export function delCarPark(id: string) {
 		}
 	)
 }
+
+export function uploadImage(data: FormData, params: any, url = '/file/uploadImage') {
+	return file.upload(data, params, url)
+}
