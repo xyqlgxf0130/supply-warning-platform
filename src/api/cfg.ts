@@ -87,13 +87,13 @@ export const posStatus = [
 
 // 商户是不是默认商户
 export const shopIsDefault = [
-  { value: "0", label: '不是', color: '' },
+  { value: "0", label: '否', color: '' },
   { value: "1", label: '是', color: 'green' },
 ]
 
 // 银行是不是默认商户
 export const bankDefault = [
-  { value: "2", label: '不是', color: '' },
+  { value: "2", label: '否', color: '' },
   { value: "1", label: '是', color: 'green' },
 ]
 
@@ -141,10 +141,17 @@ export const imgType = [
 ]
 
 //子母站
-export const gradeStaus = [
+export const gradeStatus = [
   { value: '1', label: '母站', color: 'green' },
   { value: '2', label: '子站', color: 'red' }
 ]
+
+//站点类型
+export const stationTypes = [
+  { value: '1', label: '油站', color: 'blue' },
+  { value: '2', label: '充电站', color: 'green' },
+]
+
 
 
 //油品类型
@@ -354,6 +361,9 @@ export const settleStatus = [
   { value: 'S', label: '结算成功', color: 'green' },
   { value: 'O', label: '初始' },
 ]
+
+
+
 
 // ---------上面为新的---------------分割-------------------
 

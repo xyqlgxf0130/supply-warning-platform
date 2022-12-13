@@ -2,7 +2,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import layout from '@/components/layout/index.vue'
 
 export const sysName = "会员缴费中心"
-export const moduleIds = ['acqManage','vipInfo','adminSys']
+export const moduleIds = ['acqManage', 'vipInfo', 'adminSys']
 /***
  * showItem: true,   not show subMenu, will only show children MenuItem
  * hidden: true      if set true, item will not show in the sidebar(default is false)
@@ -130,7 +130,7 @@ export const asyncRouterMap = [
           title: '资金统计',
         },
         component: () => import('@/view/accManage/userWalletTotal.vue'),
-      },      
+      },
       {
         path: '/user-walletInfo',
         name: 'userWalletInfo',
@@ -198,7 +198,7 @@ export const asyncRouterMap = [
       },
     ]
   },
-  
+
   // 账户参数
   {
     path: "/acc-params",
@@ -210,17 +210,17 @@ export const asyncRouterMap = [
         path: '/sys-issuBank',
         name: 'sysIssuBank',
         meta: {
-          title: '银行信息',
+          title: '机构钱包定义',
         },
         component: () => import('@/view/accParams/sysIssuBank.vue'),
       },
       {
-        path: '/trans-type',
-        name: 'transType',
+        path: '/sys-issuAccType',
+        name: 'sysIssuAccType',
         meta: {
-          title: '交易类型',
+          title: '机构账户类型',
         },
-        component: () => import('@/view/accParams/transType.vue'),
+        component: () => import('@/view/accParams/sysIssuAccType.vue'),
       },
       {
         path: '/sys-accType',
@@ -229,14 +229,6 @@ export const asyncRouterMap = [
           title: '账户类型',
         },
         component: () => import('@/view/accParams/sysAccType.vue'),
-      },
-      {
-        path: '/sys-issuAccType',
-        name: 'sysIssuAccType',
-        meta: {
-          title: '账户支付顺序',
-        },
-        component: () => import('@/view/accParams/sysIssuAccType.vue'),
       },
       {
         path: '/sys-paySequence',
@@ -250,9 +242,17 @@ export const asyncRouterMap = [
         path: '/sys-bank',
         name: 'sysBank',
         meta: {
-          title: '渠道方/银行',
+          title: '资金管理渠道/银行',
         },
         component: () => import('@/view/accParams/sysBank.vue'),
+      },      
+      {
+        path: '/trans-type',
+        name: 'transType',
+        meta: {
+          title: '交易类型',
+        },
+        component: () => import('@/view/accParams/transType.vue'),
       },
       {
         path: '/sys-batch',
@@ -295,6 +295,38 @@ export const asyncRouterMap = [
           title: '公司简介',
         },
         component: () => import('@/view/vipInfo/companyImg.vue'),
+      },
+      {
+        path: '/scenic-spot',
+        name: 'scenicSpot',
+        meta: {
+          title: '风景区',
+        },
+        component: () => import('@/view/vipInfo/scenicSpot.vue'),
+      },
+      {
+        path: '/car-park',
+        name: 'carPark',
+        meta: {
+          title: '停车场',
+        },
+        component: () => import('@/view/vipInfo/carPark.vue'),
+      },
+      {
+        path: '/service-info',
+        name: 'serviceInfo',
+        meta: {
+          title: '服务区信息',
+        },
+        component: () => import('@/view/vipInfo/serviceInfo.vue'),
+      },
+      {
+        path: '/station-info',
+        name: 'stationInfo',
+        meta: {
+          title: '站点信息',
+        },
+        component: () => import('@/view/vipInfo/stationInfo.vue'),
       },
     ]
   },
@@ -430,8 +462,8 @@ export const asyncRouterMap = [
       },
     ]
   },
-   // 对账管理
-   {
+  // 对账管理
+  {
     path: "/account-manage",
     name: "accountManage",
     title: "账户管理",
@@ -460,7 +492,7 @@ export const asyncRouterMap = [
           title: '个人历史总账',
         },
         component: () => import('@/view/accountManage/accHisPerLedger.vue'),
-      },      
+      },
       {
         path: '/accRptCompany-ledger',
         name: 'accRptComLedger',
@@ -485,7 +517,7 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/accountManage/accHisClearLedger.vue'),
       },
-      
+
       {
         path: '/accHis-trans',
         name: 'accHisTrans',
@@ -517,7 +549,7 @@ export const asyncRouterMap = [
           title: '企业账单',
         },
         component: () => import('@/view/accountManage/accRptCompanyBill.vue'),
-      },    
+      },
       {
         path: '/accRptPersonal-clear',
         name: 'accRptPerClear',
@@ -533,7 +565,7 @@ export const asyncRouterMap = [
           title: '商户结算信息',
         },
         component: () => import('@/view/accountManage/accRptMchSettle.vue'),
-      }, 
+      },
 
       {
         path: '/acc-merInfo',
@@ -550,7 +582,7 @@ export const asyncRouterMap = [
           title: '二清商户订单',
         },
         component: () => import('@/view/accountManage/accMerOrder.vue'),
-      },      
+      },
       {
         path: '/accSys-issuAccType',
         name: 'accSysIssuAccType',
@@ -558,7 +590,7 @@ export const asyncRouterMap = [
           title: '商户结算信息',
         },
         component: () => import('@/view/accountManage/accSysIssuAccType.vue'),
-      }, 
+      },
       {
         path: '/accPlatform-mchInfo',
         name: 'accPlatformMchInfo',

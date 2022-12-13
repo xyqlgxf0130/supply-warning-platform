@@ -41,11 +41,111 @@ export interface companyimgDataFace {
 }
 
 export interface sysBankDataFace {
-  id:string
+  id: string
   status: string
   name: string
   crtTime: Date
   crtName: string
   updTime: Date
   updName: string
+}
+
+// 风景区
+export interface scenicSpotDataFace {
+  id: string
+  orgCode: string
+  orgName: string
+  mobilePhone: string
+  attractionsNo: string
+  attractionsName: string
+  attractionsAddress: string
+  operNo: string
+  distance: number
+  imgUrl: string
+  latitude: number
+  longitude: number
+  memo: string
+  status: string
+  crtName: string
+  crtTime: Date
+  updName: string
+  updTime: Date
+}
+
+
+// 停车场
+export interface carParkDataFace {
+  id: string
+  orgCode: string
+  orgName: string
+  parkingNo: string
+  parkingName: string
+  parkingAddress: string
+  mobilePhone: string
+  latitude: number
+  longitude: number
+  distance: number
+  imgUrl: string
+  status: string
+  operNo: string
+  memo: string
+  crtName: string
+  crtTime: Date
+  updName: string
+  updTime: Date
+}
+
+// 服务区
+export interface serviceDataFace {
+  id: string
+  orgCode: string
+  orgName: string
+  serviceNo: string
+  serviceName: string
+  gradeId: string
+  mobilePhone: string
+  latitude: number
+  longitude: number
+  orgAddr: string
+  oilType: any
+  orgJson: any
+  operNo: string
+  status: string
+  serviceImgUrl: string
+  stationImgUrl: string
+  stationName: string
+  stationNo: string
+  // terminalCode: string
+  // terminalType: string
+  // tersecceInfo: string
+  // terseccerCode: string
+  machNo: string
+  nodeNo: string
+  oprpswd: string
+  distance: number
+  crtName: string
+  crtTime: Date
+  updName: string
+  updTime: Date
+}
+
+// 站点
+export interface stationDataFace {
+  id: string
+  serviceNo: string
+  serviceName: string
+  stationNo: string
+  stationName: string
+  stationGradeId: string
+  stationType: string
+  latitude: number
+  longitude: number
+  oilType: any
+  phone: string
+  status: string
+  distance: number
+  crtName: string
+  crtTime: Date
+  updName: string
+  updTime: Date
 }
