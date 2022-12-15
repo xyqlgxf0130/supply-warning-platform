@@ -26,7 +26,7 @@ export function getStationInfo<T>(id: string) {
 export function addStationInfo(data: object) {
 	return request(
 		{
-			url: "sysStationInfo",
+			url: "sysStationInfo/add",
 			method: "post",
 			data,
 		}
@@ -36,7 +36,7 @@ export function addStationInfo(data: object) {
 export function editStationInfo(id: string, data: object) {
 	return request(
 		{
-			url: "sysStationInfo/" + id,
+			url: "sysStationInfo/update/" + id,
 			method: "PUT",
 			data,
 		}

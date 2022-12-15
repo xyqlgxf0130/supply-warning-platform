@@ -26,7 +26,7 @@ export function getServiceInfo<T>(id: string) {
 export function addServiceInfo(data: object) {
 	return request(
 		{
-			url: "sysServiceInfo",
+			url: "sysServiceInfo/add",
 			method: "post",
 			data,
 		}
@@ -36,7 +36,7 @@ export function addServiceInfo(data: object) {
 export function editServiceInfo(id: string, data: object) {
 	return request(
 		{
-			url: "sysServiceInfo/" + id,
+			url: "sysServiceInfo/update/" + id,
 			method: "PUT",
 			data,
 		}
