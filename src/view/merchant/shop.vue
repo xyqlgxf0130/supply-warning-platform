@@ -23,22 +23,27 @@ const tableCols = refdata.columnsRef([
     propCode: "orgCode",
     width: "200px",
   },
-  // {
-  //     label: '支付商户编号',
-  //     propName: 'merNo',
-  //     width:'150px'
-  // },
+  {
+      label: '支付商户编号',
+      propName: 'merNo',
+      width:'150px'
+  },
+  {
+      label: '线上支付商户编号',
+      propName: 'merNoLine',
+      width:'150px'
+  },
   {
     label: "门店",
     propName: "shopName",
     propCode: "shopNo",
     width: "300px",
   },
-  {
-    label: "注册名称",
-    propName: "regName",
-    width: "200px",
-  },
+  // {
+  //   label: "注册名称",
+  //   propName: "regName",
+  //   width: "200px",
+  // },
   // {
   //     label: '业务模块',
   //     propName: 'merType',
@@ -60,25 +65,25 @@ const tableCols = refdata.columnsRef([
     options: shopStatus,
     width: "100px",
   },
-  {
-    label: "楼层",
-    propName: "floor",
-    width: "100px",
-  },
-  {
-    label: "商铺简称",
-    propName: "mchAlias",
-    width: "200px",
-  },
-  {
-    label: "店铺图标",
-    propName: "mchPic",
-    width: "100px",
-  },
+  // {
+  //   label: "楼层",
+  //   propName: "floor",
+  //   width: "100px",
+  // },
+  // {
+  //   label: "商铺简称",
+  //   propName: "mchAlias",
+  //   width: "200px",
+  // },
+  // {
+  //   label: "店铺图标",
+  //   propName: "mchPic",
+  //   width: "100px",
+  // },
   {
     label: "商户地址",
     propName: "maddress",
-    width: "200px",
+    width: "300px",
   },
   {
     label: "联系人",
@@ -90,46 +95,46 @@ const tableCols = refdata.columnsRef([
     propName: "linkTel",
     width: "120px",
   },
-  {
-    label: "电子邮箱",
-    propName: "emall",
-    width: "190px",
-  },
-  {
-    label: "签约时间",
-    propName: "signDate",
-    width: "120px",
-  },
-  {
-    label: "合同到期日期",
-    propName: "expDate",
-    width: "120px",
-  },
-  {
-    label: "合同编号",
-    propName: "contractNo",
-    width: "150px",
-  },
-  {
-    label: "开户行全称",
-    propName: "settleBank",
-    width: "200px",
-  },
-  {
-    label: "银行账号",
-    propName: "bankName",
-    width: "150px",
-  },
-  {
-    label: "账号名称",
-    propName: "settleAccnoName",
-    width: "150px",
-  },
-  {
-    label: "结算账号",
-    propName: "settleAccno",
-    width: "150px",
-  },
+  // {
+  //   label: "电子邮箱",
+  //   propName: "emall",
+  //   width: "190px",
+  // },
+  // {
+  //   label: "签约时间",
+  //   propName: "signDate",
+  //   width: "120px",
+  // },
+  // {
+  //   label: "合同到期日期",
+  //   propName: "expDate",
+  //   width: "120px",
+  // },
+  // {
+  //   label: "合同编号",
+  //   propName: "contractNo",
+  //   width: "150px",
+  // },
+  // {
+  //   label: "开户行全称",
+  //   propName: "settleBank",
+  //   width: "200px",
+  // },
+  // {
+  //   label: "银行账号",
+  //   propName: "bankName",
+  //   width: "150px",
+  // },
+  // {
+  //   label: "账号名称",
+  //   propName: "settleAccnoName",
+  //   width: "150px",
+  // },
+  // {
+  //   label: "结算账号",
+  //   propName: "settleAccno",
+  //   width: "150px",
+  // },
   {
     label: "店铺介绍",
     propName: "mchDesc",
@@ -165,6 +170,12 @@ const fieldData = refdata.itemsRef([
     label: "门店编号",
     propName: "shopNo",
     placeholder: "请输入门店编号",
+    rules: [
+      {
+        required: true,
+        message: "请填写门店编号",
+      },
+    ],
   },
   {
     inputProps: {},
@@ -178,40 +189,40 @@ const fieldData = refdata.itemsRef([
       },
     ],
   },
-  {
-    inputProps: {},
-    label: "注册名称",
-    propName: "regName",
-    placeholder: "请输入注册名称",
-  },
-  {
-    inputProps: {},
-    label: "楼层",
-    propName: "floor",
-    placeholder: "请输入楼层",
-    rules: [
-      {
-        max: 3,
-        message: "最多为3位",
-      },
-      {
-        pattern: integer,
-        message: "请输入纯数字",
-      },
-    ],
-  },
-  {
-    inputProps: {},
-    label: "商铺简称",
-    propName: "mchAlias",
-    placeholder: "请输入商铺简称",
-  },
-  {
-    inputProps: {},
-    label: "店铺图标",
-    propName: "mchPic",
-    placeholder: "请输入店铺图标",
-  },
+  // {
+  //   inputProps: {},
+  //   label: "注册名称",
+  //   propName: "regName",
+  //   placeholder: "请输入注册名称",
+  // },
+  // {
+  //   inputProps: {},
+  //   label: "楼层",
+  //   propName: "floor",
+  //   placeholder: "请输入楼层",
+  //   rules: [
+  //     {
+  //       max: 3,
+  //       message: "最多为3位",
+  //     },
+  //     {
+  //       pattern: integer,
+  //       message: "请输入纯数字",
+  //     },
+  //   ],
+  // },
+  // {
+  //   inputProps: {},
+  //   label: "商铺简称",
+  //   propName: "mchAlias",
+  //   placeholder: "请输入商铺简称",
+  // },
+  // {
+  //   inputProps: {},
+  //   label: "店铺图标",
+  //   propName: "mchPic",
+  //   placeholder: "请输入店铺图标",
+  // },
   {
     // type: "cascader",
     cascaderProps: {},
@@ -263,82 +274,100 @@ const fieldData = refdata.itemsRef([
   },
   {
     inputProps: {},
-    label: "电子邮箱",
-    propName: "emall",
-    placeholder: "请输入电子邮箱",
-    rules: [
-      {
-        pattern: email,
-        message: "不是邮箱",
-      },
-    ],
+    label: "操作员编号",
+    propName: "merTeller",
+    placeholder: "请输入操作员编号",
   },
   {
     inputProps: {},
-    label: "商户类型",
-    propName: "merType",
-    placeholder: "请输入商户类型",
-    rules: [
-      {
-        max: 4,
-        message: "不能超过4位",
-      },
-    ],
+    label: "支付渠道编号",
+    propName: "channelNo",
+    placeholder: "请输入支付渠道编号",
   },
   {
-    label: "签约时间",
-    propName: "signDate",
-    placeholder: "请选择签约时间",
-    datePicker: {
-      showTime: false,
-    },
-    span: 12,
+    merSelect: {},
+    label: "线上支付商户号",
+    propName: "merNoLine",
+    placeholder: "请输入线上支付商户号",
   },
-  {
-    label: "合同到期日期",
-    propName: "expDate",
-    placeholder: "请选择合同到期日期",
-    datePicker: {
-      showTime: false,
-    },
-    span: 12,
-  },
-  {
-    inputProps: {},
-    label: "合同编号",
-    propName: "contractNo",
-    placeholder: "请输入合同编号",
-  },
-  {
-    inputProps: {},
-    label: "开户行全称",
-    propName: "settleBank",
-    placeholder: "请输入开户行全称",
-  },
-  {
-    inputProps: {},
-    label: "银行账号",
-    propName: "bankName",
-    placeholder: "请输入银行账号",
-  },
-  {
-    inputProps: {},
-    label: "结算账号",
-    propName: "settleAccno",
-    placeholder: "请输入账号",
-  },
-  {
-    inputProps: {},
-    label: "账号户名",
-    propName: "settleAccnoName",
-    placeholder: "请输入开户行账号户名",
-  },
-  {
-    inputProps: {},
-    label: "店铺介绍",
-    propName: "mchDesc",
-    placeholder: "请输入店铺介绍",
-  },
+  // {
+  //   inputProps: {},
+  //   label: "电子邮箱",
+  //   propName: "emall",
+  //   placeholder: "请输入电子邮箱",
+  //   rules: [
+  //     {
+  //       pattern: email,
+  //       message: "不是邮箱",
+  //     },
+  //   ],
+  // },
+  // {
+  //   inputProps: {},
+  //   label: "商户类型",
+  //   propName: "merType",
+  //   placeholder: "请输入商户类型",
+  //   rules: [
+  //     {
+  //       max: 4,
+  //       message: "不能超过4位",
+  //     },
+  //   ],
+  // },
+  // {
+  //   label: "签约时间",
+  //   propName: "signDate",
+  //   placeholder: "请选择签约时间",
+  //   datePicker: {
+  //     showTime: false,
+  //   },
+  //   span: 12,
+  // },
+  // {
+  //   label: "合同到期日期",
+  //   propName: "expDate",
+  //   placeholder: "请选择合同到期日期",
+  //   datePicker: {
+  //     showTime: false,
+  //   },
+  //   span: 12,
+  // },
+  // {
+  //   inputProps: {},
+  //   label: "合同编号",
+  //   propName: "contractNo",
+  //   placeholder: "请输入合同编号",
+  // },
+  // {
+  //   inputProps: {},
+  //   label: "开户行全称",
+  //   propName: "settleBank",
+  //   placeholder: "请输入开户行全称",
+  // },
+  // {
+  //   inputProps: {},
+  //   label: "银行账号",
+  //   propName: "bankName",
+  //   placeholder: "请输入银行账号",
+  // },
+  // {
+  //   inputProps: {},
+  //   label: "结算账号",
+  //   propName: "settleAccno",
+  //   placeholder: "请输入账号",
+  // },
+  // {
+  //   inputProps: {},
+  //   label: "账号户名",
+  //   propName: "settleAccnoName",
+  //   placeholder: "请输入开户行账号户名",
+  // },
+  // {
+  //   inputProps: {},
+  //   label: "店铺介绍",
+  //   propName: "mchDesc",
+  //   placeholder: "请输入店铺介绍",
+  // },
 ]);
 const searchFiled = refdata.itemsRef([
   {
@@ -401,7 +430,8 @@ async function getMchPayData(value: string) {
     { page: 1, pageSize: 99 }
   );
   let mchPayItem = actFormItems.merNo;
-  if (mchPayItem) mchPayItem.options = mchPayOptions.rows;
+  let merNoLineItem = actFormItems.merNoLine;
+  if (mchPayItem) mchPayItem.options = merNoLineItem.options = mchPayOptions.rows;
 }
 
 async function getPrCi() {
@@ -553,6 +583,9 @@ async function edit(row: ShopDataFace) {
     settleAccnoName,
     mchDesc,
     merNo,
+    merTeller,
+    channelNo,
+    merNoLine,
   } = row;
   form.value.addType = false;
   dlgVisible.value = true;
@@ -591,6 +624,9 @@ async function edit(row: ShopDataFace) {
         settleAccnoName,
         mchDesc,
         merNo,
+        merTeller,
+    channelNo,
+    merNoLine,
       });
     }
   });
@@ -674,7 +710,7 @@ onMounted(() => {
       @ok="handleOk"
       @cancel="handleCancel"
     >
-      <cu-form :form-items="fieldData" ref="editForm"> </cu-form>
+      <cu-form :form-items="fieldData" ref="editForm" label-width="120px"> </cu-form>
     </cu-dialog>
   </div>
 </template>

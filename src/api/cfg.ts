@@ -80,9 +80,15 @@ export const channelTypes = [
 
 //pos机激活状态
 export const posStatus = [
-  { value: '0', label: '录入', color: '' },
-  { value: '1', label: '激活', color: 'green' },
-  { value: '2', label: '注销', color: 'red' },
+  { value: '1', label: '初始', color: '' },
+  { value: '2', label: '有效', color: 'green' },
+  { value: '3', label: '无效', color: 'red' },
+]
+
+//渠道类型
+export const channelType = [
+  { value: 'cups', label: '银联商户' },
+  { value: 'o2o', label: 'o2o商户' },
 ]
 
 // 商户是不是默认商户
@@ -363,8 +369,6 @@ export const settleStatus = [
 ]
 
 
-
-
 // ---------上面为新的---------------分割-------------------
 
 
@@ -407,9 +411,9 @@ export const orderTypes = [
 
 //门店状态
 export const shopStatus = [
-  { value: 1, label: '录入', color: '' },
-  { value: 2, label: '激活', color: 'blue', active: true },
-  { value: 3, label: '注销', color: 'red' },
+  { value: '1', label: '录入', color: '' },
+  { value: '2', label: '激活', color: 'blue', active: true },
+  { value: '3', label: '注销', color: 'red' },
 ]
 
 //支付类型

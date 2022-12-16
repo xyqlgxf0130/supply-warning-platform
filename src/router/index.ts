@@ -385,6 +385,22 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/merchant/shop.vue'),
       },
+      {
+        path: '/posInfo',
+        name: 'posInfo',
+        meta: {
+          title: '终端管理',
+        },
+        component: () => import('@/view/merchant/posInfo.vue'),
+      },
+      {
+        path: '/posTeller',
+        name: 'posTeller',
+        meta: {
+          title: '终端操作员',
+        },
+        component: () => import('@/view/merchant/posTeller.vue'),
+      },
     ]
   },
   // 收单管理

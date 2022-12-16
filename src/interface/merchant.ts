@@ -264,4 +264,38 @@ export interface ShopDataFace {
   mchDesc: string
   merTeller: string
   provinceCity: number[] | string[] | any[]
+  channelNo:string
+  merNoLine:string
+}
+
+
+export interface posInfoDataFace {
+  id:string
+  posNo:string
+  shopNo:string
+  channelNo:string
+  channelType:string
+  posName:string
+  orgCode:string
+  belong:string
+  model:string
+  serialNo:string
+  depositFee:string
+  status:string
+  crtTime:Date
+  updTime:Date
+  updName:string
+  crtName:string
+}
+
+export interface posTellerDataFace {
+  id:string
+  tellerNo:string
+  tellerName:string
+  posNo:string
+  posName:string
+  pwd:string
+  tellerFunc:string
+  updTime:Date
+  updName:string
 }
