@@ -75,7 +75,7 @@ export const orderCols = [
 		label: "机构",
 		propName: "orgCode",
 		propCode: "orgName",
-		width: "250px",
+		width: "200px",
 	},
 	{
 		label: '订单类型',
@@ -84,14 +84,21 @@ export const orderCols = [
 		width: '90px'
 	},
 	{
+		label: '交易时间',
+		propName: 'reqTime',
+		width: '160px',
+	},
+	{
 		label: '商户编号',
 		propName: 'merNo',
+		propCode: "merName",
 		width: '300px',
 		copy: true,
 	},
 	{
 		label: '门店编号',
 		propName: 'shopNo',
+		propCode: "shopName",
 		width: '300px',
 		copy: true,
 	},
@@ -101,18 +108,6 @@ export const orderCols = [
 		width: '300px',
 		copy: true,
 	},
-	{
-		label: '平台商户订单号',
-		propName: 'txnOrderNo',
-		width: '300px',
-		copy: true,
-	},
-	// {
-	// 	label: '银行订单编号',
-	// 	propName: 'platOrderNo',
-	// 	width: '300px',
-	// 	copy: true,
-	// },
 	{
 		label: '支付类型',
 		propName: 'payType',
@@ -127,13 +122,6 @@ export const orderCols = [
 		precision: 2,
 	},
 	{
-		label: '实付金额',
-		propName: 'payAmt',
-		width: '90px',
-		align: 'right',
-		precision: 2,
-	},
-	{
 		label: '已退金额',
 		propName: 'refundAmt',
 		width: '90px',
@@ -141,25 +129,10 @@ export const orderCols = [
 		precision: 2,
 	},
 	{
-		label: '交易时间',
-		propName: 'txnTime',
-		width: '160px',
-	},
-	{
-		label: '会员号',
-		propName: 'vipNo',
-		width: '160px',
-	},
-	{
 		label: '状态',
 		propName: 'status',
 		options: txnStatus,
 		width: '90px'
-	},
-	{
-		label: '二维码id',
-		propName: 'qrcode',
-		width: '160px',
 	},
 	{
 		label: 'pos编号',
@@ -169,6 +142,35 @@ export const orderCols = [
 	{
 		label: '操作员',
 		propName: 'posTeller',
+		width: '160px',
+	},
+	{
+		label: '平台商户订单号',
+		propName: 'txnOrderNo',
+		width: '300px',
+		copy: true,
+	},
+	// {
+	// 	label: '银行订单编号',
+	// 	propName: 'platOrderNo',
+	// 	width: '300px',
+	// 	copy: true,
+	// },
+	{
+		label: '实付金额',
+		propName: 'payAmt',
+		width: '90px',
+		align: 'right',
+		precision: 2,
+	},
+	{
+		label: '会员号',
+		propName: 'vipNo',
+		width: '160px',
+	},
+	{
+		label: '二维码id',
+		propName: 'qrcode',
 		width: '160px',
 	},
 	{

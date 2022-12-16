@@ -420,6 +420,7 @@ export const shopStatus = [
 export const payTypes = [
   { value: '3', label: '微信', color: 'green' },
   { value: '2', label: '支付宝', color: 'blue' },
+  { value: '1', label: '银行卡', color: 'gray' },
   { value: '32', label: '农行掌银', color: 'green' },
 ]
 //代缴类型 
