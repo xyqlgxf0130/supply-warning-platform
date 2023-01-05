@@ -264,11 +264,11 @@ export const asyncRouterMap = [
     ]
   },
 
-  // 基本参数
+  // 系统公告
   {
     path: "/vipInfo",
     name: "sysBase",
-    title: "基本参数",
+    title: "系统公告",
     component: layout,
     children: [
       {
@@ -329,6 +329,32 @@ export const asyncRouterMap = [
       },
     ]
   },
+  // 营销管理
+  {
+    path: "/mktAct",
+    name: "mktAct",
+    title: "营销管理",
+    component: layout,
+    children: [
+      {
+        path: '/mkt-act-info',
+        name: 'mktActInfo',
+        meta: {
+          title: '营销活动',
+        },
+        component: () => import('@/view/mktAct/mktActInfo.vue'),
+      },
+      {
+        path: '/mkt-order',
+        name: 'mktOrder',
+        meta: {
+          title: '营销订单',
+        },
+        component: () => import('@/view/mktAct/mktOrder.vue'),
+      },
+    ]
+  },
+
 
   // 商户管理
   {

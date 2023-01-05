@@ -491,7 +491,18 @@ export const actTypes = [
   { value: 'sign', label: '签到', color: 'blue' },
   { value: 'pay', label: '消费', color: 'green' },
   { value: 'birthday', label: '生日', color: 'pink' },
-  { value: 'invitation', label: '邀请', color: 'blue' },
+  { value: 'invitation', label: '邀请', color: 'cyan' },
+  { value: 'turntable', label: '转盘', color: 'purple' },
+]
+//营销类型
+export const mktTypes = [
+  { value: '0001', label: '赠送', color: 'orange' },
+  { value: '0002', label: '核销', color: 'blue' },
+  { value: '0003', label: '立减', color: 'green' },
+  { value: '0004', label: '打折', color: 'pink' },
+  { value: '0005', label: '积分', color: 'cyan' },
+  { value: '0600', label: '签到', color: 'purple' },
+  { value: '9999', label: '混合', color: 'purple' },
 ]
 
 //活动状态status
@@ -506,6 +517,30 @@ export const actStatus = [
 export const showFlags = [
   { value: 'Y', label: '是', active: true },
   { value: 'N', label: '否' },
+]
+// 锁定标志
+export const lockFlags = [
+  { value: 'unlock', label: '只查询', color: 'orange' },
+  { value: 'lock', label: '先锁定后扣库存', color: 'green' },
+  { value: 'immediately', label: '立即扣减库存', color: 'blue' },
+]
+// 优惠状态
+export const disStatus = [
+  { value: 'O', label: '初始', color: 'orange' },
+  { value: 'S', label: '成功', color: 'green' },
+  { value: 'E', label: '失败', color: 'red' },
+  { value: 'C', label: '取消', color: 'gray' },
+]
+
+//装填
+
+
+export const checkOutStatus = [
+  { value: 'O', label: '初始', color: 'orange' },
+  { value: 'T', label: '处理中', color: 'blue' },
+  { value: 'S', label: '成功', color: 'green' },
+  { value: 'E', label: '失败', color: 'red' },
+  { value: 'N', label: '无优惠', color: 'gray' },
 ]
 
 //subFlag活动范围
@@ -558,6 +593,7 @@ export const rightsTypes = [
   // { value: 'coupon', label: '折扣券', color: 'purple' }
 ]
 
+
 //算法
 export const calcTypes = [
   { value: 'fixValue', label: '固定值', color: 'cyan' },
@@ -571,6 +607,12 @@ export const calcTypes = [
 export const hdCycleFlags = [
   { value: 'Y', label: '控制', color: 'cyan' },
   { value: 'N', label: '不控制', color: 'cyan' },
+]
+
+//是否消耗积分
+export const userPoints = [
+  { value: '0', label: '否', color: 'blue' },
+  { value: '1', label: '是', color: 'red' },
 ]
 
 //giveTypes赠送有效期标识

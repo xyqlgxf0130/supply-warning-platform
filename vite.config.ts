@@ -77,17 +77,16 @@ export default defineConfig({
     proxy: {
       "/api": {
         //target: 'http://127.0.0.1:18070/',//线上
-        //target: 'http://192.168.100.131:18070/',//小勇本地
-        // target: 'http://192.168.100.168:18070/',//张家乾本地
+        // target: 'http://192.168.100.199:18070/',//小勇本地
+        // target: 'http://192.168.100.234:18070/',//邓永成本地
         // target: 'http://192.168.2.195:18081/',// 老测试地址
-        target: 'http://192.168.100.234:18070/',// 邓永成地址
-        // target: 'http://192.168.100.137:28078/',   // 陆世伟本地
+        target: 'http://192.168.100.137:18070/',// 陆世伟地址
         // target: 'http://192.168.2.190:28078/',// 新测试地址
         // target: "https://fqqtest.woyeepay.com/",
         // target: "http://192.168.2.195:8080/",
         rewrite: path => path.replace(/^\/api/, ''), // 重写传过来的path路径，比如 `/api/index/1?id=10&name=zs`（注意:path路径最前面有斜杠（/），因此，正则匹配的时候不要忘了是斜杠（/）开头的；选项的 key 也是斜杠（/）开头的）
         changeOrigin: true,
-        secure: false,   
+        secure: false,
       },
     }
   },
