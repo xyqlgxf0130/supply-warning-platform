@@ -5,7 +5,7 @@ import { carProperty, vipStatus, vipType } from "@/api/cfg";
 import { userWalletInfoList } from "@/api/merchant/userWallet";
 import { userWalletInfoDataFace } from "@/interface/merchant";
 import { file } from "@/api/fileApi";
-import { charge,adjust,queryVip } from "@/api/account/userAccount";
+import * as wallet  from "@/api/account/userAccount";
 import {downloadTemp} from "@/api/export/xls"
 import {message}  from '@/utils/ui/'
 
@@ -51,7 +51,7 @@ const vipCols = refdata.columnsRef([
     width: "200px",
   },
   {
-    label: "应用渠道",
+    label: "用户渠道",
     propName: "vipType",
     options: vipType,
     width: "200px",
@@ -150,9 +150,9 @@ const searchField = refdata.itemsRef([
     span: 10,
   },
   {
-    label: "批量充值",
+    label: "批量充值申请",
     uploadProps: {
-      uploadMethod: chargeUpload,
+      uploadMethod: preChargeBatch,
       fileType: "xls",
       listType: "text",
       query: {},
@@ -176,12 +176,12 @@ const searchField = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: "应用渠道",
+    label: "用户渠道",
     propName: "vipType",
     options: vipType,
-    placeholder: "应用渠道",
+    placeholder: "用户渠道",
     span: 10,
-    defaultValue: '2',
+    // defaultValue: '2',
   },
   // {
   //   inputProps: {},
@@ -237,7 +237,7 @@ function searchChange(searchParams: userWalletInfoDataFace) {
 
 let vipData = ref()
 async function queryVipInfo(searchParams:any){
-  let data:any = await queryVip(searchParams);  
+  let data:any = await wallet.queryVip(searchParams);  
   if(data.code === '-1') return
   dlgVisible.value= (data.code === undefined)
   vipData.value = {
@@ -262,12 +262,17 @@ const operTitle = ref('')
 const dlgVisible = ref(false)
 
 function chargeTap(){
-  oper.value = charge
-  operTitle.value = '充值'
+  oper.value = wallet.charge
+  operTitle.value = '立即充值'
+  walletForm?.value.submitForm(queryVipInfo)
+}
+function preChargeTap(){
+  oper.value = wallet.preCharge
+  operTitle.value = '充值申请'
   walletForm?.value.submitForm(queryVipInfo)
 }
 function adjustTap(){
-  oper.value = adjust
+  oper.value = wallet.adjust
   operTitle.value = '调账'
   walletForm?.value.submitForm(queryVipInfo)
 }
@@ -306,10 +311,14 @@ function onOrgSelect(code: String) {
     orgCode: code,
   };
 }
-async function chargeUpload(data: FormData, params: any) {
+async function preChargeBatch(data: FormData, params: any) {
   let uploadItem = searchField.value[1];
   params = uploadItem.uploadProps.query;
-  let url = "/userAccount/chargeBatch";
+  if(!params.orgCode){
+    message.warning('请选择机构');
+    return
+  }
+  let url = "/userAccount/preChargeBatch";
   const res = await file.upload(data, params, url);
   // if (res == true) isShowInto.value = false;
   setTimeout(() => {
@@ -327,7 +336,8 @@ async function chargeUpload(data: FormData, params: any) {
     
     <cu-card>
       <div>
-        <cu-button size="default" color="#409eff" @click="chargeTap">充值</cu-button>
+        <cu-button size="default" color="#409eff" @click="chargeTap">立即充值</cu-button>
+        <cu-button size="default" color="#409eff" @click="preChargeTap">充值申请</cu-button>
         <cu-button size="default" color="#409eff" @click="adjustTap">账户调整</cu-button>
         <cu-button size="default" color="#409eff" @click="downloadBatchTemp">批量充值模版</cu-button>
       </div> 

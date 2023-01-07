@@ -31,10 +31,37 @@ export function charge<T>(data:object) {
 		}
 	)
 }
+export function preCharge<T>(data:object) {
+	return request<respFace<T>>(
+		{
+			url:"userAccount/preCharge",
+			method: "post",
+			data,
+		}
+	)
+}
+export function preChargeCancel<T>(data:object) {
+	return request<respFace<T>>(
+		{
+			url:"userAccount/cancelPreCharge",
+			method: "post",
+			data,
+		}
+	)
+}
 export function chargeBatch<T>(data:object) {
 	return request<respFace<T>>(
 		{
-			url:"userAccount/charge",
+			url:"userAccount/chargeBatch",
+			method: "post",
+			data,
+		}
+	)
+}
+export function preChargeBatch<T>(data:object) {
+	return request<respFace<T>>(
+		{
+			url:"userAccount/preChargeBatch",
 			method: "post",
 			data,
 		}

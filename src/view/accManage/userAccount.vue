@@ -6,7 +6,9 @@ import { userAccountList } from '@/api/account/userAccount';
 import { sysAccTypeList } from '@/api/account/sysAccType';
 import { userAccountDataFace, sysAccTypeFace } from '@/interface/account';
 import jsonTool from '@/utils/jsonTool';
+import { useRoute } from 'vue-router';
 
+const route = useRoute()
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
@@ -126,8 +128,19 @@ const tableData = ref([] as userAccountDataFace[]);
 let seach = ref({} as { [key: string]: any });
 const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
 const tableColsItems = jsonTool.arrayToJson(tableCols.value, 'propName');
+const searchForm = ref()
 
-async function getTableData() {
+async function getTableData() {   
+  if (route.query.walletId) {
+    let walletId = route.query.walletId
+    if (searchForm.value) {
+      searchForm.value.setFormVal({
+        walletId,
+      });
+    }
+    route.query.walletId = ''    
+  }
+    
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };

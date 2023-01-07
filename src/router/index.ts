@@ -171,14 +171,14 @@ export const asyncRouterMap = [
     name: "accManage",
     title: "账户管理",
     component: layout,
-    children: [
+    children: [  
       {
-        path: '/user-walletChg',
-        name: 'walletChg',
+        path: '/user-walletInfo',
+        name: 'userWalletInfo',
         meta: {
-          title: '钱包变更',
+          title: '钱包信息查询',
         },
-        component: () => import('@/view/accManage/userWalletChg.vue'),
+        component: () => import('@/view/accManage/userWalletInfo.vue'),
       },
       {
         path: '/user-account',
@@ -188,6 +188,22 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/accManage/userAccount.vue'),
       },
+      {
+        path: '/user-walletChg',
+        name: 'walletChg',
+        meta: {
+          title: '钱包变更',
+        },
+        component: () => import('@/view/accManage/userWalletChg.vue'),
+      }, 
+      {
+        path: '/walletBillChk',
+        name: 'walletBillChk',
+        meta: {
+          title: '充值审核',
+        },
+        component: () => import('@/view/accManage/userWalletChg.vue'),
+      }, 
       // {
       //   path: '/user-walletTotal',
       //   name: 'userWalletTotal',
@@ -195,15 +211,7 @@ export const asyncRouterMap = [
       //     title: '资金统计',
       //   },
       //   component: () => import('@/view/accManage/userWalletTotal.vue'),
-      // },      
-      {
-        path: '/user-walletInfo',
-        name: 'userWalletInfo',
-        meta: {
-          title: '钱包信息查询',
-        },
-        component: () => import('@/view/accManage/userWalletInfo.vue'),
-      },
+      // }, 
       {
         path: '/trans',
         name: 'trans',

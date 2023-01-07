@@ -228,6 +228,14 @@ function toTrans(row: userWalletInfoDataFace) {
     },
   });
 }
+function toAcc(row: userWalletInfoDataFace) {
+  router.push({
+    path: '/user-account',
+    query: {
+      walletId: row.id,
+    },
+  });
+}
 </script>
 
 <template>
@@ -240,7 +248,7 @@ function toTrans(row: userWalletInfoDataFace) {
     </cu-action>
     <cu-table
       :columns="tableCols"
-      actionWidth="120px"
+      actionWidth="180px"
       :dataList="tableData"
       :pagination="pageOptions"
       :loading="loading"
@@ -250,13 +258,21 @@ function toTrans(row: userWalletInfoDataFace) {
       <template #action="{ scope }" v-if="true">
         <button-grp style="display: flex; justify-content: center">
           <cu-button
+            @click="toAcc(scope)"
+            color="#3366FF"
+            shape="round"
+            size="small"
+            icon-name="payAmt"
+            label="账户"
+          />
+          <cu-button
             @click="toTrans(scope)"
             color="#3366FF"
             shape="round"
             size="small"
             icon-name="eye"
             name="role:auth"
-            label="查看"
+            label="交易"
           >
           </cu-button>
         </button-grp>
