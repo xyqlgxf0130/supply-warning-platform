@@ -202,7 +202,7 @@ export const asyncRouterMap = [
         meta: {
           title: '充值审核',
         },
-        component: () => import('@/view/accManage/userWalletChg.vue'),
+        component: () => import('@/view/accManage/walletBillChk.vue'),
       }, 
       // {
       //   path: '/user-walletTotal',

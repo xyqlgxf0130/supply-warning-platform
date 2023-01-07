@@ -8,7 +8,8 @@ import { userAccountDataFace, sysAccTypeFace } from '@/interface/account';
 import jsonTool from '@/utils/jsonTool';
 import { useRoute } from 'vue-router';
 
-const route = useRoute()
+const route = useRoute()  
+const walletId= route.query.walletId
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
@@ -101,7 +102,8 @@ const searchFiled = refdata.itemsRef([
     inputProps: {},
     label: '钱包编号',
     propName: 'walletId',
-    placeholder: '请填写钱包编号',
+    placeholder: '请填写钱包编号',    
+    defaultValue: walletId,
   },
   {
     inputProps: {},
@@ -130,17 +132,7 @@ const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
 const tableColsItems = jsonTool.arrayToJson(tableCols.value, 'propName');
 const searchForm = ref()
 
-async function getTableData() {   
-  if (route.query.walletId) {
-    let walletId = route.query.walletId
-    if (searchForm.value) {
-      searchForm.value.setFormVal({
-        walletId,
-      });
-    }
-    route.query.walletId = ''    
-  }
-    
+async function getTableData() {     
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
