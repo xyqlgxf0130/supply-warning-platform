@@ -8,6 +8,7 @@ import { sysTransList } from '@/api/merchant/transType';
 import { transDataFace } from '@/interface/merchant';
 import jsonTool from '@/utils/jsonTool';
 import datetool from '@/utils/dateTool';
+import {message}  from '@/utils/ui/'
 import { useRoute, useRouter } from 'vue-router';
 
 const loading = ref(false);
@@ -29,7 +30,7 @@ const tableCols = refdata.columnsRef([
   },
   {
     label: '订单号',
-    propName: 'orderNo',
+    propName: 'id',
     width: '200px',
   },
   // {
@@ -258,25 +259,108 @@ async function getTxnType() {
     });
 }
 
-// 跳转钱包交易
-function toTransAcc(row: transFace) {
-  router.push({
-    path: '/trans-acc',
-    query: {
-      transId: row.orderNo,
-    },
-  });
+const txnCols = refdata.columnsRef([
+  {
+    label: '机构',
+    propName: 'orgCode',
+    propCode: 'orgName',
+    width: '200px',
+  },
+  {
+    label: '交易时间',
+    propName: 'updTime',
+    width: '180px',
+  },
+  {
+    label: '订单号',
+    propName: 'id',
+    width: '200px',
+  },
+  {
+    label: '交易类型',
+    propName: 'txnType',
+  },
+  {
+    label: '钱包类型',
+    propName: 'walletType',
+    options: moneyTypes,
+    width: '110px',
+  },
+  {
+    label: '交易金额',
+    propName: 'txnAmt',
+    precision: 2,
+    width: '100px',
+  },
+  {
+    label: '实付金额',
+    propName: 'payAmt',
+    precision: 2,
+    width: '120px',
+  },
+  {
+    label: '返利金额',
+    propName: 'disctAmt',
+    precision: 2,
+    width: '100px',
+  },
+  // {
+  //   label: '余额',
+  //   propName: 'balAmt',
+  //   precision: 2,
+  //   width: '100px',
+  // },
+  {
+    label: '订单状态',
+    propName: 'status',
+    options: transStatus,
+  },
+])
+
+const walletChgField = refdata.itemsRef([
+  {
+    inputProps: {},
+    label: "交易id",
+    propName: "id",
+    placeholder: "请输入交易额度",
+    rules: [
+      {
+        required: true,
+        message: "请选择机构",
+      },
+    ],
+  },
+]);
+const operTitle = ref('充值审核')
+const dlgVisible = ref(false)
+const chgForm=ref()
+function handleOk() {
+  // chgForm.value.submitForm(submitChgForm)
+  submitChgForm({id:txnData.value.id})
+}
+function handleCancel(){
+  dlgVisible.value= false
+}
+const res = ref()
+const txnData = ref()
+async function submitChgForm(searchParams: any){
+  let params =  Object.assign(searchParams, txnData.value)
+  let data = await preChargeAudit(params);
+  // console.log('==>', data )
+  // if(data.code === '0')
+  message.success('交易成功！')
+    dlgVisible.value= false
+  res.value = {
+    txnType: operTitle.value,
+    txnAmt: params.txnAmt,
+    message: '交易成功'
+  }
+}
+function chkTxn(row:any){
+  txnData.value =row
+  dlgVisible.value =true
 }
 
-// 跳转钱包交易
-function toTransAccLock(row: transFace) {
-  router.push({
-    path: '/trans-accLock',
-    query: {
-      transId: row.orderNo,
-    },
-  });
-}
 
 onMounted(() => {
   getTxnType();
@@ -303,17 +387,28 @@ onMounted(() => {
       <template #action="{ scope }" v-if="true">
         <button-grp style="display: flex; justify-content: center">
           <cu-button
-            @click="toTransAcc(scope)"
+            @click="chkTxn(scope)"
             color="#3366FF"
             shape="round"
             size="small"
             icon-name="eye"
-            label="审核（待开发）"
+            label="审核"
           >
           </cu-button>
         </button-grp>
       </template>
     </cu-table>
+
+    <cu-dialog
+      width="680px"
+      :title="operTitle"
+      :visible="dlgVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+    >
+      <cu-descriptions :items="txnCols" :value="txnData" ></cu-descriptions><br/>
+      <!-- <cu-form :form-items="walletChgField" ref="chgForm" :span="12"></cu-form> -->
+    </cu-dialog>
   </div>
 </template>
 
