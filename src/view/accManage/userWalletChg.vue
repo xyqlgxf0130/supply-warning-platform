@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { carProperty, vipStatus, vipType } from "@/api/cfg";
+import { carProperty, vipStatus, appTypeStr } from "@/api/cfg";
 import { userWalletInfoList } from "@/api/merchant/userWallet";
 import { userWalletInfoDataFace } from "@/interface/merchant";
 import { file } from "@/api/fileApi";
@@ -45,21 +45,20 @@ const vipCols = refdata.columnsRef([
     width: "200px",
   },
   {
-    label: "状态",
-    propName: "status",
-    options: vipStatus,
-    width: "200px",
-  },
-  {
     label: "用户渠道",
     propName: "vipType",
-    options: vipType,
+    options: appTypeStr,
     width: "200px",
   }, 
-  
   {
     label: "钱包名称",
     propName: "name",
+    width: "200px",
+  },
+  {
+    label: "钱包状态",
+    propName: "status",
+    options: vipStatus,
     width: "200px",
   },
   // {
@@ -178,7 +177,7 @@ const searchField = refdata.itemsRef([
     selectProps: {},
     label: "用户渠道",
     propName: "vipType",
-    options: vipType,
+    options: appTypeStr,
     placeholder: "用户渠道",
     span: 10,
     // defaultValue: '2',
@@ -242,19 +241,17 @@ async function queryVipInfo(searchParams:any){
   dlgVisible.value= (data.code === undefined)
   vipData.value = {
     orgCode: data.vipInfo.orgCode,
+    orgName: data.vipInfo.orgName,
     vipNo: data.vipInfo.vipNo, //可用金额    
     mobilePhone: data.vipInfo.mobilePhone,
     nickName: data.vipInfo.nickName,
-    name: data.acc.name,
-    amt: data.acc.amt, //金额
-    avaAmt: data.acc.avaAmt, //可用金额
-
     vipType: data.vipInfo.vipType,
-    status: data.acc.status
-
-
+    name: data.acc?data.acc.name:null,
+    amt: data.acc?data.acc.amt:null, //金额
+    avaAmt: data.acc?data.acc.avaAmt:null, //可用金额
+    status: data.acc?data.acc.status:null
   }
-  // console.log('==>', dlgVisible.value )
+  console.log('==>', vipData.value )
 }
 const walletForm =  ref()
 const oper = ref()

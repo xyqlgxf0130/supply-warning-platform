@@ -42,12 +42,12 @@ const tableCols = refdata.columnsRef([
     label: '交易类型',
     propName: 'txnType',
   },
-  {
-    label: '钱包类型',
-    propName: 'walletType',
-    options: moneyTypes,
-    width: '110px',
-  },
+  // {
+  //   label: '钱包类型',
+  //   propName: 'walletType',
+  //   options: moneyTypes,
+  //   width: '110px',
+  // },
   // {
   //   label: '会员号',
   //   propName: 'vipNo',
@@ -60,12 +60,12 @@ const tableCols = refdata.columnsRef([
     precision: 2,
     width: '100px',
   },
-  {
-    label: '实付金额',
-    propName: 'payAmt',
-    precision: 2,
-    width: '120px',
-  },
+  // {
+  //   label: '实付金额',
+  //   propName: 'payAmt',
+  //   precision: 2,
+  //   width: '120px',
+  // },
   {
     label: '返利金额',
     propName: 'disctAmt',
@@ -88,15 +88,15 @@ const tableCols = refdata.columnsRef([
   //   propName: 'walletId',
   //   width: '200px',
   // },
-  {
-    label: '银行编号',
-    propName: 'bankId',
-  },
-  {
-    label: '原订单号',
-    propName: 'srcId',
-    width: '200px',
-  },
+  // {
+  //   label: '银行编号',
+  //   propName: 'bankId',
+  // },
+  // {
+  //   label: '原订单号',
+  //   propName: 'srcId',
+  //   width: '200px',
+  // },
   // {
   //   label: '已处理金额',
   //   propName: 'checkedAmt',
@@ -110,11 +110,11 @@ const tableCols = refdata.columnsRef([
   //   label: '清算日期',
   //   propName: 'clearDate',
   // },
-  {
-    label: '手续费',
-    propName: 'fee',
-    precision: 2,
-  },
+  // {
+  //   label: '手续费',
+  //   propName: 'fee',
+  //   precision: 2,
+  // },
   // {
   //   label: '结算日期',
   //   propName: 'settleDate',
@@ -280,24 +280,24 @@ const txnCols = refdata.columnsRef([
     label: '交易类型',
     propName: 'txnType',
   },
-  {
-    label: '钱包类型',
-    propName: 'walletType',
-    options: moneyTypes,
-    width: '110px',
-  },
+  // {
+  //   label: '钱包类型',
+  //   propName: 'walletType',
+  //   options: moneyTypes,
+  //   width: '110px',
+  // },
   {
     label: '交易金额',
     propName: 'txnAmt',
     precision: 2,
     width: '100px',
   },
-  {
-    label: '实付金额',
-    propName: 'payAmt',
-    precision: 2,
-    width: '120px',
-  },
+  // {
+  //   label: '实付金额',
+  //   propName: 'payAmt',
+  //   precision: 2,
+  //   width: '120px',
+  // },
   {
     label: '返利金额',
     propName: 'disctAmt',
@@ -393,6 +393,8 @@ onMounted(() => {
             size="small"
             icon-name="eye"
             label="审核"
+            name="billCheck:apply"
+            v-if="scope.status === 'O'"
           >
           </cu-button>
         </button-grp>

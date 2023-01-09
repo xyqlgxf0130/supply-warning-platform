@@ -315,6 +315,7 @@ export const carProperty = [
 ]
 
 export const transStatus = [
+  { value: 'O', label: '初始', color: 'purple' },
   { value: 'S', label: '成功', color: 'green' },
   { value: 'T', label: '处理中' },
   { value: 'C', label: '取消', color: 'orange' },
