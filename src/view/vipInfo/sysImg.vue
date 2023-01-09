@@ -2,16 +2,14 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { openType, upimgType } from '@/api/cfg';
-import {
-  sysImgList,
-  addImg,
-  editImg,
-  delImg,
-  uploadImage,
-} from '@/api/basicInformation/img';
+import { sysImgList, addImg, editImg, delImg, uploadImage } from '@/api/basicInformation/img';
 import { imgDataFace } from '@/interface/basicInformation';
 import { message, Modal } from '@/utils/ui';
+import jsonTool from '@/utils/jsonTool';
 import richEditor from '@/components/editorTiny.vue';
+import { UploadProps } from 'element-plus';
+import { resolve } from 'path';
+import { reject } from 'lodash';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -88,6 +86,8 @@ const searchFiled = refdata.itemsRef([
     placeholder: '请选择类型',
   },
 ]);
+const disWidth = ref('710px');
+const disHeight = ref('120px');
 const fieldData = refdata.itemsRef([
   {
     label: '机构名称',
@@ -157,7 +157,8 @@ const fieldData = refdata.itemsRef([
         message: '请上传图片',
       },
     ],
-    visible: dlgVisible,
+    span: 12,
+    // visible: false,
   },
   {
     label: '轮播内容',
@@ -172,7 +173,6 @@ const fieldData = refdata.itemsRef([
     ],
   },
 ]);
-
 const form = refdata.formOper();
 const editForm = ref<null | HTMLFormElement>(null);
 const tableData = ref([] as imgDataFace[]);
@@ -226,7 +226,7 @@ function editFormChange(queryParams: imgDataFace) {
   params.imageContent = rtext.value;
   if (form.value.operType) {
     // delete params.id;
-    addImg(params).then((res) => {
+    addImg(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');
       setTimeout(() => {
@@ -234,7 +234,7 @@ function editFormChange(queryParams: imgDataFace) {
       }, 1000);
     });
   } else {
-    editImg(params.id, params).then((res) => {
+    editImg(params.id, params).then(res => {
       dlgVisible.value = false;
       message.success('修改成功');
       setTimeout(() => {
@@ -253,7 +253,7 @@ function add() {
 }
 
 function edit(row: imgDataFace) {
-  fieldData.value.forEach((item) => {
+  fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
       item.disabled = true;
     }
@@ -304,59 +304,20 @@ function statusChg(checked: Boolean, row: any) {
 
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      @search="searchChange"
-      ref="searchForm"
-    >
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
       <cu-button name="img:add" type="primary" @click="add"> 新 增 </cu-button>
     </cu-action>
-    <cu-table
-      :columns="tableCols"
-      actionWidth="120px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
-    >
+    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }">
         <button-grp>
-          <cu-button
-            @click="edit(scope)"
-            size="small"
-            shape="round"
-            name="img:edit"
-            iconName="edit"
-            color="blue"
-          >
-          </cu-button>
-          <cu-button
-            @click="del(scope)"
-            size="small"
-            shape="round"
-            name="img:del"
-            iconName="del"
-            color="red"
-          >
-          </cu-button>
+          <cu-button @click="edit(scope)" size="small" shape="round" name="img:edit" iconName="edit" color="blue"> </cu-button>
+          <cu-button @click="del(scope)" size="small" shape="round" name="img:del" iconName="del" color="red"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog
-      width="700px"
-      :title="form.operType ? '新增' : '修改'"
-      :visible="dlgVisible"
-      @ok="handleOk"
-      @cancel="handleCancel"
-    >
+    <cu-dialog width="700px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="editForm" :span="24">
-        <template #noticeMemo>
-          <rich-Editor
-            v-model="rtext"
-            v-if="dlgVisible"
-            :height="800"
-          ></rich-Editor> </template
+        <template #noticeMemo> <rich-Editor v-model="rtext" v-if="dlgVisible" :height="800"></rich-Editor> </template
       ></cu-form>
     </cu-dialog>
   </div>

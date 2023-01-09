@@ -135,9 +135,10 @@ export const openType = [
 
 //上传图片图片类型
 export const upimgType = [
-  { value: '1', label: '首页静态图' },
-  { value: '2', label: '个人静态图' },
-  { value: '3', label: '轮播图' }
+  { value: '1', label: '首页静态图（710px*120px）' },
+  { value: '2', label: '个人静态图（710px*160px）' },
+  { value: '3', label: '首页轮播图（710px*240px）' },
+  { value: '4', label: '个人轮播图（710px*160px）' }
 ]
 
 //公司简介图片类型
