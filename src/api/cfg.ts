@@ -586,12 +586,12 @@ export const vehicleTypes = [
 
 //权益类型
 export const rightsTypes = [
-  { value: 'point', label: '积分', color: 'cyan' },
-  { value: 'pointSign', label: '阶梯积分', color: 'blue' },
   { value: 'discount', label: '打折', color: 'red' },
+  { value: 'score', label: '积分', color: 'cyan' },
+  { value: 'coupon', label: '赠券', color: 'green' },
   { value: 'reduce', label: '立减', color: 'pink' },
-  { value: 'gift', label: '礼品券', color: 'orange' },
-  { value: 'coupon', label: '立减券 | 折扣券', color: 'green' },
+  { value: 'stored', label: '储值', color: 'blue' },
+  // { value: 'gift', label: '礼品券', color: 'orange' },
   // { value: 'coupon', label: '折扣券', color: 'purple' }
 ]
 
@@ -665,4 +665,26 @@ export const companyTypes = [
 export const typeStr = [
   { value: '1', label: '户主', color: 'green' },
   { value: '2', label: '成员', color: 'orange' }
+]
+
+//2023/1/16 新加
+//券类型
+export const couponTypes = [
+  { value: '1', label: '优惠券', color: 'green' },
+  { value: '2', label: '礼品券', color: 'cyan' },
+  { value: '3', label: '折扣券', color: 'blue' },
+  { value: '4', label: '计次券', color: 'red' },
+]
+//优惠券状态
+export const couponStatus = [
+  { value: 'O', label: '初始', color: 'orange' },
+  { value: 'R', label: '准备完成', color: 'cyan' },
+  { value: 'T', label: '交易中', color: 'blue' },
+  { value: 'S', label: '成功', color: 'green' },
+  { value: 'N', label: '未知', color: 'purple' },
+  { value: 'U', label: '未知', color: 'purple' },
+  { value: 'E', label: '失败', color: 'red' },
+  { value: 'C', label: '订单关闭', color: 'red' },
+  { value: 'CK', label: '已核销', color: 'pink' },
+  { value: 'P', label: '退款中', color: 'red' },
 ]

@@ -71,3 +71,20 @@ export interface vipCouponFace {
     surplusCnt: number
     orgName: string
 }
+
+export interface vipMenuRoleFace {
+    id: string
+    orgCode: string
+    orgName: string
+    vipNo: string
+    menuId: string
+    menuName: string
+    menuType: string
+    menuPath: string
+    menuImg: string
+    priority: number
+    crtTime: Date
+    crtName: string
+    updTime: Date
+    updName: string
+}

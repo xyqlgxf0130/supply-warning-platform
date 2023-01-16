@@ -3,23 +3,24 @@ import { onMounted, ref, nextTick } from 'vue';
 import { mktActInfo } from '@/api/mktAct/mktAct';
 import { MktActInfoFace } from '@/interface/mktAct';
 import { showFlags, actTypes, useSubFlagType, useMultiFlagType, merFlags, sumTypes, actStatus, vehicleTypes, martekTypes, hdCycleFlags, userPoints } from '@/api/cfg';
-import { vipInfoFace } from '@/interface/vip';
 import { refdata } from '@/hooks/refdata';
 import datetool from '@/utils/dateTool';
+import { useRouter } from 'vue-router';
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const txnSearchDate = datetool.dayRange(-7);
 const tableCols = refdata.columnsRef([
   {
-    label: '机构',
+    label: '发放机构',
     propName: 'orgCode',
     propCode: 'orgName',
     width: '200px',
   },
   {
-    label: '活动编号',
-    propName: 'actId',
+    label: '受理机构',
+    propName: 'acqOrgCode',
+    propCode: 'acqOrgName',
     width: '200px',
   },
   {
@@ -33,12 +34,16 @@ const tableCols = refdata.columnsRef([
     width: '200px',
   },
   {
-    label: '是否展示',
+    label: '活动展示',
     propName: 'showFlag',
     options: showFlags,
     width: '90px',
   },
-
+  // {
+  //   label: '活动编号',
+  //   propName: 'actId',
+  //   width: '200px',
+  // },
   {
     label: '活动类型',
     propName: 'actType',
@@ -62,16 +67,17 @@ const tableCols = refdata.columnsRef([
     width: '180px',
   },
   {
-    label: '活动优先级',
-    propName: 'priority',
-    width: '110px',
-  },
-  {
-    label: '是否叠加',
+    label: '支持活动叠加',
     propName: 'multiFlag',
     options: useMultiFlagType,
     width: '100px',
   },
+  {
+    label: '活动优先级',
+    propName: 'priority',
+    width: '110px',
+  },
+
   {
     label: '商户控制类型',
     propName: 'merFlag',
@@ -85,42 +91,55 @@ const tableCols = refdata.columnsRef([
     width: '100px',
   },
   {
+    label: '活动总数',
+    propName: 'sumNum',
+    precision: 2,
+    width: '120px',
+  },
+  {
+    label: '已用数量',
+    propName: 'useNum',
+    width: '150px',
+  },
+  {
     label: '活动状态',
     propName: 'status',
     options: actStatus,
     width: '100px',
   },
   {
-    label: '活动总金额',
-    propName: 'sumNum',
-    precision: 2,
-    width: '120px',
-  },
-  {
-    label: '活动针对类型',
-    propName: 'vehicleType',
-    options: vehicleTypes,
-  },
-  {
-    label: '已使用金额或次数',
-    propName: 'useNum',
-    width: '150px',
-  },
-  // {
-  //   label: '活动图片',
-  //   propName: 'actImg',
-  // },
-  {
-    label: '活动参数',
-    propName: 'actParam',
-    width: '200px',
-    overflow: true,
+    label: '预测配置id',
+    propName: 'promiseId',
   },
   {
     label: '营销模式',
     propName: 'martekType',
     options: martekTypes,
   },
+
+  {
+    label: '活动图片',
+    propName: 'actImg',
+    width: '100px',
+  },
+  {
+    label: '分享标题',
+    propName: 'shareTitle',
+    width: '100px',
+  },
+  {
+    label: '支付渠道',
+    propName: 'vehicleType',
+    options: vehicleTypes,
+  },
+
+  // {
+  //   label: '活动参数',
+  //   propName: 'actParam',
+  //   width: '200px',
+  //   overflow: true,
+  // },
+
   {
     label: '周期控制',
     propName: 'cycleFlag',
@@ -155,16 +174,6 @@ const tableCols = refdata.columnsRef([
     label: '审核内容',
     propName: 'auditMemo',
   },
-  {
-    label: '预测配置id',
-    propName: 'promiseId',
-  },
-  {
-    label: '受理机构',
-    propName: 'acqOrgCode',
-    propCode: 'acqOrgName',
-    width: '200px',
-  },
 
   // {
   //   label: "更新人",
@@ -178,10 +187,28 @@ const tableCols = refdata.columnsRef([
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: '机构',
+    label: '发行机构',
     orgSelect: {},
     propName: 'orgCode',
-    placeholder: '请选择机构',
+    placeholder: '请选择发行机构',
+    replaceFields: {
+      children: 'children',
+      label: 'orgName',
+      key: 'id',
+      value: 'orgCode',
+    },
+  },
+  {
+    label: '受理机构',
+    orgSelect: {},
+    propName: 'acqOrgCode',
+    placeholder: '请选择受理机构',
+    replaceFields: {
+      children: 'children',
+      label: 'orgName',
+      key: 'id',
+      value: 'orgCode',
+    },
   },
   {
     inputProps: {},
@@ -197,74 +224,103 @@ const searchFiled = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: '活动类型',
-    propName: 'actType',
-    options: actTypes,
-    placeholder: '请选择活动类型',
-  },
-  {
-    selectProps: {},
-    label: '活动范围',
-    propName: 'subFlag',
-    options: useSubFlagType,
-    placeholder: '请选择活动范围',
-  },
-  {
-    selectProps: {},
     label: '活动状态',
     propName: 'status',
     options: actStatus,
     placeholder: '请选择活动状态',
   },
-  // {
-  //   datePicker: {
-  //     isRange: true,
-  //     showTime: true,
-  //   },
-  //   label: '活动时间',
-  //   propName: 'txntimeRange',
-  //   propNames: {
-  //     start: 'startTime',
-  //     end: 'endTime',
-  //   },
-  //   defaultValue: txnSearchDate,
-  //   placeholder: '活动时间',
-  // },
+  {
+    selectProps: {},
+    label: '活动类型',
+    propName: 'actType',
+    options: actTypes,
+    placeholder: '请选择活动类型',
+  },
 ]);
-
+const router = useRouter();
 const tableData = ref([] as MktActInfoFace[]);
-let seach = ref({} as { [key: string]: any });
+let search = ref({} as { [key: string]: any });
 
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await mktActInfo<MktActInfoFace>(seach.value, params);
+  let data = await mktActInfo<MktActInfoFace>(search.value, params);
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
 }
 
-function searchChange(searchParams: vipInfoFace) {
+function searchChange(searchParams: MktActInfoFace) {
   if (searchParams) {
     // 执行查询
-    seach.value = searchParams;
-    if (!seach.value.orgCode) {
-      delete seach.value.orgCode;
+    search.value = searchParams;
+    if (!search.value.orgCode) {
+      delete search.value.orgCode;
     }
   } else {
     // 执行了重置，一般默认重新请求整个不带参数的列表
-    seach.value = {};
+    search.value = {};
   }
   pageOptions.current = 1;
   getTableData();
 }
+function add() {
+  router.push('/add-mkt-act');
+}
+
+//修改
+function edit(row: MktActInfoFace) {
+  router.push({
+    path: '/add-mkt-act',
+    query: {
+      actId: row.actId,
+    },
+  });
+}
+
+// 删除操作
+// function del(row: MktActInfoFace) {
+//   let id = row.id
+//   console.log("row", row.id);
+//   Modal.confirm({
+//     title: () => '确定删除操作？',
+//     onOk() {
+//       deleteMchFee(id).then(() => {
+//         message.success('删除成功');
+//         setTimeout(() => {
+//           getTableData()
+//         }, 1000)
+//       })
+//     },
+//     onCancel() {
+//     },
+//     class: 'test',
+//   });
+// }
 </script>
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm"> </cu-action>
-    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData"> </cu-table>
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
+      <cu-button name="mktActInfo:add" type="primary" @click="add"> 新 增 </cu-button>
+    </cu-action>
+    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+      <template #action="{ scope }">
+        <button-grp>
+          <cu-button @click="edit(scope)" size="small" shape="round" name="mktActInfo:edit" iconName="edit" color="blue"> </cu-button>
+          <!-- <cu-button
+              @click="del(scope)"
+              size="small"
+              shape="round"
+              name="transType:del"
+              iconName="del"
+              color="red"
+            >
+            </cu-button> -->
+        </button-grp>
+      </template>
+    </cu-table>
   </div>
 </template>
 

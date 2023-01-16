@@ -152,13 +152,13 @@ const searchFiled = refdata.itemsRef([
 ]);
 
 const tableData = ref([] as MktOrderFace[]);
-let seach = ref({} as { [key: string]: any });
+let search = ref({} as { [key: string]: any });
 
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await mktOrder<MktOrderFace>(seach.value, params);
+  let data = await mktOrder<MktOrderFace>(search.value, params);
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
@@ -167,13 +167,13 @@ async function getTableData() {
 function searchChange(searchParams: vipInfoFace) {
   if (searchParams) {
     // 执行查询
-    seach.value = searchParams;
-    if (!seach.value.orgCode) {
-      delete seach.value.orgCode;
+    search.value = searchParams;
+    if (!search.value.orgCode) {
+      delete search.value.orgCode;
     }
   } else {
     // 执行了重置，一般默认重新请求整个不带参数的列表
-    seach.value = {};
+    search.value = {};
   }
   pageOptions.current = 1;
   getTableData();
