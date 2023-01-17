@@ -1,3 +1,5 @@
+
+export type SearchType = Partial<MktActInfoFace>
 export interface MktActInfoFace {
   orgCode: string
   orgName: string
@@ -42,6 +44,9 @@ export interface MktActInfoFace {
   crtTime: Date
   updName: string
   updTime: Date
+  shareTitle?: string | null
+  actPic: string
+  actSharePic: string
 }
 export interface MktActInfoFormFace {
   editType: boolean

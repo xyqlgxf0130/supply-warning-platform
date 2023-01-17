@@ -247,7 +247,7 @@ function searchChange(searchParams: VipCouponFace) {
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style lang="less" scoped>
 .idCard-box {
   margin-left: 28px;
   margin-bottom: 12px;

@@ -830,7 +830,7 @@ onMounted(() => {
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style lang="less" scoped>
 .card-info {
   width: 1100px;
   margin: 0 auto 10px;

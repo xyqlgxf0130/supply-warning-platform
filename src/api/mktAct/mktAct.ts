@@ -12,6 +12,28 @@ export function mktActInfo<T>(data: object, params: object) {
   )
 }
 
+export function mktOrder<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "mktOrder/query",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
+export function mktActDetail<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "MktActDetail/query",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
 //2023/1/16 新加
 //营销活动新增 ?? 接口没出来暂用
 export function addMktAct<T>(data: object) {
@@ -47,28 +69,10 @@ export function getMartekType<T>(data: object) {
 }
 
 
-export function mktOrder<T>(data: object, params: object) {
-  return request<respFace<T>>(
-    {
-      url: "mktOrder/query",
-      method: "post",
-      data,
-      params,
-    }
-  )
-}
 
 
-export function mktActDetail<T>(data: object, params: object) {
-  return request<respFace<T>>(
-    {
-      url: "MktActDetail/query",
-      method: "post",
-      data,
-      params,
-    }
-  )
-}
+
+
 // 以下接口未出
 //营销活动新增 ?? 接口没出来暂用
 export function addMktActDetail<T>(data: object) {

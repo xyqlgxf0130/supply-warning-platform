@@ -6,13 +6,14 @@ import { useRouter, useRoute } from 'vue-router';
 import { mktActInfo, addMktAct, editMktAct, getMartekType } from '@/api/mktAct/mktAct'; //接口
 import { MktActInfoFace, MktActInfoFormFace, MartekType } from '@/interface/mktAct';
 import { MchPayDataFace } from '@/interface/merchant';
-import { actTypes, actStatus, showFlags, subFlag, multiFlag, merFlags, sumTypes, martekTypes, vehicleTypes, payTypes } from '@/api/cfg';
+import { actTypes, showFlags, subFlag, multiFlag, merFlags, sumTypes, martekTypes, payTypes } from '@/api/cfg';
 import jsonTool from '@/utils/jsonTool';
 import { refdata } from '@/hooks/refdata';
 import { message, Modal } from '@/utils/ui';
+
 // import dayjs from 'dayjs';
 // import { MchPayDataFace, MchGroupDataFace } from '@/interface/merchant';
-
+const dlgVisible = ref(false);
 const loading = ref(false);
 const fieldData = refdata.itemsRef([
   {
@@ -38,6 +39,7 @@ const fieldData = refdata.itemsRef([
       key: 'id',
       value: 'orgCode',
     },
+    span: 8,
   },
   {
     label: '受理机构',
@@ -56,6 +58,7 @@ const fieldData = refdata.itemsRef([
       key: 'id',
       value: 'orgCode',
     },
+    span: 8,
     onSelect: getOrgCode,
   },
   {
@@ -72,7 +75,7 @@ const fieldData = refdata.itemsRef([
     ],
   },
   {
-    selectProps: {},
+    radioBtn: {},
     label: '活动展示',
     propName: 'showFlag',
     options: showFlags,
@@ -114,28 +117,7 @@ const fieldData = refdata.itemsRef([
       isRange: true,
       showTime: true,
     },
-    label: '开始日期',
-    propName: 'txntimeRange',
-    propNames: {
-      start: 'startTime',
-      end: 'endTime',
-    },
-    span: 8,
-    // defaultValue: txnSearchDate,
-    placeholder: '请输入开始日期',
-    rules: [
-      {
-        required: true,
-        message: '请填写开始日期',
-      },
-    ],
-  },
-  {
-    datePicker: {
-      isRange: true,
-      showTime: true,
-    },
-    label: '截止日期',
+    label: '日期范围',
     propName: 'txntimeRange',
     propNames: {
       start: 'startTime',
@@ -143,14 +125,35 @@ const fieldData = refdata.itemsRef([
     },
     span: 8,
     // defaultValue: txnSearchDate,
-    placeholder: '请输入截止日期',
+    placeholder: '请输入日期范围',
     rules: [
       {
         required: true,
-        message: '请填写截止日期',
+        message: '请填写日期范围',
       },
     ],
   },
+  // {
+  //   datePicker: {
+  //     isRange: true,
+  //     showTime: true,
+  //   },
+  //   label: '截止日期',
+  //   propName: 'txntimeRange',
+  //   propNames: {
+  //     start: 'startTime',
+  //     end: 'expTime',
+  //   },
+  //   span: 8,
+  //   // defaultValue: txnSearchDate,
+  //   placeholder: '请输入截止日期',
+  //   rules: [
+  //     {
+  //       required: true,
+  //       message: '请填写截止日期',
+  //     },
+  //   ],
+  // },
   {
     dividerProps: {},
     label: '限制条件',
@@ -186,7 +189,7 @@ const fieldData = refdata.itemsRef([
     ],
   },
   {
-    radioProps: {},
+    radioBtn: {},
     label: '活动叠加',
     propName: 'multiFlag',
     options: multiFlag,
@@ -282,13 +285,14 @@ const fieldData = refdata.itemsRef([
     label: '分享标题',
     propName: 'shareTitle',
     placeholder: '请填写分享标题',
+    disabled: true,
     span: 8,
   },
   {
     numberProps: {},
     label: '活动次数',
     propName: 'invNum',
-    placeholder: '请填写活动次数',
+    placeholder: '活动次数',
     span: 8,
     disabled: true,
   },
@@ -296,7 +300,7 @@ const fieldData = refdata.itemsRef([
     numberProps: {},
     label: '活动数量',
     propName: 'expNum',
-    placeholder: '请填写活动数量',
+    placeholder: '活动数量',
     span: 8,
     disabled: true,
   },
@@ -317,10 +321,12 @@ const fieldData = refdata.itemsRef([
     disabled: true,
   },
 ]);
-const actFormItems = jsonTool.arrayToJson(fieldData.value, 'name');
-
+const actFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+// const fieldItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+// const form = refdata.formOper();
+const editForm = ref<null | HTMLFormElement>(null);
 const form = ref({} as MktActInfoFormFace);
-const formlist = ref(); //<null | HTMLFormElement>(null);
+// const formlist = ref(); //<null | HTMLFormElement>(null);
 const route = useRoute();
 const router = useRouter();
 let actId = route.query.actId;
@@ -358,8 +364,8 @@ async function getServerData() {
     //当活动类型为邀请时，邀请信息部分解封
     shareInfo(actType);
     nextTick(() => {
-      if (formlist.value) {
-        formlist.value.setFormVal({
+      if (editForm.value) {
+        editForm.value.setFormVal({
           actId,
           acqOrgCode,
           acqOrgName,
@@ -418,12 +424,12 @@ async function getOrgCode(value: string) {
  *     是 Y：活动别名actShowName为必填
  *     是 N：活动别名actShowName为非必填
  */
-function showOtherName(e: Event) {
-  //console.log('选择', (e.target as HTMLInputElement).value)
-  let showFlagValue = (e.target as HTMLInputElement).value;
+function showOtherName(e: string) {
+  // console.log('选择', e);
+  let showFlagValue = e;
   let actShowNameItem = actFormItems.actShowName;
   if (actShowNameItem) {
-    if (showFlagValue === 'Y') {
+    if (e === 'Y') {
       actShowNameItem.rules = [
         {
           required: true,
@@ -433,7 +439,7 @@ function showOtherName(e: Event) {
     } else {
       actShowNameItem.rules = [];
     }
-    formlist.value.setItemRule('actShowName', actShowNameItem.rules);
+    // formlist.value.setItemRule('actShowName', actShowNameItem.rules);
   }
 }
 
@@ -457,7 +463,9 @@ function shareInfo(value?: string) {
           message: '请填写分享标题',
         },
       ];
-      formlist.value.setItemRule('shareTitle', shareTitleItem.rules);
+      if (editForm.value) {
+        editForm.value.setItemRule('shareTitle', shareTitleItem.rules);
+      }
     }
     if (invNumItem) {
       invNumItem.disabled = false;
@@ -467,7 +475,9 @@ function shareInfo(value?: string) {
           message: '请填写活动次数',
         },
       ];
-      formlist.value.setItemRule('invNum', invNumItem.rules);
+      if (editForm.value) {
+        editForm.value.setItemRule('invNum', invNumItem.rules);
+      }
     }
     if (expNumItem) {
       expNumItem.disabled = false;
@@ -477,7 +487,9 @@ function shareInfo(value?: string) {
           message: '请填写活动数量',
         },
       ];
-      formlist.value.setItemRule('expNum', expNumItem.rules);
+      if (editForm.value) {
+        editForm.value.setItemRule('expNum', expNumItem.rules);
+      }
     }
     if (actPicItem) {
       actPicItem.disabled = false;
@@ -489,17 +501,23 @@ function shareInfo(value?: string) {
     if (shareTitleItem) {
       shareTitleItem.disabled = true;
       shareTitleItem.rules = [];
-      formlist.value.setItemRule('shareTitle', shareTitleItem.rules);
+      if (editForm.value) {
+        editForm.value.setItemRule('shareTitle', shareTitleItem.rules);
+      }
     }
     if (invNumItem) {
       invNumItem.disabled = true;
       invNumItem.rules = [];
-      formlist.value.setItemRule('invNum', invNumItem.rules);
+      if (editForm.value) {
+        editForm.value.setItemRule('invNum', invNumItem.rules);
+      }
     }
     if (expNumItem) {
       expNumItem.disabled = true;
       expNumItem.rules = [];
-      formlist.value.setItemRule('expNum', expNumItem.rules);
+      if (editForm.value) {
+        editForm.value.setItemRule('expNum', expNumItem.rules);
+      }
     }
     if (actPicItem) {
       actPicItem.disabled = true;
@@ -522,7 +540,9 @@ function showSumNum(value: string) {
       sumNumItem.disabled = true;
       sumNumItem.defaultValue = '-1';
       sumNumItem.rules = [];
-      formlist.value.setItemRule('sumNum', sumNumItem.rules);
+      if (editForm.value) {
+        editForm.value.setItemRule('sumNum', sumNumItem.rules);
+      }
     } else {
       sumNumItem.disabled = false;
       sumNumItem.rules = [
@@ -531,7 +551,9 @@ function showSumNum(value: string) {
           message: '请填写活动总数',
         },
       ];
-      formlist.value.setItemRule('sumNum', sumNumItem.rules);
+      if (editForm.value) {
+        editForm.value.setItemRule('sumNum', sumNumItem.rules);
+      }
     }
   }
 }
@@ -638,8 +660,8 @@ function onFormListChange(queryParams: MktActInfoFormFace) {
 }
 
 function handleOk(e: HTMLElement) {
-  if (formlist.value) {
-    formlist.value.submitForm(e);
+  if (editForm.value) {
+    editForm.value.submitForm(e);
   }
 }
 
@@ -648,8 +670,8 @@ function goBack() {
 }
 
 function resetForm() {
-  if (formlist.value) {
-    formlist.value.resetForm();
+  if (editForm.value) {
+    editForm.value.resetForm();
   }
 }
 
@@ -664,36 +686,53 @@ function toNext() {
 onMounted(() => {
   getServerData();
 });
+
+function handleCancel() {
+  if (editForm.value) {
+    editForm.value.resetForm();
+  }
+  dlgVisible.value = false;
+}
 </script>
 
 <template>
   <div>
-    <a-card :loading="loading" class="card-info">
-      <cu-form :form-items="fieldData" ref="formlist" :span="24" btnHidden @change="onFormListChange">
-        <template #field class="field">
-          <a-form-item v-if="actId">
-            <a-button @click="goBack">返回活动列表</a-button>
-          </a-form-item>
-          <a-form-item>
-            <a-button class="submit-button" type="primary" @click="handleOk" v-if="actId">修改</a-button>
-            <a-button class="submit-button" type="primary" @click="handleOk" v-else>添加</a-button>
-          </a-form-item>
-          <a-form-item>
-            <a-button class="submit-button" @click="resetForm">重置</a-button>
-          </a-form-item>
-          <a-form-item>
-            <a-button class="submit-button" @click="toNext" v-if="actId">下一步</a-button>
-          </a-form-item>
+    <el-card :loading="loading" class="card-info">
+      <cu-dialog :title="actId ? '修改' : '新增'" :visible="true" @ok="handleOk" @cancel="handleCancel">
+        <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="150px" btnHidden @change="onFormListChange">
+          <!-- <template #field class="field">
+            <el-form-item v-if="actId">
+              <cu-button @click="goBack">返回活动列表 </cu-button>
+              <el-button @click="goBack">返回活动列表</el-button>
+            </el-form-item>
+            <el-form-item>
+              <cu-button class="submit-button" type="primary" @click="handleOk" v-if="actId">修改</cu-button>
+              <cu-button class="submit-button" type="primary" @click="handleOk" v-else>添加</cu-button>
+            </el-form-item>
+            <el-form-item>
+              <cu-button class="submit-button" @click="resetForm">重置</cu-button>
+            </el-form-item>
+            <el-form-item>
+              <cu-button class="submit-button" @click="toNext" v-if="actId">下一步</cu-button>
+            </el-form-item>
+          </template> -->
+        </cu-form>
+        <template #footer class="field">
+          <cu-button @click="goBack">返回活动列表 </cu-button>
+          <cu-button class="submit-button" type="primary" @click="handleOk" v-if="actId">修改</cu-button>
+          <cu-button class="submit-button" type="primary" @click="handleOk" v-else>添加</cu-button>
+          <cu-button class="submit-button" @click="resetForm">重置</cu-button>
+          <cu-button class="submit-button" @click="toNext" v-if="actId">下一步</cu-button>
         </template>
-      </cu-form>
-    </a-card>
+      </cu-dialog>
+    </el-card>
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style lang="less" scoped>
 .card-info {
-  width: 1100px;
-  margin: 0 auto 10px;
+  width: 80%;
+  margin: 20px 10px 10px 0;
 
   .button-box {
     width: 500px;

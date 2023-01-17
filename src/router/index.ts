@@ -1,7 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import layout from '@/components/layout/index.vue'
 
-export const sysName = "会员缴费中心"
+export const sysName = "交通管理后台"
 export const moduleIds = ['acqManage', 'vipInfo', 'adminSys']
 /***
  * showItem: true,   not show subMenu, will only show children MenuItem
@@ -360,15 +360,15 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/mktAct/mktActInfo.vue'),
       },
-      {
-        path: "/add-mkt-act",
-        name: "addMktAct",
-        // hidden: true,
-        meta: {
-          title: '创建活动',
-        },
-        component: () => import('@/view/mktAct/addMktAct.vue'),
-      },
+      // {
+      //   path: "/add-mkt-act",
+      //   name: "addMktAct",
+      //   // hidden: true,
+      //   meta: {
+      //     title: '创建活动',
+      //   },
+      //   component: () => import('@/view/mktAct/addMktAct.vue'),
+      // },
       {
         path: '/mkt-order',
         name: 'mktOrder',
@@ -402,30 +402,30 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/mktAct/mktActCycle.vue'),
       },
-      {
-        path: '/vip-coupon',
-        name: 'vipCoupon',
-        meta: {
-          title: '优惠券信息',
-        },
-        component: () => import('@/view/mktAct/vipCoupon.vue'),
-      },
-      {
-        path: '/coupon-give',
-        name: 'couponGive',
-        meta: {
-          title: '优惠券发放',
-        },
-        component: () => import('@/view/mktAct/couponGive.vue'),
-      },
-      {
-        path: '/vip-coupon-pre',
-        name: 'vipCouponPre',
-        meta: {
-          title: '预发放优惠券',
-        },
-        component: () => import('@/view/mktAct/vipCouponPre.vue'),
-      },
+      // {
+      //   path: '/vip-coupon',
+      //   name: 'vipCoupon',
+      //   meta: {
+      //     title: '优惠券信息',
+      //   },
+      //   component: () => import('@/view/mktAct/vipCoupon.vue'),
+      // },
+      // {
+      //   path: '/coupon-give',
+      //   name: 'couponGive',
+      //   meta: {
+      //     title: '优惠券发放',
+      //   },
+      //   component: () => import('@/view/mktAct/couponGive.vue'),
+      // },
+      // {
+      //   path: '/vip-coupon-pre',
+      //   name: 'vipCouponPre',
+      //   meta: {
+      //     title: '预发放优惠券',
+      //   },
+      //   component: () => import('@/view/mktAct/vipCouponPre.vue'),
+      // },
     ]
   },
 

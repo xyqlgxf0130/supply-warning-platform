@@ -253,7 +253,7 @@ onMounted(() => {
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style lang="less" scoped>
 .main {
   display: flex;
   flex-direction: column;
