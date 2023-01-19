@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
-import { showFlags, actTypes, useSubFlagType, useMultiFlagType, merFlags, sumTypes, actStatus, vehicleTypes, martekTypes, hdCycleFlags, userPoints, subFlag, multiFlag, payTypes } from '@/api/cfg';
+import { showFlags, actTypes, useSubFlagType, useMultiFlagType, merFlags, sumTypes, actStatus, vehicleTypes, martekTypes, hdCycleFlags, userPoints, subFlag, multiFlag } from '@/api/cfg';
 import { refdata } from '@/hooks/refdata';
 import datetool from '@/utils/dateTool';
 import jsonTool from '@/utils/jsonTool';
@@ -15,7 +15,6 @@ import { message, Modal } from '@/utils/ui';
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
-// const txnSearchDate = datetool.dayRange(-7);
 const tableCols = refdata.columnsRef([
   {
     label: '发放机构',
@@ -129,24 +128,16 @@ const tableCols = refdata.columnsRef([
     overflow: true,
     width: '150px',
   },
-  {
-    label: '分享标题',
-    propName: 'shareTitle',
-    width: '100px',
-  },
+  // {
+  //   label: '分享标题',
+  //   propName: 'shareTitle',
+  //   width: '100px',
+  // },
   {
     label: '支付渠道',
     propName: 'vehicleType',
     options: vehicleTypes,
   },
-
-  // {
-  //   label: '活动参数',
-  //   propName: 'actParam',
-  //   width: '200px',
-  //   overflow: true,
-  // },
-
   {
     label: '周期控制',
     propName: 'cycleFlag',
@@ -342,36 +333,18 @@ const fieldData = refdata.itemsRef([
     onChange: shareInfo,
   },
   {
-    // 控件类型
-    label: '开始时间', // 控件显示的文本
-    propName: 'start',
-    placeholder: '请选择开始时间', // 默认控件的空值文本
     datePicker: {
-      showTime: false,
+      isRange: true,
+      showTime: true,
     },
-    rules: [
-      {
-        required: true,
-        message: '请选择开始时间',
-      },
-    ],
-    span: 8,
-  },
-  {
-    // 控件类型
-    label: '过期时间', // 控件显示的文本
-    propName: 'exp',
-    placeholder: '请选择过期时间', // 默认控件的空值文本
-    datePicker: {
-      showTime: false,
+    label: '活动时间范围',
+    propName: 'txntimeRange',
+    propNames: {
+      start: 'start',
+      end: 'exp',
     },
-    rules: [
-      {
-        required: true,
-        message: '请选择过期时间',
-      },
-    ],
-    span: 8,
+    placeholder: '活动时间范围',
+    span: 16,
   },
   {
     dividerProps: {},
@@ -428,7 +401,7 @@ const fieldData = refdata.itemsRef([
         message: '请选择商户控制类型',
       },
     ],
-    onSelect: getMerIdOptions,
+    onChange: getMerIdOptions,
   },
   {
     selectProps: {},
@@ -472,14 +445,6 @@ const fieldData = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: '支付渠道',
-    propName: 'payType',
-    options: payTypes,
-    placeholder: '请选择支付渠道',
-    span: 8,
-  },
-  {
-    selectProps: {},
     label: '营销模式',
     propName: 'martekType',
     options: martekTypes,
@@ -493,27 +458,21 @@ const fieldData = refdata.itemsRef([
     placeholder: '请填写备注',
     span: 24,
   },
-  {
-    dividerProps: {},
-    label: '邀请信息',
-    propName: 'divider',
-    span: 24,
-  },
-  {
-    inputProps: {},
-    label: '分享标题',
-    propName: 'shareTitle',
-    placeholder: '请填写分享标题',
-    disabled: true,
-    span: 8,
-  },
+  // {
+  //   inputProps: {},
+  //   label: '分享标题',
+  //   propName: 'shareTitle',
+  //   placeholder: '请填写分享标题',
+  //   disabled: true,
+  //   span: 8,
+  // },
   {
     numberProps: {},
     label: '活动次数',
     propName: 'invNum',
     placeholder: '活动次数',
     span: 8,
-    disabled: true,
+    visible: false,
   },
   {
     numberProps: {},
@@ -521,30 +480,29 @@ const fieldData = refdata.itemsRef([
     propName: 'expNum',
     placeholder: '活动数量',
     span: 8,
-    disabled: true,
+    visible: false,
   },
   {
     inputProps: {},
     label: '活动图片',
-    propName: 'actPic',
+    propName: 'actImg',
     placeholder: '请填写活动图片url',
     span: 8,
-    disabled: true,
+    visible: false,
   },
-  {
-    inputProps: {},
-    label: '活动分享图片',
-    propName: 'actSharePic',
-    placeholder: '请填写活动分享图片url',
-    span: 16,
-    disabled: true,
-  },
+  // {
+  //   inputProps: {},
+  //   label: '活动分享图片',
+  //   propName: 'actSharePic',
+  //   placeholder: '请填写活动分享图片url',
+  //   span: 16,
+  //   disabled: true,
+  // },
 ]);
 
 const actFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
 const tableData = ref([] as MktActInfoFace[]);
 let search = ref({} as { [key: string]: any });
-// const form = refdata.formOper();
 const editForm = ref<null | HTMLFormElement>(null);
 const form = ref({} as MktActInfoFormFace);
 const route = useRoute();
@@ -588,9 +546,10 @@ function searchChange(searchParams: MktActInfoFace) {
  */
 
 //获取营销模式--搜索条件：受理机构号getOrgCode
-// const orgCode = ref('');
+const orgCodeData = ref('');
 async function getOrgCode(value: string) {
-  console.log('受理机构号');
+  orgCodeData.value = value;
+  console.log('受理机构号', orgCodeData.value);
   return false;
   const MartekTypeOptions = await getMartekType<MartekType>({ orgCode: value });
   let MartekTypeItem = actFormItems.martekType;
@@ -633,76 +592,28 @@ function showOtherName(e: string) {
  *     其他值：邀请部分信息不可填
  */
 function shareInfo(value: string) {
-  let shareTitleItem = actFormItems.shareTitle;
+  // console.log('签到');
+  // let shareTitleItem = actFormItems.shareTitle;
   let invNumItem = actFormItems.invNum;
   let expNumItem = actFormItems.expNum;
-  let actPicItem = actFormItems.actPic;
-  let actSharePicItem = actFormItems.actSharePic;
+  let actPicItem = actFormItems.actImg;
+  // let actSharePicItem = actFormItems.actSharePic;
   if (value === 'invitation') {
-    if (shareTitleItem) {
-      shareTitleItem.disabled = false;
-      nextTick(() => {
-        shareTitleItem.rules = [
-          {
-            required: true,
-            message: '请填写分享标题',
-          },
-        ];
-      });
-    }
-    if (invNumItem) {
-      invNumItem.disabled = false;
-      nextTick(() => {
-        invNumItem.rules = [
-          {
-            required: true,
-            message: '请填写活动次数',
-          },
-        ];
-      });
-    }
-    if (expNumItem) {
-      expNumItem.disabled = false;
-      nextTick(() => {
-        expNumItem.rules = [
-          {
-            required: true,
-            message: '请填写活动数量',
-          },
-        ];
-      });
-    }
-    if (actPicItem) {
-      actPicItem.disabled = false;
-    }
-    if (actSharePicItem) {
-      actSharePicItem.disabled = false;
-    }
+    invNumItem.visible = true;
+    expNumItem.visible = true;
+    actPicItem.visible = true;
+    nextTick(() => {
+      invNumItem.rules = [{ required: true, message: '请填写活动次数' }];
+      expNumItem.rules = [{ required: true, message: '请填写活动数量' }];
+    });
   } else {
-    if (shareTitleItem) {
-      shareTitleItem.disabled = true;
-      nextTick(() => {
-        shareTitleItem.rules = [];
-      });
-    }
-    if (invNumItem) {
-      invNumItem.disabled = true;
-      nextTick(() => {
-        invNumItem.rules = [];
-      });
-    }
-    if (expNumItem) {
-      expNumItem.disabled = true;
-      nextTick(() => {
-        expNumItem.rules = [];
-      });
-    }
-    if (actPicItem) {
-      actPicItem.disabled = true;
-    }
-    if (actSharePicItem) {
-      actSharePicItem.disabled = true;
-    }
+    invNumItem.visible = false;
+    expNumItem.visible = false;
+    actPicItem.visible = false;
+    nextTick(() => {
+      invNumItem.rules = [];
+      expNumItem.rules = [];
+    });
   }
 }
 
@@ -739,16 +650,18 @@ function showSumNum(value: string) {
  *     商户号 2：活动商户merId就显示 ：商户号下拉
  *     不限 -1：  活动商户merId就不能填，值为-1
  */
-async function getMerIdOptions(value?: number) {
+async function getMerIdOptions(value: string, merId?: string) {
+  // console.log('商户号：', value);
+  // return false;
   let mchPayItem = actFormItems.merId;
   if (mchPayItem) {
     mchPayItem.disabled = false;
     mchPayItem.defaultValue = '';
     mchPayItem.options = [];
   }
-  if (value == 1) {
+  if (value == '1') {
     //商户组
-    // const mchGroupOptions = await getMchGroupList<MchGroupDataFace>({ orgCode: orgCode.value }, { page: 1, pageSize: 99 });
+    // const mchGroupOptions = await getMchGroupList<MchGroupDataFace>({ orgCode: orgCodeData.value }, { page: 1, pageSize: 99 });
     // console.log("mchGroupOptions", mchGroupOptions)
     // if (mchPayItem) {
     //   mchPayItem.options = mchGroupOptions.rows.map(item => {
@@ -758,18 +671,24 @@ async function getMerIdOptions(value?: number) {
     //     };
     //   });
     // }
-  } else if (value == 2) {
-    //商户号
-    // const mchPayOptions = await mchPayList<MchPayDataFace>({ orgCode: orgCode.value }, { page: 1, pageSize: 99 });
-    // // console.log("mchPayOptions", mchPayOptions)
-    // if (mchPayItem) {
-    //   mchPayItem.options = mchPayOptions.rows.map(item => {
-    //     return {
-    //       label: item.merName,
-    //       value: item.merNo,
-    //     };
-    //   });
+    //  if (merId) {
+    //   mchPayItem.defaultValue = merId;
     // }
+  } else if (value == '2') {
+    //商户号
+    const mchPayOptions = await mchPayList<MchPayDataFace>({ orgCode: orgCodeData.value }, { page: 1, pageSize: 99 });
+    // console.log('mchPayOptions', mchPayOptions);
+    if (mchPayItem) {
+      mchPayItem.options = mchPayOptions.rows.map(item => {
+        return {
+          label: item.merName,
+          value: item.merNo,
+        };
+      });
+    }
+    if (merId) {
+      mchPayItem.defaultValue = merId;
+    }
   } else {
     if (mchPayItem) {
       mchPayItem.disabled = true;
@@ -790,14 +709,7 @@ function onFormListChange(queryParams: MktActInfoFormFace) {
     return;
   }
   console.log('params', queryParams);
-  return false;
-  if (queryParams.startTime) {
-    queryParams.startTime = queryParams.startTime.format('YYYY-MM-DD hh:mm:ss');
-  }
-  if (queryParams.expTime) {
-    queryParams.expTime = queryParams.expTime.format('YYYY-MM-DD hh:mm:ss');
-  }
-  // let params = Object.assign(queryParams)
+  // return false;
   if (queryParams.invNum && queryParams.expNum) {
     let cycle = {
       invNum: queryParams.invNum,
@@ -808,27 +720,30 @@ function onFormListChange(queryParams: MktActInfoFormFace) {
   let params = Object.assign(queryParams, form.value);
 
   if (form.value.editType) {
-    editMktAct(params).then(res => {
+    console.log('修改');
+    editMktAct(params.actId, params).then(res => {
       message.success('修改成功');
       setTimeout(() => {
         router.push({
           path: '/mkt-act-detail',
           query: {
             actId: actId,
+            visible: 1,
           },
         });
       }, 1000);
     });
   } else {
     params.status = 'O';
+    params.cycleFlag = 'N';
     addMktAct(params).then((res: any) => {
       message.success('新增成功');
-      // actId = res
       setTimeout(() => {
         router.push({
           path: '/mkt-act-detail',
           query: {
             actId: res,
+            visible: 1,
           },
         });
       }, 1000);
@@ -865,7 +780,7 @@ function add() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
-  form.value.editType = true;
+  form.value.editType = false;
   dlgVisible.value = true;
 }
 
@@ -876,16 +791,21 @@ function edit(row: MktActInfoFace) {
       item.disabled = true;
     }
   });
-  let { actId, orgCode, acqOrgCode, actImg, actName, actParam, actShowName, actType, auditMemo, martekType, memo, merFlag, merId, multiFlag, payType, priority, promiseId, showFlag, status, subFlag, sumNum, sumType, useNum, vehicleType, start, exp, shareTitle, actPic, actSharePic } = row;
-  form.value.editType = false;
+  let { actId, orgCode, acqOrgCode, actImg, actName, actParam, actShowName, actType, auditMemo, martekType, memo, merFlag, merId, multiFlag, priority, promiseId, showFlag, status, subFlag, sumNum, sumType, useNum, vehicleType, start, exp } = row;
+  form.value.editType = true;
   dlgVisible.value = true;
-  let invNum = '';
-  let expNum = '';
+  let invNum = 0;
+  let expNum = 0;
   if (actParam) {
     let actParamInfo = JSON.parse(actParam);
-    invNum = actParamInfo.invNum;
-    expNum = actParamInfo.expNum;
+    invNum = parseInt(actParamInfo.invNum);
+    expNum = parseInt(actParamInfo.expNum);
   }
+  // 时间格式转换
+  let txntimeRange = [start, exp];
+  // 活动商户的下拉
+  orgCodeData.value = orgCode;
+  getMerIdOptions(merFlag, merId);
   //当活动类型为邀请时，邀请信息部分解封
   shareInfo(actType);
   nextTick(() => {
@@ -906,7 +826,6 @@ function edit(row: MktActInfoFace) {
         merFlag,
         merId,
         multiFlag,
-        payType,
         priority,
         promiseId,
         showFlag,
@@ -918,9 +837,9 @@ function edit(row: MktActInfoFace) {
         vehicleType,
         start,
         exp,
-        shareTitle,
         actPic,
         actSharePic,
+        txntimeRange,
       });
     }
   });
@@ -956,19 +875,10 @@ function edit(row: MktActInfoFace) {
       <template #action="{ scope }">
         <button-grp>
           <cu-button @click="edit(scope)" size="small" shape="round" name="mktActInfo:edit" iconName="edit" color="blue"> </cu-button>
-          <!-- <cu-button
-              @click="del(scope)"
-              size="small"
-              shape="round"
-              name="mktActInfo:del"
-              iconName="del"
-              color="red"
-            >
-            </cu-button> -->
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog :title="form.editType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel" width="1000px">
+    <cu-dialog :title="form.editType ? '修改' : '新增'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel" width="1000px">
       <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="150px" btnHidden> </cu-form>
       <!-- <template #footer class="field">
         <cu-button @click="goBack">取消 </cu-button>

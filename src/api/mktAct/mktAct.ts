@@ -12,6 +12,35 @@ export function mktActInfo<T>(data: object, params: object) {
   )
 }
 
+export function addMktAct<T>(data: object) {
+  return request<T>(
+    {
+      url: "mktActInfo/addMktActInfo",
+      method: "post",
+      data,
+    }
+  )
+}
+
+export function editMktAct(id: string, data: object) {
+  return request(
+    {
+      url: `mktActInfo/${id}`,
+      method: "PUT",
+      data,
+    }
+  )
+}
+
+export function delMktAct(id: string) {
+  return request(
+    {
+      url: `mktActInfo/${id}`,
+      method: "DELETE",
+    }
+  )
+}
+
 export function mktOrder<T>(data: object, params: object) {
   return request<respFace<T>>(
     {
@@ -26,7 +55,7 @@ export function mktOrder<T>(data: object, params: object) {
 export function mktActDetail<T>(data: object, params: object) {
   return request<respFace<T>>(
     {
-      url: "MktActDetail/query",
+      url: "mktActDetail/query",
       method: "post",
       data,
       params,
@@ -34,29 +63,36 @@ export function mktActDetail<T>(data: object, params: object) {
   )
 }
 
-//2023/1/16 新加
-//营销活动新增 ?? 接口没出来暂用
-export function addMktAct<T>(data: object) {
+export function addMktActDetail<T>(data: object) {
   return request<T>(
     {
-      url: "mktAct/add",
+      url: "mktActDetail/addMktActDetail",
       method: "post",
       data,
     }
   )
 }
 
-//营销活动修改?? 接口没出来暂用
-export function editMktAct(data: object) {
+export function editMktActDetail(id: string, data: object) {
   return request(
     {
-      url: "mktAct/edit",
-      method: "post",
+      url: `mktActDetail/${id}`,
+      method: "PUT",
       data,
     }
   )
 }
 
+export function delMktActDetail(id: string) {
+  return request(
+    {
+      url: `mktActDetail/${id}`,
+      method: "DELETE",
+    }
+  )
+}
+
+//2023/1/16 新加
 //营销模式查询?? 接口没出来暂用
 export function getMartekType<T>(data: object) {
   return request<respFace<T>>(
@@ -68,43 +104,11 @@ export function getMartekType<T>(data: object) {
   )
 }
 
-
-
-
-
-
-// 以下接口未出
-//营销活动新增 ?? 接口没出来暂用
-export function addMktActDetail<T>(data: object) {
-  return request<T>(
-    {
-      url: "mktAct/add",
-      method: "post",
-      data,
-    }
-  )
-}
-
-//营销活动修改?? 接口没出来暂用
-export function editMktActDetail(data: object) {
-  return request(
-    {
-      url: "mktAct/edit",
-      method: "post",
-      data,
-    }
-  )
-}
-
-
-
-
-
-
+// 营销周期
 export function getActCycleList<T>(data: object, params: object) {
   return request<respFace<T>>(
     {
-      url: "MktActDetail/query",
+      url: "MktActCycle/query",
       method: "post",
       data,
       params,
@@ -112,66 +116,22 @@ export function getActCycleList<T>(data: object, params: object) {
   )
 }
 
-export function addMktActCycle(data: object) {
-  // return request(
-  //   {
-  //     // url: "sysAccType",
-  //     // method: "post",
-  //     // data,
-  //   }
-  // )
+export function addMktActCycle<T>(data: object) {
+  return request<T>(
+    {
+      url: "MktActCycle/addMktCycle",
+      method: "post",
+      data,
+    }
+  )
 }
 
 export function editMktActCycle(id: string, data: object) {
-  // return request(
-  //   {
-  //     url: "sysAccType/" + id,
-  //     method: "PUT",
-  //     data,
-  //   }
-  // )
-}
-
-export function delAccType(id: string) {
-  // return request(
-  //   {
-  //     url: "sysAccType/" + id,
-  //     method: "DELETE",
-  //   }
-  // )
-}
-
-//营销发券
-export function addMktActCoupon<T>(data: object) {
-  return request<T>(
+  return request(
     {
-      url: "mktAct/batchCoupon",
-      method: "post",
-      data
-    }
-  )
-}
-
-//优惠券信息
-export function getVipCoupon<T>(data: object, params: object) {
-  return request<respFace<T>>(
-    {
-      url: "VipCoupon/query",
-      method: "post",
+      url: `MktActCycle/${id}`,
+      method: "PUT",
       data,
-      params,
-    }
-  )
-}
-
-//预发放优惠券
-export function getVipCouponPre<T>(data: object, params: object) {
-  return request<respFace<T>>(
-    {
-      url: "VipCouponPre/query",
-      method: "post",
-      data,
-      params,
     }
   )
 }

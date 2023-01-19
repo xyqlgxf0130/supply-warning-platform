@@ -33,24 +33,24 @@ export interface MktActInfoFace {
   dayLimitCnt: number
   userPoints: number
   actShowName: string
-  actNum: string
-  expNum: null
-  invNum: null
-  hdHelpState: null
-  hdHelpStatus: null
-  hdStatus: null
+  actNum: number
+  expNum: number
+  invNum: number
+  hdHelpState: string
+  hdHelpStatus: string
+  hdStatus: string
   payType?: string
   crtName: string
   crtTime: Date
   updName: string
   updTime: Date
-  shareTitle?: string | null
-  actPic: string
-  actSharePic: string
+  // shareTitle?: string | null
+  // actPic: string
+  // actSharePic: string
 }
 export interface MktActInfoFormFace {
   editType: boolean
-  actId?: string | number
+  actId: string
   status: string
   actName: string
   showFlag: string
@@ -79,6 +79,7 @@ export interface MktActInfoFormFace {
   expNum?: number | null
   memo?: string | null
   vehicleType?: string | null
+  cycleFlag: string
 }
 
 export interface MartekType {
@@ -184,8 +185,8 @@ export interface DetailDataFace {
 }
 export interface DetailFormFace {
   editType: boolean
-  id?: number | string
-  actId: number | string
+  id: string
+  actId: string
   calcCondition: string
   calcType: string
   memo: string
@@ -230,36 +231,22 @@ export interface InfoFace {
   amtValue?: string | number | null
 }
 
-export interface couponFormFace {
-  addType: boolean
-  id?: number | string
-  orgCode: number | string
-  merNo: number | string
-  actId: number | string
-  phone: string
-  couponNum: number
-}
-export interface CouponParamsFace extends couponFormFace {
-  addType: boolean
-  id?: number | string
-  orgCode: number | string
-  merNo: number | string
-  actId: number | string
-  phone: string
-  couponNum: number
-  vipNoList: Phone[]
-}
+
+
 export interface Phone {
   phone: string;
   couponNum: number;
 }
 export interface CycleDataFace {
-  id?: number | string
+  editType?: boolean
+  id: string
+  actId: string
+  actName: string
   rightsId: number | string
   rightsName?: string
   cycleType: string
   actCycle: string
-  cycleNum: string
+  cycleNum: number
   cycleJson: string
   status: string
   crtTime: Date | any
@@ -270,7 +257,7 @@ export interface CycleDataFace {
 
 export interface CycleFormFace {
   operType: boolean
-  id?: number | string
+  id?: string
   rightsId: number | string
   rightsName?: string
   cycleType: string
@@ -287,28 +274,3 @@ export interface CycleFormFace {
   updName: string
 }
 
-export interface VipCouponFace {
-  couponNo: string | number
-  couponName: string
-  orgCode: number | string
-  acqOrgCode: number | string
-  vipNo: number | string
-  actId: number | string
-  actSubId: number | string
-  couponType: number | string
-  faceAmt: number
-  startTime: Date | any
-  expTime: Date | any
-  useCondition: string
-  useSubFlag: string
-  useMultiFlag: string
-  usePriority: number
-  payAmt: number
-  merOrderNo: number | string
-  ckOrderNo: number | string
-  status: string
-  crtTime: Date | any
-  crtName: string
-  updTime: Date | any
-  updName: string
-}

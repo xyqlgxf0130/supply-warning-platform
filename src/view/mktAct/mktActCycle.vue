@@ -16,11 +16,11 @@ const tableCols = refdata.columnsRef([
     propName: 'actName',
     width: '150px',
   },
-  {
-    label: '权益名称',
-    propName: 'rightsName',
-    width: '150px',
-  },
+  // {
+  //   label: '权益名称',
+  //   propName: 'rightsName',
+  //   width: '150px',
+  // },
   {
     label: '周期类型',
     propName: 'cycleType',
@@ -77,22 +77,22 @@ const fieldData = refdata.itemsRef([
       },
     ],
   },
-  {
-    selectProps: {},
-    label: '权益名称',
-    propName: 'rightsId',
-    // options:bankDefault,
-    placeholder: '请选择权益名称',
-    defaultValue: useRoute().query.id,
-    disabled: false,
-    span: 12,
-    rules: [
-      {
-        required: true,
-        message: '请选择权益名称',
-      },
-    ],
-  },
+  // {
+  //   selectProps: {},
+  //   label: '权益名称',
+  //   propName: 'rightsId',
+  //   // options:bankDefault,
+  //   placeholder: '请选择权益名称',
+  //   defaultValue: useRoute().query.id,
+  //   disabled: false,
+  //   span: 12,
+  //   rules: [
+  //     {
+  //       required: true,
+  //       message: '请选择权益名称',
+  //     },
+  //   ],
+  // },
   {
     selectProps: {},
     label: '周期类型',
@@ -166,7 +166,7 @@ const fieldData = refdata.itemsRef([
     label: '数量',
     propName: 'num',
     placeholder: '请输入数量',
-    span: 24,
+    span: 12,
     rules: [
       {
         required: true,
@@ -200,21 +200,21 @@ const searchFiled = refdata.itemsRef([
     width: '300px',
     defaultValue: useRoute().query.actId,
   },
-  {
-    selectProps: {},
-    label: '权益名称',
-    propName: 'rightsId',
-    placeholder: '请选择权益名称',
-    width: '300px',
-    defaultValue: useRoute().query.id,
-  },
+  // {
+  //   selectProps: {},
+  //   label: '权益名称',
+  //   propName: 'rightsId',
+  //   placeholder: '请选择权益名称',
+  //   width: '300px',
+  //   defaultValue: useRoute().query.id,
+  // },
 ]);
 
 const tableData = ref([] as CycleDataFace[]);
 let search = ref({} as { [key: string]: any });
 const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
-const cycleFormItems = jsonTool.arrayToJson(fieldData.value, 'name');
-const form = ref({} as CycleFormFace);
+const cycleFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+const form = ref({} as CycleDataFace);
 const editForm = ref<null | HTMLFormElement>(null);
 const route = useRoute();
 const router = useRouter();
@@ -229,12 +229,11 @@ async function getOptions() {
   //获取活动表
   const options = await mktActInfo<MktActInfoFace>({}, { page: 1, pageSize: 99 });
   //获取权益列表
-  const rightsOptions = await mktActDetail<DetailDataFace>({}, { page: 1, pageSize: 99 });
-
+  // const rightsOptions = await mktActDetail<DetailDataFace>({}, { page: 1, pageSize: 99 });
   let ActIdItem = cycleFormItems.actId;
   let searchActIdItem = searchFormItems.actId;
-  let rightsItem = cycleFormItems.rightsId;
-  let searchRightsItem = searchFormItems.rightsId;
+  // let rightsItem = cycleFormItems.rightsId;
+  // let searchRightsItem = searchFormItems.rightsId;
 
   ActIdItem.options = options.rows.map(item => {
     return {
@@ -248,22 +247,22 @@ async function getOptions() {
       value: item.actId,
     };
   });
-  rightsItem.options = rightsOptions.rows.map(item => {
-    return {
-      label: item.rightsName,
-      value: item.id,
-    };
-  });
-  searchRightsItem.options = rightsOptions.rows.map(item => {
-    return {
-      label: item.rightsName,
-      value: item.id,
-    };
-  });
-  if (actId && rightsId) {
-    ActIdItem.disabled = true;
-    rightsItem.disabled = true;
-  }
+  // rightsItem.options = rightsOptions.rows.map(item => {
+  //   return {
+  //     label: item.rightsName,
+  //     value: item.id,
+  //   };
+  // });
+  // searchRightsItem.options = rightsOptions.rows.map(item => {
+  //   return {
+  //     label: item.rightsName,
+  //     value: item.id,
+  //   };
+  // });
+  // if (actId && rightsId) {
+  //   ActIdItem.disabled = true;
+  //   rightsItem.disabled = true;
+  // }
 }
 
 async function getTableData() {
@@ -313,29 +312,29 @@ function onFormListChange(queryParams: CycleFormFace) {
     num: params.num,
   };
   params.cycleJson = JSON.stringify(cycle);
-  if (form.value.operType) {
-    // delete params.id;
-    // addMktActCycle(params).then(res => {
-    //   dlgVisible.value = false;
-    //   message.success('新增成功');
-    //   setTimeout(() => {
-    //     getTableData();
-    //   }, 1000);
-    // });
+  if (form.value.editType) {
+    editMktActCycle(params.id, params).then(res => {
+      dlgVisible.value = false;
+      message.success('修改成功');
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
   } else {
-    // editMktActCycle(params).then(res => {
-    //   dlgVisible.value = false;
-    //   message.success('修改成功');
-    //   setTimeout(() => {
-    //     getTableData();
-    //   }, 1000);
-    // });
+    // delete params.id;
+    addMktActCycle(params).then(res => {
+      dlgVisible.value = false;
+      message.success('新增成功');
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
   }
 }
 function handleOk(e: HTMLElement) {
   //启动from表单里的提交onFormListChange回调处理方法
   if (editForm.value) {
-    editForm.value.submitForm(e);
+    editForm.value.submitForm(onFormListChange);
   }
 }
 function handleCancel() {
@@ -355,18 +354,26 @@ function add() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
-  form.value.operType = true;
+  form.value.editType = false;
   dlgVisible.value = true;
 }
 //修改
 async function edit(row: CycleDataFace) {
-  let { id, actCycle, cycleJson, cycleNum, cycleType, rightsId, status } = row;
+  fieldData.value.forEach(item => {
+    if (item.propName == 'actId') {
+      item.disabled = true;
+    }
+    if (item.propName == 'status') {
+      item.disabled = false;
+    }
+  });
+  let { id, actCycle, cycleJson, cycleNum, cycleType, rightsId, status, actId } = row;
   let { amt, cnt, num } = JSON.parse(cycleJson);
-  form.value.operType = false;
+  form.value.editType = true;
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ id, actCycle, cycleNum, cycleType, rightsId, status, amt, cnt, num });
+      editForm.value.setFormVal({ id, actCycle, cycleNum, cycleType, rightsId, status, amt, cnt, num, actId });
     }
   });
 }
@@ -404,20 +411,11 @@ onMounted(() => {
       <template #action="{ scope }">
         <button-grp>
           <cu-button @click="edit(scope)" size="small" shape="round" name="mktActCycle:edit" iconName="edit" color="blue"> </cu-button>
-          <!-- <cu-button
-              @click="del(scope)"
-              size="small"
-              shape="round"
-              name="mktActCycle:del"
-              iconName="del"
-              color="red"
-            >
-            </cu-button> -->
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog width="700px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
-      <cu-form :form-items="fieldData" ref="editForm" :span="24"></cu-form>
+    <cu-dialog :title="form.editType ? '修改' : '新增'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
+      <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="150px" btnHidden> </cu-form>
     </cu-dialog>
   </div>
 </template>

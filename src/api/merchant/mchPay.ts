@@ -1,13 +1,13 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
 
-export function mchPayList<T>(data:object,params:object) {
+export function mchPayList<T>(data: object, params: object) {
 	return request<respFace<T>>(
 		{
-			url:"tMchPay/query",
+			url: "tMchPay/query",
 			method: "post",
 			data,
-            params,
+			params,
 		}
 	)
 }

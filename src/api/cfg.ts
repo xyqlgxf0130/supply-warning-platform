@@ -559,7 +559,7 @@ export const multiFlag = [
 
 //商户控制类型
 export const merFlags = [
-  { value: '1', label: '商户组', color: 'green' },
+  // { value: '1', label: '商户组', color: 'green' },
   { value: '2', label: '商户号', color: 'blue' },
   { value: '-1', label: '不限', color: 'purple' },
 ]
@@ -588,9 +588,9 @@ export const vehicleTypes = [
 export const rightsTypes = [
   { value: 'discount', label: '打折', color: 'red' },
   { value: 'score', label: '积分', color: 'cyan' },
-  { value: 'coupon', label: '赠券', color: 'green' },
+  // { value: 'coupon', label: '赠券', color: 'green' },
   { value: 'reduce', label: '立减', color: 'pink' },
-  { value: 'stored', label: '储值', color: 'blue' },
+  // { value: 'stored', label: '储值', color: 'blue' },
   // { value: 'gift', label: '礼品券', color: 'orange' },
   // { value: 'coupon', label: '折扣券', color: 'purple' }
 ]

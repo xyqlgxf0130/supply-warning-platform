@@ -360,23 +360,6 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/mktAct/mktActInfo.vue'),
       },
-      // {
-      //   path: "/add-mkt-act",
-      //   name: "addMktAct",
-      //   // hidden: true,
-      //   meta: {
-      //     title: '创建活动',
-      //   },
-      //   component: () => import('@/view/mktAct/addMktAct.vue'),
-      // },
-      {
-        path: '/mkt-order',
-        name: 'mktOrder',
-        meta: {
-          title: '营销订单',
-        },
-        component: () => import('@/view/mktAct/mktOrder.vue'),
-      },
       {
         path: '/mkt-act-detail',
         name: 'mktActDetail',
@@ -386,15 +369,6 @@ export const asyncRouterMap = [
         component: () => import('@/view/mktAct/mktActDetail.vue'),
       },
       {
-        path: "/add-mkt-act-detail",
-        name: "addMktActDetail",
-        hidden: true,
-        meta: {
-          title: '创建活动详细',
-        },
-        component: () => import('@/view/mktAct/addMktActDetail.vue'),
-      },
-      {
         path: '/mkt-act-cycle',
         name: 'mktActCycle',
         meta: {
@@ -402,30 +376,14 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/mktAct/mktActCycle.vue'),
       },
-      // {
-      //   path: '/vip-coupon',
-      //   name: 'vipCoupon',
-      //   meta: {
-      //     title: '优惠券信息',
-      //   },
-      //   component: () => import('@/view/mktAct/vipCoupon.vue'),
-      // },
-      // {
-      //   path: '/coupon-give',
-      //   name: 'couponGive',
-      //   meta: {
-      //     title: '优惠券发放',
-      //   },
-      //   component: () => import('@/view/mktAct/couponGive.vue'),
-      // },
-      // {
-      //   path: '/vip-coupon-pre',
-      //   name: 'vipCouponPre',
-      //   meta: {
-      //     title: '预发放优惠券',
-      //   },
-      //   component: () => import('@/view/mktAct/vipCouponPre.vue'),
-      // },
+      {
+        path: '/mkt-order',
+        name: 'mktOrder',
+        meta: {
+          title: '营销订单',
+        },
+        component: () => import('@/view/mktAct/mktOrder.vue'),
+      },
     ]
   },
 
