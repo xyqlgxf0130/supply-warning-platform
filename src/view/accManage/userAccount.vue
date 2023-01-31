@@ -8,8 +8,8 @@ import { userAccountDataFace, sysAccTypeFace } from '@/interface/account';
 import jsonTool from '@/utils/jsonTool';
 import { useRoute } from 'vue-router';
 
-const route = useRoute()  
-const walletId= route.query.walletId
+const route = useRoute();
+const walletId = route.query.walletId;
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
@@ -27,7 +27,7 @@ const tableCols = refdata.columnsRef([
   {
     label: '账户类型',
     propName: 'accType',
-    width: '100px',
+    width: '120px',
   },
   {
     label: '银行编号',
@@ -102,7 +102,7 @@ const searchFiled = refdata.itemsRef([
     inputProps: {},
     label: '钱包编号',
     propName: 'walletId',
-    placeholder: '请填写钱包编号',    
+    placeholder: '请填写钱包编号',
     defaultValue: walletId,
   },
   {
@@ -130,9 +130,9 @@ const tableData = ref([] as userAccountDataFace[]);
 let seach = ref({} as { [key: string]: any });
 const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
 const tableColsItems = jsonTool.arrayToJson(tableCols.value, 'propName');
-const searchForm = ref()
+const searchForm = ref();
 
-async function getTableData() {     
+async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
@@ -165,13 +165,12 @@ async function getAccType() {
       pageSize: 99,
     }
   );
-  searchFormItems.accType.options = tableColsItems.accType.options =
-    acctype.rows.map((item) => {
-      return {
-        label: item.name,
-        value: item.id,
-      };
-    });
+  searchFormItems.accType.options = tableColsItems.accType.options = acctype.rows.map(item => {
+    return {
+      label: item.name,
+      value: item.id,
+    };
+  });
 }
 
 onMounted(() => {
@@ -181,22 +180,8 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      @search="searchChange"
-      ref="searchForm"
-    >
-    </cu-action>
-    <cu-table
-      :columns="tableCols"
-      actionWidth="120px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
-    >
-    </cu-table>
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm"> </cu-action>
+    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData"> </cu-table>
   </div>
 </template>
 

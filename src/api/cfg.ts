@@ -654,12 +654,6 @@ export const deviceTypes = [
   { value: '2', label: '零部件', color: 'orange' },
 ]
 
-//供应商类型
-export const companyTypes = [
-  { value: '1', label: '类型1', color: 'green' },
-  { value: '2', label: '类型2', color: 'orange' },
-  { value: '3', label: '类型2', color: 'blue' },
-]
 
 //身份类别
 export const typeStr = [
@@ -687,4 +681,18 @@ export const couponStatus = [
   { value: 'C', label: '订单关闭', color: 'red' },
   { value: 'CK', label: '已核销', color: 'pink' },
   { value: 'P', label: '退款中', color: 'red' },
+]
+
+//会员等级
+export const vipLevels = [
+  { value: '1', label: '一级', color: 'green' },
+  { value: '2', label: '二级', color: 'blue' },
+  { value: '3', label: '三级', color: 'purple' },
+  { value: '4', label: '四级', color: 'cyan' },
+]
+
+//企业会员
+export const companyTypes = [
+  { value: '1', label: '企业会员', color: 'green' },
+  { value: '2', label: '非企业会员', color: 'blue' },
 ]

@@ -2,13 +2,13 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { accTxnType, transStatus, moneyTypes } from '@/api/cfg';
-import { transBillList,preChargeAudit } from '@/api/order/trans';
+import { transBillList, preChargeAudit } from '@/api/order/trans';
 import { transFace } from '@/interface/order';
 import { sysTransList } from '@/api/merchant/transType';
 import { transDataFace } from '@/interface/merchant';
 import jsonTool from '@/utils/jsonTool';
 import datetool from '@/utils/dateTool';
-import {message}  from '@/utils/ui/'
+import { message } from '@/utils/ui/';
 import { useRoute, useRouter } from 'vue-router';
 
 const loading = ref(false);
@@ -250,13 +250,12 @@ async function getTxnType() {
       pageSize: 99,
     }
   );
-  searchFormItems.txnType.options = tableColsItems.txnType.options =
-    txnType.rows.map((item) => {
-      return {
-        label: item.name,
-        value: item.id,
-      };
-    });
+  searchFormItems.txnType.options = tableColsItems.txnType.options = txnType.rows.map(item => {
+    return {
+      label: item.name,
+      value: item.id,
+    };
+  });
 }
 
 const txnCols = refdata.columnsRef([
@@ -264,17 +263,17 @@ const txnCols = refdata.columnsRef([
     label: '机构',
     propName: 'orgCode',
     propCode: 'orgName',
-    width: '200px',
+    // width: '100px',
   },
   {
     label: '交易时间',
     propName: 'updTime',
-    width: '180px',
+    // width: '180px',
   },
   {
     label: '订单号',
     propName: 'id',
-    width: '200px',
+    // width: '200px',
   },
   {
     label: '交易类型',
@@ -290,7 +289,7 @@ const txnCols = refdata.columnsRef([
     label: '交易金额',
     propName: 'txnAmt',
     precision: 2,
-    width: '100px',
+    // width: '100px',
   },
   // {
   //   label: '实付金额',
@@ -302,7 +301,7 @@ const txnCols = refdata.columnsRef([
     label: '返利金额',
     propName: 'disctAmt',
     precision: 2,
-    width: '100px',
+    // width: '100px',
   },
   // {
   //   label: '余额',
@@ -314,53 +313,61 @@ const txnCols = refdata.columnsRef([
     label: '订单状态',
     propName: 'status',
     options: transStatus,
+    span: 2,
   },
-])
+  {
+    label: '交易凭证',
+    propName: 'certificatePath',
+    imageProps: true, //是否是图片
+    preview: true, // 图片是否预览
+    span: 2,
+  },
+]);
 
 const walletChgField = refdata.itemsRef([
   {
     inputProps: {},
-    label: "交易id",
-    propName: "id",
-    placeholder: "请输入交易额度",
+    label: '交易id',
+    propName: 'id',
+    placeholder: '请输入交易额度',
     rules: [
       {
         required: true,
-        message: "请选择机构",
+        message: '请选择机构',
       },
     ],
   },
 ]);
-const operTitle = ref('充值审核')
-const dlgVisible = ref(false)
-const chgForm=ref()
+const operTitle = ref('充值审核');
+const dlgVisible = ref(false);
+const chgForm = ref();
 function handleOk() {
   // chgForm.value.submitForm(submitChgForm)
-  submitChgForm({id:txnData.value.id})
+  submitChgForm({ id: txnData.value.id });
 }
-function handleCancel(){
-  dlgVisible.value= false
+function handleCancel() {
+  dlgVisible.value = false;
 }
-const res = ref()
-const txnData = ref()
-async function submitChgForm(searchParams: any){
-  let params =  Object.assign(searchParams, txnData.value)
+const res = ref();
+const txnData = ref();
+async function submitChgForm(searchParams: any) {
+  let params = Object.assign(searchParams, txnData.value);
   let data = await preChargeAudit(params);
   // console.log('==>', data )
   // if(data.code === '0')
-  message.success('交易成功！')
-    dlgVisible.value= false
+  message.success('交易成功！');
+  dlgVisible.value = false;
   res.value = {
     txnType: operTitle.value,
     txnAmt: params.txnAmt,
-    message: '交易成功'
-  }
+    message: '交易成功',
+  };
 }
-function chkTxn(row:any){
-  txnData.value =row
-  dlgVisible.value =true
+function chkTxn(row: any) {
+  txnData.value = row;
+  console.log('row', row);
+  dlgVisible.value = true;
 }
-
 
 onMounted(() => {
   getTxnType();
@@ -369,46 +376,18 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      @search="searchChange"
-      ref="searchForm"
-    >
-    </cu-action>
-    <cu-table
-      :columns="tableCols"
-      actionWidth="120px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
-    >
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm"> </cu-action>
+    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }" v-if="true">
         <button-grp style="display: flex; justify-content: center">
-          <cu-button
-            @click="chkTxn(scope)"
-            color="#3366FF"
-            shape="round"
-            size="small"
-            icon-name="eye"
-            label="审核"
-            name="billCheck:apply"
-            v-if="scope.status === 'O'"
-          >
-          </cu-button>
+          <cu-button @click="chkTxn(scope)" color="#3366FF" shape="round" size="small" icon-name="eye" label="审核" name="billCheck:apply" v-if="scope.status === 'O'"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
 
-    <cu-dialog
-      width="680px"
-      :title="operTitle"
-      :visible="dlgVisible"
-      @ok="handleOk"
-      @cancel="handleCancel"
-    >
-      <cu-descriptions :items="txnCols" :value="txnData" ></cu-descriptions><br/>
+    <cu-dialog width="700px" :title="operTitle" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
+      <cu-descriptions :items="txnCols" :value="txnData"> </cu-descriptions>
+      <!-- <br /> -->
       <!-- <cu-form :form-items="walletChgField" ref="chgForm" :span="12"></cu-form> -->
     </cu-dialog>
   </div>

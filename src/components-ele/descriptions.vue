@@ -1,31 +1,14 @@
 <template>
-  <el-descriptions
-    border
-    v-bind="props"
-    :style="{ 'max-width': props.maxWidth }"
-  >
+  <el-descriptions border v-bind="props" :style="{ 'max-width': props.maxWidth }">
     <template v-for="(item, index) in descItems" :key="index">
-      <el-descriptions-item
-        v-bind="item"
-        :width="columnWidth"
-        :span="item.span || 1"
-        v-if="item.propName"
-      >
+      <el-descriptions-item v-bind="item" :width="columnWidth" :span="item.span || 1" v-if="item.propName">
         <template #label>
           <div class="cell-item">
-            <svg-icon
-              style="margin-right: 6px"
-              v-if="item.iconName"
-              :name="item.iconName"
-            />
+            <svg-icon style="margin-right: 6px" v-if="item.iconName" :name="item.iconName" />
             {{ item.label }}
           </div>
         </template>
-        <cu-tag
-          v-if="item.options"
-          :options="item.options"
-          :value="itemValues[item.propName]"
-        ></cu-tag>
+        <cu-tag v-if="item.options" :options="item.options" :value="itemValues[item.propName]"></cu-tag>
         <span v-else-if="item.precision">
           {{ itemValues[item.propName]?.toFixed(item.precision) }}
         </span>
@@ -33,7 +16,7 @@
                     {{(itemValues[item.propName]).toFixed(2)}}
                 </span> -->
         <div v-else-if="item.imageProps">
-          <cu-image :src="itemValues[item.propName]" />
+          <cu-image :src="itemValues[item.propName]" :preview="item.preview" />
         </div>
         <div v-else-if="item.overflow">
           <cu-tip :value="itemValues[item.propName]" />
@@ -51,9 +34,7 @@
           {{ itemValues[item.propName] }}
         </template>
         <template v-if="item.propCode">
-          <span style="color: var(--el-text-color-secondary); font-size: 13px">
-            【{{ itemValues[item.propCode] }}】
-          </span>
+          <span style="color: var(--el-text-color-secondary); font-size: 13px"> 【{{ itemValues[item.propCode] }}】 </span>
         </template>
         <slot :name="item.slot" />
       </el-descriptions-item>
@@ -115,7 +96,7 @@ const itemValues = computed(() => {
 });
 
 const descItems = computed(() => {
-  props.items.forEach((item) => {
+  props.items.forEach(item => {
     item.align = item.align || props.align;
   });
   return props.items;

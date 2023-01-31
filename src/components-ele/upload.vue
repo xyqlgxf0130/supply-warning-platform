@@ -96,8 +96,6 @@ const props = defineProps({
   },
 });
 
-console.log('imgWidth', props.imgWidth);
-console.log('imgHeight', props.imgHeight);
 const emits = defineEmits(['uploadEnd', 'change', 'update:modelValue']);
 const fileList = ref([]);
 const uploadExl = ref();
@@ -127,7 +125,7 @@ const accept = computed(() => {
 });
 
 const beforeUpload = (file: any) => {
-  // console.log('beforeUpload===>', file);
+  console.log('beforeUpload===>', file);
   let fileType = props.fileType;
   let isFileType = true;
   if (props.fileType.indexOf('image') > -1) isFileType = file.type.indexOf(fileType) > -1;

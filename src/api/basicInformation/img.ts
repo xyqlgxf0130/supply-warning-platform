@@ -1,14 +1,14 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
-import {file} from '../fileApi'
+import { file } from '../fileApi'
 
-export function sysImgList<T>(data:object,params:object) {
+export function sysImgList<T>(data: object, params: object) {
 	return request<respFace<T>>(
 		{
-			url:"sysImg/query",
+			url: "sysImg/query",
 			method: "post",
 			data,
-      		params,
+			params,
 		}
 	)
 }
@@ -42,6 +42,10 @@ export function delImg(id: string) {
 	)
 }
 
-export function uploadImage(data:FormData,params:any, url='/file/uploadImage'){
-	return file.upload(data,params, url )
+export function uploadImage(data: FormData, params: any, url = '/file/uploadImage') {
+	return file.upload(data, params, url)
 }
+
+// export function uploadImages(data: FormData, params: any, url = '/file/uploadImage') {
+// 	return file.upload(data, params, url)
+// }
