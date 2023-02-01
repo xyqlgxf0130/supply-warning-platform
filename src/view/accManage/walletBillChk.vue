@@ -362,6 +362,9 @@ async function submitChgForm(searchParams: any) {
     txnAmt: params.txnAmt,
     message: '交易成功',
   };
+  setTimeout(() => {
+    getTableData();
+  }, 1000);
 }
 function chkTxn(row: any) {
   txnData.value = row;
