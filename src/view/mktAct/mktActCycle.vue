@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { mktActInfo, getActCycleList, addMktActCycle, editMktActCycle, mktActDetail } from '@/api/mktAct/mktAct'; //接口
-import { MktActInfoFace, DetailDataFace, CycleDataFace, CycleFormFace } from '@/interface/mktAct';
+import { MktActInfoFace, DetailDataFace, CycleDataFace } from '@/interface/mktAct';
 import { refdata } from '@/hooks/refdata';
 import jsonTool from '@/utils/jsonTool';
 import { useRouter, useRoute } from 'vue-router';
@@ -214,7 +214,8 @@ const tableData = ref([] as CycleDataFace[]);
 let search = ref({} as { [key: string]: any });
 const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
 const cycleFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
-const form = ref({} as CycleDataFace);
+const form = refdata.formOper();
+// const form = ref({} as CycleDataFace);
 const editForm = ref<null | HTMLFormElement>(null);
 const route = useRoute();
 const router = useRouter();
@@ -301,7 +302,7 @@ function searchChange(searchParams: CycleDataFace) {
  * start
  */
 
-function onFormListChange(queryParams: CycleFormFace) {
+function onFormListChange(queryParams: CycleDataFace) {
   if (!queryParams) {
     return;
   }
@@ -312,16 +313,7 @@ function onFormListChange(queryParams: CycleFormFace) {
     num: params.num,
   };
   params.cycleJson = JSON.stringify(cycle);
-  if (form.value.editType) {
-    editMktActCycle(params.id, params).then(res => {
-      dlgVisible.value = false;
-      message.success('修改成功');
-      setTimeout(() => {
-        getTableData();
-      }, 1000);
-    });
-  } else {
-    // delete params.id;
+  if (form.value.operType) {
     addMktActCycle(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');
@@ -329,6 +321,15 @@ function onFormListChange(queryParams: CycleFormFace) {
         getTableData();
       }, 1000);
     });
+  } else {
+    editMktActCycle(params.id, params).then(res => {
+      dlgVisible.value = false;
+      message.success('修改成功');
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
+    // delete params.id;
   }
 }
 function handleOk(e: HTMLElement) {
@@ -354,7 +355,7 @@ function add() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
-  form.value.editType = false;
+  form.value.operType = true;
   dlgVisible.value = true;
 }
 //修改
@@ -369,7 +370,7 @@ async function edit(row: CycleDataFace) {
   });
   let { id, actCycle, cycleJson, cycleNum, cycleType, rightsId, status, actId } = row;
   let { amt, cnt, num } = JSON.parse(cycleJson);
-  form.value.editType = true;
+  form.value.operType = false;
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
@@ -414,7 +415,7 @@ onMounted(() => {
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog :title="form.editType ? '修改' : '新增'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
+    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="150px" btnHidden> </cu-form>
     </cu-dialog>
   </div>

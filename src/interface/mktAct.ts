@@ -48,39 +48,6 @@ export interface MktActInfoFace {
   // actPic: string
   // actSharePic: string
 }
-export interface MktActInfoFormFace {
-  editType: boolean
-  actId: string
-  status: string
-  actName: string
-  showFlag: string
-  orgCode: string
-  acqOrgCode: string
-  actType: string
-  subFlag: string
-  startTime: Date | any
-  expTime: Date | any
-  priority: string
-  multiFlag: string
-  merFlag: string
-  sumType: string
-  sumNum: number
-  useNum: number
-  promiseId: string
-  martekType: string
-  actShowName?: string | null
-  merId?: string | null
-  payType?: string | null
-  actPic?: string | null
-  actSharePic?: string | null
-  shareTitle?: string | null
-  actParam?: string | null
-  invNum?: number | null
-  expNum?: number | null
-  memo?: string | null
-  vehicleType?: string | null
-  cycleFlag: string
-}
 
 export interface MartekType {
   actPartnerCode: string
@@ -134,33 +101,7 @@ export interface MktOrderFace {
 }
 
 export interface DetailDataFace {
-  // id: string
-  // rightsType: string
-  // calcType: string
-  // rightsName: string
-  // rightsImg: string
-  // actId: string
-  // calcCondition: string
-  // useStart: Date
-  // useExp: Date
-  // useCondition: string
-  // memo: string
-  // status: string
-  // useSubFlag: string
-  // useMultiFlag: string
-  // usePriority: number
-  // giveType: string
-  // giveDay: string
-  // payType: string
-  // actChance: number
-  // sort: null
-  // stock: null
-  // updName: string
-  // updTime: Date
-  // crtName: string
-  // crtTime: Date
-
-  id?: number | string
+  id: string
   actId: number | string
   calcCondition: string
   calcType: string
@@ -182,41 +123,43 @@ export interface DetailDataFace {
   crtTime: Date | any
   updName: string
   updTime: Date | any
-}
-export interface DetailFormFace {
-  editType: boolean
-  id: string
-  actId: string
-  calcCondition: string
-  calcType: string
-  memo: string
-  rightsImg: string | null
-  rightsName: string
-  rightsType: string
-  status: string
-  startAmt?: string | number | null
-  point?: string | number | null
-  initPoint?: string | number | null
-  stepPoint?: string | number | null
-  maxPoint?: string | number | null
-  discount?: string | number | null
-  giveMax?: string | number | null
-  hdCycleFlag?: string | null
-  amtValue?: string | null
-  calcParam?: string | null
-  useCondition?: string
-  useExp?: Date | any
-  useStart?: Date | any
-  useMultiFlag?: string
-  usePriority?: number
-  useSubFlag?: string
-  giveDay?: boolean
-  giveType?: boolean
-}
-export interface DetailParamsFace extends DetailFormFace {
   startTime?: Date | any
   expTime?: Date | any
 }
+// export interface DetailFormFace {
+//   editType: boolean
+//   id: string
+//   actId: string
+//   calcCondition: string
+//   calcType: string
+//   memo: string
+//   rightsImg: string | null
+//   rightsName: string
+//   rightsType: string
+//   status: string
+//   startAmt?: string | number | null
+//   point?: string | number | null
+//   initPoint?: string | number | null
+//   stepPoint?: string | number | null
+//   maxPoint?: string | number | null
+//   discount?: string | number | null
+//   giveMax?: string | number | null
+//   hdCycleFlag?: string | null
+//   amtValue?: string | null
+//   calcParam?: string | null
+//   useCondition?: string
+//   useExp?: Date | any
+//   useStart?: Date | any
+//   useMultiFlag?: string
+//   usePriority?: number
+//   useSubFlag?: string
+//   giveDay?: boolean
+//   giveType?: boolean
+// }
+// export interface DetailParamsFace extends DetailFormFace {
+//   startTime?: Date | any
+//   expTime?: Date | any
+// }
 
 export interface InfoFace {
   startAmt: string | number | null
@@ -255,22 +198,22 @@ export interface CycleDataFace {
   updName: string
 }
 
-export interface CycleFormFace {
-  operType: boolean
-  id?: string
-  rightsId: number | string
-  rightsName?: string
-  cycleType: string
-  actCycle: string
-  cycleNum: string
-  cycleJson: string
-  amt: number
-  cnt: number
-  num: number
-  status: string
-  crtTime: Date | any
-  crtName: string
-  updTime: Date | any
-  updName: string
-}
+// export interface CycleFormFace {
+//   operType: boolean
+//   id?: string
+//   rightsId: number | string
+//   rightsName?: string
+//   cycleType: string
+//   actCycle: string
+//   cycleNum: string
+//   cycleJson: string
+//   amt: number
+//   cnt: number
+//   num: number
+//   status: string
+//   crtTime: Date | any
+//   crtName: string
+//   updTime: Date | any
+//   updName: string
+// }
 

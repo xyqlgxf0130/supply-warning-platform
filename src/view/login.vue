@@ -142,10 +142,10 @@ makeCode(4);
 
 <template>
   <div class="login-body">
-    <div class="bg-1"></div>
-    <div class="bg-2"></div>
+    <!-- <div class="bg-1"></div>
+    <div class="bg-2"></div> -->
     <el-row class="content">
-      <el-col :span="8" :offset="4" class="content-lt">
+      <el-col :span="12" class="content-lt">
         <div class="lt-bg"></div>
       </el-col>
       <el-col :span="12" class="content-rt">
@@ -153,15 +153,15 @@ makeCode(4);
           <div class="title">交通管理后台</div>
           <el-form :model="form" :rules="rules" ref="formRef">
             <el-form-item prop="loginName">
-              <el-input placeholder="请输入登录账号" prefix-icon="User" v-model="form.loginName"> </el-input>
+              <el-input placeholder="请输入登录账号" prefix-icon="User" size="large" v-model="form.loginName"> </el-input>
             </el-form-item>
             <el-form-item prop="inputpassword">
-              <el-input placeholder="请输入登录密码" prefix-icon="Lock" show-password v-model="form.inputpassword" @keyup.enter="editFormChange(formRef)" type="password" />
+              <el-input placeholder="请输入登录密码" prefix-icon="Lock" size="large" show-password v-model="form.inputpassword" @keyup.enter="editFormChange(formRef)" type="password" />
             </el-form-item>
             <el-form-item prop="vcode">
               <div style="display: flex">
                 <div>
-                  <el-input placeholder="请输入验证码" v-model="form.vcode" @keyup.enter="editFormChange(formRef)" />
+                  <el-input placeholder="请输入验证码" size="large" v-model="form.vcode" @keyup.enter="editFormChange(formRef)" />
                 </div>
                 <code-image :code="chkCode" @click="makeCode(4)"></code-image>
               </div>
@@ -199,9 +199,7 @@ makeCode(4);
 .login-body {
   width: 100vw;
   height: 100vh;
-  background: url('../assets/images/loginbody-ltbg.png');
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
+  background: linear-gradient(180deg, #e7f3fe 0%, #45b8fc 100%);
 
   .content {
     width: 1080px;
@@ -217,19 +215,23 @@ makeCode(4);
     position: relative;
     margin: 0px auto;
     top: 60px;
+    // background: linear-gradient(180deg, #8dd0f7 0%, #e7f3fe 100%);
 
     .content-lt {
       height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
+      border-radius: 18px 0 0 18px;
+      // background: linear-gradient(180deg, #8dd0f7 0%, #e7f3fe 100%);
+      background-image: linear-gradient(90deg, #78cbfc 0%, #ffffff 100%);
 
       .lt-bg {
-        background: url('../assets/images/loginbox-bg.png');
+        background: url('../assets/images/loginbox1-bg.png');
         background-repeat: no-repeat;
         background-size: 100% 100%;
-        width: 330px;
-        height: 260px;
+        width: 400px;
+        height: 545px;
       }
     }
 
@@ -256,9 +258,10 @@ makeCode(4);
         .sub-btn {
           width: 100%;
           height: 50px;
-          background-color: #319c8b;
+          // background-color: #319c8b;
+          background: linear-gradient(90deg, #0068fc 0%, #37c1ff 100%);
           box-shadow: -1px 6px 11px -4px rgba(0, 0, 0, 0.5);
-          border-radius: 26px;
+          border-radius: 8px;
           font-size: 22px;
           font-family: PingFangSC-Medium, PingFang SC;
           border: none;

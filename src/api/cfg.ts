@@ -370,7 +370,10 @@ export const settleStatus = [
   { value: 'O', label: '初始' },
 ]
 
-
+export const menuTypes = [
+  { value: '1', label: '内部', color: 'green' },
+  { value: '2', label: '外部', color: 'blue' },
+]
 // ---------上面为新的---------------分割-------------------
 
 

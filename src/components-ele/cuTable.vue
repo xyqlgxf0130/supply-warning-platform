@@ -53,7 +53,7 @@
               <cu-tag :value="row[tbColumn.propName]" :options="tbColumn.options" />
             </span>
             <template v-else-if="tbColumn.imageProps">
-              <cu-image v-bind="tbColumn.imageProps" :src="row[tbColumn.propName]" />
+              <cu-image v-bind="tbColumn.imageProps" :src="row[tbColumn.propName]" :preview="tbColumn.preview" />
             </template>
             <span v-else :style="{ float: dataStyle(row[tbColumn.propName], tbColumn) }">
               <!--                 

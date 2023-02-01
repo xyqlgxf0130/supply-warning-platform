@@ -149,3 +149,23 @@ export interface stationDataFace {
   updName: string
   updTime: Date
 }
+
+//菜单管理
+export interface sysMenuDataFace {
+  id: string
+  appId: string
+  orgCode: string
+  orgName: string
+  menuImg: string
+  menuName: string
+  menuPath: string
+  menuType: string
+  priority: number
+  status: string
+  vipRightsType: string
+  crtName: string
+  crtTime: Date
+  updName: string
+  updTime: Date
+
+}

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { mktActInfo, mktActDetail, addMktActDetail, editMktActDetail } from '@/api/mktAct/mktAct';
-import { MktActInfoFace, DetailDataFace, DetailFormFace, InfoFace, DetailParamsFace } from '@/interface/mktAct';
+import { MktActInfoFace, DetailDataFace, InfoFace } from '@/interface/mktAct';
 import { rightsTypes, actStatus, calcTypes, useSubFlagType, useMultiFlagType, giveTypes, subFlag, multiFlag, hdCycleFlags, calcParams } from '@/api/cfg';
 import { refdata } from '@/hooks/refdata';
 import { useRouter, useRoute } from 'vue-router';
@@ -443,7 +443,8 @@ const tableData = ref([] as DetailDataFace[]);
 let search = ref({} as { [key: string]: any });
 const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
 const actFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
-const form = ref({} as DetailFormFace);
+// const form = ref({} as DetailFormFace);
+const form = refdata.formOper();
 const editForm = ref<null | HTMLFormElement>(null);
 
 /**
@@ -733,7 +734,7 @@ function showCouponInput(value?: string) {
 /**
  * 添加或者修改提交
  */
-function onFormListChange(queryParams: DetailParamsFace) {
+function onFormListChange(queryParams: DetailDataFace) {
   console.log('queryParams', queryParams);
   if (!queryParams) {
     return;
@@ -778,20 +779,7 @@ function onFormListChange(queryParams: DetailParamsFace) {
     //   break;
   }
   params.calcCondition = JSON.stringify(info);
-  if (form.value.editType) {
-    editMktActDetail(params.id, params).then(res => {
-      message.success('修改成功');
-      setTimeout(() => {
-        router.push({
-          path: '/mkt-act-cycle',
-          query: {
-            id: params.id,
-            actId: params.actId,
-          },
-        });
-      }, 1000);
-    });
-  } else {
+  if (form.value.operType) {
     addMktActDetail(params).then((res: any) => {
       message.success('新增成功');
       setTimeout(() => {
@@ -799,6 +787,19 @@ function onFormListChange(queryParams: DetailParamsFace) {
           path: '/mkt-act-cycle',
           query: {
             id: res,
+            actId: params.actId,
+          },
+        });
+      }, 1000);
+    });
+  } else {
+    editMktActDetail(params.id, params).then(res => {
+      message.success('修改成功');
+      setTimeout(() => {
+        router.push({
+          path: '/mkt-act-cycle',
+          query: {
+            id: params.id,
             actId: params.actId,
           },
         });
@@ -845,7 +846,7 @@ function add(actId: string) {
       item.disabled = false;
     }
   });
-  form.value.editType = false;
+  form.value.operType = true;
   dlgVisible.value = true;
 }
 
@@ -854,7 +855,7 @@ function add(actId: string) {
  */
 //修改前面一页的
 
-function edit(row: DetailFormFace) {
+function edit(row: DetailDataFace) {
   console.log('row', row);
   dlgVisible.value = true;
   form.value.editType = true;
@@ -918,7 +919,7 @@ function edit(row: DetailFormFace) {
     }
   }
 
-  form.value.editType = true;
+  form.value.operType = false;
   nextTick(() => {
     if (editForm.value) {
       editForm.value.setFormVal({
@@ -971,7 +972,7 @@ onMounted(() => {
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog :title="form.editType ? '修改' : '新增'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel" width="1000px">
+    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel" width="1000px">
       <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="150px" btnHidden> </cu-form>
       <!-- <template #footer class="field">
         <cu-button @click="goBack">取消 </cu-button>

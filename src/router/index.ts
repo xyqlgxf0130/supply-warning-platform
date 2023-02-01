@@ -296,6 +296,14 @@ export const asyncRouterMap = [
         component: () => import('@/view/vipInfo/sysNotice.vue'),
       },
       {
+        path: '/sys-menu',
+        name: 'sysMenu',
+        meta: {
+          title: '菜单管理',
+        },
+        component: () => import('@/view/vipInfo/sysMenu.vue'),
+      },
+      {
         path: '/sys-img',
         name: 'sysImg',
         meta: {

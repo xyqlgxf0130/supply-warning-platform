@@ -8,7 +8,7 @@ import { mchPayList } from '@/api/merchant/mchPay'; //商户号接口
 import { useRouter, useRoute } from 'vue-router';
 // import { getMchGroupList } from '@/api/merchant/mchGroup'; //商户组接口
 import { mktActInfo, addMktAct, editMktAct, getMartekType } from '@/api/mktAct/mktAct'; //接口
-import { MktActInfoFace, MktActInfoFormFace, MartekType } from '@/interface/mktAct';
+import { MktActInfoFace, MartekType } from '@/interface/mktAct';
 import { MchPayDataFace } from '@/interface/merchant';
 import { message, Modal } from '@/utils/ui';
 
@@ -504,7 +504,8 @@ const actFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
 const tableData = ref([] as MktActInfoFace[]);
 let search = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
-const form = ref({} as MktActInfoFormFace);
+const form = refdata.formOper();
+// const form = ref({} as MktActInfoFormFace);
 const route = useRoute();
 const router = useRouter();
 let actId = route.query.actId;
@@ -704,7 +705,7 @@ async function getMerIdOptions(value: string, merId?: string) {
  * 浮窗提交和取消操作
  * start
  */
-function onFormListChange(queryParams: MktActInfoFormFace) {
+function onFormListChange(queryParams: MktActInfoFace) {
   if (!queryParams) {
     return;
   }
@@ -719,21 +720,7 @@ function onFormListChange(queryParams: MktActInfoFormFace) {
   }
   let params = Object.assign(queryParams, form.value);
 
-  if (form.value.editType) {
-    console.log('修改');
-    editMktAct(params.actId, params).then(res => {
-      message.success('修改成功');
-      setTimeout(() => {
-        router.push({
-          path: '/mkt-act-detail',
-          query: {
-            actId: actId,
-            visible: 1,
-          },
-        });
-      }, 1000);
-    });
-  } else {
+  if (form.value.operType) {
     params.status = 'O';
     params.cycleFlag = 'N';
     addMktAct(params).then((res: any) => {
@@ -743,6 +730,20 @@ function onFormListChange(queryParams: MktActInfoFormFace) {
           path: '/mkt-act-detail',
           query: {
             actId: res,
+            visible: 1,
+          },
+        });
+      }, 1000);
+    });
+  } else {
+    console.log('修改');
+    editMktAct(params.actId, params).then(res => {
+      message.success('修改成功');
+      setTimeout(() => {
+        router.push({
+          path: '/mkt-act-detail',
+          query: {
+            actId: actId,
             visible: 1,
           },
         });
@@ -780,7 +781,7 @@ function add() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
-  form.value.editType = false;
+  form.value.operType = true;
   dlgVisible.value = true;
 }
 
@@ -792,7 +793,7 @@ function edit(row: MktActInfoFace) {
     }
   });
   let { actId, orgCode, acqOrgCode, actImg, actName, actParam, actShowName, actType, auditMemo, martekType, memo, merFlag, merId, multiFlag, priority, promiseId, showFlag, status, subFlag, sumNum, sumType, useNum, vehicleType, start, exp } = row;
-  form.value.editType = true;
+  form.value.operType = false;
   dlgVisible.value = true;
   let invNum = 0;
   let expNum = 0;
@@ -878,7 +879,7 @@ function edit(row: MktActInfoFace) {
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog :title="form.editType ? '修改' : '新增'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel" width="1000px">
+    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel" width="1000px">
       <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="150px" btnHidden> </cu-form>
       <!-- <template #footer class="field">
         <cu-button @click="goBack">取消 </cu-button>
