@@ -1,12 +1,11 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { openType, useMultiFlagType, menuTypes } from '@/api/cfg';
+import { openType, whetherTypes, menuTypes } from '@/api/cfg';
 import { sysMenuList, addSysMenu, editSysMenu, delSysMenu } from '@/api/basicInformation/sysMenu';
 import { sysMenuDataFace } from '@/interface/basicInformation';
 import { uploadImage } from '@/api/basicInformation/img';
 import jsonTool from '@/utils/jsonTool';
-import richEditor from '@/components/editorTiny.vue';
 import { message, Modal } from '@/utils/ui';
 
 const loading = ref(false);
@@ -53,7 +52,7 @@ const tableCols = refdata.columnsRef([
   {
     label: '会员权益类型',
     propName: 'vipRightsType',
-    options: useMultiFlagType,
+    options: whetherTypes,
   },
   {
     label: '状态',
@@ -113,7 +112,7 @@ const searchFiled = refdata.itemsRef([
     selectProps: {},
     label: '会员权益类型',
     propName: 'vipRightsType',
-    options: useMultiFlagType,
+    options: whetherTypes,
     placeholder: '会员权益类型',
   },
   {
@@ -190,7 +189,7 @@ const fieldData = refdata.itemsRef([
     selectProps: {},
     label: '会员权益类型',
     propName: 'vipRightsType',
-    options: useMultiFlagType,
+    options: whetherTypes,
     placeholder: '会员权益类型',
     span: 12,
     rules: [

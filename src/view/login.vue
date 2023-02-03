@@ -150,7 +150,7 @@ makeCode(4);
       </el-col>
       <el-col :span="12" class="content-rt">
         <div class="login-box">
-          <div class="title">交通管理后台</div>
+          <div class="title">公路集团管理后台</div>
           <el-form :model="form" :rules="rules" ref="formRef">
             <el-form-item prop="loginName">
               <el-input placeholder="请输入登录账号" prefix-icon="User" size="large" v-model="form.loginName"> </el-input>

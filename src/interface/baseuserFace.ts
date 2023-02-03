@@ -1,14 +1,14 @@
 
-import {DataFace as menuDataFace} from "./menuFace"
+import { DataFace as menuDataFace } from "./menuFace"
 import { DataFace as moduleDataFace } from "./moduleFace"
-import {orgTableFace as orgDataFace} from "./orgFace"
+import { orgTableFace as orgDataFace } from "./orgFace"
 import { DataFace as roleDataFace } from "./roleFace"
-export interface mchFace{
-    loginName:string
-    orgCode:string
-    orgName:string
-    mchNo:string
-    mchName:string
+export interface mchFace {
+    loginName: string
+    orgCode: string
+    orgName: string
+    mchNo: string
+    mchName: string
 }
 
 // export interface formFace{
@@ -16,29 +16,42 @@ export interface mchFace{
 //     userId?:string
 // }
 
-export interface queryParamsFace{
-    orgCode:string|string[]
-    loginName:string
-    realName:string
+export interface queryParamsFace {
+    orgCode: string | string[]
+    loginName: string
+    realName: string
 }
 
-export interface userInfoFace{
-    userId:string
-    loginName:string
-    mobilePhone:string
-    orgs:orgDataFace[]
-    orgCode:string
-    realName:string
-    password:string
-    status:number
-    roles:roleDataFace[]
-    modules:modulesFace[]
-    funcElems:any[]
+export interface userInfoFace {
+    userId: string
+    loginName: string
+    mobilePhone: string
+    orgs: orgDataFace[]
+    orgCode: string
+    realName: string
+    password: string
+    status: number
+    roles: roleDataFace[]
+    modules: modulesFace[]
+    funcElems: any[]
 }
 
-export interface modulesFace{
-    funcMenus:menuDataFace[]
-    moduleId:string
-    moduleName:string
+export interface modulesFace {
+    funcMenus: menuDataFace[]
+    moduleId: string
+    moduleName: string
+}
+
+export interface vipDepartFace {
+    id: string
+    orgCode: string
+    orgName: string
+    departName: string
+    departNo: string
+    departDis: string
+    crtName: string
+    crtTime: Date
+    updName: string
+    updTime: Date
 }
 

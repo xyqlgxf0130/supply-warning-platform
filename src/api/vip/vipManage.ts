@@ -1,5 +1,6 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
+import { file } from '../fileApi'
 
 export function vipInfoList<T>(data: object, params: object) {
 	return request<respFace<T>>(
@@ -44,4 +45,9 @@ export function vipMenuRoleList<T>(data: object, params: object) {
 			params,
 		}
 	)
+}
+
+// 批量导入/新增
+export function upload(data: FormData, params?: any, url = '/vipInfo/batch') {
+	return file.upload(data, params, url)
 }

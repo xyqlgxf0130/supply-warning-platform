@@ -2,9 +2,13 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { vipType, vipstatus, idType, sexStr, vipLevels, companyTypes } from '@/api/cfg';
-import { vipInfoList, addVip, ToCompanyVip } from '@/api/vip/vipManage';
+import { vipInfoList, addVip, ToCompanyVip, upload } from '@/api/vip/vipManage';
 import { vipInfoFace } from '@/interface/vip';
 import { message, Modal } from '@/utils/ui';
+import { downloadTemp } from '@/api/export/xls';
+import { vipDepartList } from '@/api/base/vipDepart';
+import { vipDepartFace } from '@/interface/baseuserFace';
+import jsonTool from '@/utils/jsonTool';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -16,10 +20,10 @@ const tableCols = refdata.columnsRef([
     propCode: 'orgName',
     width: '200px',
   },
-  // {
-  //   label: "会员名称",
-  //   propName: "vipName",
-  // },
+  {
+    label: '会员名称',
+    propName: 'vipName',
+  },
   {
     label: '手机号',
     propName: 'mobilePhone',
@@ -29,6 +33,11 @@ const tableCols = refdata.columnsRef([
     label: '会员编号',
     propName: 'vipNo',
     width: '200px',
+  },
+  {
+    label: '所属部门',
+    propName: 'departName',
+    width: '180px',
   },
   {
     label: '会员类型',
@@ -120,6 +129,20 @@ const fieldData = refdata.itemsRef([
       value: 'orgCode',
     },
     span: 24,
+    // onSelect: getDepartList,
+  },
+  {
+    selectProps: {},
+    label: '所属部门',
+    propName: 'departNo',
+    placeholder: '请选择所属部门',
+    span: 24,
+    rules: [
+      {
+        required: true,
+        message: '请选择所属部门',
+      },
+    ],
   },
   {
     inputProps: {},
@@ -171,6 +194,14 @@ const searchFiled = refdata.itemsRef([
     orgSelect: {},
     propName: 'orgCode',
     placeholder: '请选择机构',
+    // onSelect: getDepartList,
+  },
+  {
+    selectProps: {},
+    label: '所属部门',
+    propName: 'departNo',
+    placeholder: '请选择所属部门',
+    span: 24,
   },
   {
     inputProps: {},
@@ -231,9 +262,11 @@ const searchFiled = refdata.itemsRef([
     placeholder: '请选择性别',
   },
 ]);
-
+const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
 const tableData = ref([] as vipInfoFace[]);
-const form = ref({} as vipInfoFace);
+// const form = ref({} as vipInfoFace);
+const form = refdata.formOper();
 let search = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
 
@@ -262,6 +295,17 @@ function searchChange(searchParams: vipInfoFace) {
   getTableData();
 }
 
+// 获取会员部门
+async function getDepartList() {
+  const departOptions = await vipDepartList<vipDepartFace>({}, { pageSize: 99, page: 1 });
+  // console.log('departOptions', departOptions);
+  fieldFormItems.departNo.options = searchFormItems.departNo.options = departOptions.rows.map(item => {
+    return {
+      label: item.departName,
+      value: item.departNo,
+    };
+  });
+}
 /**
  * 浮窗提交和取消操作
  * start
@@ -270,24 +314,10 @@ function onFormListChange(queryParams: vipInfoFace) {
   if (!queryParams) {
     return;
   }
-  console.log('params', queryParams);
+  // console.log('params', queryParams);
   let params = Object.assign(queryParams, form.value);
 
-  if (form.value.editType) {
-    console.log('修改');
-    // editMktAct(params.actId, params).then(res => {
-    //   message.success('修改成功');
-    //   setTimeout(() => {
-    //     router.push({
-    //       path: '/mkt-act-detail',
-    //       query: {
-    //         actId: actId,
-    //         visible: 1,
-    //       },
-    //     });
-    //   }, 1000);
-    // });
-  } else {
+  if (form.value.operType) {
     addVip(params).then((res: any) => {
       message.success('新增成功');
       dlgVisible.value = false;
@@ -295,6 +325,8 @@ function onFormListChange(queryParams: vipInfoFace) {
         getTableData();
       }, 1000);
     });
+  } else {
+    console.log('修改');
   }
 }
 
@@ -321,7 +353,7 @@ function add() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
-  form.value.editType = false;
+  form.value.operType = true;
   dlgVisible.value = true;
 }
 /**
@@ -349,6 +381,27 @@ function turnWeCom() {
     }, 1000);
   });
 }
+
+function downTmpXls() {
+  downloadTemp('vipInfoImport.xlsx', '会员信息批量导入模版');
+}
+
+function preVipDepart(uploadInfo: any) {
+  const file = uploadInfo.file;
+  const formData = new FormData();
+  formData.append('file', file); // uploadFileNames
+  let params = {};
+  upload(formData, params).then(res => {
+    message.success('上传成功');
+    setTimeout(() => {
+      getTableData();
+    }, 1000);
+  });
+}
+
+onMounted(() => {
+  getDepartList();
+});
 </script>
 
 <template>
@@ -356,9 +409,13 @@ function turnWeCom() {
     <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
       <cu-button name="vipManage:add" type="primary" @click="add"> + 新增 </cu-button>
       <cu-button name="vipManage:check" @click="turnWeCom"> 企业微信 </cu-button>
+      <cu-button name="vipManage:download" @click="downTmpXls"> 下载模板 </cu-button>
+      <el-upload class="upload-demo" action="" :http-request="preVipDepart" :show-file-list="false" style="margin-right: 10px; float: left">
+        <cu-button size="small" type="primary" name="vipManage:import">批量新增</cu-button>
+      </el-upload>
     </cu-action>
     <cu-table showCheckbox :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData" @select-change="onSelectChange" rowKey="vipNo"> </cu-table>
-    <cu-dialog :title="form.editType ? '修改' : '新增'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel" width="600px">
+    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel" width="600px">
       <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="150px" btnHidden> </cu-form>
     </cu-dialog>
   </div>

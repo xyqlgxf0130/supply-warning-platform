@@ -1,6 +1,5 @@
 // 表格数据
 export interface vipInfoFace {
-    editType?: boolean
     vipNo: string
     vipType: string
     orgCode: string

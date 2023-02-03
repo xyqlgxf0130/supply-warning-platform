@@ -33,21 +33,13 @@ export function exportOrder(query: any) {
 	file.export('xls/order', query, '订单记录')
 }
 
-export function exportReimburse(query: any) {
-	file.export('xls/exportDetail', query, '居民报销记录')
-}
-
 export function downloadTemp(fileName: any, saveName: string) {
 	file.download('/xls/downloadTemp?fileName=' + fileName, saveName)
 }
 
-//2023/1/16 新加
-// 优惠券信息
-export function exportVipCoupon(query: any) {
-	file.export('xls/exportCoupon', query, '优惠券信息')
-}
 
-// 发放优惠券
-export function exportVipCouponPre(query: any) {
-	file.export('xls/exportCouponPre', query, '发放优惠券')
+let url = '/userAccount/preChargeBatch';
+// const res = await file.upload(data, params, url);
+export function importTemp(data: FormData, params: any, url: string) {
+	file.upload(data, params, url)
 }

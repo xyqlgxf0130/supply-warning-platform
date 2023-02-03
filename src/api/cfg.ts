@@ -487,7 +487,11 @@ export const idType = [
   { value: '2', label: '护照' }
 ]
 
-
+//证件类型
+export const whetherTypes = [
+  { value: "1", label: '是', color: 'green' },
+  { value: "2", label: '否', color: 'red' },
+]
 
 
 //活动类型

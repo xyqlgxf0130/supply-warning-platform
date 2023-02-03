@@ -1,7 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import layout from '@/components/layout/index.vue'
 
-export const sysName = "交通管理后台"
+export const sysName = "公路集团管理后台"
 export const moduleIds = ['acqManage', 'vipInfo', 'adminSys']
 /***
  * showItem: true,   not show subMenu, will only show children MenuItem
@@ -49,6 +49,14 @@ export const asyncRouterMap = [
           title: '机构管理',
         },
         component: () => import('@/view/base/orgInfo.vue'),
+      },
+      {
+        path: '/vip-depart',
+        name: 'vipDepart',
+        meta: {
+          title: '部门管理',
+        },
+        component: () => import('@/view/base/vipDepart.vue'),
       },
       {
         path: "/base-user",
