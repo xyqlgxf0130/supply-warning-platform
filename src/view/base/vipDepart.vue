@@ -92,19 +92,6 @@ const fieldData = refdata.itemsRef([
   },
   {
     inputProps: {},
-    label: '部门名称',
-    propName: 'departName',
-    placeholder: '部门名称',
-    rules: [
-      {
-        required: true,
-        message: '请填写部门名称',
-      },
-    ],
-    span: 24,
-  },
-  {
-    inputProps: {},
     label: '部门编号',
     propName: 'departNo',
     placeholder: '部门编号',
@@ -116,6 +103,20 @@ const fieldData = refdata.itemsRef([
     ],
     span: 24,
   },
+  {
+    inputProps: {},
+    label: '部门名称',
+    propName: 'departName',
+    placeholder: '部门名称',
+    rules: [
+      {
+        required: true,
+        message: '请填写部门名称',
+      },
+    ],
+    span: 24,
+  },
+
   {
     radioBtn: {},
     label: '享受企业折扣',
