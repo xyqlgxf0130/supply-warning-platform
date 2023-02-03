@@ -360,10 +360,10 @@ async function preChargeBatch(data: FormData, params: any) {
 
     <cu-card>
       <div>
-        <cu-button size="default" color="#409eff" @click="chargeTap">立即充值</cu-button>
-        <cu-button size="default" color="#409eff" @click="preChargeTap">充值申请</cu-button>
-        <cu-button size="default" color="#409eff" @click="adjustTap">账户调整</cu-button>
-        <cu-button size="default" color="#409eff" @click="downloadBatchTemp">批量充值模版</cu-button>
+        <cu-button size="default" color="#409eff" name="walletChg:charge" @click="chargeTap">立即充值</cu-button>
+        <cu-button size="default" color="#409eff" name="walletChg:preCharge" @click="preChargeTap">充值申请</cu-button>
+        <cu-button size="default" color="#409eff" name="walletChg:adjust" @click="adjustTap">账户调整</cu-button>
+        <cu-button size="default" color="#409eff" name="walletChg:chargeBatch" @click="downloadBatchTemp">批量充值模版</cu-button>
       </div>
     </cu-card>
 
