@@ -4,7 +4,7 @@ import { refdata } from '@/hooks/refdata';
 import { mktOrder } from '@/api/mktAct/mktAct';
 import { MktOrderFace } from '@/interface/mktAct';
 
-import { vipType, vipstatus, idType, sexStr, mktTypes, lockFlags, disStatus, checkOutStatus } from '@/api/cfg';
+import { mktTypes, lockFlags, disStatus, checkOutStatus } from '@/api/cfg';
 import { vipInfoList } from '@/api/vip/vipManage';
 import { vipInfoFace } from '@/interface/vip';
 

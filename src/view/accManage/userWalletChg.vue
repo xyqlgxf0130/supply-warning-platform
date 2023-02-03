@@ -343,7 +343,7 @@ async function preChargeBatch(data: FormData, params: any) {
     message.warning('请选择机构');
     return;
   }
-  let url = '/userAccount/preChargeBatch';
+  let url = '/userAccount/chargeBatch';
   const res = await file.upload(data, params, url);
   // if (res == true) isShowInto.value = false;
   setTimeout(() => {

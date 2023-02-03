@@ -146,6 +146,19 @@ const fieldData = refdata.itemsRef([
   },
   {
     inputProps: {},
+    label: '会员名称',
+    propName: 'vipName',
+    placeholder: '请填写会员名称',
+    span: 24,
+    rules: [
+      {
+        required: true,
+        message: '请填写会员名称',
+      },
+    ],
+  },
+  {
+    inputProps: {},
     label: '手机号',
     propName: 'mobilePhone',
     placeholder: '请选择活动名称',

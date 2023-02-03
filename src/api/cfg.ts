@@ -1,9 +1,11 @@
 //会员类型
 export const vipType = [
-  { value: '1', label: '微信公众号', color: 'green' },
-  { value: '2', label: '微信小程序', color: 'green' },
-  { value: '3', label: 'app' },
-  { value: '9', label: '企业会员', color: 'blue' },
+  { value: '1', label: '支付宝', color: 'blue' },
+  { value: '2', label: '微信公众号', color: 'green' },
+  { value: '3', label: '微信小程序', color: 'green' },
+  { value: '4', label: '云闪付', color: 'red' },
+  { value: '5', label: 'pos支付', color: 'orange' },
+  { value: '6', label: '农行掌银', color: 'pink' },
 ]
 
 //会员状态

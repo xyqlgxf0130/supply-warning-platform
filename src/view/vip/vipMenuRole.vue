@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { vipType, vipstatus, idType, sexStr } from '@/api/cfg';
 import { vipMenuRoleList } from '@/api/vip/vipManage';
 import { vipMenuRoleFace } from '@/interface/vip';
 
