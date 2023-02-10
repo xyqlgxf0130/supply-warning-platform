@@ -2,7 +2,7 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { vipType, vipstatus, idType, sexStr, vipLevels, companyTypes } from '@/api/cfg';
-import { vipInfoList, addVip, ToCompanyVip, upload } from '@/api/vip/vipManage';
+import { vipInfoList, addVip, ToCompanyVip, upload, editVip } from '@/api/vip/vipManage';
 import { vipInfoFace } from '@/interface/vip';
 import { message, Modal } from '@/utils/ui';
 import { downloadTemp } from '@/api/export/xls';
@@ -137,12 +137,12 @@ const fieldData = refdata.itemsRef([
     propName: 'departNo',
     placeholder: '请选择所属部门',
     span: 24,
-    rules: [
-      {
-        required: true,
-        message: '请选择所属部门',
-      },
-    ],
+    // rules: [
+    //   {
+    //     required: true,
+    //     message: '请选择所属部门',
+    //   },
+    // ],
   },
   {
     inputProps: {},
@@ -177,6 +177,7 @@ const fieldData = refdata.itemsRef([
     placeholder: '请选择会员等级',
     options: vipLevels,
     defaultValue: '1',
+    disabled: true,
     span: 24,
     rules: [
       {
@@ -191,6 +192,7 @@ const fieldData = refdata.itemsRef([
     propName: 'companyType',
     options: companyTypes,
     defaultValue: '1',
+    disabled: true,
     placeholder: '请选择活动名称',
     span: 24,
     rules: [
@@ -339,7 +341,13 @@ function onFormListChange(queryParams: vipInfoFace) {
       }, 1000);
     });
   } else {
-    console.log('修改');
+    editVip(params.vipNo, params).then((res: any) => {
+      message.success('修改成功');
+      dlgVisible.value = false;
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
   }
 }
 
@@ -359,7 +367,7 @@ function handleCancel() {
 
 function add() {
   fieldData.value.forEach(item => {
-    if (item.propName == 'orgCode') {
+    if (item.propName == 'orgCode' || item.propName == 'vipName' || item.propName == 'mobilePhone') {
       item.disabled = false;
     }
   });
@@ -368,6 +376,30 @@ function add() {
   }
   form.value.operType = true;
   dlgVisible.value = true;
+}
+
+function edit(row: vipInfoFace) {
+  fieldData.value.forEach(item => {
+    if (item.propName == 'orgCode' || item.propName == 'vipName' || item.propName == 'mobilePhone') {
+      item.disabled = true;
+    }
+  });
+  let { vipNo, orgCode, departNo, vipName, mobilePhone, vipLevel, companyType } = row;
+  form.value.operType = false;
+  dlgVisible.value = true;
+  nextTick(() => {
+    if (editForm.value) {
+      editForm.value.setFormVal({
+        vipNo,
+        orgCode,
+        departNo,
+        vipName,
+        mobilePhone,
+        vipLevel,
+        companyType,
+      });
+    }
+  });
 }
 /**
  * 浮窗提交和取消操作
@@ -427,7 +459,13 @@ onMounted(() => {
         <cu-button size="small" type="primary" name="vipManage:import">批量新增</cu-button>
       </el-upload>
     </cu-action>
-    <cu-table showCheckbox :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData" @select-change="onSelectChange" rowKey="vipNo"> </cu-table>
+    <cu-table showCheckbox :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData" @select-change="onSelectChange" rowKey="vipNo">
+      <template #action="{ scope }">
+        <button-grp>
+          <cu-button @click="edit(scope)" size="small" shape="round" name="vipManage:edit" type="primary"> 更改部门</cu-button>
+        </button-grp>
+      </template>
+    </cu-table>
     <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel" width="600px">
       <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="150px" btnHidden> </cu-form>
     </cu-dialog>

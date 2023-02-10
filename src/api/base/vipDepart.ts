@@ -13,6 +13,15 @@ export function vipDepartList<T>(data: object, params: object) {
   )
 }
 
+export function vipDepartParent<T>() {
+  return request<T>(
+    {
+      url: "vipDepart/queryParent",
+      method: "post",
+    }
+  )
+}
+
 
 export function addVipDepart(data: object) {
   return request(

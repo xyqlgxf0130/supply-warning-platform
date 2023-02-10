@@ -23,6 +23,16 @@ export function addVip(data: object) {
 		}
 	)
 }
+// 新增会员
+export function editVip(id: string, data: object) {
+	return request(
+		{
+			url: `vipInfo/${id}`,
+			method: "PUT",
+			data,
+		}
+	)
+}
 
 // 转为企业会员
 export function ToCompanyVip(data: object) {

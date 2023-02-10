@@ -49,6 +49,7 @@ export interface vipDepartFace {
     departName: string
     departNo: string
     departDis: string
+    parentId: string
     crtName: string
     crtTime: Date
     updName: string

@@ -312,6 +312,14 @@ export const asyncRouterMap = [
         component: () => import('@/view/vipInfo/sysMenu.vue'),
       },
       {
+        path: '/sys-menu-file',
+        name: 'sysMenuFile',
+        meta: {
+          title: '菜单文件',
+        },
+        component: () => import('@/view/vipInfo/sysMenuFile.vue'),
+      },
+      {
         path: '/sys-img',
         name: 'sysImg',
         meta: {
@@ -358,6 +366,14 @@ export const asyncRouterMap = [
           title: '站点信息',
         },
         component: () => import('@/view/vipInfo/stationInfo.vue'),
+      },
+      {
+        path: '/sys-canteen',
+        name: 'sysCanteen',
+        meta: {
+          title: '食堂信息',
+        },
+        component: () => import('@/view/vipInfo/sysCanteen.vue'),
       },
     ]
   },

@@ -169,3 +169,39 @@ export interface sysMenuDataFace {
   updTime: Date
 
 }
+
+//菜单文件管理
+export interface MenuFileDataFace {
+  id: string
+  orgCode: string
+  orgName: string
+  imageContent: string
+  imagePath: string
+  imageTitle: string
+  type: string
+  status: string
+  crtName: string
+  crtTime: Date
+  updName: string
+  updTime: Date
+}
+
+//食堂管理
+export interface sysCanteenDataFace {
+  id: string
+  canteenAddress: string
+  canteenName: string
+  canteenNo: string
+  distance: string
+  imgUrl: string
+  latitude: number
+  longitude: number
+  memo: string
+  orgCode: string
+  orgName: string
+  status: string
+  crtName: string
+  crtTime: Date
+  updName: string
+  updTime: Date
+}

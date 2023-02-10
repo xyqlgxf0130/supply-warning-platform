@@ -2,7 +2,7 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { whetherTypes } from '@/api/cfg';
-import { vipDepartList, addVipDepart, editVipDepart, delVipDepart, upload } from '@/api/base/vipDepart';
+import { vipDepartList, addVipDepart, editVipDepart, delVipDepart, upload, vipDepartParent } from '@/api/base/vipDepart';
 import { vipDepartFace } from '@/interface/baseuserFace';
 import jsonTool from '@/utils/jsonTool';
 import { downloadTemp } from '@/api/export/xls';
@@ -91,6 +91,19 @@ const fieldData = refdata.itemsRef([
     span: 24,
   },
   {
+    selectProps: {},
+    label: '父级部门',
+    propName: 'parentId',
+    placeholder: '请选择父级部门',
+    span: 24,
+    // rules: [
+    //   {
+    //     required: true,
+    //     message: '请选择所属部门',
+    //   },
+    // ],
+  },
+  {
     inputProps: {},
     label: '部门编号',
     propName: 'departNo',
@@ -103,6 +116,7 @@ const fieldData = refdata.itemsRef([
     ],
     span: 24,
   },
+
   {
     inputProps: {},
     label: '部门名称',
@@ -117,23 +131,23 @@ const fieldData = refdata.itemsRef([
     span: 24,
   },
 
-  {
-    radioBtn: {},
-    label: '享受企业折扣',
-    propName: 'departDis',
-    options: whetherTypes,
-    defaultValue: '1',
-    rules: [
-      {
-        required: true,
-        message: '请选择享受企业折扣',
-      },
-    ],
-    span: 24,
-  },
+  // {
+  //   radioBtn: {},
+  //   label: '享受企业折扣',
+  //   propName: 'departDis',
+  //   options: whetherTypes,
+  //   defaultValue: '1',
+  //   rules: [
+  //     {
+  //       required: true,
+  //       message: '请选择享受企业折扣',
+  //     },
+  //   ],
+  //   span: 24,
+  // },
 ]);
 
-// const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
 const tableData = ref([] as vipDepartFace[]);
 const form = refdata.formOper();
 let search = ref({} as { [key: string]: any });
@@ -164,6 +178,18 @@ function searchChange(searchParams: vipDepartFace) {
   getTableData();
 }
 
+// 获取父级部门
+async function getParentDepart() {
+  const departOptions = await vipDepartParent<vipDepartFace[]>();
+  console.log('departOptions', departOptions);
+  fieldFormItems.parentId.options = departOptions.map(item => {
+    return {
+      label: item.departName,
+      value: item.departNo,
+    };
+  });
+}
+
 function add() {
   fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
@@ -183,12 +209,12 @@ function edit(row: vipDepartFace) {
       item.disabled = true;
     }
   });
-  let { id, orgCode, departName, departNo, departDis } = row;
+  let { id, orgCode, departName, departNo, departDis, parentId } = row;
   form.value.operType = false;
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ id, orgCode, departName, departNo, departDis });
+      editForm.value.setFormVal({ id, orgCode, departName, departNo, departDis, parentId });
     }
   });
 }
@@ -211,6 +237,7 @@ function editFormChange(queryParams: vipDepartFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
+  params.departDis = '1';
   console.log('params', params);
   // return false;
   if (form.value.operType) {
@@ -265,6 +292,10 @@ function preVipDepart(uploadInfo: any) {
     }, 1000);
   });
 }
+
+onMounted(() => {
+  getParentDepart();
+});
 </script>
 
 <template>

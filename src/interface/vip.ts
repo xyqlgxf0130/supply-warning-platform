@@ -4,6 +4,7 @@ export interface vipInfoFace {
     vipType: string
     orgCode: string
     mobilePhone: string
+    departNo: string
     vipRec: string
     status: string
     remark: string
@@ -18,6 +19,10 @@ export interface vipInfoFace {
     sex: string
     avatarUrl: string
     orgName: string
+    companyType: string
+    departDis: string
+    departName: string
+    vipLevel: string
 }
 
 // 表格数据
