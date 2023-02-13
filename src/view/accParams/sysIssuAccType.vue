@@ -2,12 +2,7 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { cashFlag } from '@/api/cfg';
-import {
-  sysIssuAccTypeList,
-  addIssuAccType,
-  editIssuAccType,
-  delIssuAccType,
-} from '@/api/account/sysIssuAccType';
+import { sysIssuAccTypeList, addIssuAccType, editIssuAccType, delIssuAccType } from '@/api/account/sysIssuAccType';
 import { sysAccTypeList } from '@/api/account/sysAccType';
 import { sysIssuAccTypeFace, sysAccTypeFace } from '@/interface/account';
 import { message, Modal } from '@/utils/ui';
@@ -138,7 +133,7 @@ function searchChange(searchParams: sysIssuAccTypeFace) {
 }
 
 function add() {
-  fieldData.value.forEach((item) => {
+  fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
       item.disabled = false;
     }
@@ -151,17 +146,20 @@ function add() {
 }
 
 function edit(row: sysIssuAccTypeFace) {
-  fieldData.value.forEach((item) => {
+  fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
       item.disabled = true;
     }
   });
   let { id, orgCode, accType, cashFlag } = row;
-  form.value.operType = false;
+  form.value = {
+    operType: false,
+    id,
+  };
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ id, orgCode, accType, cashFlag });
+      editForm.value.setFormVal({ orgCode, accType, cashFlag });
     }
   });
 }
@@ -185,8 +183,8 @@ function editFormChange(queryParams: sysIssuAccTypeFace) {
   }
   let params = Object.assign(queryParams, form.value);
   if (form.value.operType) {
-    // delete params.id;
-    addIssuAccType(params).then((res) => {
+    delete params.id;
+    addIssuAccType(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');
       setTimeout(() => {
@@ -194,7 +192,7 @@ function editFormChange(queryParams: sysIssuAccTypeFace) {
       }, 1000);
     });
   } else {
-    editIssuAccType(params.id, params).then((res) => {
+    editIssuAccType(params.id, params).then(res => {
       dlgVisible.value = false;
       message.success('修改成功');
       setTimeout(() => {
@@ -232,7 +230,7 @@ async function getAccType() {
   searchFormItems.accType.options =
     tableColsItems.accType.options =
     fieldItems.accType.options =
-      acctype.rows.map((item) => {
+      acctype.rows.map(item => {
         return {
           label: item.name,
           value: item.id,
@@ -247,54 +245,18 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      @search="searchChange"
-      ref="searchForm"
-    >
-      <cu-button name="sysIssuAccType:add" type="primary" @click="add">
-        新 增
-      </cu-button>
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
+      <cu-button name="sysIssuAccType:add" type="primary" @click="add"> 新 增 </cu-button>
     </cu-action>
-    <cu-table
-      :columns="tableCols"
-      actionWidth="120px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
-    >
+    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }">
         <button-grp>
-          <cu-button
-            @click="edit(scope)"
-            size="small"
-            shape="round"
-            name="sysIssuAccType:edit"
-            iconName="edit"
-            color="blue"
-          >
-          </cu-button>
-          <cu-button
-            @click="del(scope)"
-            size="small"
-            shape="round"
-            name="sysIssuAccType:del"
-            iconName="del"
-            color="red"
-          >
-          </cu-button>
+          <cu-button @click="edit(scope)" size="small" shape="round" name="sysIssuAccType:edit" iconName="edit" color="blue"> </cu-button>
+          <cu-button @click="del(scope)" size="small" shape="round" name="sysIssuAccType:del" iconName="del" color="red"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog
-      width="500px"
-      :title="form.operType ? '新增' : '修改'"
-      :visible="dlgVisible"
-      @ok="handleOk"
-      @cancel="handleCancel"
-    >
+    <cu-dialog width="500px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
     </cu-dialog>
   </div>

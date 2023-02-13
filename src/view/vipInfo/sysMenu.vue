@@ -316,11 +316,14 @@ function edit(row: sysMenuDataFace) {
     }
   });
   let { id, orgCode, appId, menuImg, menuName, menuPath, menuType, priority, status, vipRightsType } = row;
-  form.value.operType = false;
+  form.value = {
+    operType: false,
+    id,
+  };
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ id, orgCode, appId, menuImg, menuName, menuPath, menuType, priority, status, vipRightsType });
+      editForm.value.setFormVal({ orgCode, appId, menuImg, menuName, menuPath, menuType, priority, status, vipRightsType });
     }
   });
 }
@@ -343,7 +346,7 @@ function editFormChange(queryParams: sysMenuDataFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
-  console.log('params', params);
+  // console.log('params', params);
   // return false;
   if (form.value.operType) {
     if (!imagePath.value) {
@@ -351,7 +354,7 @@ function editFormChange(queryParams: sysMenuDataFace) {
       return false;
     }
     params.menuImg = imagePath.value;
-    // delete params.id;
+    delete params.id;
     addSysMenu(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');

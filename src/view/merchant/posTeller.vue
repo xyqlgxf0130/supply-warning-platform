@@ -1,20 +1,15 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from "vue";
-import {
-  posTellerList,
-  addPosTeller,
-  editPosTeller,
-  delPosTeller,
-} from "@/api/merchant/posTeller";
-import { posInfoList } from "@/api/merchant/posInfo";
-import { posInfoDataFace, posTellerDataFace } from "@/interface/merchant";
-import { message, Modal } from "@/utils/ui";
-import { email, mobile, integer } from "@/utils/ui/RegExp";
-import { shopIsDefault } from "@/api/cfg";
-import jsonTool from "@/utils/jsonTool";
-import { refdata } from "@/hooks/refdata";
-import dayjs from "dayjs";
-import { Md5 } from 'ts-md5'
+import { onMounted, ref, nextTick } from 'vue';
+import { posTellerList, addPosTeller, editPosTeller, delPosTeller } from '@/api/merchant/posTeller';
+import { posInfoList } from '@/api/merchant/posInfo';
+import { posInfoDataFace, posTellerDataFace } from '@/interface/merchant';
+import { message, Modal } from '@/utils/ui';
+import { email, mobile, integer } from '@/utils/ui/RegExp';
+import { shopIsDefault } from '@/api/cfg';
+import jsonTool from '@/utils/jsonTool';
+import { refdata } from '@/hooks/refdata';
+import dayjs from 'dayjs';
+import { Md5 } from 'ts-md5';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -27,33 +22,33 @@ const tableCols = refdata.columnsRef([
   //   width: "200px",
   // },
   {
-    label: "操作员名称",
-    propName: "tellerName",
+    label: '操作员名称',
+    propName: 'tellerName',
   },
   {
-    label: "操作员编号",
-    propName: "tellerNo",
+    label: '操作员编号',
+    propName: 'tellerNo',
   },
   {
-    label: "pos名称",
-    propName: "posName",
+    label: 'pos名称',
+    propName: 'posName',
   },
   {
-    label: "pos编号",
-    propName: "posNo",
+    label: 'pos编号',
+    propName: 'posNo',
   },
   {
-    label: "密码",
-    propName: "pwd",
-    width: "400px",
+    label: '密码',
+    propName: 'pwd',
+    width: '400px',
   },
   {
-    label: "更新时间",
-    propName: "updTime",
+    label: '更新时间',
+    propName: 'updTime',
   },
   {
-    label: "更新人",
-    propName: "updName",
+    label: '更新人',
+    propName: 'updName',
   },
 ]);
 
@@ -72,50 +67,50 @@ const fieldData = refdata.itemsRef([
   // },
   {
     inputProps: {},
-    label: "操作员名称",
-    propName: "tellerName",
-    placeholder: "请输入操作员名称",
+    label: '操作员名称',
+    propName: 'tellerName',
+    placeholder: '请输入操作员名称',
     rules: [
       {
         required: true,
-        message: "请填写操作员名称",
+        message: '请填写操作员名称',
       },
     ],
   },
   {
     inputProps: {},
-    label: "操作员编号",
-    propName: "tellerNo",
-    placeholder: "请输入操作员编号",
+    label: '操作员编号',
+    propName: 'tellerNo',
+    placeholder: '请输入操作员编号',
     rules: [
       {
         required: true,
-        message: "请填写操作员编号",
+        message: '请填写操作员编号',
       },
     ],
   },
   {
     selectProps: {},
-    label: "pos名称",
-    propName: "posNo",
-    placeholder: "请选择pos名称",
+    label: 'pos名称',
+    propName: 'posNo',
+    placeholder: '请选择pos名称',
     rules: [
       {
         required: true,
-        message: "请选择pos名称",
+        message: '请选择pos名称',
       },
     ],
     onChange: onPosInfo,
   },
   {
     inputProps: {},
-    label: "密码",
-    propName: "pwd",
-    placeholder: "请输入密码",
+    label: '密码',
+    propName: 'pwd',
+    placeholder: '请输入密码',
     rules: [
       {
         required: true,
-        message: "请填写密码",
+        message: '请填写密码',
       },
     ],
   },
@@ -129,33 +124,33 @@ const searchFiled = refdata.itemsRef([
   // },
   {
     inputProps: {},
-    label: "操作员名称",
-    propName: "tellerName",
-    placeholder: "请填写操作员名称",
+    label: '操作员名称',
+    propName: 'tellerName',
+    placeholder: '请填写操作员名称',
   },
   {
     inputProps: {},
-    label: "操作员编号",
-    propName: "tellerNo",
-    placeholder: "请填写操作员编号",
+    label: '操作员编号',
+    propName: 'tellerNo',
+    placeholder: '请填写操作员编号',
   },
   {
     selectProps: {},
-    label: "pos号",
-    propName: "posNo",
-    placeholder: "请填写pos号",
+    label: 'pos号',
+    propName: 'posNo',
+    placeholder: '请填写pos号',
   },
 ]);
-const actFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
-const searchItems = jsonTool.arrayToJson(searchFiled.value, "propName");
+const actFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+const searchItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
 const tableData = ref([] as posTellerDataFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
 
 async function onPosInfo() {
-  let posInfo = actFormItems.posNo.options[0]
-  form.value.posName = posInfo.label
+  let posInfo = actFormItems.posNo.options[0];
+  form.value.posName = posInfo.label;
 }
 
 /**
@@ -164,17 +159,13 @@ async function onPosInfo() {
  * @param value
  */
 async function getposData() {
-  const mchPayOptions = await posInfoList<posInfoDataFace>(
-    {},
-    { page: 1, pageSize: 99 }
-  );
-  actFormItems.posNo.options = searchItems.posNo.options =
-    mchPayOptions.rows.map((item) => {
-      return {
-        label: item.posName,
-        value: item.posNo,
-      };
-    });
+  const mchPayOptions = await posInfoList<posInfoDataFace>({}, { page: 1, pageSize: 99 });
+  actFormItems.posNo.options = searchItems.posNo.options = mchPayOptions.rows.map(item => {
+    return {
+      label: item.posName,
+      value: item.posNo,
+    };
+  });
 }
 
 async function getTableData() {
@@ -211,20 +202,20 @@ function editFormChange(queryParams: posTellerDataFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
-  params.pwd = Md5.hashStr(params.pwd)
-  if (form.value.addType) {
-    // delete params.id;
-    addPosTeller(params).then((res) => {
+  params.pwd = Md5.hashStr(params.pwd);
+  if (form.value.operType) {
+    delete params.id;
+    addPosTeller(params).then(res => {
       dlgVisible.value = false;
-      message.success("新增成功");
+      message.success('新增成功');
       setTimeout(() => {
         getTableData();
       }, 1000);
     });
   } else {
-    editPosTeller(params.id, params).then((res) => {
+    editPosTeller(params.id, params).then(res => {
       dlgVisible.value = false;
-      message.success("修改成功");
+      message.success('修改成功');
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -251,32 +242,34 @@ function handleCancel() {
  * start
  */
 function add() {
-  fieldData.value.forEach((item) => {
-    if (item.propName == "orgCode") {
+  fieldData.value.forEach(item => {
+    if (item.propName == 'orgCode') {
       item.disabled = false;
     }
   });
   if (editForm.value) {
     editForm.value.resetForm();
   }
-  form.value.addType = true;
+  form.value.operType = true;
   dlgVisible.value = true;
 }
 //修改
 async function edit(row: posTellerDataFace) {
-  fieldData.value.forEach((item) => {
-    if (item.propName == "orgCode") {
+  fieldData.value.forEach(item => {
+    if (item.propName == 'orgCode') {
       item.disabled = true;
     }
   });
   let { id, tellerName, tellerNo, posNo, pwd } = row;
-  form.value.addType = false;
+  form.value = {
+    operType: false,
+    id,
+  };
   dlgVisible.value = true;
 
   nextTick(() => {
     if (editForm.value) {
       editForm.value.setFormVal({
-        id,
         tellerName,
         tellerNo,
         posNo,
@@ -288,10 +281,10 @@ async function edit(row: posTellerDataFace) {
 //删除操作
 function del(row: posTellerDataFace) {
   Modal.confirm({
-    title: "确定删除操作？",
+    title: '确定删除操作？',
     onOk() {
       delPosTeller(row.id).then(() => {
-        message.success("删除成功");
+        message.success('删除成功');
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -306,62 +299,27 @@ onMounted(() => {
 });
 </script>
 
-
 <template>
   <div>
     <cu-action :form-items="searchFiled" @search="searchChange">
-      <cu-button name="posTeller:add" type="primary" icon="plus" @click="add"
-        >新增</cu-button
-      >
+      <cu-button name="posTeller:add" type="primary" icon="plus" @click="add">新增</cu-button>
     </cu-action>
 
-    <cu-table
-      :columns="tableCols"
-      :data-list="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      @pagechange="getTableData"
-      :scroll="{ x: 4000 }"
-    >
+    <cu-table :columns="tableCols" :data-list="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData" :scroll="{ x: 4000 }">
       <template #provinceName="{ scope }">
-        <span>{{
-          `${scope.provinceName} - ${scope.cityName} - ${scope.areaName}`
-        }}</span>
+        <span>{{ `${scope.provinceName} - ${scope.cityName} - ${scope.areaName}` }}</span>
       </template>
 
       <template #action="{ scope }">
-        <cu-button
-          iconName="edit"
-          @click="edit(scope)"
-          shape="round"
-          size="small"
-          name="posTeller:edit"
-        >
-        </cu-button>
-        <cu-button
-          @click="del(scope)"
-          size="small"
-          shape="round"
-          name="posTeller:del"
-          iconName="del"
-          color="red"
-        >
-        </cu-button>
+        <cu-button iconName="edit" @click="edit(scope)" shape="round" size="small" name="posTeller:edit"> </cu-button>
+        <cu-button @click="del(scope)" size="small" shape="round" name="posTeller:del" iconName="del" color="red"> </cu-button>
       </template>
     </cu-table>
-    <cu-dialog
-      :title="form.addType ? '新增' : '修改'"
-      :visible="dlgVisible"
-      @ok="handleOk"
-      @cancel="handleCancel"
-    >
-      <cu-form :form-items="fieldData" ref="editForm" label-width="120px">
-      </cu-form>
+    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
+      <cu-form :form-items="fieldData" ref="editForm" label-width="120px"> </cu-form>
     </cu-dialog>
   </div>
 </template>
-
-
 
 <style lang="less" scoped>
 .action-btn {

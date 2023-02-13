@@ -331,8 +331,8 @@ function editFormChange(queryParams: serviceDataFace) {
   params.oilType = JSON.stringify(params.oilType);
   params.orgJson = JSON.stringify(params.orgJson);
   if (form.value.operType) {
-    // delete params.id;
-    addServiceInfo(params).then((res) => {
+    delete params.id;
+    addServiceInfo(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');
       setTimeout(() => {
@@ -340,7 +340,7 @@ function editFormChange(queryParams: serviceDataFace) {
       }, 1000);
     });
   } else {
-    editServiceInfo(params.id, params).then((res) => {
+    editServiceInfo(params.id, params).then(res => {
       dlgVisible.value = false;
       message.success('修改成功');
       setTimeout(() => {
@@ -351,7 +351,7 @@ function editFormChange(queryParams: serviceDataFace) {
 }
 
 function add() {
-  fieldData.value.forEach((item) => {
+  fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
       item.disabled = false;
     }
@@ -364,7 +364,7 @@ function add() {
 }
 
 function edit(row: serviceDataFace) {
-  fieldData.value.forEach((item) => {
+  fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
       item.disabled = true;
     }
@@ -380,11 +380,14 @@ function edit(row: serviceDataFace) {
   } else {
     orgJson = [];
   }
-  form.value.operType = false;
+  form.value = {
+    operType: false,
+    id,
+  };
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ id, orgCode, status, serviceNo, serviceName, orgAddr, longitude, latitude, mobilePhone, oilType, orgJson });
+      editForm.value.setFormVal({ orgCode, status, serviceNo, serviceName, orgAddr, longitude, latitude, mobilePhone, oilType, orgJson });
     }
   });
 }

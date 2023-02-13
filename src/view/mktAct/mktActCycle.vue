@@ -314,6 +314,7 @@ function onFormListChange(queryParams: CycleDataFace) {
   };
   params.cycleJson = JSON.stringify(cycle);
   if (form.value.operType) {
+    delete params.id;
     addMktActCycle(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');
@@ -370,11 +371,14 @@ async function edit(row: CycleDataFace) {
   });
   let { id, actCycle, cycleJson, cycleNum, cycleType, rightsId, status, actId } = row;
   let { amt, cnt, num } = JSON.parse(cycleJson);
-  form.value.operType = false;
+  form.value = {
+    operType: false,
+    id,
+  };
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ id, actCycle, cycleNum, cycleType, rightsId, status, amt, cnt, num, actId });
+      editForm.value.setFormVal({ actCycle, cycleNum, cycleType, rightsId, status, amt, cnt, num, actId });
     }
   });
 }

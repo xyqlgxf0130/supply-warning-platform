@@ -225,7 +225,7 @@ function editFormChange(queryParams: imgDataFace) {
   let params = Object.assign(queryParams, form.value);
   params.imageContent = rtext.value;
   if (form.value.operType) {
-    // delete params.id;
+    delete params.id;
     addImg(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');
@@ -259,13 +259,15 @@ function edit(row: imgDataFace) {
     }
   });
   let { id, orgCode, imageTitle, status, imagePath, type, imageContent } = row;
-  form.value.operType = false;
+  form.value = {
+    operType: false,
+    id,
+  };
   rtext.value = row.imageContent;
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
       editForm.value.setFormVal({
-        id,
         orgCode,
         imageTitle,
         status,

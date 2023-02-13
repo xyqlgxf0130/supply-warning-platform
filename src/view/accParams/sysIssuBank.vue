@@ -2,14 +2,9 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { bankDefault } from '@/api/cfg';
-import {
-  sysIssuBankList,
-  addBank,
-  editBank,
-  delBank,
-} from '@/api/merchant/lssuBank';
+import { sysIssuBankList, addBank, editBank, delBank } from '@/api/merchant/lssuBank';
 import { sysBankList } from '@/api/basicInformation/sysBank';
-import { lssuBankDataFace, lssuBankParamDataFace } from '@/interface/merchant';
+import { lssuBankDataFace } from '@/interface/merchant';
 import { sysBankDataFace } from '@/interface/basicInformation';
 import { message, Modal } from '@/utils/ui';
 import jsonTool from '@/utils/jsonTool';
@@ -40,7 +35,7 @@ const tableCols = refdata.columnsRef([
   {
     label: '管理渠道',
     propName: 'name',
-    propCode:'bankId',
+    propCode: 'bankId',
     width: '200px',
   },
   {
@@ -187,13 +182,13 @@ async function getBankInfo() {
       pageSize: 99,
     }
   );
-  searchFormItems.bankId.options = bankList.rows.map((item) => {
+  searchFormItems.bankId.options = bankList.rows.map(item => {
     return {
       label: item.name + `[${item.id}]`,
       value: item.id,
     };
   });
-  fieldDataItems.bankInfo.options = bankList.rows.map((item) => {
+  fieldDataItems.bankInfo.options = bankList.rows.map(item => {
     return {
       label: item.name + `[${item.id}]`,
       value: { id: item.id, name: item.name },
@@ -237,28 +232,21 @@ function searchChange(searchParams: lssuBankDataFace) {
 }
 
 function edit(row: lssuBankDataFace) {
-  fieldData.value.forEach((item) => {
+  fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
       item.disabled = true;
     }
   });
-  let {
-    id,
-    orgCode,
-    description,
-    walletName,
-    displayOrder,
-    defaultFlag,
-    bankId,
-    name,
-  } = row;
+  let { id, orgCode, description, walletName, displayOrder, defaultFlag, bankId, name } = row;
   let bankInfo = { id: bankId, name: name };
-  form.value.operType = false;
+  form.value = {
+    operType: false,
+    id,
+  };
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
       editForm.value.setFormVal({
-        id,
         orgCode,
         bankInfo,
         description,
@@ -271,7 +259,7 @@ function edit(row: lssuBankDataFace) {
 }
 
 function add() {
-  fieldData.value.forEach((item) => {
+  fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
       item.disabled = false;
     }
@@ -296,7 +284,7 @@ function handleCancel() {
   dlgVisible.value = false;
 }
 
-function editFormChange(queryParams: lssuBankParamDataFace) {
+function editFormChange(queryParams: lssuBankDataFace) {
   if (!queryParams) {
     return;
   }
@@ -305,8 +293,8 @@ function editFormChange(queryParams: lssuBankParamDataFace) {
   params.name = params.bankInfo.name;
   params.bankId = params.bankInfo.id;
   if (form.value.operType) {
-    // delete params.id;
-    addBank(params).then((res) => {
+    delete params.id;
+    addBank(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');
       setTimeout(() => {
@@ -314,7 +302,7 @@ function editFormChange(queryParams: lssuBankParamDataFace) {
       }, 1000);
     });
   } else {
-    editBank(params.id, params).then((res) => {
+    editBank(params.id, params).then(res => {
       dlgVisible.value = false;
       message.success('修改成功');
       setTimeout(() => {
@@ -347,52 +335,18 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      @search="searchChange"
-      ref="searchForm"
-    >
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
       <cu-button name="bank:add" type="primary" @click="add"> 新 增 </cu-button>
     </cu-action>
-    <cu-table
-      :columns="tableCols"
-      actionWidth="120px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
-    >
+    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }">
         <button-grp>
-          <cu-button
-            @click="edit(scope)"
-            size="small"
-            shape="round"
-            name="bank:edit"
-            iconName="edit"
-            color="blue"
-          >
-          </cu-button>
-          <cu-button
-            @click="del(scope)"
-            size="small"
-            shape="round"
-            name="bank:del"
-            iconName="del"
-            color="red"
-          >
-          </cu-button>
+          <cu-button @click="edit(scope)" size="small" shape="round" name="bank:edit" iconName="edit" color="blue"> </cu-button>
+          <cu-button @click="del(scope)" size="small" shape="round" name="bank:del" iconName="del" color="red"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog
-      width="680px"
-      :title="form.operType ? '新增' : '修改'"
-      :visible="dlgVisible"
-      @ok="handleOk"
-      @cancel="handleCancel"
-    >
+    <cu-dialog width="680px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
     </cu-dialog>
   </div>

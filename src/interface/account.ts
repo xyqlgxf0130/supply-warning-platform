@@ -56,7 +56,7 @@ export interface transAccFace {
 
 // 表格数据
 export interface sysAccTypeFace {
-  id: string
+  id: any
   name: string
   property: string
   series: string
@@ -67,7 +67,7 @@ export interface sysAccTypeFace {
 }
 
 export interface sysPaySequenceFace {
-  id: string
+  id: any
   accType: string
   sequence: number | string
   crtTime: Date
@@ -77,11 +77,11 @@ export interface sysPaySequenceFace {
 }
 
 export interface sysIssuAccTypeFace {
-  id: string
+  id: any
   orgCode: string
   orgName: string
-  accType:string
-  cashFlag:string
+  accType: string
+  cashFlag: string
   crtTime: Date
   crtName: string
   updTime: Date

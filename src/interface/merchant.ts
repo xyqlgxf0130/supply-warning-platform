@@ -1,5 +1,5 @@
 export interface lssuBankDataFace {
-  id: string
+  id: any
   orgCode: string
   orgName: string
   bankId: string
@@ -19,20 +19,10 @@ interface BankInfo {
   id: string,
   name: string
 }
-export interface lssuBankParamDataFace {
-  id: string
-  orgCode: string
-  bankInfo: BankInfo
-  bankId: string
-  name: string
-  description: string
-  walletName: string
-  displayOrder: string | number
-  defaultFlag: string
-}
+
 
 export interface transDataFace {
-  id: string
+  id: any
   name: string
   balanceDir: string
   lockBalanceDir: string
@@ -135,7 +125,7 @@ export interface wxAppDataFace {
 }
 
 export interface mchAppDataFace {
-  id: string
+  id: any
   orgCode: string
   orgName: string
   appType: string
@@ -149,7 +139,7 @@ export interface mchAppDataFace {
 
 // 支付商户查询
 export interface MchPayDataFace {
-  id: string
+  id: any
   orgCode: string
   merNo: string
   merName: string
@@ -173,7 +163,7 @@ export interface MchPayDataFace {
 
 // 语音播报设备查询
 export interface PrintDeviceDataFace {
-  id: string
+  id: any
   orgCode: number
   orgName: string
   mchNo: string
@@ -215,7 +205,7 @@ export interface QrcodeDataFace {
 
 // 二维码信息查询
 export interface QrcodeUrlDataFace {
-  id: string
+  id: any
   orgCode: string
   orgName: string
   qrcodeUrl: string
@@ -228,7 +218,7 @@ export interface QrcodeUrlDataFace {
 
 // 门店信息查询
 export interface ShopDataFace {
-  id: string
+  id: any
   orgCode: string
   orgName: string
   shopNo: number
@@ -264,38 +254,38 @@ export interface ShopDataFace {
   mchDesc: string
   merTeller: string
   provinceCity: number[] | string[] | any[]
-  channelNo:string
-  merNoLine:string
+  channelNo: string
+  merNoLine: string
 }
 
 
 export interface posInfoDataFace {
-  id:string
-  posNo:string
-  shopNo:string
-  channelNo:string
-  channelType:string
-  posName:string
-  orgCode:string
-  belong:string
-  model:string
-  serialNo:string
-  depositFee:string
-  status:string
-  crtTime:Date
-  updTime:Date
-  updName:string
-  crtName:string
+  id: any
+  posNo: string
+  shopNo: string
+  channelNo: string
+  channelType: string
+  posName: string
+  orgCode: string
+  belong: string
+  model: string
+  serialNo: string
+  depositFee: string
+  status: string
+  crtTime: Date
+  updTime: Date
+  updName: string
+  crtName: string
 }
 
 export interface posTellerDataFace {
-  id:string
-  tellerNo:string
-  tellerName:string
-  posNo:string
-  posName:string
-  pwd:string
-  tellerFunc:string
-  updTime:Date
-  updName:string
+  id: any
+  tellerNo: string
+  tellerName: string
+  posNo: string
+  posName: string
+  pwd: string
+  tellerFunc: string
+  updTime: Date
+  updName: string
 }

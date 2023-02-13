@@ -780,6 +780,7 @@ function onFormListChange(queryParams: DetailDataFace) {
   }
   params.calcCondition = JSON.stringify(info);
   if (form.value.operType) {
+    delete params.id;
     addMktActDetail(params).then((res: any) => {
       message.success('新增成功');
       setTimeout(() => {
@@ -919,11 +920,13 @@ function edit(row: DetailDataFace) {
     }
   }
 
-  form.value.operType = false;
+  form.value = {
+    operType: false,
+    id,
+  };
   nextTick(() => {
     if (editForm.value) {
       editForm.value.setFormVal({
-        id,
         actId,
         startAmt,
         point,

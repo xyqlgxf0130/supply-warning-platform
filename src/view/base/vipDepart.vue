@@ -181,7 +181,7 @@ function searchChange(searchParams: vipDepartFace) {
 // 获取父级部门
 async function getParentDepart() {
   const departOptions = await vipDepartParent<vipDepartFace[]>();
-  console.log('departOptions', departOptions);
+  // console.log('departOptions', departOptions);
   fieldFormItems.parentId.options = departOptions.map(item => {
     return {
       label: item.departName,
@@ -210,11 +210,14 @@ function edit(row: vipDepartFace) {
     }
   });
   let { id, orgCode, departName, departNo, departDis, parentId } = row;
-  form.value.operType = false;
+  form.value = {
+    operType: false,
+    id,
+  };
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ id, orgCode, departName, departNo, departDis, parentId });
+      editForm.value.setFormVal({ orgCode, departName, departNo, departDis, parentId });
     }
   });
 }
@@ -238,9 +241,10 @@ function editFormChange(queryParams: vipDepartFace) {
   }
   let params = Object.assign(queryParams, form.value);
   params.departDis = '1';
-  console.log('params', params);
+  // console.log('params', params);
   // return false;
   if (form.value.operType) {
+    delete params.id;
     addVipDepart(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');

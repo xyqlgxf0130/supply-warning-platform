@@ -43,7 +43,7 @@ export interface modulesFace {
 }
 
 export interface vipDepartFace {
-    id: string
+    id: any
     orgCode: string
     orgName: string
     departName: string

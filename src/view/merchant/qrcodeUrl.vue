@@ -1,83 +1,78 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from "vue";
-import { refdata } from "@/hooks/refdata";
-import { qrcodeTypeStr } from "@/api/cfg";
-import {
-  qrcodeUrlList,
-  addQrcodeUrl,
-  editQrcodeUrl,
-  delQrcodeUrl,
-} from "@/api/merchant/qrcodeUrl";
-import { QrcodeUrlDataFace } from "@/interface/merchant";
-import { message, Modal } from "@/utils/ui";
+import { onMounted, ref, nextTick } from 'vue';
+import { refdata } from '@/hooks/refdata';
+import { qrcodeTypeStr } from '@/api/cfg';
+import { qrcodeUrlList, addQrcodeUrl, editQrcodeUrl, delQrcodeUrl } from '@/api/merchant/qrcodeUrl';
+import { QrcodeUrlDataFace } from '@/interface/merchant';
+import { message, Modal } from '@/utils/ui';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: "机构",
-    propName: "orgCode",
-    propCode: "orgName",
-    width:'200px'
+    label: '机构',
+    propName: 'orgCode',
+    propCode: 'orgName',
+    width: '200px',
   },
   {
-    label: "二维码类型",
-    propName: "type",
-    key: "type",
+    label: '二维码类型',
+    propName: 'type',
+    key: 'type',
     options: qrcodeTypeStr,
   },
   {
-    label: "二维码url地址",
-    propName: "qrcodeUrl",
+    label: '二维码url地址',
+    propName: 'qrcodeUrl',
     overflow: true,
   },
   {
-    label: "更新时间",
-    propName: "updTime",
+    label: '更新时间',
+    propName: 'updTime',
   },
   {
-    label: "更新人",
-    propName: "updName",
+    label: '更新人',
+    propName: 'updName',
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: "机构名称",
+    label: '机构名称',
     orgSelect: {},
-    propName: "orgCode",
-    placeholder: "请选择机构名称",
+    propName: 'orgCode',
+    placeholder: '请选择机构名称',
     rules: [
       {
         required: true,
-        message: "请选择机构名称",
+        message: '请选择机构名称',
       },
     ],
     span: 24,
   },
   {
     selectProps: {},
-    label: "二维码类型",
-    propName: "type",
-    placeholder: "请选择二维码类型",
+    label: '二维码类型',
+    propName: 'type',
+    placeholder: '请选择二维码类型',
     options: qrcodeTypeStr,
     rules: [
       {
         required: true,
-        message: "请选择二维码类型",
+        message: '请选择二维码类型',
       },
     ],
     span: 24,
   },
   {
     inputProps: {},
-    label: "url地址",
-    propName: "qrcodeUrl",
-    placeholder: "请输入二维码url地址",
+    label: 'url地址',
+    propName: 'qrcodeUrl',
+    placeholder: '请输入二维码url地址',
     rules: [
       {
         required: true,
-        message: "请输入二维码url地址",
+        message: '请输入二维码url地址',
       },
     ],
     span: 24,
@@ -85,16 +80,16 @@ const fieldData = refdata.itemsRef([
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: "机构名称",
+    label: '机构名称',
     orgSelect: {},
-    propName: "orgCode",
-    placeholder: "请选择机构名称",
+    propName: 'orgCode',
+    placeholder: '请选择机构名称',
   },
   {
     selectProps: {},
-    label: "二维码类型",
-    propName: "type",
-    placeholder: "请选择二维码类型",
+    label: '二维码类型',
+    propName: 'type',
+    placeholder: '请选择二维码类型',
     options: qrcodeTypeStr,
   },
 ]);
@@ -130,8 +125,8 @@ function searchChange(searchParams: QrcodeUrlDataFace) {
 }
 
 function add() {
-  fieldData.value.forEach((item) => {
-    if (item.propName == "orgCode") {
+  fieldData.value.forEach(item => {
+    if (item.propName == 'orgCode') {
       item.disabled = false;
     }
   });
@@ -143,17 +138,20 @@ function add() {
 }
 
 function edit(row: QrcodeUrlDataFace) {
-  fieldData.value.forEach((item) => {
-    if (item.propName == "orgCode") {
+  fieldData.value.forEach(item => {
+    if (item.propName == 'orgCode') {
       item.disabled = true;
     }
   });
   let { id, orgCode, qrcodeUrl, type } = row;
-  form.value.operType = false;
+  form.value = {
+    operType: false,
+    id,
+  };
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ id, orgCode, qrcodeUrl, type });
+      editForm.value.setFormVal({ orgCode, qrcodeUrl, type });
     }
   });
 }
@@ -177,18 +175,18 @@ function editFormChange(queryParams: QrcodeUrlDataFace) {
   }
   let params = Object.assign(queryParams, form.value);
   if (form.value.operType) {
-    // delete params.id;
-    addQrcodeUrl(params).then((res) => {
+    delete params.id;
+    addQrcodeUrl(params).then(res => {
       dlgVisible.value = false;
-      message.success("新增成功");
+      message.success('新增成功');
       setTimeout(() => {
         getTableData();
       }, 1000);
     });
   } else {
-    editQrcodeUrl(params.id, params).then((res) => {
+    editQrcodeUrl(params.id, params).then(res => {
       dlgVisible.value = false;
-      message.success("修改成功");
+      message.success('修改成功');
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -198,12 +196,12 @@ function editFormChange(queryParams: QrcodeUrlDataFace) {
 
 //删除操作
 function del(row: QrcodeUrlDataFace) {
-  console.log("row", row);
+  console.log('row', row);
   Modal.confirm({
-    title: "确定删除操作？",
+    title: '确定删除操作？',
     onOk() {
       delQrcodeUrl(row.id).then(() => {
-        message.success("删除成功");
+        message.success('删除成功');
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -214,65 +212,26 @@ function del(row: QrcodeUrlDataFace) {
 }
 </script>
 
-
-
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      @search="searchChange"
-      ref="searchForm"
-    >
-      <cu-button name="qrcodeUrl:add" type="primary" @click="add">
-        新 增
-      </cu-button>
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
+      <cu-button name="qrcodeUrl:add" type="primary" @click="add"> 新 增 </cu-button>
     </cu-action>
-    <cu-table
-      :columns="tableCols"
-      actionWidth="120px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
-    >
+    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }">
         <button-grp>
-          <cu-button
-            @click="edit(scope)"
-            size="small"
-            shape="round"
-            name="qrcodeUrl:edit"
-            iconName="edit"
-            color="blue"
-          >
-          </cu-button>
-          <cu-button
-            @click="del(scope)"
-            size="small"
-            shape="round"
-            name="qrcodeUrl:del"
-            iconName="del"
-            color="red"
-          >
-          </cu-button>
+          <cu-button @click="edit(scope)" size="small" shape="round" name="qrcodeUrl:edit" iconName="edit" color="blue"> </cu-button>
+          <cu-button @click="del(scope)" size="small" shape="round" name="qrcodeUrl:del" iconName="del" color="red"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog
-      :title="form.operType ? '新增' : '修改'"
-      :visible="dlgVisible"
-      @ok="handleOk"
-      @cancel="handleCancel"
-    >
+    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
     </cu-dialog>
   </div>
 </template>
-  
-  
-  
-  <style lang="less" scoped>
+
+<style lang="less" scoped>
 .action-btn {
   margin-right: 10px;
 

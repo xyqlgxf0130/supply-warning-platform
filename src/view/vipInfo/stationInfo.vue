@@ -303,8 +303,8 @@ function editFormChange(queryParams: stationDataFace) {
   let params = Object.assign(queryParams, form.value);
   params.oilType = JSON.stringify(params.oilType);
   if (form.value.operType) {
-    // delete params.id;
-    addStationInfo(params).then((res) => {
+    delete params.id;
+    addStationInfo(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');
       setTimeout(() => {
@@ -312,7 +312,7 @@ function editFormChange(queryParams: stationDataFace) {
       }, 1000);
     });
   } else {
-    editStationInfo(params.id, params).then((res) => {
+    editStationInfo(params.id, params).then(res => {
       dlgVisible.value = false;
       message.success('修改成功');
       setTimeout(() => {
@@ -342,11 +342,14 @@ function edit(row: stationDataFace) {
   } else {
     oilType = [];
   }
-  form.value.operType = false;
+  form.value = {
+    operType: false,
+    id,
+  };
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ id, status, serviceNo, stationType, stationNo, stationName, phone, longitude, latitude, oilType });
+      editForm.value.setFormVal({ status, serviceNo, stationType, stationNo, stationName, phone, longitude, latitude, oilType });
     }
   });
 }

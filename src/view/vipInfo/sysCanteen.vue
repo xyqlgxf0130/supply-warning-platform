@@ -300,11 +300,14 @@ function edit(row: sysCanteenDataFace) {
     }
   });
   let { id, orgCode, longitude, latitude, imgUrl, canteenNo, canteenName, canteenAddress, status, memo } = row;
-  form.value.operType = false;
+  form.value = {
+    operType: false,
+    id,
+  };
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ id, orgCode, longitude, latitude, imgUrl, canteenNo, canteenName, canteenAddress, status, memo });
+      editForm.value.setFormVal({ orgCode, longitude, latitude, imgUrl, canteenNo, canteenName, canteenAddress, status, memo });
     }
   });
 }
@@ -327,10 +330,10 @@ function editFormChange(queryParams: sysCanteenDataFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
-  console.log('params', params);
+  // console.log('params', params);
   // return false;
   if (form.value.operType) {
-    // delete params.id;
+    delete params.id;
     addSysCanteen(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');

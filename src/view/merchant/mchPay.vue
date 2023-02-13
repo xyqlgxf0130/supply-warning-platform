@@ -1,250 +1,245 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from "vue";
-import {
-  mchPayList,
-  addMchPay,
-  editMchPay,
-  delMchPay,
-} from "@/api/merchant/mchPay"; //接口
-import { MchPayDataFace } from "@/interface/merchant";
-import { PaginationFace, FormItemFace } from "@/components/types/uiFace";
-import { message, Modal } from "@/utils/ui";
-import { URL } from "@/utils/ui/RegExp";
-import { statusSwitch,bankDefault } from "@/api/cfg";
-import { refdata } from "@/hooks/refdata";
+import { onMounted, ref, nextTick } from 'vue';
+import { mchPayList, addMchPay, editMchPay, delMchPay } from '@/api/merchant/mchPay'; //接口
+import { MchPayDataFace } from '@/interface/merchant';
+import { PaginationFace, FormItemFace } from '@/components/types/uiFace';
+import { message, Modal } from '@/utils/ui';
+import { URL } from '@/utils/ui/RegExp';
+import { statusSwitch, bankDefault } from '@/api/cfg';
+import { refdata } from '@/hooks/refdata';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: "机构",
-    propName: "orgName",
-    propCode: "orgCode",
-    width: "200px",
+    label: '机构',
+    propName: 'orgName',
+    propCode: 'orgCode',
+    width: '200px',
   },
   {
-    label: "商户",
-    propName: "merName",
-    propCode: "merNo",
-    width: "300px",
+    label: '商户',
+    propName: 'merName',
+    propCode: 'merNo',
+    width: '300px',
   },
   {
-    label: "状态",
-    propName: "status",
+    label: '状态',
+    propName: 'status',
     switchProps: {
-      name: "mchPay:status",
+      name: 'mchPay:status',
       onChange: statusChg,
     },
     options: statusSwitch,
-    width: "100px",
+    width: '100px',
   },
   {
-    label: "密钥",
-    propName: "posMd5Key",
-    width: "180px",
+    label: '密钥',
+    propName: 'posMd5Key',
+    width: '180px',
     copy: true,
   },
   {
-    label: "支付Url",
-    propName: "payUrl",
+    label: '支付Url',
+    propName: 'payUrl',
     overflow: true,
   },
   {
-    label: "是否是新平台",
-    propName: "isNew",
-    options:bankDefault
+    label: '是否是新平台',
+    propName: 'isNew',
+    options: bankDefault,
   },
   {
-    label: "渠道编码",
-    propName: "channelCode",
+    label: '渠道编码',
+    propName: 'channelCode',
   },
   {
-    label: "交易码",
-    propName: "transCode",
+    label: '交易码',
+    propName: 'transCode',
   },
   {
-    label: "证书名称",
-    propName: "certName",
-    width: "200px",
+    label: '证书名称',
+    propName: 'certName',
+    width: '200px',
   },
   {
-    label: "银行操作员",
-    propName: "merTeller",
-    width: "120px",
+    label: '银行操作员',
+    propName: 'merTeller',
+    width: '120px',
   },
   {
-    label: "更新时间",
-    propName: "updTime",
-    width: "160px",
+    label: '更新时间',
+    propName: 'updTime',
+    width: '160px',
   },
   {
-    label: "更新人",
-    propName: "updName",
-    width: "100px",
+    label: '更新人',
+    propName: 'updName',
+    width: '100px',
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: "机构",
+    label: '机构',
     orgSelect: {},
-    propName: "orgCode",
-    placeholder: "请选择机构名称",
+    propName: 'orgCode',
+    placeholder: '请选择机构名称',
     rules: [
       {
         required: true,
-        message: "请选择机构名称",
+        message: '请选择机构名称',
       },
     ],
     span: 12,
   },
   {
     inputProps: {},
-    label: "商户编码",
-    propName: "merNo",
-    placeholder: "请输入商户编码",
+    label: '商户编码',
+    propName: 'merNo',
+    placeholder: '请输入商户编码',
     rules: [
       {
         required: true,
-        message: "请输入商户编码",
+        message: '请输入商户编码',
       },
     ],
     span: 12,
   },
   {
     inputProps: {},
-    label: "商户名称",
-    propName: "merName",
-    placeholder: "请输入支付商户名称",
+    label: '商户名称',
+    propName: 'merName',
+    placeholder: '请输入支付商户名称',
     rules: [
       {
         required: true,
-        message: "请输入商户名称",
+        message: '请输入商户名称',
       },
     ],
     span: 12,
   },
   {
     inputProps: {},
-    label: "密钥",
-    propName: "posMd5Key",
-    placeholder: "请输入MD5签名加密密钥",
+    label: '密钥',
+    propName: 'posMd5Key',
+    placeholder: '请输入MD5签名加密密钥',
     rules: [
       {
         required: true,
-        message: "请输入参数MD5签名加密密钥",
+        message: '请输入参数MD5签名加密密钥',
       },
     ],
     span: 12,
   },
   {
     inputProps: {},
-    label: "支付URL",
-    propName: "payUrl",
-    placeholder: "请输入支付Url",
+    label: '支付URL',
+    propName: 'payUrl',
+    placeholder: '请输入支付Url',
     span: 24,
     rules: [
       {
         pattern: URL,
-        message: "请输入正确的url地址",
+        message: '请输入正确的url地址',
       },
     ],
   },
   {
     inputProps: {},
-    label: "回调Url",
-    propName: "notifyUrl",
-    placeholder: "请输入回调Url",
+    label: '回调Url',
+    propName: 'notifyUrl',
+    placeholder: '请输入回调Url',
     span: 24,
     rules: [
       {
         pattern: URL,
-        message: "请输入正确的url地址",
+        message: '请输入正确的url地址',
       },
     ],
   },
   {
     selectProps: {},
-    label: "是否是新平台",
-    propName: "isNew",
-    options:bankDefault,
-    placeholder: "请选择是否是新平台",
+    label: '是否是新平台',
+    propName: 'isNew',
+    options: bankDefault,
+    placeholder: '请选择是否是新平台',
     span: 12,
     rules: [
       {
         required: true,
-        message: "请选择是否是新平台",
+        message: '请选择是否是新平台',
       },
     ],
   },
   {
     inputProps: {},
-    label: "渠道编码",
-    propName: "channelCode",
-    placeholder: "请输入渠道编码",
+    label: '渠道编码',
+    propName: 'channelCode',
+    placeholder: '请输入渠道编码',
     span: 12,
   },
   {
     inputProps: {},
-    label: "交易码",
-    propName: "transCode",
-    placeholder: "请输入交易码",
+    label: '交易码',
+    propName: 'transCode',
+    placeholder: '请输入交易码',
     span: 12,
   },
   {
     inputProps: {},
-    label: "证书名称",
-    propName: "certName",
-    placeholder: "请输入证书名称",
+    label: '证书名称',
+    propName: 'certName',
+    placeholder: '请输入证书名称',
     span: 12,
   },
   {
     inputProps: {},
-    label: "证书密钥",
-    propName: "certPasswd",
-    placeholder: "请输入证书密钥",
+    label: '证书密钥',
+    propName: 'certPasswd',
+    placeholder: '请输入证书密钥',
     span: 12,
   },
   {
     inputProps: {},
-    label: "银行操作员",
-    propName: "merTeller",
-    placeholder: "请输入招商银行操作员",
+    label: '银行操作员',
+    propName: 'merTeller',
+    placeholder: '请输入招商银行操作员',
     span: 12,
   },
   {
     inputProps: {},
-    label: "银行终端号",
-    propName: "merPosNo",
-    placeholder: "请输入银行终端号",
+    label: '银行终端号',
+    propName: 'merPosNo',
+    placeholder: '请输入银行终端号',
     span: 12,
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: "机构",
+    label: '机构',
     orgSelect: {},
-    propName: "orgCode",
-    placeholder: "请选择机构名称",
+    propName: 'orgCode',
+    placeholder: '请选择机构名称',
   },
   {
-    label: "商户状态",
+    label: '商户状态',
     selectProps: {},
-    propName: "status",
-    placeholder: "商户状态",
+    propName: 'status',
+    placeholder: '商户状态',
     options: statusSwitch,
   },
   {
-    label: "商户编码",
+    label: '商户编码',
     inputProps: {},
-    propName: "merNo",
-    placeholder: "请填写商户编码",
+    propName: 'merNo',
+    placeholder: '请填写商户编码',
   },
   {
-    label: "商户名称",
+    label: '商户名称',
     inputProps: {},
-    propName: "merName",
-    placeholder: "请填写支付商户名称",
+    propName: 'merName',
+    placeholder: '请填写支付商户名称',
   },
 ]);
 
@@ -279,39 +274,55 @@ function searchChange(searchParams: MchPayDataFace) {
 }
 
 function edit(row: MchPayDataFace) {
-    fieldData.value.forEach(item => {
-        if (item.propName == "orgCode" || item.propName == "merNo" || item.propName == "posMd5Key") {
-            item.disabled = true
-        }
-    })
-  let { id, orgCode, merTeller, status, merNo, merName, posMd5Key, payUrl, notifyUrl, certName, merPosNo,certPasswd,isNew,channelCode,transCode } = row;
-  form.value.operType = false;
+  fieldData.value.forEach(item => {
+    if (item.propName == 'orgCode' || item.propName == 'merNo' || item.propName == 'posMd5Key') {
+      item.disabled = true;
+    }
+  });
+  let { id, orgCode, merTeller, status, merNo, merName, posMd5Key, payUrl, notifyUrl, certName, merPosNo, certPasswd, isNew, channelCode, transCode } = row;
+  form.value = {
+    operType: false,
+    id,
+  };
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
       editForm.value.setFormVal({
-        id, orgCode, merTeller, status, merNo, merName, posMd5Key, payUrl, notifyUrl, certName, merPosNo,certPasswd,isNew,channelCode,transCode
+        orgCode,
+        merTeller,
+        status,
+        merNo,
+        merName,
+        posMd5Key,
+        payUrl,
+        notifyUrl,
+        certName,
+        merPosNo,
+        certPasswd,
+        isNew,
+        channelCode,
+        transCode,
       });
     }
   });
 }
 
 function add() {
-    fieldData.value.forEach(item => {
-        if (item.propName == "orgCode" || item.propName == "merNo" || item.propName == "posMd5Key") {
-            item.disabled = false
-        }
-    })
+  fieldData.value.forEach(item => {
+    if (item.propName == 'orgCode' || item.propName == 'merNo' || item.propName == 'posMd5Key') {
+      item.disabled = false;
+    }
+  });
   if (editForm.value) {
     editForm.value.resetForm();
   }
   nextTick(() => {
-        if (editForm.value) {
-            editForm.value.setFormVal({ status: 1 })
-        }
-    })
+    if (editForm.value) {
+      editForm.value.setFormVal({ status: 1 });
+    }
+  });
   form.value.operType = true;
-  form.value.status = '1'
+  form.value.status = '1';
   dlgVisible.value = true;
 }
 
@@ -334,18 +345,18 @@ function editFormChange(queryParams: MchPayDataFace) {
   }
   let params = Object.assign(queryParams, form.value);
   if (form.value.operType) {
-    // delete params.id;
-    addMchPay(params).then((res) => {
+    delete params.id;
+    addMchPay(params).then(res => {
       dlgVisible.value = false;
-      message.success("新增成功");
+      message.success('新增成功');
       setTimeout(() => {
         getTableData();
       }, 1000);
     });
   } else {
-    editMchPay(params.id, params).then((res) => {
+    editMchPay(params.id, params).then(res => {
       dlgVisible.value = false;
-      message.success("修改成功");
+      message.success('修改成功');
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -356,10 +367,10 @@ function editFormChange(queryParams: MchPayDataFace) {
 //删除操作
 function del(row: MchPayDataFace) {
   Modal.confirm({
-    title: "确定删除操作？",
+    title: '确定删除操作？',
     onOk() {
-        delMchPay(row.id).then(() => {
-        message.success("删除成功");
+      delMchPay(row.id).then(() => {
+        message.success('删除成功');
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -370,78 +381,34 @@ function del(row: MchPayDataFace) {
 }
 
 function statusChg(checked: Boolean, row: MchPayDataFace) {
-    row.status = checked ? 2 : 3
-    editMchPay(row.id, row).then(() => {
-        getTableData()
-        message.success('修改成功');
-    })
+  row.status = checked ? 2 : 3;
+  editMchPay(row.id, row).then(() => {
+    getTableData();
+    message.success('修改成功');
+  });
 }
 </script>
 
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      @search="searchChange"
-      ref="searchForm"
-    >
-      <cu-button name="mchPay:add" type="primary" @click="add">
-        新 增
-      </cu-button>
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
+      <cu-button name="mchPay:add" type="primary" @click="add"> 新 增 </cu-button>
     </cu-action>
-    <cu-table
-      :columns="tableCols"
-      actionWidth="120px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
-    >
+    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }">
         <button-grp>
-          <cu-button
-            @click="edit(scope)"
-            size="small"
-            shape="round"
-            name="mchPay:edit"
-            iconName="edit"
-            color="blue"
-          >
-          </cu-button>
-          <cu-button
-            @click="del(scope)"
-            size="small"
-            shape="round"
-            name="mchPay:del"
-            iconName="del"
-            color="red"
-          >
-          </cu-button>
+          <cu-button @click="edit(scope)" size="small" shape="round" name="mchPay:edit" iconName="edit" color="blue"> </cu-button>
+          <cu-button @click="del(scope)" size="small" shape="round" name="mchPay:del" iconName="del" color="red"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog
-      width="800px"
-      :title="form.operType ? '新增' : '修改'"
-      :visible="dlgVisible"
-      @ok="handleOk"
-      @cancel="handleCancel"
-    >
-      <cu-form
-        :form-items="fieldData"
-        ref="editForm"
-        :span="24"
-        labelWidth="120px"
-      >
-      </cu-form>
+    <cu-dialog width="800px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
+      <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="120px"> </cu-form>
     </cu-dialog>
   </div>
 </template>
-        
-        
-        
-        <style lang="less" scoped>
+
+<style lang="less" scoped>
 .action-btn {
   margin-right: 10px;
 

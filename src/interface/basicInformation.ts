@@ -1,5 +1,5 @@
 export interface noticeDataFace {
-  id: string
+  id: any
   orgCode: string
   orgName: string
   noticeTitle: string
@@ -12,7 +12,7 @@ export interface noticeDataFace {
 }
 
 export interface imgDataFace {
-  id: string
+  id: any
   orgName: string
   orgCode: string
   imageTitle: string
@@ -27,7 +27,7 @@ export interface imgDataFace {
 }
 
 export interface companyimgDataFace {
-  id: string
+  id: any
   orgName: string
   orgCode: string
   sysName: string
@@ -52,7 +52,7 @@ export interface sysBankDataFace {
 
 // 风景区
 export interface scenicSpotDataFace {
-  id: string
+  id: any
   orgCode: string
   orgName: string
   mobilePhone: string
@@ -75,7 +75,7 @@ export interface scenicSpotDataFace {
 
 // 停车场
 export interface carParkDataFace {
-  id: string
+  id: any
   orgCode: string
   orgName: string
   parkingNo: string
@@ -97,7 +97,7 @@ export interface carParkDataFace {
 
 // 服务区
 export interface serviceDataFace {
-  id: string
+  id: any
   orgCode: string
   orgName: string
   serviceNo: string
@@ -131,7 +131,7 @@ export interface serviceDataFace {
 
 // 站点
 export interface stationDataFace {
-  id: string
+  id: any
   serviceNo: string
   serviceName: string
   stationNo: string
@@ -152,7 +152,7 @@ export interface stationDataFace {
 
 //菜单管理
 export interface sysMenuDataFace {
-  id: string
+  id: any
   appId: string
   orgCode: string
   orgName: string
@@ -172,23 +172,25 @@ export interface sysMenuDataFace {
 
 //菜单文件管理
 export interface MenuFileDataFace {
-  id: string
+  id: any
   orgCode: string
   orgName: string
-  imageContent: string
-  imagePath: string
-  imageTitle: string
+  documentName: string
+  documentNo: string
+  documentUrl: string
   type: string
-  status: string
   crtName: string
   crtTime: Date
   updName: string
   updTime: Date
+  canteenId: string
+  endDate: Date
+  startDate: Date
 }
 
 //食堂管理
 export interface sysCanteenDataFace {
-  id: string
+  id: any
   canteenAddress: string
   canteenName: string
   canteenNo: string

@@ -2,13 +2,7 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { openType } from '@/api/cfg';
-import {
-  getScenicSpotList,
-  addScenicSpot,
-  editScenicSpot,
-  delScenicSpot,
-  uploadImage,
-} from '@/api/basicInformation/scenicSpot';
+import { getScenicSpotList, addScenicSpot, editScenicSpot, delScenicSpot, uploadImage } from '@/api/basicInformation/scenicSpot';
 import { scenicSpotDataFace } from '@/interface/basicInformation';
 import { message, Modal } from '@/utils/ui';
 
@@ -310,8 +304,8 @@ function editFormChange(queryParams: scenicSpotDataFace) {
   }
   let params = Object.assign(queryParams, form.value);
   if (form.value.operType) {
-    // delete params.id;
-    addScenicSpot(params).then((res) => {
+    delete params.id;
+    addScenicSpot(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');
       setTimeout(() => {
@@ -319,7 +313,7 @@ function editFormChange(queryParams: scenicSpotDataFace) {
       }, 1000);
     });
   } else {
-    editScenicSpot(params.id, params).then((res) => {
+    editScenicSpot(params.id, params).then(res => {
       dlgVisible.value = false;
       message.success('修改成功');
       setTimeout(() => {
@@ -333,7 +327,7 @@ function add() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
-  fieldData.value.forEach((item) => {
+  fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
       item.disabled = false;
     }
@@ -343,29 +337,20 @@ function add() {
 }
 
 function edit(row: scenicSpotDataFace) {
-  fieldData.value.forEach((item) => {
+  fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
       item.disabled = true;
     }
   });
-  let {
+  let { id, orgCode, status, attractionsNo, attractionsName, longitude, latitude, attractionsAddress, mobilePhone, memo } = row;
+  form.value = {
+    operType: false,
     id,
-    orgCode,
-    status,
-    attractionsNo,
-    attractionsName,
-    longitude,
-    latitude,
-    attractionsAddress,
-    mobilePhone,
-    memo,
-  } = row;
-  form.value.operType = false;
+  };
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
       editForm.value.setFormVal({
-        id,
         orgCode,
         status,
         attractionsNo,
@@ -407,54 +392,18 @@ function statusChg(checked: Boolean, row: any) {
 
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      @search="searchChange"
-      ref="searchForm"
-    >
-      <cu-button name="scenicSpot:add" type="primary" @click="add">
-        新 增
-      </cu-button>
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
+      <cu-button name="scenicSpot:add" type="primary" @click="add"> 新 增 </cu-button>
     </cu-action>
-    <cu-table
-      :columns="tableCols"
-      actionWidth="120px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
-    >
+    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }">
         <button-grp>
-          <cu-button
-            @click="edit(scope)"
-            size="small"
-            shape="round"
-            name="scenicSpot:edit"
-            iconName="edit"
-            color="blue"
-          >
-          </cu-button>
-          <cu-button
-            @click="del(scope)"
-            size="small"
-            shape="round"
-            name="scenicSpot:del"
-            iconName="del"
-            color="red"
-          >
-          </cu-button>
+          <cu-button @click="edit(scope)" size="small" shape="round" name="scenicSpot:edit" iconName="edit" color="blue"> </cu-button>
+          <cu-button @click="del(scope)" size="small" shape="round" name="scenicSpot:del" iconName="del" color="red"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog
-      width="700px"
-      :title="form.operType ? '新增' : '修改'"
-      :visible="dlgVisible"
-      @ok="handleOk"
-      @cancel="handleCancel"
-    >
+    <cu-dialog width="700px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="editForm" :span="24"></cu-form>
     </cu-dialog>
   </div>

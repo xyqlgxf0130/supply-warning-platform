@@ -2,13 +2,7 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { openType } from '@/api/cfg';
-import {
-  getCarParkList,
-  addCarPark,
-  editCarPark,
-  delCarPark,
-  uploadImage,
-} from '@/api/basicInformation/carPark';
+import { getCarParkList, addCarPark, editCarPark, delCarPark, uploadImage } from '@/api/basicInformation/carPark';
 import { carParkDataFace } from '@/interface/basicInformation';
 import { message, Modal } from '@/utils/ui';
 
@@ -310,8 +304,8 @@ function editFormChange(queryParams: carParkDataFace) {
   }
   let params = Object.assign(queryParams, form.value);
   if (form.value.operType) {
-    // delete params.id;
-    addCarPark(params).then((res) => {
+    delete params.id;
+    addCarPark(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');
       setTimeout(() => {
@@ -319,7 +313,7 @@ function editFormChange(queryParams: carParkDataFace) {
       }, 1000);
     });
   } else {
-    editCarPark(params.id, params).then((res) => {
+    editCarPark(params.id, params).then(res => {
       dlgVisible.value = false;
       message.success('修改成功');
       setTimeout(() => {
@@ -333,7 +327,7 @@ function add() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
-  fieldData.value.forEach((item) => {
+  fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
       item.disabled = false;
     }
@@ -343,29 +337,20 @@ function add() {
 }
 
 function edit(row: carParkDataFace) {
-  fieldData.value.forEach((item) => {
+  fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
       item.disabled = true;
     }
   });
-  let {
+  let { id, orgCode, status, parkingNo, parkingName, longitude, latitude, parkingAddress, mobilePhone, memo } = row;
+  form.value = {
+    operType: false,
     id,
-    orgCode,
-    status,
-    parkingNo,
-    parkingName,
-    longitude,
-    latitude,
-    parkingAddress,
-    mobilePhone,
-    memo,
-  } = row;
-  form.value.operType = false;
+  };
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
       editForm.value.setFormVal({
-        id,
         orgCode,
         status,
         parkingNo,
@@ -407,54 +392,18 @@ function statusChg(checked: Boolean, row: any) {
 
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      @search="searchChange"
-      ref="searchForm"
-    >
-      <cu-button name="carPark:add" type="primary" @click="add">
-        新 增
-      </cu-button>
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
+      <cu-button name="carPark:add" type="primary" @click="add"> 新 增 </cu-button>
     </cu-action>
-    <cu-table
-      :columns="tableCols"
-      actionWidth="120px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
-    >
+    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }">
         <button-grp>
-          <cu-button
-            @click="edit(scope)"
-            size="small"
-            shape="round"
-            name="carPark:edit"
-            iconName="edit"
-            color="blue"
-          >
-          </cu-button>
-          <cu-button
-            @click="del(scope)"
-            size="small"
-            shape="round"
-            name="carPark:del"
-            iconName="del"
-            color="red"
-          >
-          </cu-button>
+          <cu-button @click="edit(scope)" size="small" shape="round" name="carPark:edit" iconName="edit" color="blue"> </cu-button>
+          <cu-button @click="del(scope)" size="small" shape="round" name="carPark:del" iconName="del" color="red"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog
-      width="700px"
-      :title="form.operType ? '新增' : '修改'"
-      :visible="dlgVisible"
-      @ok="handleOk"
-      @cancel="handleCancel"
-    >
+    <cu-dialog width="700px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
     </cu-dialog>
   </div>

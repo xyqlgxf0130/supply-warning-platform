@@ -3,8 +3,9 @@ import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { openType, whetherTypes, menuFileTypes } from '@/api/cfg';
 import { menuFileList, addMenuFile, editMenuFile, delMenuFile } from '@/api/basicInformation/sysMenuFile';
-import { MenuFileDataFace } from '@/interface/basicInformation';
-import { uploadImage } from '@/api/basicInformation/img';
+import { sysCanteenList } from '@/api/basicInformation/sysCanteen';
+import { MenuFileDataFace, sysCanteenDataFace } from '@/interface/basicInformation';
+// import { uploadImage } from '@/api/basicInformation/img';
 import jsonTool from '@/utils/jsonTool';
 import { message, Modal } from '@/utils/ui';
 
@@ -19,40 +20,28 @@ const tableCols = refdata.columnsRef([
     width: '200px',
   },
   {
-    label: '文件标题',
-    propName: 'imageTitle',
+    label: '文件名称',
+    propName: 'documentName',
   },
   {
-    label: '文件路径',
-    propName: 'imagePath',
+    label: '文件编号',
+    propName: 'documentNo',
   },
   {
-    label: '文件内容',
-    propName: 'imageContent',
+    label: '文件URl',
+    propName: 'documentUrl',
+  },
+  {
+    label: '食堂',
+    propName: 'canteenId',
+    propCode: 'canteenName',
+    width: '300px',
   },
   {
     label: '文件类型',
     propName: 'type',
   },
 
-  // {
-  //   label: '菜单图片',
-  //   propName: 'menuImg',
-  //   imageProps: true, //是否是图片
-  //   // preview: true, // 图片是否预览
-  //   span: 2,
-  // },
-  {
-    label: '状态',
-    propName: 'status',
-    options: openType,
-    switchProps: {
-      name: 'sysMenuFile:switch',
-      onChange: statusChg,
-      title: (scope: any) => (scope.status == '1' ? '停用' : '启用'),
-    },
-    width: '100px',
-  },
   {
     label: '更新人',
     propName: 'updName',
@@ -73,30 +62,21 @@ const searchFiled = refdata.itemsRef([
   },
   {
     inputProps: {},
-    label: '文件标题',
-    propName: 'imageTitle',
-    placeholder: '文件标题',
+    label: '文件名称',
+    propName: 'documentName',
+    placeholder: '文件名称',
   },
   {
     inputProps: {},
-    label: '文件路径',
-    propName: 'imagePath',
-    placeholder: '文件路径',
+    label: '文件编号',
+    propName: 'documentNo',
+    placeholder: '文件编号',
   },
   {
     selectProps: {},
-    label: '状态',
-    propName: 'status',
-    options: openType,
-    placeholder: '请选择状态',
-  },
-  {
-    datePicker: {
-      showTime: true,
-    },
-    label: '更新时间',
-    propName: 'updTime',
-    placeholder: '更新时间',
+    label: '食堂',
+    propName: 'canteenId',
+    placeholder: '请选择食堂',
   },
 ]);
 const fieldData = refdata.itemsRef([
@@ -111,46 +91,59 @@ const fieldData = refdata.itemsRef([
         message: '请选择机构名称',
       },
     ],
-    span: 12,
+    span: 24,
   },
   {
-    inputProps: {},
-    label: '文件标题',
-    propName: 'imageTitle',
-    placeholder: '文件标题',
+    selectProps: {},
+    label: '食堂',
+    propName: 'canteenId',
+    placeholder: '请选择食堂',
+    span: 24,
     rules: [
       {
         required: true,
-        message: '请填写文件标题',
+        message: '请选择食堂',
       },
     ],
-    span: 12,
   },
   {
     inputProps: {},
-    label: '文件路径',
-    propName: 'imagePath',
-    placeholder: '文件路径',
+    label: '文件名称',
+    propName: 'documentName',
+    placeholder: '文件名称',
     rules: [
       {
         required: true,
-        message: '请填写文件路径',
+        message: '请填写文件名称',
       },
     ],
-    span: 12,
+    span: 24,
   },
   {
     inputProps: {},
-    label: '文件内容',
-    propName: 'imageContent',
-    placeholder: '文件内容',
+    label: '文件编号',
+    propName: 'documentNo',
+    placeholder: '文件编号',
     rules: [
       {
         required: true,
-        message: '请填写文件内容',
+        message: '请填写文件编号',
       },
     ],
-    span: 12,
+    span: 24,
+  },
+  {
+    inputProps: {},
+    label: '文件Url',
+    propName: 'documentUrl',
+    placeholder: '文件Url',
+    rules: [
+      {
+        required: true,
+        message: '请填写文件Url',
+      },
+    ],
+    span: 24,
   },
   {
     selectProps: {},
@@ -164,45 +157,47 @@ const fieldData = refdata.itemsRef([
         message: '请选择文件类型',
       },
     ],
-    span: 12,
+    span: 24,
   },
   {
-    selectProps: {},
-    label: '状态',
-    propName: 'status',
-    placeholder: '请选择状态',
-    options: openType,
+    datePicker: {
+      isRange: true,
+      showTime: true,
+    },
+    label: '有效期',
+    propName: 'txntimeRange',
+    propNames: {
+      start: 'startDate',
+      end: 'endDate',
+    },
+    placeholder: '请求时间',
     rules: [
       {
         required: true,
-        message: '请选择状态',
+        message: '请选择有效期',
       },
     ],
-    defaultValue: '1',
-    span: 12,
   },
-
-  // {
-  //   uploadProps: {
-  //     uploadMethod: uploadImageInfo,
-  //   },
-  //   label: '图片',
-  //   propName: 'menuImg',
-  //   span: 24,
-  //   // rules: [
-  //   //   {
-  //   //     required: true,
-  //   //     message: '请上传图片',
-  //   //   },
-  //   // ],
-  // },
 ]);
 
 const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
 const tableData = ref([] as MenuFileDataFace[]);
 const form = refdata.formOper();
 let search = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
+
+// 获取食堂列表
+async function getCanteenList() {
+  const canteenOptions = await sysCanteenList<sysCanteenDataFace>({}, { pageSize: 99, page: 1 });
+  // console.log('departOptions', departOptions);
+  fieldFormItems.canteenId.options = searchFormItems.canteenId.options = canteenOptions.rows.map(item => {
+    return {
+      label: item.canteenName,
+      value: item.id,
+    };
+  });
+}
 
 async function getTableData() {
   loading.value = true;
@@ -229,21 +224,6 @@ function searchChange(searchParams: MenuFileDataFace) {
   getTableData();
 }
 
-const imagePath = ref('');
-async function uploadImageInfo(data: FormData, params: any) {
-  let uploadItem = fieldFormItems.menuImg;
-  params = uploadItem.uploadProps.query;
-  const result: any = await uploadImage(data, params);
-  imagePath.value = result[0].detail;
-  console.log('result', imagePath.value);
-  // let menuImg = imagePath.value;
-  // nextTick(() => {
-  //   if (editForm.value) {
-  //     editForm.value.setFormVal({ menuImg });
-  //   }
-  // });
-}
-
 function add() {
   fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
@@ -264,12 +244,17 @@ function edit(row: MenuFileDataFace) {
       item.disabled = true;
     }
   });
-  let { id, orgCode, imageContent, imagePath, imageTitle, type, status } = row;
+  let { id, orgCode, documentName, documentNo, documentUrl, canteenId, type, endDate, startDate } = row;
   form.value.operType = false;
+  form.value = {
+    operType: false,
+    id,
+  };
+  let txntimeRange = [startDate, endDate];
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ id, orgCode, imageContent, imagePath, imageTitle, type, status });
+      editForm.value.setFormVal({ orgCode, documentName, documentNo, documentUrl, canteenId, type, txntimeRange });
     }
   });
 }
@@ -292,12 +277,10 @@ function editFormChange(queryParams: MenuFileDataFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
-  console.log('params', params);
+  // console.log('params', params);
   // return false;
   if (form.value.operType) {
-    // if (params.id) {
-    //   delete params.id;
-    // }
+    delete params.id;
     addMenuFile(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');
@@ -333,15 +316,9 @@ function del(row: MenuFileDataFace) {
   });
 }
 
-// 状态切换
-function statusChg(checked: Boolean, row: any) {
-  // console.log('checked', checked);
-  row.status = checked ? '1' : '2';
-  editMenuFile(row.id, row).then(() => {
-    getTableData();
-    message.success('状态切换成功');
-  });
-}
+onMounted(() => {
+  getCanteenList();
+});
 </script>
 
 <template>

@@ -101,7 +101,7 @@ export interface MktOrderFace {
 }
 
 export interface DetailDataFace {
-  id: string
+  id: any
   actId: number | string
   calcCondition: string
   calcType: string
@@ -182,7 +182,7 @@ export interface Phone {
 }
 export interface CycleDataFace {
   editType?: boolean
-  id: string
+  id: any
   actId: string
   actName: string
   rightsId: number | string
