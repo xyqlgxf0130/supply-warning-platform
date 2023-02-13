@@ -205,33 +205,33 @@ const fieldData = refdata.itemsRef([
     defaultValue: '1',
     span: 12,
   },
-  {
-    inputProps: {},
-    label: '图片路径',
-    propName: 'imgUrl',
-    placeholder: '图片路径',
-    // rules: [
-    //   {
-    //     required: true,
-    //     message: '请填写图片路径',
-    //   },
-    // ],
-    span: 24,
-  },
   // {
-  //   uploadProps: {
-  //     uploadMethod: uploadImageInfo,
-  //   },
-  //   label: '图片',
-  //   propName: 'menuImg',
-  //   span: 24,
+  //   inputProps: {},
+  //   label: '图片路径',
+  //   propName: 'imgUrl',
+  //   placeholder: '图片路径',
   //   // rules: [
   //   //   {
   //   //     required: true,
-  //   //     message: '请上传图片',
+  //   //     message: '请填写图片路径',
   //   //   },
   //   // ],
+  //   span: 24,
   // },
+  {
+    uploadProps: {
+      uploadMethod: uploadImageInfo,
+    },
+    label: '图片',
+    propName: 'imgUrl',
+    span: 24,
+    // rules: [
+    //   {
+    //     required: true,
+    //     message: '请上传图片',
+    //   },
+    // ],
+  },
 ]);
 
 const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
@@ -267,7 +267,7 @@ function searchChange(searchParams: sysCanteenDataFace) {
 
 const imagePath = ref('');
 async function uploadImageInfo(data: FormData, params: any) {
-  let uploadItem = fieldFormItems.menuImg;
+  let uploadItem = fieldFormItems.imgUrl;
   params = uploadItem.uploadProps.query;
   const result: any = await uploadImage(data, params);
   imagePath.value = result[0].detail;
@@ -333,6 +333,11 @@ function editFormChange(queryParams: sysCanteenDataFace) {
   // console.log('params', params);
   // return false;
   if (form.value.operType) {
+    if (!imagePath.value) {
+      message.error('请上传图片');
+      return false;
+    }
+    params.imgUrl = imagePath.value;
     delete params.id;
     addSysCanteen(params).then(res => {
       dlgVisible.value = false;
@@ -342,6 +347,12 @@ function editFormChange(queryParams: sysCanteenDataFace) {
       }, 1000);
     });
   } else {
+    if (!params.imgUrl && !imagePath.value) {
+      message.error('请上传图片');
+      return false;
+    } else if (!params.imgUrl && imagePath.value) {
+      params.imgUrl = imagePath.value;
+    }
     editSysCanteen(params.id, params).then(res => {
       dlgVisible.value = false;
       message.success('修改成功');
