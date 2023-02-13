@@ -330,14 +330,16 @@ function editFormChange(queryParams: sysCanteenDataFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
+  if (imagePath.value) {
+    params.imgUrl = imagePath.value;
+  }
   // console.log('params', params);
   // return false;
   if (form.value.operType) {
-    if (!imagePath.value) {
-      message.error('请上传图片');
-      return false;
-    }
-    params.imgUrl = imagePath.value;
+    // if (!imagePath.value) {
+    //   message.error('请上传图片');
+    //   return false;
+    // }
     delete params.id;
     addSysCanteen(params).then(res => {
       dlgVisible.value = false;
@@ -347,12 +349,12 @@ function editFormChange(queryParams: sysCanteenDataFace) {
       }, 1000);
     });
   } else {
-    if (!params.imgUrl && !imagePath.value) {
-      message.error('请上传图片');
-      return false;
-    } else if (!params.imgUrl && imagePath.value) {
-      params.imgUrl = imagePath.value;
-    }
+    // if (!params.imgUrl && !imagePath.value) {
+    //   message.error('请上传图片');
+    //   return false;
+    // } else if (!params.imgUrl && imagePath.value) {
+    //   params.imgUrl = imagePath.value;
+    // }
     editSysCanteen(params.id, params).then(res => {
       dlgVisible.value = false;
       message.success('修改成功');
