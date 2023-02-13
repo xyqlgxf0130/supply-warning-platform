@@ -315,7 +315,7 @@ onMounted(() => {
     <cu-dialog width="700px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="130px"> </cu-form>
     </cu-dialog>
-    <cu-dialog width="800px" title="查看文件" :visible="lookVisible" @cancel="handleCancel">
+    <cu-dialog width="800px" title="查看文件" :visible="lookVisible" @ok="handleCancel" @cancel="handleCancel">
       <!-- <cu-image></cu-image> -->
       <cu-image :src="documentUrl" :preview="documentUrl" />
     </cu-dialog>
