@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { openType, whetherTypes, menuFileTypes } from '@/api/cfg';
 import { menuFileList, addMenuFile, editMenuFile, delMenuFile } from '@/api/basicInformation/sysMenuFile';
 import { sysCanteenList } from '@/api/basicInformation/sysCanteen';
 import { MenuFileDataFace, sysCanteenDataFace } from '@/interface/basicInformation';

@@ -375,6 +375,7 @@ export const settleStatus = [
 export const menuTypes = [
   { value: '1', label: '内部', color: 'green' },
   { value: '2', label: '外部', color: 'blue' },
+  { value: '3', label: '外部超链', color: 'orange' },
 ]
 
 export const menuFileTypes = [
