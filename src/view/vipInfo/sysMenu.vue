@@ -363,9 +363,11 @@ function editFormChange(queryParams: sysMenuDataFace) {
       }, 1000);
     });
   } else {
-    if (!params.menuImg) {
+    if (!params.menuImg && !imagePath.value) {
       message.error('请上传图片');
       return false;
+    } else if (!params.menuImg && imagePath.value) {
+      params.menuImg = imagePath.value;
     }
     editSysMenu(params.id, params).then(res => {
       dlgVisible.value = false;

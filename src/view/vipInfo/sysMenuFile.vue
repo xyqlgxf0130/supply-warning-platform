@@ -5,7 +5,7 @@ import { openType, whetherTypes, menuFileTypes } from '@/api/cfg';
 import { menuFileList, addMenuFile, editMenuFile, delMenuFile } from '@/api/basicInformation/sysMenuFile';
 import { sysCanteenList } from '@/api/basicInformation/sysCanteen';
 import { MenuFileDataFace, sysCanteenDataFace } from '@/interface/basicInformation';
-// import { uploadImage } from '@/api/basicInformation/img';
+import { uploadImage } from '@/api/basicInformation/img';
 import jsonTool from '@/utils/jsonTool';
 import { message, Modal } from '@/utils/ui';
 
@@ -17,31 +17,20 @@ const tableCols = refdata.columnsRef([
     label: '机构',
     propName: 'orgCode',
     propCode: 'orgName',
-    width: '200px',
-  },
-  {
-    label: '文件名称',
-    propName: 'documentName',
-  },
-  {
-    label: '文件编号',
-    propName: 'documentNo',
+    // width: '200px',
   },
   {
     label: '文件URl',
     propName: 'documentUrl',
+    // width: '300px',
+    overflow: true,
   },
   {
     label: '食堂',
     propName: 'canteenId',
     propCode: 'canteenName',
-    width: '300px',
+    // width: '300px',
   },
-  {
-    label: '文件类型',
-    propName: 'type',
-  },
-
   {
     label: '更新人',
     propName: 'updName',
@@ -107,59 +96,6 @@ const fieldData = refdata.itemsRef([
     ],
   },
   {
-    inputProps: {},
-    label: '文件名称',
-    propName: 'documentName',
-    placeholder: '文件名称',
-    rules: [
-      {
-        required: true,
-        message: '请填写文件名称',
-      },
-    ],
-    span: 24,
-  },
-  {
-    inputProps: {},
-    label: '文件编号',
-    propName: 'documentNo',
-    placeholder: '文件编号',
-    rules: [
-      {
-        required: true,
-        message: '请填写文件编号',
-      },
-    ],
-    span: 24,
-  },
-  {
-    inputProps: {},
-    label: '文件Url',
-    propName: 'documentUrl',
-    placeholder: '文件Url',
-    rules: [
-      {
-        required: true,
-        message: '请填写文件Url',
-      },
-    ],
-    span: 24,
-  },
-  {
-    selectProps: {},
-    label: '文件类型',
-    propName: 'type',
-    options: menuFileTypes,
-    placeholder: '文件类型',
-    rules: [
-      {
-        required: true,
-        message: '请选择文件类型',
-      },
-    ],
-    span: 24,
-  },
-  {
     datePicker: {
       isRange: true,
       showTime: true,
@@ -177,6 +113,14 @@ const fieldData = refdata.itemsRef([
         message: '请选择有效期',
       },
     ],
+  },
+  {
+    uploadProps: {
+      uploadMethod: uploadImageInfo,
+    },
+    label: '图片',
+    propName: 'documentUrl',
+    span: 24,
   },
 ]);
 
@@ -224,6 +168,27 @@ function searchChange(searchParams: MenuFileDataFace) {
   getTableData();
 }
 
+const imagePath = ref('');
+async function uploadImageInfo(data: FormData, params: any) {
+  console.log('sc');
+  let uploadItem = fieldFormItems.documentUrl;
+  params = uploadItem.uploadProps.query;
+  const result: any = await uploadImage(data, params);
+  imagePath.value = result[0].detail;
+  console.log('result', imagePath.value);
+  // let menuImg = imagePath.value;
+  // nextTick(() => {
+  //   if (editForm.value) {
+  //     editForm.value.setFormVal({ menuImg });
+  //   }
+  // });
+}
+const lookVisible = ref(false);
+const documentUrl = ref('');
+function look(row: MenuFileDataFace) {
+  lookVisible.value = true;
+  documentUrl.value = row.documentUrl;
+}
 function add() {
   fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
@@ -270,6 +235,7 @@ function handleCancel() {
     editForm.value.resetForm();
   }
   dlgVisible.value = false;
+  lookVisible.value = false;
 }
 
 function editFormChange(queryParams: MenuFileDataFace) {
@@ -280,6 +246,11 @@ function editFormChange(queryParams: MenuFileDataFace) {
   // console.log('params', params);
   // return false;
   if (form.value.operType) {
+    if (!imagePath.value) {
+      message.error('请上传图片');
+      return false;
+    }
+    params.documentUrl = imagePath.value;
     delete params.id;
     addMenuFile(params).then(res => {
       dlgVisible.value = false;
@@ -289,6 +260,12 @@ function editFormChange(queryParams: MenuFileDataFace) {
       }, 1000);
     });
   } else {
+    if (!params.documentUrl && !imagePath.value) {
+      message.error('请上传图片');
+      return false;
+    } else if (!params.documentUrl && imagePath.value) {
+      params.documentUrl = imagePath.value;
+    }
     editMenuFile(params.id, params).then(res => {
       dlgVisible.value = false;
       message.success('修改成功');
@@ -329,6 +306,7 @@ onMounted(() => {
     <cu-table :columns="tableCols" actionWidth="150px" :dataList="tableData" :defaultExpandAll="true" :pagination="pageOptions" :loading="loading" @pagechange="getTableData">
       <template #action="{ scope }">
         <button-grp>
+          <cu-button @click="look(scope)" size="small" shape="round" name="sysMenuFile:look" iconName="eye" color="green"> </cu-button>
           <cu-button @click="edit(scope)" size="small" shape="round" name="sysMenuFile:edit" iconName="edit" color="blue"> </cu-button>
           <cu-button @click="del(scope)" size="small" shape="round" name="sysMenuFile:del" iconName="del" color="red"> </cu-button>
         </button-grp>
@@ -336,6 +314,10 @@ onMounted(() => {
     </cu-table>
     <cu-dialog width="700px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="130px"> </cu-form>
+    </cu-dialog>
+    <cu-dialog width="800px" title="查看文件" :visible="lookVisible" @cancel="handleCancel">
+      <!-- <cu-image></cu-image> -->
+      <cu-image :src="documentUrl" :preview="documentUrl" />
     </cu-dialog>
   </div>
 </template>
