@@ -382,6 +382,14 @@ export const menuFileTypes = [
   { value: 'pdf', label: 'pdf', color: 'green' },
   // { value: '2', label: '外部', color: 'blue' },
 ]
+
+export const transTypes = [
+  { value: '624', label: '早餐', color: 'green' },
+  { value: '625', label: '中餐', color: 'blue' },
+  { value: '626', label: '晚餐', color: 'orange' },
+  { value: '630', label: '零食', color: 'red' },
+  { value: '631', label: '无条码', color: 'gray' },
+]
 // ---------上面为新的---------------分割-------------------
 
 

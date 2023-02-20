@@ -567,7 +567,7 @@ export const asyncRouterMap = [
       },
     ]
   },
-  // 对账管理
+  // 账户管理
   {
     path: "/account-manage",
     name: "accountManage",
@@ -687,6 +687,23 @@ export const asyncRouterMap = [
           title: '二清商户订单',
         },
         component: () => import('@/view/accountManage/accMerOrder.vue'),
+      },
+    ]
+  },
+  // 食堂汇总
+  {
+    path: "/canteen-manage",
+    name: "CanteenManage",
+    title: "食堂管理",
+    component: layout,
+    children: [
+      {
+        path: '/canteen-order',
+        name: 'canteenOrder',
+        meta: {
+          title: '食堂订单',
+        },
+        component: () => import('@/view/canteenManage/canteenOrder.vue'),
       },
     ]
   }

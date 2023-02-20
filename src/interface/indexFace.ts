@@ -83,28 +83,30 @@
 //     onClick:(value:object)=>void
 // }
 
-export interface OperFace{
-    operType:boolean|String
-    row?:any
-    [key:string]:any
+export interface OperFace {
+    operType: boolean | String
+    row?: any
+    [key: string]: any
 }
 
-export interface respFace<Data>{
-    page:number
-    rows:Data[]
-    total:number,    
-    showCol?:string
+export interface respFace<Data> {
+    page: number
+    rows: Data[]
+    total: number
+    showCol?: string
+    map: Data[]
+    other: {}
 }
 
 // 省市
 export interface provinceCityFace {
-    label:string
-    value:number|string
-    parentValue:string
-    children:{
-        label:string
-        value:number|string
-        parentValue:string
+    label: string
+    value: number | string
+    parentValue: string
+    children: {
+        label: string
+        value: number | string
+        parentValue: string
     }
 }
 
