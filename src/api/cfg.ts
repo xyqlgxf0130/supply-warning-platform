@@ -390,6 +390,16 @@ export const transTypes = [
   { value: '630', label: '零食', color: 'red' },
   { value: '631', label: '无条码', color: 'gray' },
 ]
+export const payPlatforms = [
+  { value: '30', label: '钱包', color: 'green' },
+  { value: '0', label: '现金', color: 'blue' },
+]
+
+export const mealTypes = [
+  { value: '1', label: '套餐', color: 'green' },
+  { value: '2', label: '非套餐', color: 'blue' },
+]
+
 // ---------上面为新的---------------分割-------------------
 
 

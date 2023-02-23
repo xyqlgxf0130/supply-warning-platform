@@ -2,6 +2,7 @@ export interface canteenOrderFace {
   id: any
   transDate: Date
   shopId: string
+  payPlatform: string
   shopName: string
   transType: string
   transName: string

@@ -3,7 +3,7 @@ import { onMounted, ref, nextTick } from 'vue';
 import { getCanteenOrder, CanteenDownload, getCanteenList } from '@/api/canteenManage/canteenOrder';
 // import { upload } from '@/api/order/tOrder';
 import { canteenOrderFace, canteenListFace } from '@/interface/canteen';
-import { transTypes } from '@/api/cfg';
+import { transTypes, payPlatforms, mealTypes } from '@/api/cfg';
 import { refdata } from '@/hooks/refdata';
 import jsonTool from '@/utils/jsonTool';
 import datetool from '@/utils/dateTool';
@@ -27,11 +27,20 @@ const tableCols = refdata.columnsRef([
     width: '150px',
   },
   {
+    label: '交易类型',
+    propName: 'payPlatform',
+    options: payPlatforms,
+  },
+  {
     label: '交易分类',
     propName: 'transType',
     options: transTypes,
   },
-
+  {
+    label: '是否套餐',
+    propName: 'type',
+    options: mealTypes,
+  },
   {
     label: '交易笔数',
     propName: 'transCnt',
@@ -69,16 +78,16 @@ const tableCols = refdata.columnsRef([
   //   propCode: 'goodsId',
   //   width: '300px',
   // },
-  {
-    label: '创建日期',
-    propName: 'crtTime',
-    width: '180px',
-  },
-  {
-    label: '修改日期',
-    propName: 'updTime',
-    width: '180px',
-  },
+  // {
+  //   label: '创建日期',
+  //   propName: 'crtTime',
+  //   width: '180px',
+  // },
+  // {
+  //   label: '修改日期',
+  //   propName: 'updTime',
+  //   width: '180px',
+  // },
 ]);
 
 // const payTypeCols = refdata.columnsRef([
