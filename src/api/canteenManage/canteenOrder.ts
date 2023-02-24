@@ -28,6 +28,16 @@ export function getCanteenList<T>() {
   )
 }
 
+// 获取部门列表
+export function getDepartList<T>() {
+  return request<T>(
+    {
+      url: "/vipDepart/queryThirdPartyDepart",
+      method: "POST",
+    }
+  )
+}
+
 //批量删除
 export function delCanteenList<T>(data: object) {
   return request<T>(

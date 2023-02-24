@@ -56,3 +56,18 @@ export interface canteenListFace {
   updTime: Date
 
 }
+
+export interface departListFace {
+  crtName: string
+  crtTime: Date
+  departDis: string
+  departName: string
+  departNo: string
+  id: string
+  orgCode: string
+  orgName: null
+  parentId: null
+  updName: string
+  updTime: Date
+
+}

@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
-import { getCanteenOrder, CanteenDownload, getCanteenList, delCanteenList, gatherCanteen } from '@/api/canteenManage/canteenOrder';
+import { getCanteenOrder, CanteenDownload, getCanteenList, delCanteenList, gatherCanteen, getDepartList } from '@/api/canteenManage/canteenOrder';
 // import { upload } from '@/api/order/tOrder';
-import { canteenOrderFace, canteenListFace } from '@/interface/canteen';
+import { canteenOrderFace, canteenListFace, departListFace } from '@/interface/canteen';
 import { transTypes, payPlatforms, mealTypes } from '@/api/cfg';
 import { refdata } from '@/hooks/refdata';
 import jsonTool from '@/utils/jsonTool';
@@ -125,6 +125,21 @@ const fieldData = refdata.itemsRef([
       },
     ],
   },
+  {
+    selectProps: {},
+    label: '第三方部门',
+    propName: 'departNo',
+    placeholder: '请选择第三方部门',
+    width: '200px',
+  },
+  {
+    selectProps: {},
+    label: '支付方式',
+    propName: 'payPlatform',
+    options: payPlatforms,
+    placeholder: '请选择食堂名称',
+    width: '200px',
+  },
 ]);
 const gatherFieldData = refdata.itemsRef([
   {
@@ -152,6 +167,21 @@ const gatherFieldData = refdata.itemsRef([
       },
     ],
   },
+  {
+    selectProps: {},
+    label: '第三方部门',
+    propName: 'departNo',
+    placeholder: '请选择第三方部门',
+    width: '200px',
+  },
+  {
+    selectProps: {},
+    label: '支付方式',
+    propName: 'payPlatform',
+    options: payPlatforms,
+    placeholder: '请选择食堂名称',
+    width: '200px',
+  },
 ]);
 const searchFiled = refdata.itemsRef([
   {
@@ -172,6 +202,21 @@ const searchFiled = refdata.itemsRef([
     selectProps: {},
     label: '食堂名称',
     propName: 'shopId',
+    placeholder: '请选择食堂名称',
+    width: '200px',
+  },
+  {
+    selectProps: {},
+    label: '第三方部门',
+    propName: 'departNo',
+    placeholder: '请选择第三方部门',
+    width: '200px',
+  },
+  {
+    selectProps: {},
+    label: '支付方式',
+    propName: 'payPlatform',
+    options: payPlatforms,
     placeholder: '请选择食堂名称',
     width: '200px',
   },
@@ -227,6 +272,22 @@ async function getCanteenOptions() {
         return {
           label: item.canteenName,
           value: item.canteenNo,
+        };
+      });
+}
+
+// 获取食堂
+async function getDepartOptions() {
+  const departOptions = await getDepartList<departListFace[]>();
+  console.log(departOptions);
+  // console.log('data', CanteenOptions);
+  searchFormItems.departNo.options =
+    filedFormItems.departNo.options =
+    gatherFormItems.departNo.options =
+      departOptions.map(item => {
+        return {
+          label: item.departName,
+          value: item.departNo,
         };
       });
 }
@@ -318,6 +379,7 @@ function putOut() {
 onMounted(() => {
   // getTableData();
   getCanteenOptions();
+  getDepartOptions();
 });
 </script>
 
