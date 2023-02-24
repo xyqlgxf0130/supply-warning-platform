@@ -61,3 +61,8 @@ export function vipMenuRoleList<T>(data: object, params: object) {
 export function upload(data: FormData, params?: any, url = '/vipInfo/batch') {
 	return file.upload(data, params, url)
 }
+
+// 导出
+export function vipDownload(url: string, params: any, saveFile: string) {
+	return file.export(url, params, saveFile)
+}

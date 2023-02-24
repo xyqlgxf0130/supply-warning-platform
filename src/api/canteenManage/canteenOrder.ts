@@ -28,3 +28,26 @@ export function getCanteenList<T>() {
   )
 }
 
+//批量删除
+export function delCanteenList<T>(data: object) {
+  return request<T>(
+    {
+      url: "shopOrderSum/deleteSumData",
+      method: "POST",
+      data,
+    }
+  )
+}
+
+// 汇总
+export function gatherCanteen<T>(data: object) {
+  return request<T>(
+    {
+      url: "shopOrderSum/sumData",
+      method: "POST",
+      data,
+    }
+  )
+}
+
+

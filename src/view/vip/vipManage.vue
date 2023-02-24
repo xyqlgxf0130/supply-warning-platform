@@ -2,7 +2,7 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { vipType, vipstatus, idType, sexStr, vipLevels, companyTypes } from '@/api/cfg';
-import { vipInfoList, addVip, ToCompanyVip, upload, editVip } from '@/api/vip/vipManage';
+import { vipInfoList, addVip, ToCompanyVip, upload, editVip, vipDownload } from '@/api/vip/vipManage';
 import { vipInfoFace } from '@/interface/vip';
 import { message, Modal } from '@/utils/ui';
 import { downloadTemp } from '@/api/export/xls';
@@ -444,6 +444,16 @@ function preVipDepart(uploadInfo: any) {
   });
 }
 
+function putOut() {
+  let form = {
+    exportPage: 'xls/exportVipInfo',
+  };
+
+  let params = Object.assign(search.value, form);
+  vipDownload('xls/exportVipInfo', search.value, '会员信息').then(() => {
+    message.success('导出成功');
+  });
+}
 onMounted(() => {
   getDepartList();
 });
@@ -454,6 +464,7 @@ onMounted(() => {
     <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
       <cu-button name="vipManage:add" type="primary" @click="add"> + 新增 </cu-button>
       <cu-button name="vipManage:check" @click="turnWeCom"> 企业微信 </cu-button>
+      <cu-button size="small" type="primary" name="vipManage:export" @click="putOut">导出</cu-button>
       <cu-button name="vipManage:download" @click="downTmpXls"> 下载模板 </cu-button>
       <el-upload class="upload-demo" action="" :http-request="preVipDepart" :show-file-list="false" style="margin-right: 10px; float: left">
         <cu-button size="small" type="primary" name="vipManage:import">批量新增</cu-button>
