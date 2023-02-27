@@ -71,3 +71,14 @@ export interface departListFace {
   updTime: Date
 
 }
+
+
+export interface CardSumFace {
+  departName: string
+  departNo: string
+  shopId: string
+  shopName: string
+  subsidyAmt: number
+  transDate: Date
+
+}

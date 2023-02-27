@@ -705,6 +705,14 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/canteenManage/canteenOrder.vue'),
       },
+      {
+        path: '/affair-card-sum',
+        name: 'affairCardSum',
+        meta: {
+          title: '公务卡汇总',
+        },
+        component: () => import('@/view/canteenManage/affairCardSum.vue'),
+      },
     ]
   }
 ]

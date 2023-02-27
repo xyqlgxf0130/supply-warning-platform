@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { accTxnType, transStatus, carProperty,moneyTypes } from '@/api/cfg';
+import { accTxnType, transStatus, carProperty, moneyTypes } from '@/api/cfg';
 import { transList } from '@/api/order/trans';
 import { transFace } from '@/interface/order';
 import { sysTransList } from '@/api/merchant/transType';
@@ -215,6 +215,12 @@ const searchFiled = refdata.itemsRef([
     options: transStatus,
     placeholder: '请选择订单状态',
   },
+  {
+    inputProps: {},
+    label: '会员号',
+    propName: 'vipNo',
+    placeholder: '请填写会员号',
+  },
 ]);
 
 const tableData = ref([] as transFace[]);
@@ -277,13 +283,12 @@ async function getTxnType() {
       pageSize: 99,
     }
   );
-  searchFormItems.txnType.options = tableColsItems.txnType.options =
-    txnType.rows.map((item) => {
-      return {
-        label: item.name,
-        value: item.id,
-      };
-    });
+  searchFormItems.txnType.options = tableColsItems.txnType.options = txnType.rows.map(item => {
+    return {
+      label: item.name,
+      value: item.id,
+    };
+  });
 }
 
 // 跳转钱包交易
@@ -313,41 +318,12 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      @search="searchChange"
-      ref="searchForm"
-    >
-    </cu-action>
-    <cu-table
-      :columns="tableCols"
-      actionWidth="180px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
-    >
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm"> </cu-action>
+    <cu-table :columns="tableCols" actionWidth="180px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }" v-if="true">
         <button-grp style="display: flex; justify-content: center">
-          <cu-button
-            @click="toTransAcc(scope)"
-            color="#3366FF"
-            shape="round"
-            size="small"
-            icon-name="eye"
-            label="流水"
-          >
-          </cu-button>
-          <cu-button
-            @click="toTransAccLock(scope)"
-            color="#3366FF"
-            shape="round"
-            size="small"
-            icon-name="eye"
-            label="锁定流水"
-          >
-          </cu-button>
+          <cu-button @click="toTransAcc(scope)" color="#3366FF" shape="round" size="small" icon-name="eye" label="流水"> </cu-button>
+          <cu-button @click="toTransAccLock(scope)" color="#3366FF" shape="round" size="small" icon-name="eye" label="锁定流水"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
