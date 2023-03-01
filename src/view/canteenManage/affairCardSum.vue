@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { getCardSum } from '@/api/canteenManage/affairCardSum';
+import { getCanteenOrder, CanteenDownload, getCanteenList, gatherCanteen, getDepartList } from '@/api/canteenManage/canteenOrder';
 // import { upload } from '@/api/order/tOrder';
 import { CardSumFace, canteenOrderFace, canteenListFace, departListFace } from '@/interface/canteen';
 import { transTypes, payPlatforms, mealTypes } from '@/api/cfg';
@@ -157,6 +158,22 @@ const searchFiled = refdata.itemsRef([
     // defaultValue: txnSearchDate,
     placeholder: '交易日期',
   },
+  {
+    selectProps: {},
+    label: '食堂名称',
+    propName: 'shopId',
+    placeholder: '请选择食堂名称',
+    width: '200px',
+    // onChange: getCanteenInfo,
+  },
+  {
+    selectProps: {},
+    label: '部门',
+    propName: 'departNo',
+    placeholder: '请选择部门',
+    width: '200px',
+    // onChange: getDepartInfo,
+  },
   // {
   //   selectProps: {},
   //   label: '食堂名称',
@@ -190,7 +207,7 @@ let mapData = ref({});
 type Key = string | number;
 // const gatherFormItems = jsonTool.arrayToJson(gatherFieldData.value, 'propName');
 // const filedFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
-// const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
 const seachForm = ref<null | HTMLFormElement>(null);
 
 async function getTableData() {
@@ -220,36 +237,36 @@ function searchChange(searchParams: CardSumFace) {
   getTableData();
 }
 
-// // 获取食堂
-// async function getCanteenOptions() {
-//   const CanteenOptions = await getCanteenList<canteenListFace[]>();
-//   // console.log('data', CanteenOptions);
-//   searchFormItems.shopId.options =
-//     filedFormItems.shopId.options =
-//     gatherFormItems.shopId.options =
-//       CanteenOptions.map(item => {
-//         return {
-//           label: item.canteenName,
-//           value: item.canteenNo,
-//         };
-//       });
-// }
+// 获取食堂
+async function getCanteenOptions() {
+  const CanteenOptions = await getCanteenList<canteenListFace[]>();
+  // console.log('data', CanteenOptions);
+  searchFormItems.shopId.options =
+    // filedFormItems.shopId.options =
+    // gatherFormItems.shopId.options =
+    CanteenOptions.map(item => {
+      return {
+        label: item.canteenName,
+        value: item.canteenNo,
+      };
+    });
+}
 
 // 获取食堂
-// async function getDepartOptions() {
-//   const departOptions = await getDepartList<departListFace[]>();
-//   console.log(departOptions);
-//   // console.log('data', CanteenOptions);
-//   searchFormItems.departNo.options =
-//     filedFormItems.departNo.options =
-//     gatherFormItems.departNo.options =
-//       departOptions.map(item => {
-//         return {
-//           label: item.departName,
-//           value: item.departNo,
-//         };
-//       });
-// }
+async function getDepartOptions() {
+  const departOptions = await getDepartList<departListFace[]>();
+  console.log(departOptions);
+  // console.log('data', CanteenOptions);
+  searchFormItems.departNo.options =
+    // filedFormItems.departNo.options =
+    // gatherFormItems.departNo.options =
+    departOptions.map(item => {
+      return {
+        label: item.departName,
+        value: item.id,
+      };
+    });
+}
 
 // function delFormChange(queryParams: canteenOrderFace) {
 //   if (!queryParams) {
@@ -337,8 +354,8 @@ function putOut() {
 
 onMounted(() => {
   // getTableData();
-  // getCanteenOptions();
-  // getDepartOptions();
+  getCanteenOptions();
+  getDepartOptions();
 });
 </script>
 
