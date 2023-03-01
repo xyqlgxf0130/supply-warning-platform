@@ -279,7 +279,7 @@ async function getCanteenOptions() {
 // 获取食堂
 async function getDepartOptions() {
   const departOptions = await getDepartList<departListFace[]>();
-  console.log(departOptions);
+  // console.log(departOptions);
   // console.log('data', CanteenOptions);
   searchFormItems.departNo.options =
     filedFormItems.departNo.options =
@@ -287,7 +287,7 @@ async function getDepartOptions() {
       departOptions.map(item => {
         return {
           label: item.departName,
-          value: item.departNo,
+          value: item.id,
         };
       });
 }
@@ -366,12 +366,19 @@ function gather() {
 }
 
 function putOut() {
-  let form = {
-    exportPage: 'xls/exportShopOrderSum',
-  };
-
-  let params = Object.assign(search.value, form);
-  CanteenDownload('xls/exportShopOrderSum', search.value, '食堂交易汇总').then(() => {
+  // console.log('search.value', search.value);
+  // console.log('tableData.value', tableData.value);
+  if (tableData.value.length === 0) {
+    message.error('请查询出数据后再导出');
+    return false;
+  }
+  let exportPage = 'xls/exportShopOrderSum';
+  // 方山食堂单独接口
+  if (search.value.shopId == '1676614J3e47') {
+    exportPage = 'xls/exportShopOrderSumFsst';
+  }
+  // let params = Object.assign(search.value, form);
+  CanteenDownload(exportPage, search.value, '食堂交易汇总').then(() => {
     message.success('导出成功');
   });
 }

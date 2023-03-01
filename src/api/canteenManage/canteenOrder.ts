@@ -22,7 +22,7 @@ export function CanteenDownload(url: string, params: any, saveFile: string) {
 export function getCanteenList<T>() {
   return request<T>(
     {
-      url: "sysCanteenInfo/all",
+      url: "sysCanteenInfo/queryAll",
       method: "GET",
     }
   )
