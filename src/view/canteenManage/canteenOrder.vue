@@ -127,9 +127,9 @@ const fieldData = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: '第三方部门',
+    label: '部门',
     propName: 'departNo',
-    placeholder: '请选择第三方部门',
+    placeholder: '请选择部门',
     width: '200px',
   },
   {
@@ -169,9 +169,9 @@ const gatherFieldData = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: '第三方部门',
+    label: '部门',
     propName: 'departNo',
-    placeholder: '请选择第三方部门',
+    placeholder: '请选择部门',
     width: '200px',
   },
   {
@@ -204,13 +204,15 @@ const searchFiled = refdata.itemsRef([
     propName: 'shopId',
     placeholder: '请选择食堂名称',
     width: '200px',
+    onChange: getCanteenInfo,
   },
   {
     selectProps: {},
-    label: '第三方部门',
+    label: '部门',
     propName: 'departNo',
-    placeholder: '请选择第三方部门',
+    placeholder: '请选择部门',
     width: '200px',
+    onChange: getDepartInfo,
   },
   {
     selectProps: {},
@@ -233,6 +235,7 @@ const gatherFormItems = jsonTool.arrayToJson(gatherFieldData.value, 'propName');
 const filedFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
 const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
 const seachForm = ref<null | HTMLFormElement>(null);
+const ifClick = ref(false);
 
 async function getTableData() {
   loading.value = true;
@@ -276,7 +279,7 @@ async function getCanteenOptions() {
       });
 }
 
-// 获取食堂
+// 获取部门
 async function getDepartOptions() {
   const departOptions = await getDepartList<departListFace[]>();
   // console.log(departOptions);
@@ -290,6 +293,28 @@ async function getDepartOptions() {
           value: item.id,
         };
       });
+}
+
+// 选择食堂
+function getCanteenInfo(value: string) {
+  search.value.shopId = value;
+  if (search.value.shopId && search.value.departNo) {
+    ifClick.value = true;
+  }
+  // console.log('shitang', value);
+}
+// 选择部门
+function getDepartInfo(value: string) {
+  search.value.departNo = value;
+  if (search.value.shopId && search.value.departNo) {
+    ifClick.value = true;
+  }
+}
+//搜索重置
+function searchReset() {
+  search.value.departNo = '';
+  search.value.shopId = '';
+  ifClick.value = false;
 }
 
 function delFormChange(queryParams: canteenOrderFace) {
@@ -368,16 +393,12 @@ function gather() {
 function putOut() {
   // console.log('search.value', search.value);
   // console.log('tableData.value', tableData.value);
-  if (tableData.value.length === 0) {
-    message.error('请查询出数据后再导出');
-    return false;
-  }
+  // if (tableData.value.length === 0) {
+  //   message.error('请查询出数据后再导出');
+  //   return false;
+  // }
   let exportPage = 'xls/exportShopOrderSum';
   // 方山食堂单独接口
-  if (search.value.shopId == '1676614J3e47') {
-    exportPage = 'xls/exportShopOrderSumFsst';
-  }
-  // let params = Object.assign(search.value, form);
   CanteenDownload(exportPage, search.value, '食堂交易汇总').then(() => {
     message.success('导出成功');
   });
@@ -392,8 +413,8 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" ref="seachForm" @search="searchChange" :isMount="false">
-      <cu-button type="primary" @click="putOut" name="canteenOrder:export"> 导 出 </cu-button>
+    <cu-action :form-items="searchFiled" ref="seachForm" @search="searchChange" :isMount="false" @reset="searchReset">
+      <cu-button type="primary" @click="putOut" name="canteenOrder:export" :disabled="ifClick ? false : true"> 导 出 </cu-button>
       <cu-button type="primary" @click="gather" name="canteenOrder:gather"> 汇总 </cu-button>
       <cu-button type="danger" @click="batchDel" name="canteenOrder:batchDel"> 批量删除 </cu-button>
     </cu-action>
