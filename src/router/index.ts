@@ -200,7 +200,7 @@ export const asyncRouterMap = [
         path: '/user-walletChg',
         name: 'walletChg',
         meta: {
-          title: '钱包变更',
+          title: '资金管理',
         },
         component: () => import('@/view/accManage/userWalletChg.vue'),
       },
@@ -243,6 +243,14 @@ export const asyncRouterMap = [
           title: '账户锁定流水',
         },
         component: () => import('@/view/accManage/transAccLock.vue'),
+      },
+      {
+        path: '/charge-records',
+        name: 'chargeRecords',
+        meta: {
+          title: '会员充值记录',
+        },
+        component: () => import('@/view/accManage/chargeRecords.vue'),
       },
     ]
   },

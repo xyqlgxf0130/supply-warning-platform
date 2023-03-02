@@ -1,15 +1,11 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
-import { getCanteenOrder, CanteenDownload, getCanteenList, delCanteenList, gatherCanteen, getDepartList } from '@/api/canteenManage/canteenOrder';
-// import { upload } from '@/api/order/tOrder';
-import { canteenOrderFace, canteenListFace, departListFace } from '@/interface/canteen';
-import { transTypes, payPlatforms, mealTypes } from '@/api/cfg';
+import { getCardSum } from '@/api/canteenManage/affairCardSum';
+import { getDepartList } from '@/api/canteenManage/canteenOrder';
+import { CardSumFace, departListFace } from '@/interface/canteen';
 import { refdata } from '@/hooks/refdata';
 import jsonTool from '@/utils/jsonTool';
 import datetool from '@/utils/dateTool';
-import { message, Modal } from '@/utils/ui';
-import { useRoute } from 'vue-router';
-import { el, fa } from 'element-plus/es/locale';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -18,170 +14,130 @@ const pageOptions = refdata.pageOptions();
 const txnSearchDate = datetool.dayRange(0, 'day');
 const tableCols = refdata.columnsRef([
   {
-    label: '食堂',
-    propName: 'shopName',
-    propCode: 'shopId',
+    label: '会员',
+    propName: 'vipName',
+    propCode: 'vipNo',
+    width: '300px',
+  },
+  {
+    label: '部门',
+    propName: 'departName',
+    propCode: 'departNo',
     width: '300px',
   },
   {
     label: '交易日期',
-    propName: 'transDate',
-    width: '150px',
+    propName: 'crtTime',
+    width: '300px',
   },
   {
-    label: '交易类型',
-    propName: 'payPlatform',
-    options: payPlatforms,
-  },
-  {
-    label: '交易分类',
-    propName: 'transType',
-    options: transTypes,
-  },
-  {
-    label: '是否套餐',
-    propName: 'type',
-    options: mealTypes,
-  },
-  {
-    label: '交易笔数',
-    propName: 'transCnt',
-  },
-  {
-    label: '收款金额',
-    propName: 'transAmt',
+    label: '金额',
+    propName: 'txnAmt',
     precision: 2,
-  },
-  // {
-  //   label: '原价',
-  //   propName: 'originalPrice',
-  // },
-  {
-    label: '零点金额',
-    propName: 'temporaryAmt',
-    precision: 2,
-  },
-  {
-    label: '补贴金额',
-    propName: 'subsidyAmt',
-    precision: 2,
-  },
-  // {
-  //   label: '总价',
-  //   propName: 'totalPrice',
-  // },
-  // {
-  //   label: '备注',
-  //   propName: 'memo',
-  // },
-  // {
-  //   label: '商品',
-  //   propName: 'goodsName',
-  //   propCode: 'goodsId',
-  //   width: '300px',
-  // },
-  // {
-  //   label: '创建日期',
-  //   propName: 'crtTime',
-  //   width: '180px',
-  // },
-  // {
-  //   label: '修改日期',
-  //   propName: 'updTime',
-  //   width: '180px',
-  // },
-]);
-const fieldData = refdata.itemsRef([
-  {
-    datePicker: {
-      isRange: true,
-      showTime: false,
-    },
-    label: '交易日期',
-    propName: 'txntimeRange',
-    propNames: {
-      start: 'startTime',
-      end: 'endTime',
-    },
-    defaultValue: txnSearchDate,
-    placeholder: '交易日期',
-    rules: [
-      {
-        required: true,
-        message: '请选择交易日期',
-      },
-    ],
-  },
-  {
-    selectProps: {},
-    label: '食堂名称',
-    propName: 'shopId',
-    placeholder: '请选择食堂名称',
-    width: '200px',
-    rules: [
-      {
-        required: true,
-        message: '请选择食堂名称',
-      },
-    ],
-  },
-  {
-    selectProps: {},
-    label: '部门',
-    propName: 'departNo',
-    placeholder: '请选择部门',
-    width: '200px',
-  },
-  {
-    selectProps: {},
-    label: '支付方式',
-    propName: 'payPlatform',
-    options: payPlatforms,
-    placeholder: '请选择食堂名称',
-    width: '200px',
   },
 ]);
-const gatherFieldData = refdata.itemsRef([
+// const fieldData = refdata.itemsRef([
+//   {
+//     datePicker: {
+//       isRange: true,
+//       showTime: false,
+//     },
+//     label: '交易日期',
+//     propName: 'txntimeRange',
+//     propNames: {
+//       start: 'startTime',
+//       end: 'endTime',
+//     },
+//     defaultValue: txnSearchDate,
+//     placeholder: '交易日期',
+//     rules: [
+//       {
+//         required: true,
+//         message: '请选择交易日期',
+//       },
+//     ],
+//   },
+//   {
+//     selectProps: {},
+//     label: '食堂名称',
+//     propName: 'shopId',
+//     placeholder: '请选择食堂名称',
+//     width: '200px',
+//     rules: [
+//       {
+//         required: true,
+//         message: '请选择食堂名称',
+//       },
+//     ],
+//   },
+//   {
+//     selectProps: {},
+//     label: '第三方部门',
+//     propName: 'departNo',
+//     placeholder: '请选择第三方部门',
+//     width: '200px',
+//   },
+//   {
+//     selectProps: {},
+//     label: '支付方式',
+//     propName: 'payPlatform',
+//     options: payPlatforms,
+//     placeholder: '请选择食堂名称',
+//     width: '200px',
+//   },
+// ]);
+// const gatherFieldData = refdata.itemsRef([
+//   {
+//     datePicker: {},
+//     label: '交易日期',
+//     propName: 'txnDate',
+//     placeholder: '交易日期',
+//     rules: [
+//       {
+//         required: true,
+//         message: '请选择交易日期',
+//       },
+//     ],
+//   },
+//   {
+//     selectProps: {},
+//     label: '食堂名称',
+//     propName: 'shopId',
+//     placeholder: '请选择食堂名称',
+//     width: '200px',
+//     rules: [
+//       {
+//         required: true,
+//         message: '请选择食堂名称',
+//       },
+//     ],
+//   },
+//   {
+//     selectProps: {},
+//     label: '第三方部门',
+//     propName: 'departNo',
+//     placeholder: '请选择第三方部门',
+//     width: '200px',
+//   },
+//   {
+//     selectProps: {},
+//     label: '支付方式',
+//     propName: 'payPlatform',
+//     options: payPlatforms,
+//     placeholder: '请选择食堂名称',
+//     width: '200px',
+//   },
+// ]);
+const payTypeCols = refdata.columnsRef([
   {
-    datePicker: {},
-    label: '交易日期',
-    propName: 'txnDate',
-    placeholder: '交易日期',
-    rules: [
-      {
-        required: true,
-        message: '请选择交易日期',
-      },
-    ],
+    label: '总金额',
+    propName: 'sumAmt',
+    precision: 2,
   },
-  {
-    selectProps: {},
-    label: '食堂名称',
-    propName: 'shopId',
-    placeholder: '请选择食堂名称',
-    width: '200px',
-    rules: [
-      {
-        required: true,
-        message: '请选择食堂名称',
-      },
-    ],
-  },
-  {
-    selectProps: {},
-    label: '部门',
-    propName: 'departNo',
-    placeholder: '请选择部门',
-    width: '200px',
-  },
-  {
-    selectProps: {},
-    label: '支付方式',
-    propName: 'payPlatform',
-    options: payPlatforms,
-    placeholder: '请选择食堂名称',
-    width: '200px',
-  },
+  // {
+  //   label: '部门名称',
+  //   propName: 'departName',
+  // },
 ]);
 const searchFiled = refdata.itemsRef([
   {
@@ -195,16 +151,8 @@ const searchFiled = refdata.itemsRef([
       start: 'startTime',
       end: 'endTime',
     },
-    defaultValue: txnSearchDate,
+    // defaultValue: txnSearchDate,
     placeholder: '交易日期',
-  },
-  {
-    selectProps: {},
-    label: '食堂名称',
-    propName: 'shopId',
-    placeholder: '请选择食堂名称',
-    width: '200px',
-    onChange: getCanteenInfo,
   },
   {
     selectProps: {},
@@ -212,43 +160,34 @@ const searchFiled = refdata.itemsRef([
     propName: 'departNo',
     placeholder: '请选择部门',
     width: '200px',
-    onChange: getDepartInfo,
-  },
-  {
-    selectProps: {},
-    label: '支付方式',
-    propName: 'payPlatform',
-    options: payPlatforms,
-    placeholder: '请选择食堂名称',
-    width: '200px',
+    // onChange: getDepartInfo,
   },
 ]);
 
-const tableData = ref([] as canteenOrderFace[]);
+const tableData = ref([] as CardSumFace[]);
 let search = ref({} as { [key: string]: any });
 const delForm = ref<null | HTMLFormElement>(null);
 const gatherForm = ref<null | HTMLFormElement>(null);
 const form = refdata.formOper();
 let mapData = ref({});
 type Key = string | number;
-const gatherFormItems = jsonTool.arrayToJson(gatherFieldData.value, 'propName');
-const filedFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+// const gatherFormItems = jsonTool.arrayToJson(gatherFieldData.value, 'propName');
+// const filedFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
 const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
 const seachForm = ref<null | HTMLFormElement>(null);
-const ifClick = ref(false);
 
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await getCanteenOrder<canteenOrderFace>(search.value, params);
+  let data = await getCardSum<CardSumFace>(search.value, params);
   tableData.value = data.rows;
-  // mapData.value = data.other;
+  mapData.value = data.other;
   pageOptions.total = data.total;
   loading.value = false;
 }
 
-function searchChange(searchParams: canteenOrderFace) {
+function searchChange(searchParams: CardSumFace) {
   if (searchParams) {
     // 执行查询
     search.value = searchParams;
@@ -264,168 +203,143 @@ function searchChange(searchParams: canteenOrderFace) {
   getTableData();
 }
 
-// 获取食堂
-async function getCanteenOptions() {
-  const CanteenOptions = await getCanteenList<canteenListFace[]>();
-  // console.log('data', CanteenOptions);
-  searchFormItems.shopId.options =
-    filedFormItems.shopId.options =
-    gatherFormItems.shopId.options =
-      CanteenOptions.map(item => {
-        return {
-          label: item.canteenName,
-          value: item.canteenNo,
-        };
-      });
-}
+// // 获取食堂
+// async function getCanteenOptions() {
+//   const CanteenOptions = await getCanteenList<canteenListFace[]>();
+//   // console.log('data', CanteenOptions);
+//   searchFormItems.shopId.options =
+//     // filedFormItems.shopId.options =
+//     // gatherFormItems.shopId.options =
+//     CanteenOptions.map(item => {
+//       return {
+//         label: item.canteenName,
+//         value: item.canteenNo,
+//       };
+//     });
+// }
 
 // 获取部门
 async function getDepartOptions() {
   const departOptions = await getDepartList<departListFace[]>();
-  // console.log(departOptions);
+  console.log(departOptions);
   // console.log('data', CanteenOptions);
   searchFormItems.departNo.options =
-    filedFormItems.departNo.options =
-    gatherFormItems.departNo.options =
-      departOptions.map(item => {
-        return {
-          label: item.departName,
-          value: item.id,
-        };
-      });
+    // filedFormItems.departNo.options =
+    // gatherFormItems.departNo.options =
+    departOptions.map(item => {
+      return {
+        label: item.departName,
+        value: item.id,
+      };
+    });
 }
 
-// 选择食堂
-function getCanteenInfo(value: string) {
-  search.value.shopId = value;
-  if (search.value.shopId && search.value.departNo) {
-    ifClick.value = true;
-  }
-  // console.log('shitang', value);
-}
-// 选择部门
-function getDepartInfo(value: string) {
-  search.value.departNo = value;
-  if (search.value.shopId && search.value.departNo) {
-    ifClick.value = true;
-  }
-}
-//搜索重置
-function searchReset() {
-  search.value.departNo = '';
-  search.value.shopId = '';
-  ifClick.value = false;
-}
+// function delFormChange(queryParams: canteenOrderFace) {
+//   if (!queryParams) {
+//     return;
+//   }
+//   Modal.confirm({
+//     title: '确定删除操作？',
+//     onOk() {
+//       delCanteenList(queryParams).then(() => {
+//         message.success('删除成功');
+//         dlgVisible.value = false;
+//         setTimeout(() => {
+//           getTableData();
+//         }, 1000);
+//       });
+//     },
+//     onCancel() {},
+//   });
+// }
 
-function delFormChange(queryParams: canteenOrderFace) {
-  if (!queryParams) {
-    return;
-  }
-  Modal.confirm({
-    title: '确定删除操作？',
-    onOk() {
-      delCanteenList(queryParams).then(() => {
-        message.success('删除成功');
-        dlgVisible.value = false;
-        setTimeout(() => {
-          getTableData();
-        }, 1000);
-      });
-    },
-    onCancel() {},
-  });
-}
+// function handleOk(e: HTMLElement) {
+//   //启动from表单里的提交editFormChange回调处理方法
+//   if (delForm.value) {
+//     delForm.value.submitForm(delFormChange);
+//   }
+// // }
+// function handleCancel() {
+//   if (delForm.value) {
+//     delForm.value.resetForm();
+//   }
+//   if (gatherForm.value) {
+//     gatherForm.value.resetForm();
+//   }
+//   dlgVisible.value = false;
+//   gatherVisible.value = false;
+// }
 
-function handleOk(e: HTMLElement) {
-  //启动from表单里的提交editFormChange回调处理方法
-  if (delForm.value) {
-    delForm.value.submitForm(delFormChange);
-  }
-}
-function handleCancel() {
-  if (delForm.value) {
-    delForm.value.resetForm();
-  }
-  if (gatherForm.value) {
-    gatherForm.value.resetForm();
-  }
-  dlgVisible.value = false;
-  gatherVisible.value = false;
-}
+// function batchDel() {
+//   // filedFormItems.
+//   if (delForm.value) {
+//     delForm.value.resetForm();
+//   }
+//   dlgVisible.value = true;
+// }
 
-function batchDel() {
-  // filedFormItems.
-  if (delForm.value) {
-    delForm.value.resetForm();
-  }
-  dlgVisible.value = true;
-}
+// function gatherFormChange(queryParams: canteenOrderFace) {
+//   if (!queryParams) {
+//     return;
+//   }
+//   console.log('queryParams', queryParams);
+//   gatherCanteen(queryParams).then(() => {
+//     message.success('汇总成功');
+//     gatherVisible.value = false;
+//     setTimeout(() => {
+//       getTableData();
+//     }, 1000);
+//   });
+// }
 
-function gatherFormChange(queryParams: canteenOrderFace) {
-  if (!queryParams) {
-    return;
-  }
-  console.log('queryParams', queryParams);
-  gatherCanteen(queryParams).then(() => {
-    message.success('汇总成功');
-    gatherVisible.value = false;
-    setTimeout(() => {
-      getTableData();
-    }, 1000);
-  });
-}
-
-function gatherHandleOk(e: HTMLElement) {
-  //启动from表单里的提交editFormChange回调处理方法
-  if (gatherForm.value) {
-    gatherForm.value.submitForm(gatherFormChange);
-  }
-}
+// function gatherHandleOk(e: HTMLElement) {
+//   //启动from表单里的提交editFormChange回调处理方法
+//   if (gatherForm.value) {
+//     gatherForm.value.submitForm(gatherFormChange);
+//   }
+// }
 
 // 汇总
-function gather() {
-  if (gatherForm.value) {
-    gatherForm.value.resetForm();
-  }
-  gatherVisible.value = true;
-}
+// function gather() {
+//   if (gatherForm.value) {
+//     gatherForm.value.resetForm();
+//   }
+//   gatherVisible.value = true;
+// }
 
-function putOut() {
-  // console.log('search.value', search.value);
-  // console.log('tableData.value', tableData.value);
-  // if (tableData.value.length === 0) {
-  //   message.error('请查询出数据后再导出');
-  //   return false;
-  // }
-  let exportPage = 'xls/exportShopOrderSum';
-  // 方山食堂单独接口
-  CanteenDownload(exportPage, search.value, '食堂交易汇总').then(() => {
-    message.success('导出成功');
-  });
-}
+// function putOut() {
+//   let form = {
+//     exportPage: 'xls/exportShopOrderSum',
+//   };
+
+//   let params = Object.assign(search.value, form);
+//   // CanteenDownload('xls/exportShopOrderSum', search.value, '食堂交易汇总').then(() => {
+//   //   message.success('导出成功');
+//   // });
+// }
 
 onMounted(() => {
   // getTableData();
-  getCanteenOptions();
+  // getCanteenOptions();
   getDepartOptions();
 });
 </script>
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" ref="seachForm" @search="searchChange" :isMount="false" @reset="searchReset">
-      <cu-button type="primary" @click="putOut" name="canteenOrder:export" :disabled="ifClick ? false : true"> 导 出 </cu-button>
-      <cu-button type="primary" @click="gather" name="canteenOrder:gather"> 汇总 </cu-button>
-      <cu-button type="danger" @click="batchDel" name="canteenOrder:batchDel"> 批量删除 </cu-button>
+    <cu-action :form-items="searchFiled" ref="seachForm" @search="searchChange" :isMount="false">
+      <!-- <cu-button type="primary" @click="putOut" name="canteenOrder:export"> 导 出 </cu-button> -->
+      <!-- <cu-button type="primary" @click="gather" name="canteenOrder:gather"> 汇总 </cu-button> -->
+      <!-- <cu-button type="danger" @click="batchDel" name="canteenOrder:batchDel"> 批量删除 </cu-button> -->
     </cu-action>
-    <!-- <cu-card :items="payTypeCols" :data-list="mapData"></cu-card> -->
+    <cu-card :items="payTypeCols" :data-list="mapData"></cu-card>
     <cu-table :columns="tableCols" :data-list="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData"> </cu-table>
-    <cu-dialog width="700px" title="批量删除" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
+    <!-- <cu-dialog width="700px" title="批量删除" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="delForm" :span="24"> </cu-form>
     </cu-dialog>
     <cu-dialog width="500px" title="汇总" :visible="gatherVisible" @ok="gatherHandleOk" @cancel="handleCancel">
       <cu-form :form-items="gatherFieldData" ref="gatherForm" :span="24"> </cu-form>
-    </cu-dialog>
+    </cu-dialog> -->
   </div>
 </template>
 

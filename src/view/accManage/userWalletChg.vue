@@ -41,8 +41,9 @@ const vipCols = refdata.columnsRef([
     width: '200px',
   },
   {
-    label: '用户编号',
+    label: '用户',
     propName: 'vipNo',
+    propCode: 'vipName',
     width: '200px',
   },
   {
@@ -252,7 +253,8 @@ async function queryVipInfo(searchParams: any) {
   vipData.value = {
     orgCode: data.vipInfo.orgCode,
     orgName: data.vipInfo.orgName,
-    vipNo: data.vipInfo.vipNo, //可用金额
+    vipNo: data.vipInfo.vipNo,
+    vipName: data.vipInfo.vipName, //可用金额
     mobilePhone: data.vipInfo.mobilePhone,
     nickName: data.vipInfo.nickName,
     vipType: data.vipInfo.vipType,

@@ -36,98 +36,6 @@ const tableCols = refdata.columnsRef([
     precision: 2,
   },
 ]);
-// const fieldData = refdata.itemsRef([
-//   {
-//     datePicker: {
-//       isRange: true,
-//       showTime: false,
-//     },
-//     label: '交易日期',
-//     propName: 'txntimeRange',
-//     propNames: {
-//       start: 'startTime',
-//       end: 'endTime',
-//     },
-//     defaultValue: txnSearchDate,
-//     placeholder: '交易日期',
-//     rules: [
-//       {
-//         required: true,
-//         message: '请选择交易日期',
-//       },
-//     ],
-//   },
-//   {
-//     selectProps: {},
-//     label: '食堂名称',
-//     propName: 'shopId',
-//     placeholder: '请选择食堂名称',
-//     width: '200px',
-//     rules: [
-//       {
-//         required: true,
-//         message: '请选择食堂名称',
-//       },
-//     ],
-//   },
-//   {
-//     selectProps: {},
-//     label: '第三方部门',
-//     propName: 'departNo',
-//     placeholder: '请选择第三方部门',
-//     width: '200px',
-//   },
-//   {
-//     selectProps: {},
-//     label: '支付方式',
-//     propName: 'payPlatform',
-//     options: payPlatforms,
-//     placeholder: '请选择食堂名称',
-//     width: '200px',
-//   },
-// ]);
-// const gatherFieldData = refdata.itemsRef([
-//   {
-//     datePicker: {},
-//     label: '交易日期',
-//     propName: 'txnDate',
-//     placeholder: '交易日期',
-//     rules: [
-//       {
-//         required: true,
-//         message: '请选择交易日期',
-//       },
-//     ],
-//   },
-//   {
-//     selectProps: {},
-//     label: '食堂名称',
-//     propName: 'shopId',
-//     placeholder: '请选择食堂名称',
-//     width: '200px',
-//     rules: [
-//       {
-//         required: true,
-//         message: '请选择食堂名称',
-//       },
-//     ],
-//   },
-//   {
-//     selectProps: {},
-//     label: '第三方部门',
-//     propName: 'departNo',
-//     placeholder: '请选择第三方部门',
-//     width: '200px',
-//   },
-//   {
-//     selectProps: {},
-//     label: '支付方式',
-//     propName: 'payPlatform',
-//     options: payPlatforms,
-//     placeholder: '请选择食堂名称',
-//     width: '200px',
-//   },
-// ]);
 const payTypeCols = refdata.columnsRef([
   {
     label: '总金额',
@@ -166,15 +74,13 @@ const searchFiled = refdata.itemsRef([
 
 const tableData = ref([] as CardSumFace[]);
 let search = ref({} as { [key: string]: any });
-const delForm = ref<null | HTMLFormElement>(null);
-const gatherForm = ref<null | HTMLFormElement>(null);
 const form = refdata.formOper();
 let mapData = ref({});
 type Key = string | number;
 // const gatherFormItems = jsonTool.arrayToJson(gatherFieldData.value, 'propName');
 // const filedFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
 const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
-const seachForm = ref<null | HTMLFormElement>(null);
+const searchForm = ref<null | HTMLFormElement>(null);
 
 async function getTableData() {
   loading.value = true;
@@ -327,11 +233,7 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" ref="seachForm" @search="searchChange" :isMount="false">
-      <!-- <cu-button type="primary" @click="putOut" name="canteenOrder:export"> 导 出 </cu-button> -->
-      <!-- <cu-button type="primary" @click="gather" name="canteenOrder:gather"> 汇总 </cu-button> -->
-      <!-- <cu-button type="danger" @click="batchDel" name="canteenOrder:batchDel"> 批量删除 </cu-button> -->
-    </cu-action>
+    <cu-action :form-items="searchFiled" ref="searchForm" @search="searchChange" :isMount="false"> </cu-action>
     <cu-card :items="payTypeCols" :data-list="mapData"></cu-card>
     <cu-table :columns="tableCols" :data-list="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData"> </cu-table>
     <!-- <cu-dialog width="700px" title="批量删除" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
