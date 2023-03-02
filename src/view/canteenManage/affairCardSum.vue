@@ -1,15 +1,11 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { getCardSum } from '@/api/canteenManage/affairCardSum';
-import { getCanteenOrder, CanteenDownload, getCanteenList, gatherCanteen, getDepartList } from '@/api/canteenManage/canteenOrder';
-// import { upload } from '@/api/order/tOrder';
-import { CardSumFace, canteenOrderFace, canteenListFace, departListFace } from '@/interface/canteen';
-import { transTypes, payPlatforms, mealTypes } from '@/api/cfg';
+import { getDepartList } from '@/api/canteenManage/canteenOrder';
+import { CardSumFace, departListFace } from '@/interface/canteen';
 import { refdata } from '@/hooks/refdata';
 import jsonTool from '@/utils/jsonTool';
 import datetool from '@/utils/dateTool';
-import { message, Modal } from '@/utils/ui';
-import { useRoute } from 'vue-router';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -18,9 +14,9 @@ const pageOptions = refdata.pageOptions();
 const txnSearchDate = datetool.dayRange(0, 'day');
 const tableCols = refdata.columnsRef([
   {
-    label: '食堂',
-    propName: 'shopName',
-    propCode: 'shopId',
+    label: '会员',
+    propName: 'vipName',
+    propCode: 'vipNo',
     width: '300px',
   },
   {
@@ -31,12 +27,12 @@ const tableCols = refdata.columnsRef([
   },
   {
     label: '交易日期',
-    propName: 'transDate',
+    propName: 'crtTime',
     width: '300px',
   },
   {
     label: '金额',
-    propName: 'subsidyAmt',
+    propName: 'txnAmt',
     precision: 2,
   },
 ]);
@@ -138,10 +134,10 @@ const payTypeCols = refdata.columnsRef([
     propName: 'sumAmt',
     precision: 2,
   },
-  {
-    label: '部门名称',
-    propName: 'departName',
-  },
+  // {
+  //   label: '部门名称',
+  //   propName: 'departName',
+  // },
 ]);
 const searchFiled = refdata.itemsRef([
   {
@@ -160,42 +156,12 @@ const searchFiled = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: '食堂名称',
-    propName: 'shopId',
-    placeholder: '请选择食堂名称',
-    width: '200px',
-    // onChange: getCanteenInfo,
-  },
-  {
-    selectProps: {},
     label: '部门',
     propName: 'departNo',
     placeholder: '请选择部门',
     width: '200px',
     // onChange: getDepartInfo,
   },
-  // {
-  //   selectProps: {},
-  //   label: '食堂名称',
-  //   propName: 'shopId',
-  //   placeholder: '请选择食堂名称',
-  //   width: '200px',
-  // },
-  // {
-  //   selectProps: {},
-  //   label: '第三方部门',
-  //   propName: 'departNo',
-  //   placeholder: '请选择第三方部门',
-  //   width: '200px',
-  // },
-  // {
-  //   selectProps: {},
-  //   label: '支付方式',
-  //   propName: 'payPlatform',
-  //   options: payPlatforms,
-  //   placeholder: '请选择食堂名称',
-  //   width: '200px',
-  // },
 ]);
 
 const tableData = ref([] as CardSumFace[]);
@@ -237,22 +203,22 @@ function searchChange(searchParams: CardSumFace) {
   getTableData();
 }
 
-// 获取食堂
-async function getCanteenOptions() {
-  const CanteenOptions = await getCanteenList<canteenListFace[]>();
-  // console.log('data', CanteenOptions);
-  searchFormItems.shopId.options =
-    // filedFormItems.shopId.options =
-    // gatherFormItems.shopId.options =
-    CanteenOptions.map(item => {
-      return {
-        label: item.canteenName,
-        value: item.canteenNo,
-      };
-    });
-}
+// // 获取食堂
+// async function getCanteenOptions() {
+//   const CanteenOptions = await getCanteenList<canteenListFace[]>();
+//   // console.log('data', CanteenOptions);
+//   searchFormItems.shopId.options =
+//     // filedFormItems.shopId.options =
+//     // gatherFormItems.shopId.options =
+//     CanteenOptions.map(item => {
+//       return {
+//         label: item.canteenName,
+//         value: item.canteenNo,
+//       };
+//     });
+// }
 
-// 获取食堂
+// 获取部门
 async function getDepartOptions() {
   const departOptions = await getDepartList<departListFace[]>();
   console.log(departOptions);
@@ -334,27 +300,27 @@ async function getDepartOptions() {
 // }
 
 // 汇总
-function gather() {
-  if (gatherForm.value) {
-    gatherForm.value.resetForm();
-  }
-  gatherVisible.value = true;
-}
+// function gather() {
+//   if (gatherForm.value) {
+//     gatherForm.value.resetForm();
+//   }
+//   gatherVisible.value = true;
+// }
 
-function putOut() {
-  let form = {
-    exportPage: 'xls/exportShopOrderSum',
-  };
+// function putOut() {
+//   let form = {
+//     exportPage: 'xls/exportShopOrderSum',
+//   };
 
-  let params = Object.assign(search.value, form);
-  // CanteenDownload('xls/exportShopOrderSum', search.value, '食堂交易汇总').then(() => {
-  //   message.success('导出成功');
-  // });
-}
+//   let params = Object.assign(search.value, form);
+//   // CanteenDownload('xls/exportShopOrderSum', search.value, '食堂交易汇总').then(() => {
+//   //   message.success('导出成功');
+//   // });
+// }
 
 onMounted(() => {
   // getTableData();
-  getCanteenOptions();
+  // getCanteenOptions();
   getDepartOptions();
 });
 </script>
