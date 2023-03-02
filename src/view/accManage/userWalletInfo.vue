@@ -2,9 +2,10 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { carProperty, vipStatus, moneyTypes } from '@/api/cfg';
-import { userWalletInfoList } from '@/api/merchant/userWallet';
+import { userWalletInfoList, walletDownload } from '@/api/merchant/userWallet';
 import { userWalletInfoDataFace } from '@/interface/merchant';
 import { useRouter } from 'vue-router';
+import { message, Modal } from '@/utils/ui';
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -189,16 +190,13 @@ const searchFiled = refdata.itemsRef([
 ]);
 
 const tableData = ref([] as userWalletInfoDataFace[]);
-let seach = ref({} as { [key: string]: any });
+let search = ref({} as { [key: string]: any });
 
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await userWalletInfoList<userWalletInfoDataFace>(
-    seach.value,
-    params
-  );
+  let data = await userWalletInfoList<userWalletInfoDataFace>(search.value, params);
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
@@ -207,13 +205,13 @@ async function getTableData() {
 function searchChange(searchParams: userWalletInfoDataFace) {
   if (searchParams) {
     // 执行查询
-    seach.value = searchParams;
-    if (!seach.value.orgCode) {
-      delete seach.value.orgCode;
+    search.value = searchParams;
+    if (!search.value.orgCode) {
+      delete search.value.orgCode;
     }
   } else {
     // 执行了重置，一般默认重新请求整个不带参数的列表
-    seach.value = {};
+    search.value = {};
   }
   pageOptions.current = 1;
   getTableData();
@@ -236,45 +234,32 @@ function toAcc(row: userWalletInfoDataFace) {
     },
   });
 }
+
+function putOut() {
+  // console.log('search.value', search.value);
+  // console.log('tableData.value', tableData.value);
+  // if (tableData.value.length === 0) {
+  //   message.error('请查询出数据后再导出');
+  //   return false;
+  // }
+  let exportPage = 'xls/exportAccUserWalletInfo';
+  // 方山食堂单独接口
+  walletDownload(exportPage, search.value, '食堂交易汇总').then(() => {
+    message.success('导出成功');
+  });
+}
 </script>
 
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      @search="searchChange"
-      ref="searchForm"
-    >
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
+      <cu-button type="primary" @click="putOut" name="userWalletInfo:export"> 导 出 </cu-button>
     </cu-action>
-    <cu-table
-      :columns="tableCols"
-      actionWidth="180px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
-    >
+    <cu-table :columns="tableCols" actionWidth="180px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }" v-if="true">
         <button-grp style="display: flex; justify-content: center">
-          <cu-button
-            @click="toAcc(scope)"
-            color="#3366FF"
-            shape="round"
-            size="small"
-            icon-name="payAmt"
-            label="账户"
-          />
-          <cu-button
-            @click="toTrans(scope)"
-            color="#3366FF"
-            shape="round"
-            size="small"
-            icon-name="eye"
-            name="role:auth"
-            label="交易"
-          >
-          </cu-button>
+          <cu-button @click="toAcc(scope)" color="#3366FF" shape="round" size="small" icon-name="payAmt" label="账户" />
+          <cu-button @click="toTrans(scope)" color="#3366FF" shape="round" size="small" icon-name="eye" name="role:auth" label="交易"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
