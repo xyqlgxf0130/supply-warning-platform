@@ -97,8 +97,8 @@ const props = defineProps({
 // })
 const store = usePermissionStore();
 function authBtn(code: string = '') {
-  console.log('code', code, store.buttons);
-  console.log('store.buttons', store.buttons);
+  // console.log('code', code, store.buttons);
+  // console.log('store.buttons', store.buttons);
   if (store.buttons[code]) {
     return true;
   }
