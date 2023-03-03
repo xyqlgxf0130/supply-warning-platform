@@ -53,7 +53,7 @@ export function delCanteenList<T>(data: object) {
 export function gatherCanteen<T>(data: object) {
   return request<T>(
     {
-      url: "shopOrderSum/sumData",
+      url: "shopOrderSum/khdDateTrans",
       method: "POST",
       data,
     }

@@ -96,7 +96,7 @@ export function downBlob(downUrl: string, fileName: string) {
 
 //保存文件Blob
 export function saveBlob(res: any, fileName: string) {
-  fileName = fileName + '_' + dateTool.dateTimeStr() + ".xls"
+  fileName = fileName + '_' + dateTool.dateTimeStr() + ".xlsx"
   //console.log('saveBlob============>',fileName, res ) 
   if (!res) {
     message.error('下载文件错误！')

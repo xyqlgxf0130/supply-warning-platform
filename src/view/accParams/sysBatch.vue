@@ -135,7 +135,7 @@ const vipCols = refdata.columnsRef([
   //   width: "180px",
   // },
 ]);
-const prevDateTime = dateTool.dayEnd(-1)
+const prevDateTime = dateTool.dayEnd('-1')
 const prevDate = prevDateTime.substring(0,10)
 
 const searchField = refdata.itemsRef([

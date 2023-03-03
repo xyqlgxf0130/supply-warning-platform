@@ -21,12 +21,12 @@ const tableCols = refdata.columnsRef([
     label: '食堂',
     propName: 'shopName',
     propCode: 'shopId',
-    width: '300px',
+    width: '260px',
   },
   {
-    label: '交易日期',
+    label: '交易时间',
     propName: 'transDate',
-    width: '150px',
+    width: '200px',
   },
   {
     label: '交易类型',
@@ -35,36 +35,50 @@ const tableCols = refdata.columnsRef([
   },
   {
     label: '交易分类',
-    propName: 'transType',
-    options: transTypes,
+    propName: 'transName',
+    propCode: 'transType',
+    width: '260px',
+  },
+  {
+    label: '商品',
+    propName: 'goodsName',
+    propCode: 'goodsId',
+    width: '220px',
   },
   {
     label: '是否套餐',
     propName: 'type',
     options: mealTypes,
+    width: '90px',
   },
   {
-    label: '交易笔数',
+    label: '笔数',
     propName: 'transCnt',
+    width: '60px',
   },
   {
-    label: '收款金额',
-    propName: 'transAmt',
+    label: '单价',
+    propName: 'originalPrice',
     precision: 2,
+    width: '80px',
   },
-  // {
-  //   label: '原价',
-  //   propName: 'originalPrice',
-  // },
   {
-    label: '零点金额',
+    label: '交易金额',
     propName: 'temporaryAmt',
     precision: 2,
+    width: '120px',
+  },
+  {
+    label: '实收金额',
+    propName: 'subsidyAmt',
+    precision: 2,
+    width: '120px',
   },
   {
     label: '补贴金额',
-    propName: 'subsidyAmt',
+    propName: 'transAmt',
     precision: 2,
+    width: '120px',
   },
   // {
   //   label: '总价',
@@ -137,7 +151,7 @@ const fieldData = refdata.itemsRef([
     label: '支付方式',
     propName: 'payPlatform',
     options: payPlatforms,
-    placeholder: '请选择食堂名称',
+    placeholder: '请选择支付方式',
     width: '200px',
   },
 ]);
@@ -167,21 +181,21 @@ const gatherFieldData = refdata.itemsRef([
       },
     ],
   },
-  {
-    selectProps: {},
-    label: '部门',
-    propName: 'departNo',
-    placeholder: '请选择部门',
-    width: '200px',
-  },
-  {
-    selectProps: {},
-    label: '支付方式',
-    propName: 'payPlatform',
-    options: payPlatforms,
-    placeholder: '请选择食堂名称',
-    width: '200px',
-  },
+  // {
+  //   selectProps: {},
+  //   label: '部门',
+  //   propName: 'departNo',
+  //   placeholder: '请选择部门',
+  //   width: '200px',
+  // },
+  // {
+  //   selectProps: {},
+  //   label: '支付方式',
+  //   propName: 'payPlatform',
+  //   options: payPlatforms,
+  //   placeholder: '请选择食堂名称',
+  //   width: '200px',
+  // },
 ]);
 const searchFiled = refdata.itemsRef([
   {
@@ -219,6 +233,14 @@ const searchFiled = refdata.itemsRef([
     label: '支付方式',
     propName: 'payPlatform',
     options: payPlatforms,
+    placeholder: '请选择支付方式',
+    width: '200px',
+  },
+  {
+    selectProps: {},
+    label: '类别',
+    propName: 'transType',
+    options: transTypes,
     placeholder: '请选择食堂名称',
     width: '200px',
   },
@@ -397,9 +419,23 @@ function putOut() {
   //   message.error('请查询出数据后再导出');
   //   return false;
   // }
-  let exportPage = 'xls/exportShopOrderSum';
+  let exportPage = 'xls/exportShopOrderSumDetail';
   // 方山食堂单独接口
-  CanteenDownload(exportPage, search.value, '食堂交易汇总').then(() => {
+  CanteenDownload(exportPage, search.value, '食堂交易明细').then(() => {
+    message.success('导出成功');
+  });
+}
+
+function putOutDay() {
+  // console.log('search.value', search.value);
+  // console.log('tableData.value', tableData.value);
+  // if (tableData.value.length === 0) {
+  //   message.error('请查询出数据后再导出');
+  //   return false;
+  // }
+  let exportPage = 'xls/exportShopOrderSumDay';
+  // 方山食堂单独接口
+  CanteenDownload(exportPage, search.value, '食堂每日汇总').then(() => {
     message.success('导出成功');
   });
 }
@@ -414,9 +450,10 @@ onMounted(() => {
 <template>
   <div>
     <cu-action :form-items="searchFiled" ref="seachForm" @search="searchChange" :isMount="false" @reset="searchReset">
-      <cu-button type="primary" @click="putOut" name="canteenOrder:export" :disabled="ifClick ? false : true"> 导 出 </cu-button>
+      <cu-button type="primary" @click="putOut" name="canteenOrder:export"> 导出明细 </cu-button>
+      <cu-button type="primary" @click="putOutDay" name="canteenOrder:export"> 汇总导出 </cu-button>
       <cu-button type="primary" @click="gather" name="canteenOrder:gather"> 汇总 </cu-button>
-      <cu-button type="danger" @click="batchDel" name="canteenOrder:batchDel"> 批量删除 </cu-button>
+      <!-- <cu-button type="danger" @click="batchDel" name="canteenOrder:batchDel"> 批量删除 </cu-button> -->
     </cu-action>
     <!-- <cu-card :items="payTypeCols" :data-list="mapData"></cu-card> -->
     <cu-table :columns="tableCols" :data-list="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData"> </cu-table>
