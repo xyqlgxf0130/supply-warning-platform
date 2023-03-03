@@ -274,7 +274,7 @@ function searchChange(searchParams: canteenOrderFace) {
   if (searchParams) {
     // 执行查询
     search.value = searchParams;
-    // console.log('search.value', search.value);
+    console.log('search.value', search.value);
     if (!search.value.orgCode) {
       delete search.value.orgCode;
     }
@@ -306,16 +306,18 @@ async function getDepartOptions() {
   const departOptions = await getDepartList<departListFace[]>();
   // console.log(departOptions);
   // console.log('data', CanteenOptions);
-  searchFormItems.departNo.options =
-    filedFormItems.departNo.options =
-    gatherFormItems.departNo.options =
-      departOptions.map(item => {
-        return {
-          label: item.departName,
-          value: item.id,
-        };
-      });
+  searchFormItems.departNo.options = filedFormItems.departNo.options =
+    // gatherFormItems.departNo.options =
+    departOptions.map(item => {
+      return {
+        label: item.departName,
+        value: item.id,
+      };
+    });
 }
+// function getDatetime(value: any) {
+//   console.log('shi', seachForm.value.getFormVal());
+// }
 
 // 选择食堂
 function getCanteenInfo(value: string) {
@@ -415,10 +417,10 @@ function gather() {
 function putOut() {
   // console.log('search.value', search.value);
   // console.log('tableData.value', tableData.value);
-  // if (tableData.value.length === 0) {
-  //   message.error('请查询出数据后再导出');
-  //   return false;
-  // }
+  if (tableData.value.length === 0) {
+    message.error('请点击查询-查数据后再导出');
+    return false;
+  }
   let exportPage = 'xls/exportShopOrderSumDetail';
   // 方山食堂单独接口
   CanteenDownload(exportPage, search.value, '食堂交易明细').then(() => {
@@ -429,19 +431,17 @@ function putOut() {
 function putOutDay() {
   // console.log('search.value', search.value);
   // console.log('tableData.value', tableData.value);
-  // if (tableData.value.length === 0) {
-  //   message.error('请查询出数据后再导出');
-  //   return false;
-  // }
+  if (tableData.value.length === 0) {
+    message.error('请点击查询-查数据后再导出');
+    return false;
+  }
   let exportPage = 'xls/exportShopOrderSumDay';
-  // 方山食堂单独接口
   CanteenDownload(exportPage, search.value, '食堂每日汇总').then(() => {
     message.success('导出成功');
   });
 }
 
 onMounted(() => {
-  // getTableData();
   getCanteenOptions();
   getDepartOptions();
 });
@@ -449,9 +449,9 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" ref="seachForm" @search="searchChange" :isMount="false" @reset="searchReset">
-      <cu-button type="primary" @click="putOut" name="canteenOrder:export"> 导出明细 </cu-button>
-      <cu-button type="primary" @click="putOutDay" name="canteenOrder:export"> 汇总导出 </cu-button>
+    <cu-action :form-items="searchFiled" ref="seachForm" @search="searchChange" :isMount="true" @reset="searchReset">
+      <cu-button type="primary" @click="putOut" name="canteenOrder:export" :disabled="ifClick ? false : true"> 导出明细 </cu-button>
+      <cu-button type="primary" @click="putOutDay" name="canteenOrder:sumExport" :disabled="ifClick ? false : true"> 汇总导出 </cu-button>
       <cu-button type="primary" @click="gather" name="canteenOrder:gather"> 汇总 </cu-button>
       <!-- <cu-button type="danger" @click="batchDel" name="canteenOrder:batchDel"> 批量删除 </cu-button> -->
     </cu-action>
