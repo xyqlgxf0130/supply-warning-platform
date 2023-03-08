@@ -93,7 +93,7 @@ const fieldData = refdata.itemsRef([
   {
     selectProps: {},
     label: '父级部门',
-    propName: 'parentId',
+    propName: 'id',
     placeholder: '请选择父级部门',
     span: 24,
     // rules: [
@@ -131,20 +131,20 @@ const fieldData = refdata.itemsRef([
     span: 24,
   },
 
-  // {
-  //   radioBtn: {},
-  //   label: '享受企业折扣',
-  //   propName: 'departDis',
-  //   options: whetherTypes,
-  //   defaultValue: '1',
-  //   rules: [
-  //     {
-  //       required: true,
-  //       message: '请选择享受企业折扣',
-  //     },
-  //   ],
-  //   span: 24,
-  // },
+  {
+    radioBtn: {},
+    label: '享受企业折扣',
+    propName: 'departDis',
+    options: whetherTypes,
+    defaultValue: '1',
+    rules: [
+      {
+        required: true,
+        message: '请选择享受企业折扣',
+      },
+    ],
+    span: 24,
+  },
 ]);
 
 const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
@@ -182,7 +182,7 @@ function searchChange(searchParams: vipDepartFace) {
 async function getParentDepart() {
   const departOptions = await vipDepartParent<vipDepartFace[]>();
   // console.log('departOptions', departOptions);
-  fieldFormItems.parentId.options = departOptions.map(item => {
+  fieldFormItems.id.options = departOptions.map(item => {
     return {
       label: item.departName,
       value: item.departNo,

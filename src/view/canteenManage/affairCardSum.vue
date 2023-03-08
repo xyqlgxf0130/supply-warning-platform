@@ -14,24 +14,29 @@ const pageOptions = refdata.pageOptions();
 const txnSearchDate = datetool.dayRange(0, 'day');
 const tableCols = refdata.columnsRef([
   {
-    label: '会员',
+    label: '会员编号',
     propName: 'vipName',
     propCode: 'vipNo',
     width: '300px',
   },
   {
-    label: '部门',
+    label: '消费会员',
+    propCode: 'vipNoSale',
+    width: '300px',
+  },
+  {
+    label: '部门名称',
     propName: 'departName',
     propCode: 'departNo',
     width: '300px',
   },
   {
-    label: '交易日期',
+    label: '创建时间',
     propName: 'crtTime',
     width: '300px',
   },
   {
-    label: '金额',
+    label: '交易金额',
     propName: 'txnAmt',
     precision: 2,
   },

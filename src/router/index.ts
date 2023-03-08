@@ -319,14 +319,7 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/vipInfo/sysMenu.vue'),
       },
-      {
-        path: '/sys-menu-file',
-        name: 'sysMenuFile',
-        meta: {
-          title: '菜单文件',
-        },
-        component: () => import('@/view/vipInfo/sysMenuFile.vue'),
-      },
+
       {
         path: '/sys-img',
         name: 'sysImg',
@@ -702,14 +695,14 @@ export const asyncRouterMap = [
   {
     path: "/canteen-manage",
     name: "CanteenManage",
-    title: "食堂管理",
+    title: "食堂报表",
     component: layout,
     children: [
       {
         path: '/canteen-order',
         name: 'canteenOrder',
         meta: {
-          title: '食堂订单',
+          title: '食堂交易',
         },
         component: () => import('@/view/canteenManage/canteenOrder.vue'),
       },
@@ -720,6 +713,14 @@ export const asyncRouterMap = [
           title: '公务卡汇总',
         },
         component: () => import('@/view/canteenManage/affairCardSum.vue'),
+      },
+      {
+        path: '/sys-menu-file',
+        name: 'sysMenuFile',
+        meta: {
+          title: '食堂菜单',
+        },
+        component: () => import('@/view/vipInfo/sysMenuFile.vue'),
       },
     ]
   }

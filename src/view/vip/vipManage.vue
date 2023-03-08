@@ -192,7 +192,7 @@ const fieldData = refdata.itemsRef([
     propName: 'companyType',
     options: companyTypes,
     defaultValue: '1',
-    disabled: true,
+    // disabled: true,
     placeholder: '请选择活动名称',
     span: 24,
     rules: [
