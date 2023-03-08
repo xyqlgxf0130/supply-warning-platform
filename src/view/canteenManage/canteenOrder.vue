@@ -322,7 +322,7 @@ async function getDepartOptions() {
 // 选择食堂
 function getCanteenInfo(value: string) {
   search.value.shopId = value;
-  if (search.value.shopId && search.value.departNo) {
+  if (search.value.shopId) {
     ifClick.value = true;
   }
   // console.log('shitang', value);
