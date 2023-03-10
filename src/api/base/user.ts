@@ -34,15 +34,15 @@ export function addUser(data: object) {
 }
 
 //后端保存用户输入的：银行id，部门编号，食堂列表
-export function userInput(data: object) {
-	return request(
-		{
-			url: "baseUser/competence",
-			method: "post",
-			data,
-		}
-	)
-}
+// export function userCanteen(data: object) {
+// 	return request(
+// 		{
+// 			url: "baseUser/competence",
+// 			method: "post",
+// 			data,
+// 		}
+// 	)
+// }
 
 export function editUser(data: object) {
 	return request(

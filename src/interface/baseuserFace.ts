@@ -34,6 +34,7 @@ export interface userInfoFace {
     roles: roleDataFace[]
     modules: modulesFace[]
     funcElems: any[]
+    memo: string
 }
 
 export interface modulesFace {
