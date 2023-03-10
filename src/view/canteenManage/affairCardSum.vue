@@ -14,24 +14,19 @@ const pageOptions = refdata.pageOptions();
 const txnSearchDate = datetool.dayRange(0, 'day');
 const tableCols = refdata.columnsRef([
   {
-    label: '会员编号',
+    label: '部门信息',
     propName: 'vipName',
     propCode: 'vipNo',
     width: '300px',
   },
   {
     label: '消费会员',
+    propName: 'vipSaleName',
     propCode: 'vipNoSale',
     width: '300px',
   },
   {
-    label: '部门名称',
-    propName: 'departName',
-    propCode: 'departNo',
-    width: '300px',
-  },
-  {
-    label: '创建时间',
+    label: '消费时间',
     propName: 'crtTime',
     width: '300px',
   },

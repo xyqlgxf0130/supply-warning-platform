@@ -258,8 +258,8 @@ function putOut() {
     <cu-table :columns="tableCols" actionWidth="180px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }" v-if="true">
         <button-grp style="display: flex; justify-content: center">
-          <cu-button @click="toAcc(scope)" color="#3366FF" shape="round" size="small" icon-name="payAmt" label="账户" />
-          <cu-button @click="toTrans(scope)" color="#3366FF" shape="round" size="small" icon-name="eye" name="role:auth" label="交易"> </cu-button>
+          <cu-button @click="toAcc(scope)" color="#3366FF" shape="round" size="small" icon-name="acc:payAmt" label="账户" />
+          <cu-button @click="toTrans(scope)" color="#3366FF" shape="round" size="small" icon-name="eye" name="acc:order" label="交易"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
