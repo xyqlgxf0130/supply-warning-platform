@@ -9,7 +9,7 @@ import jsonTool from '@/utils/jsonTool';
 import datetool from '@/utils/dateTool';
 import { message, Modal } from '@/utils/ui';
 import { useRoute } from 'vue-router';
-import { el, fa } from 'element-plus/es/locale';
+// import { el, fa } from 'element-plus/es/locale';
 
 const loading = ref(false);
 const dlgVisible = ref(false);

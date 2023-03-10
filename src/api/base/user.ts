@@ -2,61 +2,72 @@ import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
 
 //用户开始
-export function getUserList<T>(data:object,params:object) {
+export function getUserList<T>(data: object, params: object) {
 	return request<respFace<T>>(
 		{
-			url:"baseUser/query",
+			url: "baseUser/query",
 			method: "post",
 			data,
-            params,
+			params,
 		}
 	)
 }
 
-export function getUserInfo<T>(params:object) {
+export function getUserInfo<T>(params: object) {
 	return request<T>(
 		{
-			url:"baseUser/userInfo",
+			url: "baseUser/userInfo",
 			method: "get",
 			params,
 		}
 	)
 }
 
-export function addUser(data:object) {
+export function addUser(data: object) {
 	return request(
 		{
-			url:"baseUser/addUser",
+			url: "baseUser/addUser",
 			method: "post",
 			data,
 		}
 	)
 }
 
-export function editUser(data:object) {
+//后端保存用户输入的：银行id，部门编号，食堂列表
+export function userInput(data: object) {
 	return request(
 		{
-			url:"baseUser/updateUser",
+			url: "baseUser/competence",
 			method: "post",
 			data,
 		}
 	)
 }
 
-export function delUser(params:object) {
+export function editUser(data: object) {
 	return request(
 		{
-			url:"baseUser/delUser",
+			url: "baseUser/updateUser",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function delUser(params: object) {
+	return request(
+		{
+			url: "baseUser/delUser",
 			method: "get",
 			params,
 		}
 	)
 }
 
-export function editUserPwd(data:object) {
+export function editUserPwd(data: object) {
 	return request(
 		{
-			url:"baseUser/chPwd",
+			url: "baseUser/chPwd",
 			method: "post",
 			data,
 		}
@@ -65,91 +76,91 @@ export function editUserPwd(data:object) {
 
 
 
-export function resetUserPwd(params:object) {
+export function resetUserPwd(params: object) {
 	return request(
 		{
-			url:"baseUser/resetPwd",
+			url: "baseUser/resetPwd",
 			method: "get",
 			params,
 		}
 	)
 }
 
-export const userLogout = <T>(data:object)=>{
-    return request<T>({
-        url: "/auth/logout",
-        method: 'post',
-        data
-    });
+export const userLogout = <T>(data: object) => {
+	return request<T>({
+		url: "/auth/logout",
+		method: 'post',
+		data
+	});
 }
 //用户结束
 
 // 角色开始
-export function getRoleList<T>(data:object,params:object) {
+export function getRoleList<T>(data: object, params: object) {
 	return request<respFace<T>>(
 		{
-			url:"baseRole/query",
+			url: "baseRole/query",
 			method: "post",
 			data,
-            params,
+			params,
 		}
 	)
 }
 
-export function getRoleByOrg<T>(params:object) {
+export function getRoleByOrg<T>(params: object) {
 	return request<T>(
 		{
-			url:"baseRole/queryByOrg",
-			method: "get",
-            params,
-		}
-	)
-}
-
-export function addRole(data:object) {
-	return request(
-		{
-			url:"baseRole/addRole",
-			method: "post",
-			data,
-		}
-	)
-}
-
-export function editRole(data:object) {
-	return request(
-		{
-			url:"baseRole/updateRole",
-			method: "post",
-			data,
-		}
-	)
-}
-
-export function setRoleAuth(data:object) {
-	return request(
-		{
-			url:"baseRole/updateRoleFunc",
-			method: "post",
-			data,
-		}
-	)
-}
-
-export function delRole(params:object) {
-	return request(
-		{
-			url:"baseRole/deleteRole",
+			url: "baseRole/queryByOrg",
 			method: "get",
 			params,
 		}
 	)
 }
 
-export function getRoleAuth<T>(params:any) {
+export function addRole(data: object) {
+	return request(
+		{
+			url: "baseRole/addRole",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function editRole(data: object) {
+	return request(
+		{
+			url: "baseRole/updateRole",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function setRoleAuth(data: object) {
+	return request(
+		{
+			url: "baseRole/updateRoleFunc",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function delRole(params: object) {
+	return request(
+		{
+			url: "baseRole/deleteRole",
+			method: "get",
+			params,
+		}
+	)
+}
+
+export function getRoleAuth<T>(params: any) {
 	return request<respFace<T>>(
 		{
-			url:"baseRole/getCheckedMenuList",
+			url: "baseRole/getCheckedMenuList",
 			method: "get",
 			params,
 		}
