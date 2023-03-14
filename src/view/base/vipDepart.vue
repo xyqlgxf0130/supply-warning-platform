@@ -93,7 +93,7 @@ const fieldData = refdata.itemsRef([
   {
     selectProps: {},
     label: '父级部门',
-    propName: 'id',
+    propName: 'parentId',
     placeholder: '请选择父级部门',
     span: 24,
     // rules: [
@@ -182,10 +182,10 @@ function searchChange(searchParams: vipDepartFace) {
 async function getParentDepart() {
   const departOptions = await vipDepartParent<vipDepartFace[]>();
   // console.log('departOptions', departOptions);
-  fieldFormItems.id.options = departOptions.map(item => {
+  fieldFormItems.parentId.options = departOptions.map(item => {
     return {
       label: item.departName,
-      value: item.departNo,
+      value: item.id,
     };
   });
 }
@@ -240,7 +240,7 @@ function editFormChange(queryParams: vipDepartFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
-  params.departDis = '1';
+  // params.departDis = '1';
   // console.log('params', params);
   // return false;
   if (form.value.operType) {
