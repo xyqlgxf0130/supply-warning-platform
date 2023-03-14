@@ -1,82 +1,43 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { vipCarOperatingList } from '@/api/vip/vipCarOperating';
-import { vipMenuRoleFace } from '@/interface/vip';
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { vipCarOperatingList } from "@/api/vip/vipCarOperating";
+import { vipMenuRoleFace } from "@/interface/vip";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: '机构',
-    propName: 'orgCode',
-    propCode: 'orgName',
-    width: '200px',
+    label: "机构",
+    propName: "orgCode",
+    propCode: "orgName",
+    width: "200px",
   },
   {
-    label: '会员编号',
-    propName: 'vipNo',
-    width: '200px',
+    label: "会员编号",
+    propName: "vipNo",
+    width: "200px",
   },
   {
-    label: '会员积分编号',
-    propName: 'pointNo',
-    width: '200px',
+    label: "车牌号",
+    propName: "plateNo",
+    width: "200px",
   },
   {
-    label: '起始日期',
-    propName: 'pointPer',
+    label: "营运开始日期",
+    propName: "startDate",
   },
   {
-    label: '结束日期',
-    propName: 'pointEnd',
-  },
-  {
-    label: '有效期',
-    propName: 'expDate',
-    width: '200px',
-  },
-  {
-    label: '累计总积分',
-    propName: 'pointTotal',
-  },
-  {
-    label: '剩余积分',
-    propName: 'point',
-  },
-  {
-    label: '已使用积分',
-    propName: 'pointUse',
-  },
-  {
-    label: '上日剩余积分',
-    propName: 'pointLast',
-    width: '150px',
-  },
-  // {
-  //   label: "营销活动",
-  //   propName: "actId",
-  // },
-  // {
-  //   label: "状态",
-  //   propName: "status",
-  // },
-  {
-    label: '更新人',
-    propName: 'updName',
-  },
-  {
-    label: '更新时间',
-    propName: 'updTime',
-    width: '180px',
+    label: "有效截止日期",
+    propName: "endDate",
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: '机构',
+    label: "机构",
     orgSelect: {},
-    propName: 'orgCode',
-    placeholder: '请选择机构',
+    propName: "orgCode",
+    placeholder: "请选择机构",
   },
 ]);
 
@@ -111,8 +72,22 @@ function searchChange(searchParams: vipMenuRoleFace) {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm"> </cu-action>
-    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData"> </cu-table>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+    >
+    </cu-action>
+    <cu-table
+      :columns="tableCols"
+      actionWidth="120px"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="getTableData"
+    >
+    </cu-table>
   </div>
 </template>
 
