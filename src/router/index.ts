@@ -286,6 +286,14 @@ export const asyncRouterMap = [
         component: () => import('@/view/vip/vipCoupon.vue'),
       },
       {
+        path: '/vip-carOperating',
+        name: 'vipCarOperating',
+        meta: {
+          title: '营运车辆',
+        },
+        component: () => import('@/view/vip/vipCarOperating.vue'),
+      },
+      {
         path: '/vip-menu-role',
         name: 'vipMenuRole',
         meta: {
