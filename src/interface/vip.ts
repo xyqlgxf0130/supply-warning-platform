@@ -92,3 +92,21 @@ export interface vipMenuRoleFace {
     updTime: Date
     updName: string
 }
+
+export interface vipCarFace {
+    carBrand: string
+    carType: string
+    crtName: string
+    crtTime: string
+    id: string
+    isTemporary: string
+    oilType: string
+    orgCode: string
+    orgName: string
+    plateNo: string
+    plateType: string
+    status: string
+    updName: string
+    updTime: Date
+    vipNo: string
+}
