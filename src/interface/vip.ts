@@ -78,5 +78,17 @@ export interface vipCouponFace {
 }
 
 export interface vipMenuRoleFace {
-
+    driverNegative: string
+    driverPositive: string
+    endDate: Date
+    id: string
+    orgCode: string
+    plateNo: string
+    startDate: Date
+    status: string
+    vipNo: string
+    crtTime: Date
+    crtName: string
+    updTime: Date
+    updName: string
 }
