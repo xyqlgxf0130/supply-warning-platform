@@ -14,6 +14,19 @@ export const vipStatus = [
   { value: '2', label: '停用', color: 'gray' },
 ]
 
+//会员车辆类型
+export const carType = [
+  { value: '1', label: '私家车', color: 'green' },
+  { value: '2', label: '营运车辆', color: 'gray' },
+]
+
+//会员车牌类型
+export const plateType = [
+  { value: '1', label: '蓝牌', color: 'blue' },
+  { value: '2', label: '绿牌', color: 'green' },
+  { value: '3', label: '其他', color: 'gray' },
+]
+
 //钱包类型
 export const moneyTypes = [
   { value: '1', label: '个人钱包', color: 'green' },

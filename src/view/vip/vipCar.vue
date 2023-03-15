@@ -3,6 +3,7 @@ import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
 import { vipCarList } from "@/api/vip/vipCar";
 import { vipCarFace } from "@/interface/vip";
+import { plateType, carType } from "@/api/cfg";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -14,14 +15,29 @@ const tableCols = refdata.columnsRef([
     width: "200px",
   },
   {
-    label: "车辆编号",
+    label: "会员号",
     propName: "vipNo",
     width: "200px",
   },
   {
-    label: "汽车品牌",
+    label: "车辆品牌",
     propName: "carBrand",
     width: "200px",
+  },
+  {
+    label: "车牌号",
+    propName: "plateNo",
+    width: "200px",
+  },
+  {
+    label: "车辆类型",
+    propName: "carType",
+    options: carType,
+  },
+  {
+    label: "车牌类型",
+    propName: "plateType",
+    options: plateType,
   },
   {
     label: "开始日期",
@@ -38,6 +54,20 @@ const searchFiled = refdata.itemsRef([
     orgSelect: {},
     propName: "orgCode",
     placeholder: "请选择机构",
+  },
+  {
+    selectProps: {},
+    label: "车辆类型",
+    propName: "carType",
+    options: carType,
+    placeholder: "请选择车辆类型",
+  },
+  {
+    selectProps: {},
+    label: "车牌类型",
+    propName: "plateType",
+    options: plateType,
+    placeholder: "请选择车牌类型",
   },
 ]);
 
