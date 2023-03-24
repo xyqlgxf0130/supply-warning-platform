@@ -293,13 +293,21 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/vip/vipCarOperating.vue'),
       },
+      // {
+      //   path: '/vip-menu-role',
+      //   name: 'vipMenuRole',
+      //   meta: {
+      //     title: '会员菜单',
+      //   },
+      //   component: () => import('@/view/vip/vipMenuRole.vue'),
+      // },
       {
-        path: '/vip-menu-role',
-        name: 'vipMenuRole',
+        path: '/party-question',
+        name: 'partyQuestion',
         meta: {
           title: '会员菜单',
         },
-        component: () => import('@/view/vip/vipMenuRole.vue'),
+        component: () => import('@/view/vip/partyQuestion.vue'),
       },
     ]
   },
@@ -730,7 +738,7 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/canteenManage/affairCardSum.vue'),
       },
-      
+
     ]
   }
 ]

@@ -415,6 +415,13 @@ export const mealTypes = [
   { value: '2', label: '非套餐', color: 'blue' },
 ]
 
+//题目类型
+export const quesTypes = [
+  { value: '1', label: '单选', color: 'green' },
+  { value: '2', label: '多选', color: 'blue' },
+  { value: '3', label: '判断', color: 'red' },
+]
+
 // ---------上面为新的---------------分割-------------------
 
 

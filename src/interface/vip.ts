@@ -92,3 +92,21 @@ export interface vipMenuRoleFace {
     updTime: Date
     updName: string
 }
+
+// 党员题库
+export interface partyQuestionFace {
+    id: string
+    orgCode: string
+    quesAnswer: string
+    quesMemo: string
+    quesName: string
+    quesType: string
+    rightKey: string
+    status: string
+    answer: string
+    vipNo: string
+    crtTime: Date
+    crtName: string
+    updTime: Date
+    updName: string
+}
