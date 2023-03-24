@@ -305,7 +305,7 @@ export const asyncRouterMap = [
         path: '/party-question',
         name: 'partyQuestion',
         meta: {
-          title: '会员菜单',
+          title: '党员答题',
         },
         component: () => import('@/view/vip/partyQuestion.vue'),
       },
