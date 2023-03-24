@@ -31,6 +31,10 @@ const tableCols = refdata.columnsRef([
     label: '有效截止日期',
     propName: 'endDate',
   },
+  {
+    label: "更新人",
+    propName: "updateName",
+  },
 ]);
 const searchFiled = refdata.itemsRef([
   {
