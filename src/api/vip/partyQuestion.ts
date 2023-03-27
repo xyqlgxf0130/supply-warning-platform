@@ -29,7 +29,7 @@ export function addPartyQuestion(data: object) {
 export function addBank(data: object) {
   return request(
     {
-      url: "/partyQuestionBank/addBank",
+      url: "partyQuestionBank/addBank",
       method: "POST",
       data,
     }
