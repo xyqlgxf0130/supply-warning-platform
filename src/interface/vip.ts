@@ -93,9 +93,26 @@ export interface vipMenuRoleFace {
     updName: string
 }
 
+export interface vipCarFace {
+    id: string
+    orgCode: string
+    orgName: string
+    vipNo: string
+    carBrand: string
+    plateNo: string
+    carType: string
+    plateType: string
+    startDate: Date
+    endDate: Date
+    crtTime: Date
+    crtName: string
+    updTime: Date
+    updName: string
+}
+
 // 党员题库
 export interface partyQuestionFace {
-    id: string
+    id: any
     orgCode: string
     quesAnswer: string
     quesMemo: string

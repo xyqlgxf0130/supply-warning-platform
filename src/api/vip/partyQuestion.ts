@@ -14,19 +14,9 @@ export function partyQuestionList<T>(data: object, params: object) {
 }
 
 
-// 新增题目
-export function addPartyQuestion(data: object) {
-  return request(
-    {
-      url: "vipInfo/addVip",
-      method: "POST",
-      data,
-    }
-  )
-}
 
 // 党员题库新增
-export function addBank(data: object) {
+export function addPartyQuestion(data: object) {
   return request(
     {
       url: "partyQuestionBank/addBank",

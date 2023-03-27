@@ -435,6 +435,15 @@ export const quesTypes = [
   { value: '3', label: '判断', color: 'red' },
 ]
 
+//题目答案
+export const quesAnswers = [
+  { value: 'A', label: 'A' },
+  { value: 'B', label: 'B' },
+  { value: 'C', label: 'C' },
+  { value: 'D', label: 'D' },
+]
+
+
 // ---------上面为新的---------------分割-------------------
 
 

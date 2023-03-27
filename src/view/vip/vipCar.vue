@@ -1,73 +1,73 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from "vue";
-import { refdata } from "@/hooks/refdata";
-import { vipCarList } from "@/api/vip/vipCar";
-import { vipCarFace } from "@/interface/vip";
-import { plateType, carType } from "@/api/cfg";
+import { onMounted, ref, nextTick } from 'vue';
+import { refdata } from '@/hooks/refdata';
+import { vipCarList } from '@/api/vip/vipCar';
+import { vipCarFace } from '@/interface/vip';
+import { plateType, carType } from '@/api/cfg';
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: "机构",
-    propName: "orgCode",
-    propCode: "orgName",
-    width: "200px",
+    label: '机构',
+    propName: 'orgCode',
+    propCode: 'orgName',
+    width: '200px',
   },
   {
-    label: "会员号",
-    propName: "vipNo",
-    width: "200px",
+    label: '会员号',
+    propName: 'vipNo',
+    width: '200px',
   },
   {
-    label: "车辆品牌",
-    propName: "carBrand",
-    width: "200px",
+    label: '车辆品牌',
+    propName: 'carBrand',
+    width: '200px',
   },
   {
-    label: "车牌号",
-    propName: "plateNo",
-    width: "200px",
+    label: '车牌号',
+    propName: 'plateNo',
+    width: '200px',
   },
   {
-    label: "车辆类型",
-    propName: "carType",
+    label: '车辆类型',
+    propName: 'carType',
     options: carType,
   },
   {
-    label: "车牌类型",
-    propName: "plateType",
+    label: '车牌类型',
+    propName: 'plateType',
     options: plateType,
   },
   {
-    label: "开始日期",
-    propName: "startDate",
+    label: '开始日期',
+    propName: 'startDate',
   },
   {
-    label: "结束日期",
-    propName: "endDate",
+    label: '结束日期',
+    propName: 'endDate',
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: "机构",
+    label: '机构',
     orgSelect: {},
-    propName: "orgCode",
-    placeholder: "请选择机构",
+    propName: 'orgCode',
+    placeholder: '请选择机构',
   },
   {
     selectProps: {},
-    label: "车辆类型",
-    propName: "carType",
+    label: '车辆类型',
+    propName: 'carType',
     options: carType,
-    placeholder: "请选择车辆类型",
+    placeholder: '请选择车辆类型',
   },
   {
     selectProps: {},
-    label: "车牌类型",
-    propName: "plateType",
+    label: '车牌类型',
+    propName: 'plateType',
     options: plateType,
-    placeholder: "请选择车牌类型",
+    placeholder: '请选择车牌类型',
   },
 ]);
 
@@ -102,22 +102,8 @@ function searchChange(searchParams: vipCarFace) {
 
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      @search="searchChange"
-      ref="searchForm"
-    >
-    </cu-action>
-    <cu-table
-      :columns="tableCols"
-      actionWidth="120px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
-    >
-    </cu-table>
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm"> </cu-action>
+    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData"> </cu-table>
   </div>
 </template>
 
