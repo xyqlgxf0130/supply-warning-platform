@@ -1,10 +1,11 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { partyQuestionList, addPartyQuestion } from '@/api/vip/partyQuestion';
+import { partyQuestionList, addPartyQuestion,upload,addBank } from '@/api/vip/partyQuestion';
 import { partyQuestionFace } from '@/interface/vip';
 import { quesTypes, openType } from '@/api/cfg';
 import { message, Modal } from '@/utils/ui';
+import { downloadTemp } from '@/api/export/xls';
 import jsonTool from '@/utils/jsonTool';
 
 const loading = ref(false);
@@ -21,7 +22,7 @@ const tableCols = refdata.columnsRef([
     label: '题库类型',
     propName: 'quesType',
     options: quesTypes,
-    width: '80px',
+    width: '100px',
   },
   {
     label: '题目内容',
@@ -84,25 +85,9 @@ const fieldData = refdata.itemsRef([
     span: 12,
   },
   {
-    radioBtn: {},
-    label: '状态',
-    propName: 'status',
-    options: openType,
-    placeholder: '请选择状态',
-    rules: [
-      {
-        required: true,
-        message: '请选择状态',
-      },
-    ],
-    defaultValue: '1',
-    span: 12,
-  },
-  {
-    radioBtn: {},
+    selectProps: {},
     label: '题目类型',
     propName: 'quesType',
-    options: quesTypes,
     placeholder: '请选择题目类型',
     rules: [
       {
@@ -113,79 +98,6 @@ const fieldData = refdata.itemsRef([
     // defaultValue: '1',
     span: 12,
   },
-  {
-    label: '停车场编号',
-    propName: 'parkingNo',
-    placeholder: '请输入停车场编号',
-    rules: [
-      {
-        required: true,
-        message: '请输入停车场编号',
-      },
-    ],
-    span: 12,
-  },
-  {
-    label: '停车场名称',
-    propName: 'parkingName',
-    placeholder: '请输入停车场名称',
-    rules: [
-      {
-        required: true,
-        message: '请输入停车场名称',
-      },
-    ],
-    span: 12,
-  },
-
-  {
-    label: '经度',
-    propName: 'longitude',
-    placeholder: '请输入经度',
-    rules: [
-      {
-        required: true,
-        message: '请输入经度',
-      },
-    ],
-    span: 12,
-  },
-  {
-    label: '纬度',
-    propName: 'latitude',
-    placeholder: '请输入纬度',
-    rules: [
-      {
-        required: true,
-        message: '请输入纬度',
-      },
-    ],
-    span: 12,
-  },
-  {
-    label: '停车场地址',
-    propName: 'parkingAddress',
-    placeholder: '请输入停车场地址',
-    rules: [
-      {
-        required: true,
-        message: '请输入停车场地址',
-      },
-    ],
-    span: 24,
-  },
-  {
-    label: '联系电话',
-    propName: 'mobilePhone',
-    placeholder: '请输入联系电话',
-    rules: [
-      {
-        required: true,
-        message: '请输入联系电话',
-      },
-    ],
-    span: 12,
-  },
 ]);
 const searchFiled = refdata.itemsRef([
   {
@@ -193,6 +105,13 @@ const searchFiled = refdata.itemsRef([
     orgSelect: {},
     propName: 'orgCode',
     placeholder: '请选择机构',
+  },
+  {
+    selectProps: {},
+    label: '题库类型',
+    propName: 'quesType',
+    options: quesTypes,
+    placeholder: '请选择题库类型',
   },
 ]);
 
@@ -295,13 +214,29 @@ function add() {
   form.value.operType = true;
   dlgVisible.value = true;
 }
+
+function preVipDepart(uploadInfo: any) {
+  const file = uploadInfo.file;
+  const formData = new FormData();
+  formData.append('file', file); // uploadFileNames
+  let params = {};
+  upload(formData, params).then(res => {
+    message.success('上传成功');
+    setTimeout(() => {
+      getTableData();
+    }, 1000);
+  });
+}
 </script>
 
 <template>
   <div>
     <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
       <cu-button name="partyQuestion:add" type="primary" @click="add"> 新 增 </cu-button>
-    </cu-action>
+    <el-upload class="upload-demo" action="" :http-request="preVipDepart" :show-file-list="false" style="margin-right: 10px; float: left">
+        <cu-button size="small" type="primary" name="partyQuestion:import">批量新增</cu-button>
+      </el-upload>
+      </cu-action>
     <cu-table rowKey="id" :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData"> </cu-table>
     <cu-dialog width="700px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
