@@ -100,7 +100,7 @@ const fieldData = refdata.itemsRef([
         message: "请选择题目类型",
       },
     ],
-    defaultValue: "1",
+    // defaultValue: "1",
     onChange: getRightKeyType,
     span: 12,
   },
@@ -151,7 +151,7 @@ const fieldData = refdata.itemsRef([
     placeholder: "请输入选项C",
     rules: [
       {
-        // required: true,
+        required: true,
         message: "请输入选项C",
       },
     ],
@@ -163,7 +163,7 @@ const fieldData = refdata.itemsRef([
     placeholder: "请输入选项D",
     rules: [
       {
-        // required: true,
+        required: true,
         message: "请输入选项D",
       },
     ],
@@ -273,6 +273,9 @@ function editFormChange(queryParams: partyQuestionFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
+  if (params.rightKey) {
+    params.rightKey = params.rightKey.toString();
+  }
   console.log(params, "1111");
 
   if (form.value.operType) {
@@ -299,6 +302,7 @@ function add() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
+  getRightKeyType("1");
   fieldData.value.forEach((item) => {
     if (item.propName == "orgCode") {
       item.disabled = false;
@@ -350,7 +354,11 @@ function handleCancel() {
   dlgVisible.value = false;
 }
 
-function preVipDepart(uploadInfo: any) {
+function downTmpXls() {
+  downloadTemp("vipInfoImport.xlsx", "会员信息批量导入模版");
+}
+
+function preQuestion(uploadInfo: any) {
   const file = uploadInfo.file;
   const formData = new FormData();
   formData.append("file", file); // uploadFileNames
@@ -365,22 +373,50 @@ function preVipDepart(uploadInfo: any) {
 
 //获取正确答案的选项类型 单选 or 判断 or 多选
 function getRightKeyType(value: string) {
-  if (value == "2") {
-    fieldFormItems.rightKey.radioBtn = false;
-    fieldFormItems.rightKey.checkGrpProps = true;
-  } else {
+  if (value == "3") {
+    nextTick(() => {
+      if (editForm.value) {
+        editForm.value.setFormVal({
+          rightKey: "",
+        });
+      }
+    });
     fieldFormItems.rightKey.radioBtn = true;
     fieldFormItems.rightKey.checkGrpProps = false;
-    //若为判断题 则不显示选项
-    if (value == "3") {
-      fieldFormItems.answerA.visible = false;
-      fieldFormItems.answerB.visible = false;
-      fieldFormItems.answerC.visible = false;
-      fieldFormItems.answerD.visible = false;
-      fieldFormItems.rightKey.options = [
-        { value: "A", label: "A 对" },
-        { value: "B", label: "B 错" },
-      ];
+    fieldFormItems.answerA.visible = false;
+    fieldFormItems.answerB.visible = false;
+    fieldFormItems.answerC.visible = false;
+    fieldFormItems.answerD.visible = false;
+    fieldFormItems.rightKey.options = [
+      { value: "A", label: "A 对" },
+      { value: "B", label: "B 错" },
+    ];
+  } else {
+    fieldFormItems.answerA.visible = true;
+    fieldFormItems.answerB.visible = true;
+    fieldFormItems.answerC.visible = true;
+    fieldFormItems.answerD.visible = true;
+    fieldFormItems.rightKey.options = quesAnswers;
+    if (value == "1") {
+      nextTick(() => {
+        if (editForm.value) {
+          editForm.value.setFormVal({
+            rightKey: "",
+          });
+        }
+      });
+      fieldFormItems.rightKey.radioBtn = true;
+      fieldFormItems.rightKey.checkGrpProps = false;
+    } else {
+      nextTick(() => {
+        if (editForm.value) {
+          editForm.value.setFormVal({
+            rightKey: [],
+          });
+        }
+      });
+      fieldFormItems.rightKey.radioBtn = false;
+      fieldFormItems.rightKey.checkGrpProps = true;
     }
   }
 }
@@ -396,10 +432,13 @@ function getRightKeyType(value: string) {
       <cu-button name="partyQuestion:add" type="primary" @click="add">
         新 增
       </cu-button>
+      <cu-button name="partyQuestion:download" @click="downTmpXls">
+        下载模板
+      </cu-button>
       <el-upload
         class="upload-demo"
         action=""
-        :http-request="preVipDepart"
+        :http-request="preQuestion"
         :show-file-list="false"
         style="margin-right: 10px; float: left"
       >
