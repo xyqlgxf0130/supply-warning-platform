@@ -1,103 +1,99 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from "vue";
-import { refdata } from "@/hooks/refdata";
-import {
-  partyQuestionList,
-  upload,
-  addPartyQuestion,
-} from "@/api/vip/partyQuestion";
-import { partyQuestionFace } from "@/interface/vip";
-import { quesTypes, openType, quesAnswers } from "@/api/cfg";
-import { message, Modal } from "@/utils/ui";
-import { downloadTemp } from "@/api/export/xls";
-import jsonTool from "@/utils/jsonTool";
+import { onMounted, ref, nextTick } from 'vue';
+import { refdata } from '@/hooks/refdata';
+import { partyQuestionList, upload, addPartyQuestion } from '@/api/vip/partyQuestion';
+import { partyQuestionFace } from '@/interface/vip';
+import { quesTypes, openType, quesAnswers } from '@/api/cfg';
+import { message, Modal } from '@/utils/ui';
+import { downloadTemp } from '@/api/export/xls';
+import jsonTool from '@/utils/jsonTool';
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const dlgVisible = ref(false);
 const tableCols = refdata.columnsRef([
   {
-    label: "机构",
-    propName: "orgCode",
-    propCode: "orgName",
-    width: "200px",
+    label: '机构',
+    propName: 'orgCode',
+    propCode: 'orgName',
+    width: '200px',
   },
   {
-    label: "题库类型",
-    propName: "quesType",
+    label: '题库类型',
+    propName: 'quesType',
     options: quesTypes,
-    width: "100px",
+    width: '100px',
   },
   {
-    label: "题目内容",
-    propName: "quesName",
-    width: "500px",
+    label: '题目内容',
+    propName: 'quesName',
+    width: '500px',
     overflow: true,
   },
 
   {
-    label: "正确答案",
-    propName: "rightKey",
-    width: "100px",
+    label: '正确答案',
+    propName: 'rightKey',
+    width: '100px',
   },
   {
-    label: "题目选项",
-    propName: "quesAnswer",
+    label: '题目选项',
+    propName: 'quesAnswer',
     overflow: true,
-    width: "450px",
+    width: '450px',
   },
   {
-    label: "状态",
-    propName: "status",
+    label: '状态',
+    propName: 'status',
     options: openType,
     // switchProps: {
     //   name: 'carPark:switch',
     //   onChange: statusChg,
     //   title: (scope: any) => (scope.status == '1' ? '停用' : '启用'),
     // },
-    width: "100px",
+    width: '100px',
   },
 
   {
-    label: "会员编号",
-    propName: "vipNo",
+    label: '会员编号',
+    propName: 'vipNo',
     // width: '200px',
   },
   {
-    label: "更新人",
-    propName: "updName",
+    label: '更新人',
+    propName: 'updName',
     // width: '180px',
   },
   {
-    label: "更新时间",
-    propName: "updTime",
-    width: "180px",
+    label: '更新时间',
+    propName: 'updTime',
+    width: '180px',
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: "机构名称",
-    propName: "orgCode",
-    placeholder: "请选择机构名称",
+    label: '机构名称',
+    propName: 'orgCode',
+    placeholder: '请选择机构名称',
     orgSelect: {},
     rules: [
       {
         required: true,
-        message: "请选择机构名称",
+        message: '请选择机构名称',
       },
     ],
     span: 12,
   },
   {
     selectProps: {},
-    label: "题目类型",
-    propName: "quesType",
+    label: '题目类型',
+    propName: 'quesType',
     options: quesTypes,
-    placeholder: "请选择题目类型",
+    placeholder: '请选择题目类型',
     rules: [
       {
         required: true,
-        message: "请选择题目类型",
+        message: '请选择题目类型',
       },
     ],
     // defaultValue: "1",
@@ -107,95 +103,95 @@ const fieldData = refdata.itemsRef([
 
   {
     inputProps: {
-      type: "textarea",
+      type: 'textarea',
       textRows: 2,
     },
-    label: "题库内容",
-    propName: "quesName",
-    placeholder: "请输入题库内容",
+    label: '题库内容',
+    propName: 'quesName',
+    placeholder: '请输入题库内容',
     rules: [
       {
         required: true,
-        message: "请输入题库内容",
+        message: '请输入题库内容',
       },
     ],
     span: 24,
   },
   {
-    label: "选项A",
-    propName: "answerA",
-    placeholder: "请输入选项A",
+    label: '选项A',
+    propName: 'answerA',
+    placeholder: '请输入选项A',
     rules: [
       {
         required: true,
-        message: "请输入选项A",
+        message: '请输入选项A',
       },
     ],
     span: 12,
   },
   {
-    label: "选项B",
-    propName: "answerB",
-    placeholder: "请输入选项B",
+    label: '选项B',
+    propName: 'answerB',
+    placeholder: '请输入选项B',
     rules: [
       {
         required: true,
-        message: "请输入选项B",
+        message: '请输入选项B',
       },
     ],
     span: 12,
   },
   {
-    label: "选项C",
-    propName: "answerC",
-    placeholder: "请输入选项C",
+    label: '选项C',
+    propName: 'answerC',
+    placeholder: '请输入选项C',
     rules: [
       {
         required: true,
-        message: "请输入选项C",
+        message: '请输入选项C',
       },
     ],
     span: 12,
   },
   {
-    label: "选项D",
-    propName: "answerD",
-    placeholder: "请输入选项D",
+    label: '选项D',
+    propName: 'answerD',
+    placeholder: '请输入选项D',
     rules: [
       {
         required: true,
-        message: "请输入选项D",
+        message: '请输入选项D',
       },
     ],
     span: 12,
   },
   {
     radioBtn: {},
-    label: "正确选项",
-    propName: "rightKey",
+    label: '正确选项',
+    propName: 'rightKey',
     options: quesAnswers,
-    placeholder: "请输入正确选项",
+    placeholder: '请输入正确选项',
     // defaultValue: "A",
     rules: [
       {
         required: true,
-        message: "请输入正确选项",
+        message: '请输入正确选项',
       },
     ],
     span: 12,
   },
   {
     inputProps: {
-      type: "textarea",
+      type: 'textarea',
       textRows: 2,
     },
-    label: "答案描述",
-    propName: "quesMemo",
-    placeholder: "请输入答案描述",
+    label: '答案描述',
+    propName: 'quesMemo',
+    placeholder: '请输入答案描述',
     rules: [
       {
         // required: true,
-        message: "请输入答案描述",
+        message: '请输入答案描述',
       },
     ],
     span: 24,
@@ -203,17 +199,17 @@ const fieldData = refdata.itemsRef([
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: "机构",
+    label: '机构',
     orgSelect: {},
-    propName: "orgCode",
-    placeholder: "请选择机构",
+    propName: 'orgCode',
+    placeholder: '请选择机构',
   },
   {
     selectProps: {},
-    label: "题库类型",
-    propName: "quesType",
+    label: '题库类型',
+    propName: 'quesType',
     options: quesTypes,
-    placeholder: "请选择题库类型",
+    placeholder: '请选择题库类型',
   },
 ]);
 
@@ -221,8 +217,8 @@ const form = refdata.formOper();
 const editForm = ref<null | HTMLFormElement>(null);
 const tableData = ref([] as partyQuestionFace[]);
 let search = ref({} as { [key: string]: any });
-const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
-const fieldFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
+const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
 
 let answer = [];
 async function getTableData() {
@@ -230,8 +226,8 @@ async function getTableData() {
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
   let data = await partyQuestionList<partyQuestionFace>(search.value, params);
-  tableData.value = data.rows.map((item) => {
-    let quesAnswer = "";
+  tableData.value = data.rows.map(item => {
+    let quesAnswer = '';
     JSON.parse(item.quesAnswer).forEach((item2: { id: any; answer: any }) => {
       quesAnswer += `${item2.id}:${item2.answer};`;
     });
@@ -261,7 +257,7 @@ function searchChange(searchParams: partyQuestionFace) {
 }
 
 function statusChg(checked: Boolean, row: any) {
-  row.status = checked ? "1" : "2";
+  row.status = checked ? '1' : '2';
   // editCarPark(row.id, row).then(() => {
   //   getTableData();
   //   message.success('状态切换成功');
@@ -276,13 +272,13 @@ function editFormChange(queryParams: partyQuestionFace) {
   if (params.rightKey) {
     params.rightKey = params.rightKey.toString();
   }
-  console.log(params, "1111");
+  console.log(params, '1111');
 
   if (form.value.operType) {
     delete params.id;
-    addPartyQuestion(params).then((res) => {
+    addPartyQuestion(params).then(res => {
       dlgVisible.value = false;
-      message.success("新增成功");
+      message.success('新增成功');
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -302,9 +298,9 @@ function add() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
-  getRightKeyType("1");
-  fieldData.value.forEach((item) => {
-    if (item.propName == "orgCode") {
+  getRightKeyType('1');
+  fieldData.value.forEach(item => {
+    if (item.propName == 'orgCode') {
       item.disabled = false;
     }
   });
@@ -355,16 +351,16 @@ function handleCancel() {
 }
 
 function downTmpXls() {
-  downloadTemp("partyQuestionImport.xlsx", "党员题库信息批量导入模版");
+  downloadTemp('partyQuestionImport', '党员题库批量导入模版');
 }
 
 function preQuestion(uploadInfo: any) {
   const file = uploadInfo.file;
   const formData = new FormData();
-  formData.append("file", file); // uploadFileNames
+  formData.append('file', file); // uploadFileNames
   let params = {};
-  upload(formData, params).then((res) => {
-    message.success("上传成功");
+  upload(formData, params).then(res => {
+    message.success('上传成功');
     setTimeout(() => {
       getTableData();
     }, 1000);
@@ -373,11 +369,11 @@ function preQuestion(uploadInfo: any) {
 
 //获取正确答案的选项类型 单选 or 判断 or 多选
 function getRightKeyType(value: string) {
-  if (value == "3") {
+  if (value == '3') {
     nextTick(() => {
       if (editForm.value) {
         editForm.value.setFormVal({
-          rightKey: "",
+          rightKey: '',
         });
       }
     });
@@ -388,8 +384,8 @@ function getRightKeyType(value: string) {
     fieldFormItems.answerC.visible = false;
     fieldFormItems.answerD.visible = false;
     fieldFormItems.rightKey.options = [
-      { value: "A", label: "A 对" },
-      { value: "B", label: "B 错" },
+      { value: 'A', label: 'A 对' },
+      { value: 'B', label: 'B 错' },
     ];
   } else {
     fieldFormItems.answerA.visible = true;
@@ -397,11 +393,11 @@ function getRightKeyType(value: string) {
     fieldFormItems.answerC.visible = true;
     fieldFormItems.answerD.visible = true;
     fieldFormItems.rightKey.options = quesAnswers;
-    if (value == "1") {
+    if (value == '1') {
       nextTick(() => {
         if (editForm.value) {
           editForm.value.setFormVal({
-            rightKey: "",
+            rightKey: '',
           });
         }
       });
@@ -424,46 +420,15 @@ function getRightKeyType(value: string) {
 
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      @search="searchChange"
-      ref="searchForm"
-    >
-      <cu-button name="partyQuestion:add" type="primary" @click="add">
-        新 增
-      </cu-button>
-      <cu-button name="partyQuestion:download" @click="downTmpXls">
-        下载模板
-      </cu-button>
-      <el-upload
-        class="upload-demo"
-        action=""
-        :http-request="preQuestion"
-        :show-file-list="false"
-        style="margin-right: 10px; float: left"
-      >
-        <cu-button size="small" type="primary" name="partyQuestion:import"
-          >批量新增</cu-button
-        >
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
+      <cu-button name="partyQuestion:add" type="primary" @click="add"> 新 增 </cu-button>
+      <cu-button name="partyQuestion:download" @click="downTmpXls"> 下载模板 </cu-button>
+      <el-upload class="upload-demo" action="" :http-request="preQuestion" :show-file-list="false" style="margin-right: 10px; float: left">
+        <cu-button size="small" type="primary" name="partyQuestion:import">批量新增</cu-button>
       </el-upload>
     </cu-action>
-    <cu-table
-      rowKey="id"
-      :columns="tableCols"
-      actionWidth="120px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      @pagechange="getTableData"
-    >
-    </cu-table>
-    <cu-dialog
-      width="700px"
-      :title="form.operType ? '新增' : '修改'"
-      :visible="dlgVisible"
-      @ok="handleOk"
-      @cancel="handleCancel"
-    >
+    <cu-table rowKey="id" :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData"> </cu-table>
+    <cu-dialog width="700px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
     </cu-dialog>
   </div>
