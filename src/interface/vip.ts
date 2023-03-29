@@ -127,3 +127,32 @@ export interface partyQuestionFace {
     updTime: Date
     updName: string
 }
+
+//
+export interface answerQuestionFace {
+    vipNo: string
+    vipName: string
+    vipLevel: string
+    vipRec: string
+    vipType: string
+    orgCode: string
+    orgName: string
+    amt: string
+    avatarUrl: string
+    companyType: string
+    departDis: string
+    departName: string
+    departNo: string
+    email: string
+    idNum: string
+    idType: string
+    isParty: string
+    mobilePhone: string
+    nickName: string
+    openId: string
+    remark: string
+    sex: string
+    status: string
+    crtTime: Date
+    updTime: Date
+}
