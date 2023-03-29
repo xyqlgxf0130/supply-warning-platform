@@ -26,6 +26,18 @@ export function addPartyQuestion(data: object) {
   )
 }
 
+
+// 党员题库修改
+export function editPartyQuestion(id: string, data: object) {
+  return request(
+    {
+      url: `partyQuestionBank/update/${id}`,
+      method: "PUT",
+      data,
+    }
+  )
+}
+
 // 批量导入/新增
 export function upload(data: FormData, params?: any, url = '/partyQuestionBank/batch') {
   return file.upload(data, params, url)
