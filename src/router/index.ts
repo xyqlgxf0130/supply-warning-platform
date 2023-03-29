@@ -293,14 +293,14 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/vip/vipCarOperating.vue'),
       },
-      // {
-      //   path: '/vip-menu-role',
-      //   name: 'vipMenuRole',
-      //   meta: {
-      //     title: '会员菜单',
-      //   },
-      //   component: () => import('@/view/vip/vipMenuRole.vue'),
-      // },
+      {
+        path: '/vip-car',
+        name: 'vipCar',
+        meta: {
+          title: '会员车辆',
+        },
+        component: () => import('@/view/vip/vipCar.vue'),
+      },
       {
         path: '/party-question',
         name: 'partyQuestion',
