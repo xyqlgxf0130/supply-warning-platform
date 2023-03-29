@@ -355,7 +355,7 @@ function handleCancel() {
 }
 
 function downTmpXls() {
-  downloadTemp("vipInfoImport.xlsx", "会员信息批量导入模版");
+  downloadTemp("partyQuestionImport.xlsx", "党员题库信息批量导入模版");
 }
 
 function preQuestion(uploadInfo: any) {
