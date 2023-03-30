@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { answerQuestionList } from '@/api/vip/answerQuestion';
+import { answerQuestionList, answerDownload } from '@/api/vip/answerQuestion';
 import { answerQuestionFace } from '@/interface/vip';
 import { vipLevels, openType, vipType, companyTypes, whetherTypes } from '@/api/cfg';
 import { message, Modal } from '@/utils/ui';
@@ -137,11 +137,8 @@ const searchFiled = refdata.itemsRef([
   },
 ]);
 
-const form = refdata.formOper();
-const editForm = ref<null | HTMLFormElement>(null);
 const tableData = ref([] as answerQuestionFace[]);
 let search = ref({} as { [key: string]: any });
-// const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
 
 async function getTableData() {
   loading.value = true;
@@ -169,152 +166,20 @@ function searchChange(searchParams: answerQuestionFace) {
   getTableData();
 }
 
-// // 获取正确答案的选项类型 单选 or 判断 or 多选
-// function getRightKeyType(value: string) {
-//   // console.log();
-//   if (value == '3') {
-//     nextTick(() => {
-//       if (editForm.value) {
-//         editForm.value.setFormVal({
-//           rightKey: '',
-//         });
-//       }
-//     });
-//     fieldFormItems.rightKey.radioBtn = true;
-//     fieldFormItems.rightKey.checkGrpProps = false;
-//     fieldFormItems.answerA.visible = false;
-//     fieldFormItems.answerB.visible = false;
-//     fieldFormItems.answerC.visible = false;
-//     fieldFormItems.answerD.visible = false;
-//     fieldFormItems.rightKey.options = [
-//       { value: 'A', label: 'A 对' },
-//       { value: 'B', label: 'B 错' },
-//     ];
-//   } else {
-//     fieldFormItems.rightKey.options = quesAnswers;
-//     fieldFormItems.answerA.visible = true;
-//     fieldFormItems.answerB.visible = true;
-//     fieldFormItems.answerC.visible = true;
-//     fieldFormItems.answerD.visible = true;
-//     if (value == '2') {
-//       nextTick(() => {
-//         if (editForm.value) {
-//           editForm.value.setFormVal({
-//             rightKey: [],
-//           });
-//         }
-//       });
-//       fieldFormItems.rightKey.radioBtn = false;
-//       fieldFormItems.rightKey.checkGrpProps = true;
-//     } else {
-//       nextTick(() => {
-//         if (editForm.value) {
-//           editForm.value.setFormVal({
-//             rightKey: '',
-//           });
-//         }
-//       });
-//       fieldFormItems.rightKey.radioBtn = true;
-//       fieldFormItems.rightKey.checkGrpProps = false;
-//     }
-//   }
-// }
-
-function editFormChange(queryParams: answerQuestionFace) {
-  if (!queryParams) {
-    return;
-  }
-  let params = Object.assign(queryParams, form.value);
-  if (params.rightKey) {
-    params.rightKey = params.rightKey.toString();
-  }
-  // console.log('params', params);
-  // return;
-  if (form.value.operType) {
-    delete params.id;
-    // addPartyQuestion(params).then(res => {
-    //   dlgVisible.value = false;
-    //   message.success('新增成功');
-    //   setTimeout(() => {
-    //     getTableData();
-    //   }, 1000);
-    // });
-  } else {
-    // editCarPark(params.id, params).then(res => {
-    //   dlgVisible.value = false;
-    //   message.success('修改成功');
-    //   setTimeout(() => {
-    //     getTableData();
-    //   }, 1000);
-    // });
-  }
+// 导出
+function putOut() {
+  answerDownload('xls/exportQuesAnswer', search.value, '党员题库').then(() => {
+    message.success('导出成功');
+  });
 }
-function handleOk(e: HTMLElement) {
-  //启动from表单里的提交editFormChange回调处理方法
-  if (editForm.value) {
-    editForm.value.submitForm(editFormChange);
-  }
-}
-function handleCancel() {
-  if (editForm.value) {
-    editForm.value.resetForm();
-  }
-  dlgVisible.value = false;
-}
-
-// function add() {
-//   if (editForm.value) {
-//     editForm.value.resetForm();
-//   }
-//   getRightKeyType('1');
-//   fieldData.value.forEach(item => {
-//     if (item.propName == 'orgCode') {
-//       item.disabled = false;
-//     }
-//   });
-//   form.value.operType = true;
-//   dlgVisible.value = true;
-// }
-
-// function downTmpXls() {
-//   downloadTemp('partyQuestionImport', '党员题库批量导入模版');
-// }
-
-// function preQuestion(uploadInfo: any) {
-//   const file = uploadInfo.file;
-//   const formData = new FormData();
-//   formData.append('file', file); // uploadFileNames
-//   let params = {};
-//   upload(formData, params).then(res => {
-//     message.success('上传成功');
-//     setTimeout(() => {
-//       getTableData();
-//     }, 1000);
-//   });
-// }
-
-// function statusChg(checked: Boolean, row: any) {
-//   row.status = checked ? '1' : '2';
-//   // editCarPark(row.id, row).then(() => {
-//   //   getTableData();
-//   //   message.success('状态切换成功');
-//   // });
-// }
 </script>
 
 <template>
   <div>
     <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-      <!-- <cu-button name="partyQuestion:add" type="primary" @click="add"> 新 增 </cu-button>
-      <cu-button name="partyQuestion:download" @click="downTmpXls"> 下载模板 </cu-button>
-      <el-upload class="upload-demo" action="" :http-request="preQuestion" :show-file-list="false" style="margin-right: 10px; float: left">
-        <cu-button size="small" type="primary" name="partyQuestion:import">批量新增</cu-button>
-      </el-upload> -->
+      <cu-button size="small" type="primary" name="answerQuestion:export" @click="putOut">导出</cu-button>
     </cu-action>
     <cu-table rowKey="id" :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData"> </cu-table>
-    <!-- <cu-dialog width="700px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
-      <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
-    </cu-dialog> -->
   </div>
 </template>
 
