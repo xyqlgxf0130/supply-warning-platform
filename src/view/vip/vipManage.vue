@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { vipType, vipstatus, idType, sexStr, vipLevels, companyTypes } from '@/api/cfg';
-import { vipInfoList, addVip, ToCompanyVip, upload, editVip, vipDownload } from '@/api/vip/vipManage';
+import { vipType, vipstatus, idType, sexStr, vipLevels, companyTypes, whetherTypes } from '@/api/cfg';
+import { vipInfoList, addVip, ToCompanyVip, upload, editVip, vipDownload, ToParty } from '@/api/vip/vipManage';
 import { vipInfoFace } from '@/interface/vip';
 import { message, Modal } from '@/utils/ui';
 import { downloadTemp } from '@/api/export/xls';
@@ -53,6 +53,11 @@ const tableCols = refdata.columnsRef([
     label: '会员等级',
     propName: 'vipLevel',
     options: vipLevels,
+  },
+  {
+    label: '是否为党员',
+    propName: 'isParty',
+    options: whetherTypes,
   },
   // {
   //   label: "证件类型",
@@ -251,6 +256,13 @@ const searchFiled = refdata.itemsRef([
     placeholder: '请选择会员状态',
   },
   {
+    selectProps: {},
+    label: '是否为党员',
+    propName: 'isParty',
+    options: whetherTypes,
+    placeholder: '是否为党员',
+  },
+  {
     inputProps: {},
     label: '会员名称',
     propName: 'vipName',
@@ -427,6 +439,19 @@ function turnWeCom() {
   });
 }
 
+function turnParty() {
+  if (selectedRowKeys.value.length == 0) {
+    message.error('请选择要转党的会员信息');
+    return false;
+  }
+  ToParty(selectedRowKeys.value).then(res => {
+    message.success('转换成功');
+    setTimeout(() => {
+      getTableData();
+    }, 1000);
+  });
+}
+
 function downTmpXls() {
   downloadTemp('vipInfoImport.xlsx', '会员信息批量导入模版');
 }
@@ -464,6 +489,7 @@ onMounted(() => {
     <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
       <cu-button name="vipManage:add" type="primary" @click="add"> + 新增 </cu-button>
       <cu-button name="vipManage:check" @click="turnWeCom"> 企业微信 </cu-button>
+      <cu-button name="vipManage:party" @click="turnParty"> 转为党员 </cu-button>
       <cu-button size="small" type="primary" name="vipManage:export" @click="putOut">导出</cu-button>
       <cu-button name="vipManage:download" @click="downTmpXls"> 下载模板 </cu-button>
       <el-upload class="upload-demo" action="" :http-request="preVipDepart" :show-file-list="false" style="margin-right: 10px; float: left">

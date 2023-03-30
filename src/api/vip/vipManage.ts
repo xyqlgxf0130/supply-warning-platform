@@ -45,6 +45,17 @@ export function ToCompanyVip(data: object) {
 	)
 }
 
+// 转为党员
+export function ToParty(data: object) {
+	return request(
+		{
+			url: "vipInfo/convertToParty",
+			method: "POST",
+			data,
+		}
+	)
+}
+
 // 会员菜单角色
 export function vipMenuRoleList<T>(data: object, params: object) {
 	return request<respFace<T>>(
