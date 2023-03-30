@@ -42,3 +42,8 @@ export function editPartyQuestion(id: string, data: object) {
 export function upload(data: FormData, params?: any, url = '/partyQuestionBank/batch') {
   return file.upload(data, params, url)
 }
+
+// 导出
+export function questionDownload(url: string, params: any, saveFile: string) {
+  return file.export(url, params, saveFile)
+}
