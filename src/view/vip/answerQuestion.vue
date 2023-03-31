@@ -1,13 +1,19 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { answerQuestionList, answerDownload } from '@/api/vip/answerQuestion';
-import { answerQuestionFace } from '@/interface/vip';
-import { vipLevels, openType, vipType, companyTypes, whetherTypes } from '@/api/cfg';
-import { message, Modal } from '@/utils/ui';
-import { downloadTemp } from '@/api/export/xls';
-import jsonTool from '@/utils/jsonTool';
-import datetool from '@/utils/dateTool';
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { answerQuestionList, answerDownload } from "@/api/vip/answerQuestion";
+import { answerQuestionFace } from "@/interface/vip";
+import {
+  vipLevels,
+  openType,
+  vipType,
+  companyTypes,
+  whetherTypes,
+} from "@/api/cfg";
+import { message, Modal } from "@/utils/ui";
+import { downloadTemp } from "@/api/export/xls";
+import jsonTool from "@/utils/jsonTool";
+import datetool from "@/utils/dateTool";
 const txnSearchDate = datetool.dayRange(-7);
 
 const loading = ref(false);
@@ -15,102 +21,118 @@ const pageOptions = refdata.pageOptions();
 const dlgVisible = ref(false);
 const tableCols = refdata.columnsRef([
   {
-    label: '机构',
-    propName: 'orgCode',
-    propCode: 'orgName',
-    width: '200px',
+    label: "机构",
+    propName: "orgCode",
+    propCode: "orgName",
+    width: "200px",
   },
 
   {
-    label: '会员号',
-    propName: 'vipNo',
-    propCode: 'vipName',
-    width: '200px',
+    label: "会员号",
+    propName: "vipNo",
+    propCode: "vipName",
+    width: "200px",
   },
   {
-    label: '会员等级',
-    propName: 'vipLevel',
+    label: "会员等级",
+    propName: "vipLevel",
     options: vipLevels,
-    width: '100px',
+    width: "100px",
   },
   {
-    label: '会员类型',
-    propName: 'vipType',
+    label: "会员类型",
+    propName: "vipType",
     options: vipType,
-    width: '120px',
+    width: "120px",
   },
   {
-    label: '手机号',
-    propName: 'mobilePhone',
+    label: "手机号",
+    propName: "mobilePhone",
     copy: true,
-    width: '120px',
+    width: "120px",
   },
 
   {
-    label: '企业会员',
-    propName: 'companyType',
+    label: "企业会员",
+    propName: "companyType",
     options: companyTypes,
-    width: '120px',
+    width: "120px",
   },
 
   {
-    label: '是否是党员',
-    propName: 'isParty',
+    label: "是否是党员",
+    propName: "isParty",
     options: whetherTypes,
-    width: '120px',
+    width: "120px",
   },
 
   {
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     options: openType,
     // switchProps: {
     //   name: 'carPark:switch',
     //   onChange: statusChg,
     //   title: (scope: any) => (scope.status == '1' ? '停用' : '启用'),
     // },
-    width: '100px',
+    width: "100px",
   },
   {
-    label: '备注',
-    propName: 'remark',
+    label: "备注",
+    propName: "remark",
     // width: '200px',
   },
   {
-    label: 'openId',
-    propName: 'openId',
+    label: "openId",
+    propName: "openId",
     // width: '180px',
   },
   {
-    label: '证件类型',
-    propName: 'idType',
+    label: "证件类型",
+    propName: "idType",
     // width: '180px',
   },
   {
-    label: '证件号',
-    propName: 'idNum',
+    label: "证件号",
+    propName: "idNum",
     // width: '180px',
   },
   {
-    label: '部门编号',
-    propName: 'departNo',
-    propCode: 'departName',
-    width: '200px',
+    label: "部门编号",
+    propName: "departNo",
+    propCode: "departName",
+    width: "200px",
   },
   {
-    label: '推荐会员编号',
-    propName: 'vipRec',
-    width: '120px',
+    label: "推荐会员编号",
+    propName: "vipRec",
+    width: "120px",
   },
   {
-    label: '昵称',
-    propName: 'nickName',
-    width: '120px',
+    label: "昵称",
+    propName: "nickName",
+    width: "120px",
   },
   {
-    label: '更新时间',
-    propName: 'updTime',
-    width: '180px',
+    label: "更新时间",
+    propName: "updTime",
+    width: "180px",
+  },
+  {
+    label: "答题数组",
+    propName: "quesGroup",
+  },
+  {
+    label: "答题结果集",
+    propName: "quesAnswer",
+  },
+  {
+    label: "答题分值",
+    propName: "answerPoint",
+  },
+  {
+    label: "答题时间",
+    propName: "answerTime",
   },
 ]);
 
@@ -120,20 +142,20 @@ const searchFiled = refdata.itemsRef([
       isRange: true,
       showTime: true,
     },
-    label: '答题时间',
-    propName: 'txntimeRange',
+    label: "答题时间",
+    propName: "txntimeRange",
     propNames: {
-      start: 'startTime',
-      end: 'endTime',
+      start: "startTime",
+      end: "endTime",
     },
     defaultValue: txnSearchDate,
-    placeholder: '答题时间',
+    placeholder: "答题时间",
   },
   {
     inputProps: {},
-    label: '会员号',
-    propName: 'vipNo',
-    placeholder: '请输入会员号',
+    label: "会员号",
+    propName: "vipNo",
+    placeholder: "请输入会员号",
   },
 ]);
 
@@ -168,18 +190,37 @@ function searchChange(searchParams: answerQuestionFace) {
 
 // 导出
 function putOut() {
-  answerDownload('xls/exportQuesAnswer', search.value, '党员题库').then(() => {
-    message.success('导出成功');
+  answerDownload("xls/exportQuesAnswer", search.value, "党员题库").then(() => {
+    message.success("导出成功");
   });
 }
 </script>
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-      <cu-button size="small" type="primary" name="answerQuestion:export" @click="putOut">导出</cu-button>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+    >
+      <cu-button
+        size="small"
+        type="primary"
+        name="answerQuestion:export"
+        @click="putOut"
+        >导出</cu-button
+      >
     </cu-action>
-    <cu-table rowKey="id" :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData"> </cu-table>
+    <cu-table
+      rowKey="id"
+      :columns="tableCols"
+      actionWidth="120px"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      @pagechange="getTableData"
+    >
+    </cu-table>
   </div>
 </template>
 
