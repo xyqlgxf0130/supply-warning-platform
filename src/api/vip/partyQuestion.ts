@@ -38,6 +38,17 @@ export function editPartyQuestion(id: string, data: object) {
   )
 }
 
+
+// 状态修改
+export function editStatus(id: string, status: string) {
+  return request(
+    {
+      url: `partyQuestionBank/updateStatus?status=${status}&id=${id}`,
+      method: "GET",
+    }
+  )
+}
+
 // 批量导入/新增
 export function upload(data: FormData, params?: any, url = '/partyQuestionBank/batch') {
   return file.upload(data, params, url)

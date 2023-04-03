@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { partyQuestionList, upload, addPartyQuestion, editPartyQuestion, questionDownload } from '@/api/vip/partyQuestion';
+import { partyQuestionList, upload, addPartyQuestion, editPartyQuestion, editStatus, questionDownload } from '@/api/vip/partyQuestion';
 import { partyQuestionFace } from '@/interface/vip';
 import { quesTypes, openType, quesAnswers } from '@/api/cfg';
 import { message, Modal } from '@/utils/ui';
@@ -253,7 +253,7 @@ function searchChange(searchParams: partyQuestionFace) {
 
 function statusChg(checked: Boolean, row: any) {
   row.status = checked ? '1' : '2';
-  editPartyQuestion(row.id, row).then(() => {
+  editStatus(row.id, row.status).then(() => {
     getTableData();
     message.success('状态切换成功');
   });
