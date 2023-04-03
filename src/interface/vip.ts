@@ -128,16 +128,29 @@ export interface partyQuestionFace {
     updName: string
 }
 
+// 党员题库修改
+export interface partyEditQuestionFace {
+    id: string
+    orgCode: string
+    quesAnswer: string
+    quesName: string
+    quesType: string
+    rightKey: string
+    quesMemo: string
+    status: string
+    crtTime: Date
+    crtName: string
+    updTime: Date
+    updName: string
+    vipNo: string
+    answer: string
+}
+
 //
 export interface answerQuestionFace {
-    vipNo: string
-    vipName: string
-    vipLevel: string
-    vipRec: string
-    vipType: string
-    orgCode: string
-    orgName: string
     amt: string
+    answerPoint: string
+    answerTime: Date
     avatarUrl: string
     companyType: string
     departDis: string
@@ -150,9 +163,18 @@ export interface answerQuestionFace {
     mobilePhone: string
     nickName: string
     openId: string
+    orgCode: string
+    orgName: string
+    quesAnswer: string
+    quesGroup: string
     remark: string
     sex: string
     status: string
+    vipLevel: string
+    vipName: string
+    vipNo: string
+    vipRec: string
+    vipType: string
     crtTime: Date
     updTime: Date
 }

@@ -38,6 +38,15 @@ export function editPartyQuestion(id: string, data: object) {
   )
 }
 
+export function delPartyQuestion(id: string) {
+  return request(
+    {
+      url: "partyQuestionBank/" + id,
+      method: "DELETE",
+    }
+  )
+}
+
 
 // 状态修改
 export function editStatus(id: string, status: string) {
