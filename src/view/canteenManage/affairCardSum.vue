@@ -1,48 +1,46 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from "vue";
-import { getCardSum } from "@/api/canteenManage/affairCardSum";
-import {
-  getDepartList,
-  CanteenDownload,
-} from "@/api/canteenManage/canteenOrder";
-import { CardSumFace, departListFace } from "@/interface/canteen";
-import { refdata } from "@/hooks/refdata";
-import jsonTool from "@/utils/jsonTool";
-import datetool from "@/utils/dateTool";
+import { onMounted, ref, nextTick } from 'vue';
+import { getCardSum } from '@/api/canteenManage/affairCardSum';
+import { getDepartList, CanteenDownload } from '@/api/canteenManage/canteenOrder';
+import { CardSumFace, departListFace } from '@/interface/canteen';
+import { refdata } from '@/hooks/refdata';
+import { message, Modal } from '@/utils/ui';
+import jsonTool from '@/utils/jsonTool';
+import datetool from '@/utils/dateTool';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const gatherVisible = ref(false);
 const pageOptions = refdata.pageOptions();
-const txnSearchDate = datetool.dayRange(0, "day");
+const txnSearchDate = datetool.dayRange(0, 'day');
 const tableCols = refdata.columnsRef([
   {
-    label: "部门信息",
-    propName: "vipName",
-    propCode: "vipNo",
-    width: "300px",
+    label: '部门信息',
+    propName: 'vipName',
+    propCode: 'vipNo',
+    width: '300px',
   },
   {
-    label: "消费会员",
-    propName: "vipSaleName",
-    propCode: "vipNoSale",
-    width: "300px",
+    label: '消费会员',
+    propName: 'vipSaleName',
+    propCode: 'vipNoSale',
+    width: '300px',
   },
   {
-    label: "消费时间",
-    propName: "crtTime",
-    width: "300px",
+    label: '消费时间',
+    propName: 'crtTime',
+    width: '300px',
   },
   {
-    label: "交易金额",
-    propName: "txnAmt",
+    label: '交易金额',
+    propName: 'txnAmt',
     precision: 2,
   },
 ]);
 const payTypeCols = refdata.columnsRef([
   {
-    label: "总金额",
-    propName: "sumAmt",
+    label: '总金额',
+    propName: 'sumAmt',
     precision: 2,
   },
   // {
@@ -56,21 +54,21 @@ const searchFiled = refdata.itemsRef([
       isRange: true,
       showTime: false,
     },
-    label: "交易日期",
-    propName: "txntimeRange",
+    label: '交易日期',
+    propName: 'txntimeRange',
     propNames: {
-      start: "startTime",
-      end: "endTime",
+      start: 'startTime',
+      end: 'endTime',
     },
     // defaultValue: txnSearchDate,
-    placeholder: "交易日期",
+    placeholder: '交易日期',
   },
   {
     selectProps: {},
-    label: "部门",
-    propName: "departNo",
-    placeholder: "请选择部门",
-    width: "200px",
+    label: '部门',
+    propName: 'departNo',
+    placeholder: '请选择部门',
+    width: '200px',
     // onChange: getDepartInfo,
   },
 ]);
@@ -82,7 +80,7 @@ let mapData = ref({});
 type Key = string | number;
 // const gatherFormItems = jsonTool.arrayToJson(gatherFieldData.value, 'propName');
 // const filedFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
-const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
 const searchForm = ref<null | HTMLFormElement>(null);
 
 async function getTableData() {
@@ -135,7 +133,7 @@ async function getDepartOptions() {
   searchFormItems.departNo.options =
     // filedFormItems.departNo.options =
     // gatherFormItems.departNo.options =
-    departOptions.map((item) => {
+    departOptions.map(item => {
       return {
         label: item.departName,
         value: item.id,
@@ -222,11 +220,9 @@ function putOut() {
   // };
 
   // let params = Object.assign(search.value, form);
-  CanteenDownload("xls/exportCardSum", search.value, "食堂交易汇总").then(
-    () => {
-      message.success("导出成功");
-    }
-  );
+  CanteenDownload('xls/exportCardSum', search.value, '食堂公务卡汇总').then(() => {
+    message.success('导出成功');
+  });
 }
 
 onMounted(() => {
@@ -238,29 +234,11 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action
-      :form-items="searchFiled"
-      ref="searchForm"
-      @search="searchChange"
-      :isMount="false"
-    >
-      <cu-button
-        size="small"
-        type="primary"
-        name="affairCardSum:export"
-        @click="putOut"
-        >导出</cu-button
-      >
+    <cu-action :form-items="searchFiled" ref="searchForm" @search="searchChange" :isMount="false">
+      <cu-button size="small" type="primary" name="affairCardSum:export" @click="putOut">导出</cu-button>
     </cu-action>
     <cu-card :items="payTypeCols" :data-list="mapData"></cu-card>
-    <cu-table
-      :columns="tableCols"
-      :data-list="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      @pagechange="getTableData"
-    >
-    </cu-table>
+    <cu-table :columns="tableCols" :data-list="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData"> </cu-table>
     <!-- <cu-dialog width="700px" title="批量删除" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="delForm" :span="24"> </cu-form>
     </cu-dialog>
