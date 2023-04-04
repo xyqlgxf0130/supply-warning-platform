@@ -192,7 +192,7 @@ function searchChange(searchParams: answerQuestionFace) {
 
 // 导出
 function putOut() {
-  answerDownload("xls/exportQuesAnswer", search.value, "党员题库").then(() => {
+  answerDownload("xls/exportQuesAnswer", search.value, "答题结果").then(() => {
     message.success("导出成功");
   });
 }
