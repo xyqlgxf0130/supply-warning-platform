@@ -33,18 +33,18 @@ const tableCols = refdata.columnsRef([
     propCode: "vipName",
     width: "200px",
   },
-  {
-    label: "会员等级",
-    propName: "vipLevel",
-    options: vipLevels,
-    width: "100px",
-  },
-  {
-    label: "会员类型",
-    propName: "vipType",
-    options: vipType,
-    width: "120px",
-  },
+  // {
+  //   label: "会员等级",
+  //   propName: "vipLevel",
+  //   options: vipLevels,
+  //   width: "100px",
+  // },
+  // {
+  //   label: "会员类型",
+  //   propName: "vipType",
+  //   options: vipType,
+  //   width: "120px",
+  // },
   {
     label: "手机号",
     propName: "mobilePhone",
@@ -52,79 +52,81 @@ const tableCols = refdata.columnsRef([
     width: "120px",
   },
 
-  {
-    label: "企业会员",
-    propName: "companyType",
-    options: companyTypes,
-    width: "120px",
-  },
+  // {
+  //   label: "企业会员",
+  //   propName: "companyType",
+  //   options: companyTypes,
+  //   width: "120px",
+  // },
 
-  {
-    label: "是否是党员",
-    propName: "isParty",
-    options: whetherTypes,
-    width: "120px",
-  },
+  // {
+  //   label: "是否是党员",
+  //   propName: "isParty",
+  //   options: whetherTypes,
+  //   width: "120px",
+  // },
 
-  {
-    label: "状态",
-    propName: "status",
-    options: openType,
-    // switchProps: {
-    //   name: 'carPark:switch',
-    //   onChange: statusChg,
-    //   title: (scope: any) => (scope.status == '1' ? '停用' : '启用'),
-    // },
-    width: "100px",
-  },
-  {
-    label: "备注",
-    propName: "remark",
-    // width: '200px',
-  },
-  {
-    label: "openId",
-    propName: "openId",
-    // width: '180px',
-  },
-  {
-    label: "证件类型",
-    propName: "idType",
-    // width: '180px',
-  },
-  {
-    label: "证件号",
-    propName: "idNum",
-    // width: '180px',
-  },
-  {
-    label: "部门编号",
-    propName: "departNo",
-    propCode: "departName",
-    width: "200px",
-  },
-  {
-    label: "推荐会员编号",
-    propName: "vipRec",
-    width: "120px",
-  },
-  {
-    label: "昵称",
-    propName: "nickName",
-    width: "120px",
-  },
-  {
-    label: "更新时间",
-    propName: "updTime",
-    width: "180px",
-  },
+  // {
+  //   label: "状态",
+  //   propName: "status",
+  //   options: openType,
+  //   // switchProps: {
+  //   //   name: 'carPark:switch',
+  //   //   onChange: statusChg,
+  //   //   title: (scope: any) => (scope.status == '1' ? '停用' : '启用'),
+  //   // },
+  //   width: "100px",
+  // },
+  // {
+  //   label: "备注",
+  //   propName: "remark",
+  //   // width: '200px',
+  // },
+  // {
+  //   label: "openId",
+  //   propName: "openId",
+  //   // width: '180px',
+  // },
+  // {
+  //   label: "证件类型",
+  //   propName: "idType",
+  //   // width: '180px',
+  // },
+  // {
+  //   label: "证件号",
+  //   propName: "idNum",
+  //   // width: '180px',
+  // },
+  // {
+  //   label: "部门编号",
+  //   propName: "departNo",
+  //   propCode: "departName",
+  //   width: "200px",
+  // },
+  // {
+  //   label: "推荐会员编号",
+  //   propName: "vipRec",
+  //   width: "120px",
+  // },
+  // {
+  //   label: "昵称",
+  //   propName: "nickName",
+  //   width: "120px",
+  // },
+  // {
+  //   label: "更新时间",
+  //   propName: "updTime",
+  //   width: "180px",
+  // },
   {
     label: "答题数组",
     propName: "quesGroup",
+    overflow: true,
   },
   {
     label: "答题结果集",
     propName: "quesAnswer",
+    overflow: true,
   },
   {
     label: "答题分值",
