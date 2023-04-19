@@ -148,6 +148,7 @@ export interface partyEditQuestionFace {
 
 //
 export interface answerQuestionFace {
+    id:string
     amt: string
     answerPoint: string
     answerTime: Date
@@ -177,4 +178,7 @@ export interface answerQuestionFace {
     vipType: string
     crtTime: Date
     updTime: Date
+    number: string
+    startTime: Date
+    endTime: Date
 }
