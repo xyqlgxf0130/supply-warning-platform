@@ -48,12 +48,24 @@ export function editPartyQuestionCycle(id: string, data: object) {
   )
 }
 
-// 答题周期删除 
-export function delPartyQuestionCycle(id: string) {
+// 周期查询 
+export function cycleList(data: object) {
   return request(
     {
-      url: "partyQuestionCycle/" + id,
-      method: "DELETE",
+      url: "partyQuestionCycle/list",
+      data,
+      method: "GET",
+    }
+  )
+}
+
+// 数据汇总 
+export function cycleDataSum(data: object) {
+  return request(
+    {
+      url: "partyQuestionAnswer/sumData",
+      data,
+      method: "POST",
     }
   )
 }
@@ -62,4 +74,15 @@ export function delPartyQuestionCycle(id: string) {
 // 导出
 export function answerDownload(url: string, params: any, saveFile: string) {
   return file.export(url, params, saveFile)
+}
+
+
+// 答题周期删除 
+export function delPartyQuestionCycle(id: string) {
+  return request(
+    {
+      url: "partyQuestionCycle/" + id,
+      method: "DELETE",
+    }
+  )
 }
