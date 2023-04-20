@@ -181,4 +181,5 @@ export interface answerQuestionFace {
     number: string
     startTime: Date
     endTime: Date
+    memo:string
 }

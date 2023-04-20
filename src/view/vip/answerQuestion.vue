@@ -10,7 +10,7 @@ import { message, Modal } from "@/utils/ui";
 import { downloadTemp } from "@/api/export/xls";
 import jsonTool from "@/utils/jsonTool";
 import datetool from "@/utils/dateTool";
-const txnSearchDate = datetool.dayRange(-7);
+const txnSearchDate = datetool.dayRange(-1);
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -27,6 +27,16 @@ const tableCols = refdata.columnsRef([
     label: "会员号",
     propName: "vipNo",
     propCode: "vipName",
+    width: "200px",
+  },
+  {
+    label: "开始时间",
+    propName: "startTime",
+    width: "200px",
+  },
+  {
+    label: "结束时间",
+    propName: "endTime",
     width: "200px",
   },
   // {
@@ -205,8 +215,15 @@ const fieldData = refdata.itemsRef([
         message: '请选择状态',
       },
     ],
+    defaultValue: '1',
     span: 24,
-  }
+  },
+  {
+    label: '描述',
+    propName: 'memo',
+    span: 24,
+    visible: false
+  },
   ])
   
 const searchFiled = refdata.itemsRef([
@@ -272,6 +289,7 @@ function editFormChange(queryParams: answerQuestionFace ) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
+  console.log('params11111',params);
   
 
   if (form.value.operType) {
@@ -314,7 +332,7 @@ function edit(row: answerQuestionFace ) {
       item.disabled = true;
     }
   });
-    let { id, orgCode, number, vipNo, startTime, endTime,status} = row;
+    let { id, orgCode, number, vipNo, startTime, endTime,status,memo} = row;
   form.value = {
     operType: false,
     id,
@@ -322,7 +340,7 @@ function edit(row: answerQuestionFace ) {
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ orgCode, number, vipNo, startTime, endTime,status});
+      editForm.value.setFormVal({ orgCode, number, vipNo, startTime, endTime,status,memo});
     }
   });
 }
