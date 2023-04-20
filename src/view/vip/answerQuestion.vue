@@ -1,15 +1,13 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from "vue";
-import { refdata } from "@/hooks/refdata";
-import { answerQuestionList, answerDownload, addPartyQuestionCycle, editPartyQuestionCycle,delPartyQuestionCycle} from "@/api/vip/answerQuestion";
-import { answerQuestionFace } from "@/interface/vip";
-import {
-  statuss
-} from "@/api/cfg";
-import { message, Modal } from "@/utils/ui";
-import { downloadTemp } from "@/api/export/xls";
-import jsonTool from "@/utils/jsonTool";
-import datetool from "@/utils/dateTool";
+import { onMounted, ref, nextTick } from 'vue';
+import { refdata } from '@/hooks/refdata';
+import { answerQuestionList, answerDownload, addPartyQuestionCycle, editPartyQuestionCycle, delPartyQuestionCycle } from '@/api/vip/answerQuestion';
+import { answerQuestionFace } from '@/interface/vip';
+import { statuss } from '@/api/cfg';
+import { message, Modal } from '@/utils/ui';
+import { downloadTemp } from '@/api/export/xls';
+import jsonTool from '@/utils/jsonTool';
+import datetool from '@/utils/dateTool';
 const txnSearchDate = datetool.dayRange(-1);
 
 const loading = ref(false);
@@ -17,27 +15,27 @@ const pageOptions = refdata.pageOptions();
 const dlgVisible = ref(false);
 const tableCols = refdata.columnsRef([
   {
-    label: "机构",
-    propName: "orgCode",
-    propCode: "orgName",
-    width: "200px",
+    label: '机构',
+    propName: 'orgCode',
+    propCode: 'orgName',
+    width: '200px',
   },
 
   {
-    label: "会员号",
-    propName: "vipNo",
-    propCode: "vipName",
-    width: "200px",
+    label: '会员号',
+    propName: 'vipNo',
+    propCode: 'vipName',
+    width: '200px',
   },
   {
-    label: "开始时间",
-    propName: "startTime",
-    width: "200px",
+    label: '开始时间',
+    propName: 'startTime',
+    width: '200px',
   },
   {
-    label: "结束时间",
-    propName: "endTime",
-    width: "200px",
+    label: '结束时间',
+    propName: 'endTime',
+    width: '200px',
   },
   // {
   //   label: "会员等级",
@@ -52,10 +50,10 @@ const tableCols = refdata.columnsRef([
   //   width: "120px",
   // },
   {
-    label: "手机号",
-    propName: "mobilePhone",
+    label: '手机号',
+    propName: 'mobilePhone',
     copy: true,
-    width: "120px",
+    width: '120px',
   },
 
   // {
@@ -125,39 +123,39 @@ const tableCols = refdata.columnsRef([
   //   width: "180px",
   // },
   {
-    label: "答题数组",
-    propName: "quesGroup",
+    label: '答题数组',
+    propName: 'quesGroup',
     overflow: true,
   },
   {
-    label: "答题结果集",
-    propName: "quesAnswer",
+    label: '答题结果集',
+    propName: 'quesAnswer',
     overflow: true,
   },
   {
-    label: "答题分值",
-    propName: "answerPoint",
+    label: '答题分值',
+    propName: 'answerPoint',
   },
   {
-    label: "答题时间",
-    propName: "answerTime",
+    label: '答题时间',
+    propName: 'answerTime',
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: "机构名称",
-    propName: "orgCode",
-    placeholder: "请选择机构名称",
+    label: '机构名称',
+    propName: 'orgCode',
+    placeholder: '请选择机构名称',
     orgSelect: {},
     rules: [
       {
         required: true,
-        message: "请选择机构名称",
+        message: '请选择机构名称',
       },
     ],
     span: 16,
   },
-   {
+  {
     inputProps: {},
     label: '会员编号',
     propName: 'vipNo',
@@ -170,7 +168,7 @@ const fieldData = refdata.itemsRef([
       },
     ],
   },
-   {
+  {
     inputProps: {},
     label: '答题总次数',
     propName: 'number',
@@ -183,10 +181,10 @@ const fieldData = refdata.itemsRef([
       },
     ],
   },
-   {
+  {
     datePicker: {
       isRange: true,
-      showTime: true,
+      showTime: false,
     },
     label: '答题时间',
     propName: 'txntimeRange',
@@ -202,8 +200,9 @@ const fieldData = refdata.itemsRef([
         message: '请填写时间范围',
       },
     ],
+    // dateChange: getNowDate,
   },
-    {
+  {
     selectProps: {},
     label: '状态',
     propName: 'status',
@@ -222,30 +221,30 @@ const fieldData = refdata.itemsRef([
     label: '描述',
     propName: 'memo',
     span: 24,
-    visible: false
+    visible: false,
   },
-  ])
-  
+]);
+
 const searchFiled = refdata.itemsRef([
   {
     datePicker: {
       isRange: true,
       showTime: true,
     },
-    label: "答题时间",
-    propName: "txntimeRange",
+    label: '答题时间',
+    propName: 'txntimeRange',
     propNames: {
-      start: "startTime",
-      end: "endTime",
+      start: 'startTime',
+      end: 'endTime',
     },
     defaultValue: txnSearchDate,
-    placeholder: "答题时间",
+    placeholder: '答题时间',
   },
   {
     inputProps: {},
-    label: "会员号",
-    propName: "vipNo",
-    placeholder: "请输入会员号",
+    label: '会员号',
+    propName: 'vipNo',
+    placeholder: '请输入会员号',
   },
 ]);
 
@@ -253,14 +252,14 @@ const tableData = ref([] as answerQuestionFace[]);
 let search = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
 const form = refdata.formOper();
-const fieldFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
+const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
 
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
   let data = await answerQuestionList<answerQuestionFace>(search.value, params);
-  
+
   tableData.value = data.rows;
 
   pageOptions.total = data.total;
@@ -282,28 +281,37 @@ function searchChange(searchParams: answerQuestionFace) {
   getTableData();
 }
 
-
 // 数据提交
-function editFormChange(queryParams: answerQuestionFace ) {
+// 时间回填
+let dateRange: Date[] = [];
+function editFormChange(queryParams: answerQuestionFace) {
   if (!queryParams) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
-  console.log('params11111',params);
-  
+  console.log('params11111', params);
+  console.log('dateRange', dateRange);
+
+  if (params.startTime < dateRange[0]) {
+    message.error('提示内容');
+    return;
+  }
+  return false;
 
   if (form.value.operType) {
     // delete params.id;
-    addPartyQuestionCycle(params).then((res) => {
+    addPartyQuestionCycle(params).then(res => {
       dlgVisible.value = false;
-      message.success("新增成功");
+      message.success('新增成功');
       setTimeout(() => {
         getTableData();
       }, 1000);
     });
   } else {
+    if (dateRange) {
+    }
     editPartyQuestionCycle(params.id, params).then((res: any) => {
-      message.success("修改成功");
+      message.success('修改成功');
       dlgVisible.value = false;
       setTimeout(() => {
         getTableData();
@@ -317,8 +325,8 @@ function add() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
-  fieldData.value.forEach((item) => {
-    if (item.propName == "orgCode") {
+  fieldData.value.forEach(item => {
+    if (item.propName == 'orgCode' || item.propName == 'vipNo') {
       item.disabled = false;
     }
   });
@@ -326,13 +334,15 @@ function add() {
   dlgVisible.value = true;
 }
 // 修改显示
-function edit(row: answerQuestionFace ) {
-  fieldData.value.forEach((item) => {
-    if (item.propName == "orgCode") {
+function edit(row: answerQuestionFace) {
+  fieldData.value.forEach(item => {
+    if (item.propName == 'orgCode' || item.propName == 'vipNo') {
       item.disabled = true;
     }
   });
-    let { id, orgCode, number, vipNo, startTime, endTime,status,memo} = row;
+  let { id, orgCode, number, vipNo, startTime, endTime, status, memo } = row;
+  // 时间回填
+  dateRange = [startTime, endTime];
   form.value = {
     operType: false,
     id,
@@ -340,11 +350,11 @@ function edit(row: answerQuestionFace ) {
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ orgCode, number, vipNo, startTime, endTime,status,memo});
+      editForm.value.setFormVal({ orgCode, number, vipNo, startTime, endTime, status, memo, txntimeRange: dateRange });
     }
   });
 }
- 
+
 function handleOk(e: HTMLElement) {
   //启动from表单里的提交editFormChange回调处理方法
   if (editForm.value) {
@@ -359,8 +369,8 @@ function handleCancel() {
 }
 // 导出
 function putOut() {
-  answerDownload("xls/exportQuesAnswer", search.value, "答题结果").then(() => {
-    message.success("导出成功");
+  answerDownload('xls/exportQuesAnswer', search.value, '答题结果').then(() => {
+    message.success('导出成功');
   });
 }
 
@@ -368,10 +378,10 @@ function putOut() {
 function del(row: answerQuestionFace) {
   // console.log('row', row);
   Modal.confirm({
-    title: "确定删除操作？",
+    title: '确定删除操作？',
     onOk() {
       delPartyQuestionCycle(row.id).then(() => {
-        message.success("删除成功");
+        message.success('删除成功');
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -385,21 +395,19 @@ function del(row: answerQuestionFace) {
 <template>
   <div>
     <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-    <cu-button name="answerQuestion:add" type="primary" @click="add">新 增</cu-button>
+      <cu-button name="answerQuestion:add" type="primary" @click="add">新 增</cu-button>
       <cu-button size="small" type="primary" name="answerQuestion:export" @click="putOut">导出</cu-button>
     </cu-action>
     <!-- <cu-table rowKey="id" :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData"> -->
-      <cu-table :columns="tableCols" actionWidth="100px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
-    <template #action="{ scope }">
+    <cu-table :columns="tableCols" actionWidth="100px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+      <template #action="{ scope }">
         <button-grp>
-          <cu-button @click="edit(scope)" size="small" shape="round" name="answerQuestion:edit" iconName="edit" color="blue">
-          </cu-button>
-          <cu-button @click="del(scope)" size="small" shape="round" name="answerQuestion:del" iconName="del" color="red">
-          </cu-button>
+          <cu-button @click="edit(scope)" size="small" shape="round" name="answerQuestion:edit" iconName="edit" color="blue"> </cu-button>
+          <cu-button @click="del(scope)" size="small" shape="round" name="answerQuestion:del" iconName="del" color="red"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
-     <cu-dialog width="600px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
+    <cu-dialog width="600px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
     </cu-dialog>
   </div>

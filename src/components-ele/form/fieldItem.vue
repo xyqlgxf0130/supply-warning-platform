@@ -101,7 +101,6 @@ const defaultTime2: [Date, Date] = [new Date(2000, 1, 1, 0, 0, 0), new Date(2000
 const defaultTime1 = [new Date(2000, 1, 1, 0, 0, 0)];
 
 //  console.log(props.formItem.propName,props.formVal[props.formItem.propName])
-
 function dateChange(curDate: any) {
   console.log('datechange', curDate, '===>', curDate?.length);
   if (!props.formItem.propNames) return;
