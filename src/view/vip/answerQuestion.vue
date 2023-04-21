@@ -419,6 +419,12 @@ function handleCancel() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
+  if (innerSearchForm.value) {
+    innerSearchForm.value.setFormVal({
+      cycleTime: '',
+    });
+  }
+
   dlgVisible.value = false;
   cycleVisible.value = false;
 }
@@ -449,10 +455,6 @@ function del(row: answerQuestionFace) {
 const searchVipNo = ref('');
 // 查看周期
 async function look(row: answerQuestionFace) {
-  // 清除之前的搜索记录
-  nextTick(() => {
-    innerSearchFiledItems.cycleTime.defaultValue = '';
-  });
   cycleVisible.value = true;
   let { vipNo } = row;
   let data = await cycleList<string[]>(vipNo);
