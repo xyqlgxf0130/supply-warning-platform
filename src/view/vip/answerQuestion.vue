@@ -31,16 +31,6 @@ const tableCols = refdata.columnsRef([
     propCode: 'vipName',
     width: '200px',
   },
-  {
-    label: '开始时间',
-    propName: 'startTime',
-    width: '200px',
-  },
-  {
-    label: '结束时间',
-    propName: 'endTime',
-    width: '200px',
-  },
   // {
   //   label: "会员等级",
   //   propName: "vipLevel",
@@ -276,16 +266,16 @@ const innerTableCols = refdata.columnsRef([
     propCode: 'vipName',
     width: '200px',
   },
-  {
-    label: '答题起始时间',
-    propName: 'startTime',
-    width: '200px',
-  },
-  {
-    label: '答题结束时间',
-    propName: 'endTime',
-    width: '200px',
-  },
+  // {
+  //   label: '答题起始时间',
+  //   propName: 'startTime',
+  //   width: '200px',
+  // },
+  // {
+  //   label: '答题结束时间',
+  //   propName: 'endTime',
+  //   width: '200px',
+  // },
   {
     label: '周期内能答题总次数',
     propName: 'number',
