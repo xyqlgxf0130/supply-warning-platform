@@ -25,6 +25,16 @@ export function answerQuestionList<T>(data: object, params: object) {
   )
 }
 
+// 周期查询 
+export function cycleList<T>(vipNo: string) {
+  return request<T>(
+    {
+      url: "partyQuestionCycle/list?vipNo="+vipNo,
+      method: "GET",
+    }
+  )
+}
+
 // 答题周期新增
 export function addPartyQuestionCycle(data: object) {
   return request(
@@ -48,16 +58,7 @@ export function editPartyQuestionCycle(id: string, data: object) {
   )
 }
 
-// 周期查询 
-export function cycleList(data: object) {
-  return request(
-    {
-      url: "partyQuestionCycle/list",
-      data,
-      method: "GET",
-    }
-  )
-}
+
 
 // 数据汇总 
 export function cycleDataSum(data: object) {

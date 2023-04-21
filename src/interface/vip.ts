@@ -181,5 +181,17 @@ export interface answerQuestionFace {
     number: string
     startTime: Date
     endTime: Date
-    memo:string
+    memo: string
+}
+
+export interface sumAnswersFace {
+    orgCode: string
+    orgName: string
+    vipName: string
+    vipNo: string
+    number: string
+    startTime: Date
+    endTime: Date
+    sumAnswerPoint: string
+    avgAnswerPoint: string
 }
