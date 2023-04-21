@@ -148,7 +148,7 @@ export interface partyEditQuestionFace {
 
 //
 export interface answerQuestionFace {
-    id:string
+    id: string
     amt: string
     answerPoint: string
     answerTime: Date
@@ -190,8 +190,10 @@ export interface sumAnswersFace {
     vipName: string
     vipNo: string
     number: string
-    startTime: Date
-    endTime: Date
     sumAnswerPoint: string
     avgAnswerPoint: string
+}
+
+export interface cycleSearchFace {
+    cycleTime: string
 }

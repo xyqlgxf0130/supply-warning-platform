@@ -29,7 +29,7 @@ export function answerQuestionList<T>(data: object, params: object) {
 export function cycleList<T>(vipNo: string) {
   return request<T>(
     {
-      url: "partyQuestionCycle/list?vipNo="+vipNo,
+      url: "partyQuestionCycle/list?vipNo=" + vipNo,
       method: "GET",
     }
   )
@@ -61,8 +61,8 @@ export function editPartyQuestionCycle(id: string, data: object) {
 
 
 // 数据汇总 
-export function cycleDataSum(data: object) {
-  return request(
+export function cycleDataSum<T>(data: object) {
+  return request<T>(
     {
       url: "partyQuestionAnswer/sumData",
       data,

@@ -2,7 +2,7 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { answerQuestionList, answerDownload, addPartyQuestionCycle, editPartyQuestionCycle, delPartyQuestionCycle, cycleList, cycleDataSum } from '@/api/vip/answerQuestion';
-import { answerQuestionFace,sumAnswersFace } from '@/interface/vip';
+import { answerQuestionFace, sumAnswersFace, cycleSearchFace } from '@/interface/vip';
 import { statuss } from '@/api/cfg';
 import { message, Modal } from '@/utils/ui';
 import { downloadTemp } from '@/api/export/xls';
@@ -256,15 +256,10 @@ const innerSearchFiled = refdata.itemsRef([
   {
     selectProps: {},
     label: '答题周期',
-    propName: 'status',
+    propName: 'cycleTime',
     placeholder: '请选择答题周期',
-    rules: [
-      {
-        required: true,
-        message: '请选择答题周期',
-      },
-    ],
     span: 24,
+    width: '300px',
   },
 ]);
 
@@ -296,7 +291,7 @@ const innerTableCols = refdata.columnsRef([
     propName: 'number',
     width: '200px',
   },
-   {
+  {
     label: '平均分',
     propName: 'avgAnswerPoint',
     width: '200px',
@@ -306,15 +301,16 @@ const innerTableCols = refdata.columnsRef([
     propName: 'sumAnswerPoint',
     width: '200px',
   },
-  ]);
+]);
 const tableData = ref([] as answerQuestionFace[]);
 const innerTableData = ref([] as sumAnswersFace[]);
 let search = ref({} as { [key: string]: any });
 let innerSearch = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
+const innerSearchForm = ref<null | HTMLFormElement>(null);
 const form = refdata.formOper();
 const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
-
+const innerSearchFiledItems = jsonTool.arrayToJson(innerSearchFiled.value, 'propName');
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
@@ -453,43 +449,60 @@ function del(row: answerQuestionFace) {
 const searchVipNo = ref('');
 // 查看周期
 async function look(row: answerQuestionFace) {
+  // 清除之前的搜索记录
+  nextTick(() => {
+    innerSearchFiledItems.cycleTime.defaultValue = '';
+  });
   cycleVisible.value = true;
-  let { vipNo, startTime, endTime } = row;
-  let data = await cycleList<sumAnswersFace>(vipNo);
-  console.log('data',data);
+  let { vipNo } = row;
+  let data = await cycleList<string[]>(vipNo);
+  // console.log('data', data);
   // 处理
-  
-  searchVipNo.value = vipNo
-  innerSearch.value.vipNo = vipNo
-    console.log('innerSearch',innerSearch.value)
+  innerSearchFiledItems.cycleTime.defaultValue = '';
+  innerSearchFiledItems.cycleTime.options = data.map(item => {
+    // 原本item显示 2023-4-23 00:00:00 ~ 2023-4-25 00:00:00
+    // 将item显示成 2023年4月23日 ~ 2023年4月25日的形式
+    let hangedItemArray = item.split('~');
+    let changedItem = hangedItemArray[0].split(' ')[0] + '~' + hangedItemArray[1].split(' ')[0];
+    return {
+      label: changedItem,
+      value: item,
+    };
+  });
+
+  searchVipNo.value = vipNo;
+  innerSearch.value.vipNo = vipNo;
+  console.log('innerSearch', innerSearch.value);
   // 获取周期接口 得到周期列表，然后放入变成下拉框
   getInnerTableData();
 }
 
 // 默认不传时间，显示所有周期的汇总
 async function getInnerTableData() {
+  console.log('走图标');
   innerLoading.value = true;
-  let { pageSize, current } = innerPageOptions;
-  let params = { pageSize, page: current };
-
-  // let data = await cycleList<sumAnswersFace>(innerSearch.value);
-  // innerTableData.value = data.rows;
-  // console.log('data',data)
-  // innerPageOptions.total = data.total;
-  // innerLoading.value = false;
+  console.log('innerSearch', innerSearch.value);
+  let data = await cycleDataSum<sumAnswersFace[]>(innerSearch.value);
+  innerTableData.value = data;
+  innerLoading.value = false;
 }
 
-function InnerSearchChange(searchParams: {startTime:Date,endTime:Date}) {
-  if (searchParams) {
+function InnerSearchChange(searchParams: cycleSearchFace) {
+  console.log('走搜的');
+  if (searchParams.cycleTime) {
+    // cycleTime的值为字符串 "2023-4-23 00:00:00 ~ 2023-4-25 23:59:59"
+    // 变成数组 一个为startTime  一个为 endTime
+    const cycleTimeArray = searchParams.cycleTime.split('~');
     // 执行查询
-    innerSearch.value = searchParams;
-   Object.assign(searchParams, innerSearch.value);
+    innerSearch.value.startTime = cycleTimeArray[0];
+    innerSearch.value.endTime = cycleTimeArray[1];
   } else {
     // 执行了重置，一般默认重新请求整个不带参数的列表
-    innerSearch.value = {};
-    innerSearch.value.vipNo = searchVipNo.value
+    innerSearch.value = {
+      vipNo: searchVipNo.value,
+    };
   }
-  innerPageOptions.current = 1;
+  // innerPageOptions.current = 1;
   getInnerTableData();
 }
 </script>
@@ -515,7 +528,7 @@ function InnerSearchChange(searchParams: {startTime:Date,endTime:Date}) {
     </cu-dialog>
     <cu-dialog width="800px" title="查看周期" :visible="cycleVisible" @ok="handleCancel" @cancel="handleCancel">
       <cu-action :form-items="innerSearchFiled" @search="InnerSearchChange" ref="innerSearchForm"> </cu-action>
-      <cu-table :columns="innerTableCols" actionWidth="140px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getInnerTableData"> </cu-table>
+      <cu-table :columns="innerTableCols" actionWidth="140px" :dataList="innerTableData" :loading="innerLoading" :defaultExpandAll="true" @pagechange="getInnerTableData"> </cu-table>
     </cu-dialog>
   </div>
 </template>
