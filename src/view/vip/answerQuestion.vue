@@ -394,7 +394,7 @@ function edit(row: answerQuestionFace) {
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ orgCode, number, vipNo, startTime, endTime, status, memo, txntimeRange: dateRange });
+      editForm.value.setFormVal({ orgCode, number, vipNo, status, memo, txntimeRange: dateRange });
     }
   });
 }
