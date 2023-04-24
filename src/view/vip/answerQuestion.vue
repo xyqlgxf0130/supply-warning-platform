@@ -442,12 +442,12 @@ function del(row: answerQuestionFace) {
   });
 }
 
-const searchVipNo = ref('');
+const searchOrgCode = ref('');
 // 查看周期
 async function look(row: answerQuestionFace) {
   cycleVisible.value = true;
-  let { vipNo } = row;
-  let data = await cycleList<string[]>(vipNo);
+  let { orgCode } = row;
+  let data = await cycleList<string[]>(orgCode);
   // console.log('data', data);
   // 处理
   innerSearchFiledItems.cycleTime.defaultValue = '';
@@ -462,8 +462,8 @@ async function look(row: answerQuestionFace) {
     };
   });
 
-  searchVipNo.value = vipNo;
-  innerSearch.value.vipNo = vipNo;
+  searchOrgCode.value = orgCode;
+  innerSearch.value.orgCode = orgCode;
   console.log('innerSearch', innerSearch.value);
   // 获取周期接口 得到周期列表，然后放入变成下拉框
   getInnerTableData();
@@ -471,16 +471,13 @@ async function look(row: answerQuestionFace) {
 
 // 默认不传时间，显示所有周期的汇总
 async function getInnerTableData() {
-  console.log('走图标');
   innerLoading.value = true;
-  console.log('innerSearch', innerSearch.value);
   let data = await cycleDataSum<sumAnswersFace[]>(innerSearch.value);
   innerTableData.value = data;
   innerLoading.value = false;
 }
 
 function InnerSearchChange(searchParams: cycleSearchFace) {
-  console.log('走搜的');
   if (searchParams.cycleTime) {
     // cycleTime的值为字符串 "2023-4-23 00:00:00 ~ 2023-4-25 23:59:59"
     // 变成数组 一个为startTime  一个为 endTime
@@ -491,7 +488,7 @@ function InnerSearchChange(searchParams: cycleSearchFace) {
   } else {
     // 执行了重置，一般默认重新请求整个不带参数的列表
     innerSearch.value = {
-      vipNo: searchVipNo.value,
+      orgCode: searchOrgCode.value,
     };
   }
   // innerPageOptions.current = 1;
