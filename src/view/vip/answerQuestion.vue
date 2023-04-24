@@ -149,19 +149,19 @@ const fieldData = refdata.itemsRef([
     ],
     span: 16,
   },
-  {
-    inputProps: {},
-    label: '会员编号',
-    propName: 'vipNo',
-    placeholder: '请填写会员编号',
-    span: 24,
-    rules: [
-      {
-        required: true,
-        message: '请填写会员名称',
-      },
-    ],
-  },
+  // {
+  //   inputProps: {},
+  //   label: '会员编号',
+  //   propName: 'vipNo',
+  //   placeholder: '请填写会员编号',
+  //   span: 24,
+  //   rules: [
+  //     {
+  //       required: true,
+  //       message: '请填写会员名称',
+  //     },
+  //   ],
+  // },
   {
     inputProps: {},
     label: '答题总次数',
@@ -380,11 +380,11 @@ function add() {
 // 修改显示
 function edit(row: answerQuestionFace) {
   fieldData.value.forEach(item => {
-    if (item.propName == 'orgCode' || item.propName == 'vipNo') {
+    if (item.propName == 'orgCode') {
       item.disabled = true;
     }
   });
-  let { id, orgCode, number, vipNo, startTime, endTime, status, memo } = row;
+  let { id, orgCode, number,startTime, endTime, status, memo } = row;
   // 时间回填
   dateRange = [startTime, endTime];
   form.value = {
@@ -394,7 +394,7 @@ function edit(row: answerQuestionFace) {
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ orgCode, number, vipNo, status, memo, txntimeRange: dateRange });
+      editForm.value.setFormVal({ orgCode, number, status, memo, txntimeRange: dateRange });
     }
   });
 }
