@@ -12,3 +12,9 @@ export function chargeRecordList<T>(data: object, params: object) {
     }
   )
 }
+
+
+// 导出
+export function chargeDownload(url: string, params: any, saveFile: string) {
+  return file.export(url, params, saveFile)
+}

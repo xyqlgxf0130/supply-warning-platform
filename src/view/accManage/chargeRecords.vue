@@ -1,10 +1,11 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
-import { chargeRecordList } from '@/api/account/chargeRecords';
+import { chargeRecordList, chargeDownload } from '@/api/account/chargeRecords';
 import { ChargeRecordFace } from '@/interface/chargeRecords';
 import { getDepartList } from '@/api/canteenManage/canteenOrder';
 import { departListFace } from '@/interface/canteen';
 import { refdata } from '@/hooks/refdata';
+import { message, Modal } from '@/utils/ui';
 import jsonTool from '@/utils/jsonTool';
 import datetool from '@/utils/dateTool';
 
@@ -136,6 +137,13 @@ async function getDepartOptions() {
     });
 }
 
+// 导出
+function putOut() {
+  chargeDownload('/xls/exportChargeRecords', search.value, '会员充值记录').then(() => {
+    message.success('导出成功');
+  });
+}
+
 onMounted(() => {
   // getTableData();
   // getCanteenOptions();
@@ -145,7 +153,9 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" ref="searchForm" @search="searchChange" :isMount="false"> </cu-action>
+    <cu-action :form-items="searchFiled" ref="searchForm" @search="searchChange" :isMount="false"> 
+    <cu-button size="small" type="primary" name="chargeRecords:export" @click="putOut">导出</cu-button>
+    </cu-action>
     <!-- <cu-card :items="payTypeCols" :data-list="mapData"></cu-card> -->
     <cu-table :columns="tableCols" :data-list="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData"> </cu-table>
   </div>
