@@ -317,6 +317,14 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/vip/answerQuestion.vue'),
       },
+      {
+        path: '/party-questionCycle',
+        name: 'partyQuestionCycle',
+        meta: {
+          title: '答题周期',
+        },
+        component: () => import('@/view/vip/partyQuestionCycle.vue'),
+      },
     ]
   },
 
