@@ -17,7 +17,7 @@ import { file } from '../fileApi'
 export function answerQuestionList<T>(data: object, params: object) {
   return request<respFace<T>>(
     {
-      url: "partyQuestionCycle/query",
+      url: "partyQuestionAnswer/query",
       method: "post",
       data,
       params,
@@ -29,8 +29,8 @@ export function answerQuestionList<T>(data: object, params: object) {
 export function cycleList<T>(vipNo: string) {
   return request<T>(
     {
-      url: "partyQuestionCycle/list?vipNo=" + vipNo,
-      method: "GET",
+      url: `partyQuestionAnswer/queryDetial/${vipNo}`,
+      method: "post",
     }
   )
 }
@@ -62,7 +62,7 @@ export function editPartyQuestionCycle(id: string, data: object) {
 
 // 数据汇总 
 export function cycleDataSum<T>(data: object) {
-  return request<T>(
+  return request<respFace<T>>(
     {
       url: "partyQuestionAnswer/sumData",
       data,

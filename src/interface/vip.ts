@@ -182,18 +182,36 @@ export interface answerQuestionFace {
     startTime: Date
     endTime: Date
     memo: string
-}
-
-export interface sumAnswersFace {
-    orgCode: string
-    orgName: string
-    vipName: string
-    vipNo: string
-    number: string
-    sumAnswerPoint: string
-    avgAnswerPoint: string
-}
-
-export interface cycleSearchFace {
     cycleTime: string
+}
+
+export interface partyQuestionCycleFace {
+    crtName:string
+    crtTime: Date
+    endTime: Date
+    id:string
+    memo:string
+    number:string
+    orgCode:string
+    orgName:string
+    startTime: Date
+    status:string
+    updName:string
+    updTime: Date
+    cycleTime: string
+}
+
+export interface partyQuestionCycleFaceA {
+    answerPoint:number
+    answerTime:Date
+    avgAnswerPoint:string
+    id:string
+    number:string
+    orgCode:string
+    orgName:string
+    quesAnswern:string
+    quesGroup:string
+    sumAnswerPoint:string
+    vipName:string
+    vipNo:string
 }
