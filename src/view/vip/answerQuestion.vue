@@ -437,7 +437,7 @@ function del(row: answerQuestionFace) {
 async function look(row: answerQuestionFace) {
   cycleVisible.value = true;
   let { vipNo } = row;
-  let data = await cycleList<partyQuestionCycleFaceA>(vipNo);
+  let data = await cycleList<partyQuestionCycleFaceA[]>(vipNo);
   form.value.operType = true;
 
   console.log('cycleList', data);
