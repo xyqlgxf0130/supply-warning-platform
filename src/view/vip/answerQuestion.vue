@@ -126,14 +126,6 @@ const tableCols = refdata.columnsRef([
     propName: 'quesAnswer',
     overflow: true,
   },
-  {
-    label: '答题分值',
-    propName: 'answerPoint',
-  },
-  {
-    label: '答题时间',
-    propName: 'answerTime',
-  },
   // {
   //   label: '答题起始时间',
   //   propName: 'startTime',
@@ -145,18 +137,18 @@ const tableCols = refdata.columnsRef([
   //   width: '200px',
   // },
   {
-    label: '答题总次数',
+    label: '总分',
+    propName: 'sumAnswerPoint',
+    width: '100px',
+  },
+  {
+    label: '次数',
     propName: 'number',
     width: '100px',
   },
   {
     label: '平均分',
     propName: 'avgAnswerPoint',
-    width: '100px',
-  },
-  {
-    label: '总分',
-    propName: 'sumAnswerPoint',
     width: '100px',
   },
 ]);
@@ -368,10 +360,12 @@ function getInnerTableData() {
       <template #action="{ scope }">
         <button-grp>
           <cu-button @click="look(scope)" size="small" shape="round" name="answerQuestion:eye" iconName="eye" color="green"> </cu-button>
+          <cu-button @click="edit(scope)" size="small" shape="round" name="answerQuestion:edit" iconName="edit" color="blue"> </cu-button>
+          <cu-button @click="del(scope)" size="small" shape="round" name="answerQuestion:del" iconName="del" color="red"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog width="800px" title="查看答题详情" :visible="cycleVisible" okText="" @cancel="handleCancel">
+    <cu-dialog width="800px" title="答题详情" :visible="cycleVisible" okText="" @cancel="handleCancel">
       <cu-table :columns="innerTableCols" actionWidth="140px" :pagination="innerPageOptions" @pagechange="getInnerTableData" :dataList="innerTableData" :loading="innerLoading" :defaultExpandAll="true"> </cu-table>
     </cu-dialog>
   </div>
