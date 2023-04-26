@@ -360,8 +360,6 @@ function getInnerTableData() {
       <template #action="{ scope }">
         <button-grp>
           <cu-button @click="look(scope)" size="small" shape="round" name="answerQuestion:eye" iconName="eye" color="green"> </cu-button>
-          <cu-button @click="edit(scope)" size="small" shape="round" name="answerQuestion:edit" iconName="edit" color="blue"> </cu-button>
-          <cu-button @click="del(scope)" size="small" shape="round" name="answerQuestion:del" iconName="del" color="red"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
