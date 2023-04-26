@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { answerQuestionList, answerDownload, addPartyQuestionCycle, editPartyQuestionCycle, delPartyQuestionCycle, cycleList } from '@/api/vip/answerQuestion';
+import { answerQuestionList, answerDownload, cycleList } from '@/api/vip/answerQuestion';
 import { answerQuestionFace, partyQuestionCycleFaceA } from '@/interface/vip';
 import { statuss } from '@/api/cfg';
 import { message, Modal } from '@/utils/ui';
@@ -14,6 +14,7 @@ const txnSearchDate = datetool.dayRange(-1);
 const loading = ref(false);
 const innerLoading = ref(false);
 const pageOptions = refdata.pageOptions();
+const innerPageOptions = refdata.pageOptions();
 const dlgVisible = ref(false);
 const cycleVisible = ref(false);
 const tableCols = refdata.columnsRef([
@@ -301,7 +302,7 @@ async function getTableData() {
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
   let data = await answerQuestionList<answerQuestionFace>(search.value, params);
-  console.log('22data.rows',data);
+  console.log('22data.rows', data);
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
@@ -319,96 +320,10 @@ function searchChange(searchParams: answerQuestionFace) {
     search.value = {};
   }
   pageOptions.current = 1;
+  innerPageOptions.current = 1;
   getTableData();
 }
 
-// 数据提交
-// 时间回填
-let dateRange: Date[] = [];
-function editFormChange(queryParams: answerQuestionFace) {
-  if (!queryParams) {
-    return;
-  }
-  let params = Object.assign(queryParams, form.value);
-  console.log('params11111', params);
-  console.log('dateRange', dateRange);
-  if (params.startTime < dateRange[0]) {
-    message.error('新时间要在上一时间之后');
-    // console.log('新时间要在前一周期前');
-    return;
-  }
-  // return false;
-  if (form.value.operType) {
-    // delete params.id;
-    addPartyQuestionCycle(params).then(res => {
-      dlgVisible.value = false;
-      message.success('新增成功');
-      setTimeout(() => {
-        getTableData();
-      }, 1000);
-    });
-  } else {
-    if (dateRange) {
-    }
-    editPartyQuestionCycle(params.id, params).then((res: any) => {
-      message.success('修改成功');
-      dlgVisible.value = false;
-      setTimeout(() => {
-        getTableData();
-      }, 1000);
-    });
-  }
-}
-
-// 新增显示
-function add() {
-  if (editForm.value) {
-    editForm.value.resetForm();
-  }
-  fieldData.value.forEach(item => {
-    if (item.propName == 'orgCode' || item.propName == 'vipNo') {
-      item.disabled = false;
-    }
-  });
-  form.value.operType = true;
-  dlgVisible.value = true;
-}
-// 修改显示
-function edit(row: answerQuestionFace) {
-  fieldData.value.forEach(item => {
-    if (item.propName == 'orgCode') {
-      item.disabled = true;
-    }
-  });
-  let { id, orgCode, number,startTime, endTime, status, memo } = row;
-  // 时间回填
-  dateRange = [startTime, endTime];
-  form.value = {
-    operType: false,
-    id,
-  };
-  dlgVisible.value = true;
-  nextTick(() => {
-    if (editForm.value) {
-      editForm.value.setFormVal({ orgCode, number, status, memo, txntimeRange: dateRange });
-    }
-  });
-}
-
-function handleOk(e: HTMLElement) {
-  //启动from表单里的提交editFormChange回调处理方法
-  if (editForm.value) {
-    editForm.value.submitForm(editFormChange);
-  }
-}
-function handleCancel() {
-  if (editForm.value) {
-    editForm.value.resetForm();
-  }
-
-  dlgVisible.value = false;
-  cycleVisible.value = false;
-}
 // 导出
 function putOut() {
   answerDownload('xls/exportQuesAnswer', search.value, '答题结果').then(() => {
@@ -416,40 +331,36 @@ function putOut() {
   });
 }
 
-//删除操作
-function del(row: answerQuestionFace) {
-  // console.log('row', row);
-  Modal.confirm({
-    title: '确定删除操作？',
-    onOk() {
-      delPartyQuestionCycle(row.id).then(() => {
-        message.success('删除成功');
-        setTimeout(() => {
-          getTableData();
-        }, 1000);
-      });
-    },
-    onCancel() {},
-  });
-}
-
+const questionInfo = ref({} as any);
 // 查看周期
 async function look(row: answerQuestionFace) {
+  questionInfo.value = row;
   cycleVisible.value = true;
   let { vipNo } = row;
-  let data = await cycleList<partyQuestionCycleFaceA[]>(vipNo);
-  form.value.operType = true;
+  loading.value = true;
+  let { pageSize, current } = innerPageOptions;
+  let params = { pageSize, page: current };
+  let data = await cycleList<partyQuestionCycleFaceA>(vipNo, params);
 
   console.log('cycleList', data);
-  innerTableData.value = data;
+  innerTableData.value = data.rows;
+  innerPageOptions.total = data.total;
   innerLoading.value = false;
+}
+
+function handleCancel() {
+  cycleVisible.value = false;
+  questionInfo.value = {};
+}
+
+function getInnerTableData() {
+  look(questionInfo.value);
 }
 </script>
 
 <template>
   <div>
     <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-      <cu-button name="answerQuestion:add" type="primary" @click="add">新 增</cu-button>
       <cu-button size="small" type="primary" name="answerQuestion:export" @click="putOut">导出</cu-button>
     </cu-action>
     <!-- <cu-table rowKey="id" :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData"> -->
@@ -457,16 +368,11 @@ async function look(row: answerQuestionFace) {
       <template #action="{ scope }">
         <button-grp>
           <cu-button @click="look(scope)" size="small" shape="round" name="answerQuestion:eye" iconName="eye" color="green"> </cu-button>
-          <cu-button @click="edit(scope)" size="small" shape="round" name="answerQuestion:edit" iconName="edit" color="blue"> </cu-button>
-          <cu-button @click="del(scope)" size="small" shape="round" name="answerQuestion:del" iconName="del" color="red"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog width="600px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
-      <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
-    </cu-dialog>
-    <cu-dialog width="800px" title="查看周期" :visible="cycleVisible" @ok="handleCancel" @cancel="handleCancel">
-      <cu-table :columns="innerTableCols" actionWidth="140px"  :dataList="innerTableData" :loading="innerLoading" :defaultExpandAll="true" @pagechange="getInnerTableData"> </cu-table>
+    <cu-dialog width="800px" title="查看答题详情" :visible="cycleVisible" okText="" @cancel="handleCancel">
+      <cu-table :columns="innerTableCols" actionWidth="140px" :pagination="innerPageOptions" @pagechange="getInnerTableData" :dataList="innerTableData" :loading="innerLoading" :defaultExpandAll="true"> </cu-table>
     </cu-dialog>
   </div>
 </template>

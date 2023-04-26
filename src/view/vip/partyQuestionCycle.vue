@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { partyQuestionCycleList,addPartyQuestionCycle,editPartyQuestionCycle ,delPartyQuestionCycle,cycleDataSum, cycleList} from '@/api/vip/partyQuestionCycle';
-import { partyQuestionCycleFace,sumAnswersFace} from '@/interface/vip';
+import { partyQuestionCycleList,addPartyQuestionCycle,editPartyQuestionCycle ,delPartyQuestionCycle} from '@/api/vip/partyQuestionCycle';
+import { partyQuestionCycleFace} from '@/interface/vip';
 import { statuss } from '@/api/cfg';
 import { message, Modal } from '@/utils/ui';
 import { downloadTemp } from '@/api/export/xls';
@@ -27,7 +27,7 @@ const fieldData = refdata.itemsRef([
         message: '请选择机构名称',
       },
     ],
-    span: 16,
+    span: 12,
   },
   // {
   //   inputProps: {},
@@ -43,15 +43,15 @@ const fieldData = refdata.itemsRef([
   //   ],
   // },
   {
-    inputProps: {},
-    label: '答题总次数',
+    numberProps: {},
+    label: '次数',
     propName: 'number',
-    placeholder: '请输入答题次数',
-    span: 24,
+    placeholder: '请输入次数',
+    span: 12,
     rules: [
       {
         required: true,
-        message: '请填写会员名称',
+        message: '请输入次数',
       },
     ],
   },
@@ -60,14 +60,14 @@ const fieldData = refdata.itemsRef([
       isRange: true,
       showTime: true,
     },
-    label: '答题时间',
+    label: '周期时间',
     propName: 'txntimeRange',
     propNames: {
       start: 'startTime',
       end: 'endTime',
     },
-    placeholder: '时间范围答题总次数',
-    span: 16,
+    placeholder: '时间范围总次数',
+    span: 24,
     rules: [
       {
         required: true,
@@ -94,7 +94,7 @@ const fieldData = refdata.itemsRef([
   {
     label: '描述',
     propName: 'memo',
-    span: 24,
+    span: 18,
     visible: false,
   },
 ]);
@@ -104,26 +104,16 @@ const searchFiled = refdata.itemsRef([
     orgSelect: {},
     label: '机构号',
     propName: 'orgCode',
-    onSelect:  getCycleList,
     placeholder: '请选择机构号',
     span: 24,
     width: '200px',
   },
-  // {
-  //   selectProps: {},
-  //   label: '答题周期',
-  //   propName: 'cycleTime',
-  //   placeholder: '请选择答题周期',
-  //   onSelect:  getCycleDataSumList,
-  //   span: 24,
-  //   width: '300px',
-  // },
    {
     datePicker: {
       isRange: true,
       showTime: true,
     },
-    label: '答题时间',
+    label: '周期时间',
     propName: 'txntimeRange',
     propNames: {
       start: 'startTime',
@@ -142,17 +132,17 @@ const tableCols = refdata.columnsRef([
     // width: '200px',
   },
   {
-    label: '周期内能答题总次数',
+    label: '次数',
     propName: 'number',
     width: '200px',
   },
    {
-    label: '答题开始时间',
+    label: '周期开始时间',
     propName: 'startTime',
     // width: '200px',
   },
    {
-    label: '答题结束时间',
+    label: '周期结束时间',
     propName: 'endTime',
     // width: '200px',
   },
@@ -197,40 +187,6 @@ function searchChange(searchParams: partyQuestionCycleFace) {
   }
   pageOptions.current = 1;
   getTableData();
-}
-
-const searchOrgCode = ref('');
-// orgCode 请求数据
-async function getCycleList(row: partyQuestionCycleFace) {
-  let { orgCode } = row;
-  let data = await cycleList<string[]>(orgCode);
-    // 处理
-  searchFormItems.cycleTime.defaultValue = '';
-  searchFormItems.cycleTime.options = data.map(item => {
-    // 原本item显示 2023-4-23 00:00:00 ~ 2023-4-25 00:00:00
-    // 将item显示成 2023年4月23日 ~ 2023年4月25日的形式
-    let hangedItemArray = item.split('~');
-    let changedItem = hangedItemArray[0].split(' ')[0] + '~' + hangedItemArray[1].split(' ')[0];
-    return {
-      label: changedItem,
-      value: item,
-    };
-  });
-
-  searchOrgCode.value = orgCode;
-  search.value.orgCode = orgCode;
-  console.log('innerSearch', search.value);
-  // 获取周期接口 得到周期列表，然后放入变成下拉框
-  getCycleDataSumList()
-}
-
-// 默认不传时间，显示所有周期的汇总
-async function getCycleDataSumList() {
-  loading.value = true;
-  let data = await cycleDataSum<partyQuestionCycleFace[]>(search.value);
-  console.log('getInnerTableData',data);
-  tableData.value = data;
-  loading.value = false;
 }
 
 // 数据提交
@@ -330,9 +286,7 @@ function del(row: partyQuestionCycleFace) {
   });
 }
 
-onMounted(() => {
-    getCycleDataSumList();
-});
+
 </script>
 
 <template>

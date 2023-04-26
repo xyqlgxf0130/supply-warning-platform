@@ -24,15 +24,15 @@ export function addPartyQuestionCycle(data: object) {
   )
 }
 
-// 周期查询 
-export function cycleList<T>(vipNo: string) {
-  return request<T>(
-    {
-      url: "partyQuestionCycle/list?vipNo=" + vipNo,
-      method: "GET",
-    }
-  )
-}
+// // 周期查询 
+// export function cycleList<T>(vipNo: string) {
+//   return request<T>(
+//     {
+//       url: "partyQuestionCycle/list?vipNo=" + vipNo,
+//       method: "GET",
+//     }
+//   )
+// }
 
 // 答题周期修改  
 export function editPartyQuestionCycle(id: string, data: object) {
@@ -51,17 +51,6 @@ export function delPartyQuestionCycle(id: string) {
     {
       url: "partyQuestionCycle/" + id,
       method: "DELETE",
-    }
-  )
-}
-
-// 数据汇总 
-export function cycleDataSum<T>(data: object) {
-  return request<T>(
-    {
-      url: "partyQuestionAnswer/sumData",
-      data,
-      method: "POST",
     }
   )
 }
