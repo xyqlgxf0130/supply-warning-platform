@@ -113,14 +113,14 @@ const searchFiled = refdata.itemsRef([
       isRange: true,
       showTime: true,
     },
-    label: '周期时间',
+    label: '更新时间',
     propName: 'txntimeRange',
     propNames: {
       start: 'startTime',
       end: 'endTime',
     },
     defaultValue: txnSearchDate,
-    placeholder: '答题时间',
+    placeholder: '更新时间',
   },
 ]);
 
@@ -234,6 +234,9 @@ function add() {
 function edit(row: partyQuestionCycleFace) {
   fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
+      item.disabled = true;
+    }
+    if (item.propName == 'txntimeRange') {
       item.disabled = true;
     }
   });

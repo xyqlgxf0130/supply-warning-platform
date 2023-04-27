@@ -116,16 +116,16 @@ const tableCols = refdata.columnsRef([
   //   propName: "updTime",
   //   width: "180px",
   // },
-  {
-    label: '答题数组',
-    propName: 'quesGroup',
-    overflow: true,
-  },
-  {
-    label: '答题结果集',
-    propName: 'quesAnswer',
-    overflow: true,
-  },
+  // {
+  //   label: '答题数组',
+  //   propName: 'quesGroup',
+  //   overflow: true,
+  // },
+  // {
+  //   label: '答题结果集',
+  //   propName: 'quesAnswer',
+  //   overflow: true,
+  // },
   // {
   //   label: '答题起始时间',
   //   propName: 'startTime',

@@ -31,13 +31,13 @@ const tableCols = refdata.columnsRef([
     width: '180px',
   },
   {
-    label: '余额',
-    propName: 'balance',
+    label: '充值金额',
+    propName: 'totalAmt',
     precision: 2,
   },
   {
-    label: '总额',
-    propName: 'totalAmt',
+    label: '余额',
+    propName: 'balance',
     precision: 2,
   },
 ]);
