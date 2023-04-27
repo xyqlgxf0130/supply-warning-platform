@@ -292,13 +292,13 @@ function del(row: partyQuestionCycleFace) {
 <template>
   <div>
     <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-      <cu-button name="answerQuestion:add" type="primary" @click="add">新 增</cu-button>
+      <cu-button name="partyQuestionCycle:add" type="primary" @click="add">新 增</cu-button>
     </cu-action>
     <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }">
         <button-grp>
-          <cu-button @click="edit(scope)" size="small" shape="round" name="answerQuestion:edit" iconName="edit" color="blue"> </cu-button>
-          <cu-button @click="del(scope)" size="small" shape="round" name="answerQuestion:del" iconName="del" color="red"> </cu-button>
+          <cu-button @click="edit(scope)" size="small" shape="round" name="partyQuestionCycle:edit" iconName="edit" color="blue"> </cu-button>
+          <cu-button @click="del(scope)" size="small" shape="round" name="partyQuestionCycle:del" iconName="del" color="red"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
