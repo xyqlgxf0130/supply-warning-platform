@@ -116,16 +116,16 @@ const tableCols = refdata.columnsRef([
   //   propName: "updTime",
   //   width: "180px",
   // },
-  // {
-  //   label: '答题数组',
-  //   propName: 'quesGroup',
-  //   overflow: true,
-  // },
-  // {
-  //   label: '答题结果集',
-  //   propName: 'quesAnswer',
-  //   overflow: true,
-  // },
+  {
+    label: '答题数组',
+    propName: 'quesGroup',
+    overflow: true,
+  },
+  {
+    label: '答题结果集',
+    propName: 'quesAnswer',
+    overflow: true,
+  },
   // {
   //   label: '答题起始时间',
   //   propName: 'startTime',
@@ -275,7 +275,7 @@ const innerTableCols = refdata.columnsRef([
   {
     label: '答题分值',
     propName: 'answerPoint',
-    width: '200px',
+    width: '160px',
   },
   {
     label: '答题时间',
@@ -332,7 +332,13 @@ async function look(row: answerQuestionFace) {
   loading.value = true;
   let { pageSize, current } = innerPageOptions;
   let params = { pageSize, page: current };
-  let data = await cycleList<partyQuestionCycleFaceA>(vipNo, params);
+  console.log('search',search.value)
+  let searchData ={
+    vipNo,
+    startTime:search.value.startTime,
+    endTime:search.value.endTime
+  }
+  let data = await cycleList<partyQuestionCycleFaceA>(searchData, params);
 
   console.log('cycleList', data);
   innerTableData.value = data.rows;

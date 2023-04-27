@@ -25,16 +25,18 @@ export function answerQuestionList<T>(data: object, params: object) {
   )
 }
 
-// 周期详情查询 
-export function cycleList<T>(vipNo: string, params: object) {
+// 周期详情查询
+export function cycleList<T>(data: object, params: object) {
   return request<respFace<T>>(
     {
-      url: `partyQuestionAnswer/queryDetial/${vipNo}`,
+      url: `partyQuestionAnswer/queryDetial`,
       method: "post",
-      params
+      params,
+      data
     }
   )
 }
+
 
 // 导出
 export function answerDownload(url: string, params: any, saveFile: string) {
