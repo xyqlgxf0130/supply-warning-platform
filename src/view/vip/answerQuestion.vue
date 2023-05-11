@@ -3,7 +3,7 @@ import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { answerQuestionList, answerDownload, cycleList } from '@/api/vip/answerQuestion';
 import { answerQuestionFace, partyQuestionCycleFaceA } from '@/interface/vip';
-import { statuss } from '@/api/cfg';
+import { statuss, isParty } from '@/api/cfg';
 import { message, Modal } from '@/utils/ui';
 import { downloadTemp } from '@/api/export/xls';
 import jsonTool from '@/utils/jsonTool';
@@ -125,6 +125,11 @@ const tableCols = refdata.columnsRef([
     label: '答题结果集',
     propName: 'quesAnswer',
     overflow: true,
+  },
+  {
+    label: '党员',
+    propName: 'isParty',
+    options: isParty,
   },
   // {
   //   label: '答题起始时间',
@@ -257,6 +262,14 @@ const searchFiled = refdata.itemsRef([
     propName: 'vipNo',
     placeholder: '请输入会员号',
   },
+  {
+    selectProps: {},
+    // inputProps: {},
+    label: '党员',
+    propName: 'isParty',
+    options: isParty,
+    placeholder: '选择党员类型',
+  },
 ]);
 
 const innerTableCols = refdata.columnsRef([
@@ -294,8 +307,16 @@ async function getTableData() {
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
   let data = await answerQuestionList<answerQuestionFace>(search.value, params);
-  console.log('22data.rows', data);
   tableData.value = data.rows;
+  // tableData.value.forEach(item => {
+  //   // let isParty = '';
+  //   if (item.isParty === "''") {
+  //     parseInt(item.isParty) == 2;
+  //   }
+  //   // return { ...item, isParty };
+  // });
+  console.log(isParty, '1111');
+
   pageOptions.total = data.total;
   loading.value = false;
 }
@@ -332,12 +353,12 @@ async function look(row: answerQuestionFace) {
   loading.value = true;
   let { pageSize, current } = innerPageOptions;
   let params = { pageSize, page: current };
-  console.log('search',search.value)
-  let searchData ={
+  console.log('search', search.value);
+  let searchData = {
     vipNo,
-    startTime:search.value.startTime,
-    endTime:search.value.endTime
-  }
+    startTime: search.value.startTime,
+    endTime: search.value.endTime,
+  };
   let data = await cycleList<partyQuestionCycleFaceA>(searchData, params);
 
   console.log('cycleList', data);
