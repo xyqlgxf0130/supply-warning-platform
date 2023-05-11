@@ -325,6 +325,14 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/vip/partyQuestionCycle.vue'),
       },
+      {
+        path: '/OneClick-Rescue',
+        name: 'OneClickRescue',
+        meta: {
+          title: '答题周期',
+        },
+        component: () => import('@/view/vip/OneClickRescue.vue'),
+      },
     ]
   },
 
