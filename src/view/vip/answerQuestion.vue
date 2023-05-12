@@ -3,7 +3,7 @@ import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { answerQuestionList, answerDownload, cycleList } from '@/api/vip/answerQuestion';
 import { answerQuestionFace, partyQuestionCycleFaceA } from '@/interface/vip';
-import { statuss, isParty } from '@/api/cfg';
+import { isPartys } from '@/api/cfg';
 import { message, Modal } from '@/utils/ui';
 import { downloadTemp } from '@/api/export/xls';
 import jsonTool from '@/utils/jsonTool';
@@ -129,7 +129,7 @@ const tableCols = refdata.columnsRef([
   {
     label: '党员',
     propName: 'isParty',
-    options: isParty,
+    options: isPartys,
   },
   // {
   //   label: '答题起始时间',
@@ -155,89 +155,6 @@ const tableCols = refdata.columnsRef([
     label: '平均分',
     propName: 'avgAnswerPoint',
     width: '100px',
-  },
-]);
-const fieldData = refdata.itemsRef([
-  {
-    label: '机构名称',
-    propName: 'orgCode',
-    placeholder: '请选择机构名称',
-    orgSelect: {},
-    rules: [
-      {
-        required: true,
-        message: '请选择机构名称',
-      },
-    ],
-    span: 16,
-  },
-  // {
-  //   inputProps: {},
-  //   label: '会员编号',
-  //   propName: 'vipNo',
-  //   placeholder: '请填写会员编号',
-  //   span: 24,
-  //   rules: [
-  //     {
-  //       required: true,
-  //       message: '请填写会员名称',
-  //     },
-  //   ],
-  // },
-  {
-    inputProps: {},
-    label: '答题总次数',
-    propName: 'number',
-    placeholder: '请输入答题次数',
-    span: 24,
-    rules: [
-      {
-        required: true,
-        message: '请填写会员名称',
-      },
-    ],
-  },
-  {
-    datePicker: {
-      isRange: true,
-      showTime: true,
-    },
-    label: '答题时间',
-    propName: 'txntimeRange',
-    propNames: {
-      start: 'startTime',
-      end: 'endTime',
-    },
-    placeholder: '时间范围答题总次数',
-    span: 16,
-    rules: [
-      {
-        required: true,
-        message: '请填写时间范围',
-      },
-    ],
-    // dateChange: getNowDate,
-  },
-  {
-    selectProps: {},
-    label: '状态',
-    propName: 'status',
-    placeholder: '请选择状态',
-    options: statuss,
-    rules: [
-      {
-        required: true,
-        message: '请选择状态',
-      },
-    ],
-    defaultValue: '1',
-    span: 24,
-  },
-  {
-    label: '描述',
-    propName: 'memo',
-    span: 24,
-    visible: false,
   },
 ]);
 
@@ -267,7 +184,7 @@ const searchFiled = refdata.itemsRef([
     // inputProps: {},
     label: '党员',
     propName: 'isParty',
-    options: isParty,
+    options: isPartys,
     placeholder: '选择党员类型',
   },
 ]);
@@ -301,21 +218,12 @@ const innerTableData = ref([] as partyQuestionCycleFaceA[]);
 let search = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
 const form = refdata.formOper();
-const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
   let data = await answerQuestionList<answerQuestionFace>(search.value, params);
   tableData.value = data.rows;
-  // tableData.value.forEach(item => {
-  //   // let isParty = '';
-  //   if (item.isParty === "''") {
-  //     parseInt(item.isParty) == 2;
-  //   }
-  //   // return { ...item, isParty };
-  // });
-  console.log(isParty, '1111');
 
   pageOptions.total = data.total;
   loading.value = false;
