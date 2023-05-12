@@ -186,32 +186,49 @@ export interface answerQuestionFace {
 }
 
 export interface partyQuestionCycleFace {
-    crtName:string
+    crtName: string
     crtTime: Date
     endTime: Date
-    id:string
-    memo:string
-    number:string
-    orgCode:string
-    orgName:string
+    id: string
+    memo: string
+    number: string
+    orgCode: string
+    orgName: string
     startTime: Date
-    status:string
-    updName:string
+    status: string
+    updName: string
     updTime: Date
     cycleTime: string
 }
 
 export interface partyQuestionCycleFaceA {
-    answerPoint:number
-    answerTime:Date
-    avgAnswerPoint:string
-    id:string
-    number:string
-    orgCode:string
-    orgName:string
-    quesAnswern:string
-    quesGroup:string
-    sumAnswerPoint:string
-    vipName:string
-    vipNo:string
+    answerPoint: number
+    answerTime: Date
+    avgAnswerPoint: string
+    id: string
+    number: string
+    orgCode: string
+    orgName: string
+    quesAnswern: string
+    quesGroup: string
+    sumAnswerPoint: string
+    vipName: string
+    vipNo: string
+}
+
+
+export interface OneClickRescueFace {
+    id: string
+    vipNo: string
+    // vipName: string
+    mobilePhone: string
+    lng: string
+    lat: string
+    addr: string
+    status: string
+    memo: string
+    crtName: string
+    crtTime: Date
+    updName: string
+    updTime: Date
 }

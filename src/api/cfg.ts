@@ -148,6 +148,12 @@ export const openType = [
   { value: '2', label: '禁用', color: 'red' }
 ]
 
+// 处理状态
+export const handleType = [
+  { value: '1', label: '未处理', color: 'red', },
+  { value: '2', label: '已处理', color: 'green', active: true }
+]
+
 //上传图片图片类型
 export const upimgType = [
   { value: '1', label: '首页静态图（710px*120px）' },

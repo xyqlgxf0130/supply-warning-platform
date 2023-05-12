@@ -1,16 +1,12 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { oneClickRescueList } from '@/api/vip/OneClickRescue';
-import { answerQuestionList, answerDownload, cycleList } from '@/api/vip/answerQuestion';
-import { answerQuestionFace, partyQuestionCycleFaceA } from '@/interface/vip';
-import { statuss, isParty, openType } from '@/api/cfg';
+import { rescueWorkOrderList, editRescueWork, addRescueWork } from '@/api/vip/OneClickRescue';
+import { OneClickRescueFace } from '@/interface/vip';
+import { handleType } from '@/api/cfg';
 import { message, Modal } from '@/utils/ui';
-import { downloadTemp } from '@/api/export/xls';
 import jsonTool from '@/utils/jsonTool';
 import datetool from '@/utils/dateTool';
-import { log } from 'console';
-import { Refresh } from '@element-plus/icons-vue';
 const txnSearchDate = datetool.dayRange(-1);
 
 const loading = ref(false);
@@ -23,7 +19,6 @@ const tableCols = refdata.columnsRef([
   {
     label: '会员编号',
     propName: 'vipNo',
-    propCode: 'vipName',
     width: '200px',
   },
   {
@@ -35,43 +30,42 @@ const tableCols = refdata.columnsRef([
   {
     label: '经度',
     propName: 'lng',
+    width: '110px',
   },
   {
     label: '纬度',
     propName: 'lat',
+    width: '110px',
   },
   {
     label: '详细地址',
     propName: 'addr',
+    width: '250px',
   },
-  // {
-  //   label: '状态',
-  //   propName: 'status',
-  // },
   {
     label: '状态',
     propName: 'status',
-    options: openType,
+    options: handleType,
     // switchProps: {
-    //   name: 'carPark:switch',
+    //   name: 'oneClickRescue:switch',
     //   onChange: statusChg,
-    //   title: (scope: any) => (scope.status == '1' ? '停用' : '启用'),
+    //   title: (scope: any) => (scope.status == '1' ? '已处理' : '未处理'),
     // },
-    width: '100px',
+    width: '130px',
   },
   {
     label: '备注',
     propName: 'memo',
   },
-  {
-    label: '创建人',
-    propName: 'crtName',
-  },
-  {
-    label: '创建时间',
-    propName: 'crtTime',
-    width: '180px',
-  },
+  // {
+  //   label: '创建人',
+  //   propName: 'crtName',
+  // },
+  // {
+  //   label: '创建时间',
+  //   propName: 'crtTime',
+  //   width: '180px',
+  // },
   {
     label: '更新人',
     propName: 'updName',
@@ -85,71 +79,63 @@ const tableCols = refdata.columnsRef([
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: '机构名称',
-    propName: 'orgCode',
-    placeholder: '请选择机构名称',
-    orgSelect: {},
-    rules: [
-      {
-        required: true,
-        message: '请选择机构名称',
-      },
-    ],
-    span: 16,
-  },
-  // {
-  //   inputProps: {},
-  //   label: '会员编号',
-  //   propName: 'vipNo',
-  //   placeholder: '请填写会员编号',
-  //   span: 24,
-  //   rules: [
-  //     {
-  //       required: true,
-  //       message: '请填写会员名称',
-  //     },
-  //   ],
-  // },
-  {
     inputProps: {},
-    label: '答题总次数',
-    propName: 'number',
-    placeholder: '请输入答题次数',
+    label: '会员编号',
+    propName: 'vipNo',
+    placeholder: '请填写会员编号',
     span: 24,
     rules: [
       {
         required: true,
-        message: '请填写会员名称',
+        message: '请填写会员编号',
       },
     ],
   },
   {
-    datePicker: {
-      isRange: true,
-      showTime: true,
-    },
-    label: '答题时间',
-    propName: 'txntimeRange',
-    propNames: {
-      start: 'startTime',
-      end: 'endTime',
-    },
-    placeholder: '时间范围答题总次数',
-    span: 16,
+    inputProps: {},
+    label: '详细地址',
+    propName: 'addr',
+    placeholder: '请输入详细地址',
+    span: 24,
     rules: [
       {
         required: true,
-        message: '请填写时间范围',
+        message: '请输入详细地址',
       },
     ],
-    // dateChange: getNowDate,
+  },
+  {
+    inputProps: {},
+    label: '经度',
+    propName: 'lng',
+    placeholder: '请输入经度',
+    span: 24,
+    rules: [
+      {
+        required: true,
+        message: '请输入经度',
+      },
+    ],
+  },
+  {
+    inputProps: {},
+    label: '纬度',
+    propName: 'lat',
+    placeholder: '请输入纬度',
+    span: 24,
+    rules: [
+      {
+        required: true,
+        message: '请输入纬度',
+      },
+    ],
   },
   {
     selectProps: {},
     label: '状态',
     propName: 'status',
     placeholder: '请选择状态',
-    options: statuss,
+    options: handleType,
     rules: [
       {
         required: true,
@@ -160,28 +146,15 @@ const fieldData = refdata.itemsRef([
     span: 24,
   },
   {
+    inputProps: {},
     label: '描述',
     propName: 'memo',
+    placeholder: '请输入描述',
     span: 24,
-    visible: false,
   },
 ]);
 
 const searchFiled = refdata.itemsRef([
-  {
-    datePicker: {
-      isRange: true,
-      showTime: true,
-    },
-    label: '答题时间',
-    propName: 'txntimeRange',
-    propNames: {
-      start: 'startTime',
-      end: 'endTime',
-    },
-    defaultValue: txnSearchDate,
-    placeholder: '答题时间',
-  },
   {
     inputProps: {},
     label: '会员号',
@@ -189,70 +162,61 @@ const searchFiled = refdata.itemsRef([
     placeholder: '请输入会员号',
   },
   {
+    inputProps: {},
+    label: '手机号',
+    propName: 'mobilePhone',
+    placeholder: '请输入手机号',
+  },
+  {
+    inputProps: {},
+    label: '详细地址',
+    propName: 'addr',
+    placeholder: '请输入详细地址',
+  },
+  {
     selectProps: {},
-    // inputProps: {},
-    label: '党员',
-    propName: 'isParty',
-    options: isParty,
-    placeholder: '选择党员类型',
+    label: '状态',
+    propName: 'status',
+    options: handleType,
+    placeholder: '请选择状态',
   },
 ]);
-
-// const innerTableCols = refdata.columnsRef([
-//   {
-//     label: '会员编号',
-//     propName: 'vipNo',
-//     propCode: 'vipName',
-//     width: '200px',
-//   },
-//   {
-//     label: '答题数组',
-//     propName: 'quesGroup',
-//     width: '200px',
-//     overflow: true,
-//   },
-//   {
-//     label: '答题分值',
-//     propName: 'answerPoint',
-//     width: '160px',
-//   },
-//   {
-//     label: '答题时间',
-//     propName: 'answerTime',
-//     width: '200px',
-//   },
-// ]);
-const tableData = ref([] as answerQuestionFace[]);
-const innerTableData = ref([] as partyQuestionCycleFaceA[]);
+const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+const tableData = ref([] as OneClickRescueFace[]);
 let search = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
 const form = refdata.formOper();
 
-// 写一个定(时器 每一分钟刷新一次
-let ser = ref();
-function handleRefresh() {}
-
-function tabooRefresh() {
-  clearInterval(ser.value);
+// 写一个定时器 每一分钟刷新一次
+let timeInterval = ref();
+// 重新刷新
+function handleRefresh() {
+  initRefresh();
+  message.success('重新刷新成功');
 }
-function setRefresh() {
-  ser.value = setInterval(() => {
+// 禁止刷新
+function tabooRefresh() {
+  clearInterval(timeInterval.value);
+  message.success('禁止刷新成功');
+}
+// 初始刷新
+function initRefresh() {
+  timeInterval.value = setInterval(() => {
     getTableData();
   }, 60000);
 }
 
-// const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await answerQuestionList<answerQuestionFace>(search.value, params);
+  let data = await rescueWorkOrderList<OneClickRescueFace>(search.value, params);
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
 }
 
-function searchChange(searchParams: answerQuestionFace) {
+function searchChange(searchParams: OneClickRescueFace) {
   if (searchParams) {
     // 执行查询
     search.value = searchParams;
@@ -268,59 +232,86 @@ function searchChange(searchParams: answerQuestionFace) {
   getTableData();
 }
 
-// const questionInfo = ref({} as any);
-// // 查看周期
-// async function look(row: answerQuestionFace) {
-//   questionInfo.value = row;
-//   cycleVisible.value = true;
-//   let { vipNo } = row;
-//   loading.value = true;
-//   let { pageSize, current } = innerPageOptions;
-//   let params = { pageSize, page: current };
-//   console.log('search', search.value);
-//   let searchData = {
-//     vipNo,
-//     startTime: search.value.startTime,
-//     endTime: search.value.endTime,
-//   };
-//   let data = await cycleList<partyQuestionCycleFaceA>(searchData, params);
+// 状态切换
+function statusChg(row: OneClickRescueFace) {
+  editRescueWork(row.id).then(() => {
+    getTableData();
+    message.success('状态切换成功');
+  });
+}
 
-//   console.log('cycleList', data);
-//   innerTableData.value = data.rows;
-//   innerPageOptions.total = data.total;
-//   innerLoading.value = false;
-// }
+// 新增
+function add() {
+  if (editForm.value) {
+    editForm.value.resetForm();
+  }
+  form.value.operType = true;
+  dlgVisible.value = true;
+}
+function handleOk(e: HTMLElement) {
+  //启动from表单里的提交editFormChange回调处理方法
+  if (editForm.value) {
+    editForm.value.submitForm(editFormChange);
+  }
+}
+function handleCancel() {
+  if (editForm.value) {
+    editForm.value.resetForm();
+  }
+  dlgVisible.value = false;
+}
 
-// function handleCancel() {
-//   cycleVisible.value = false;
-//   questionInfo.value = {};
-// }
+// 提交表单数据
+function editFormChange(queryParams: OneClickRescueFace) {
+  if (!queryParams) {
+    return;
+  }
+  let params = Object.assign(queryParams, form.value);
+  params.downTodayTrans = '1';
+  // console.log('params', params);
+  // return false;
+  if (form.value.operType) {
+    addRescueWork(params).then(res => {
+      dlgVisible.value = false;
+      message.success('新增成功');
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
+  } else {
+    // editDeptPayChannel(params).then(res => {
+    //   dlgVisible.value = false;
+    //   message.success('修改成功');
+    //   setTimeout(() => {
+    //     getTableData();
+    //   }, 1000);
+    // });
+  }
+}
 
-// function getInnerTableData() {
-//   look(questionInfo.value);
-// }
 onMounted(() => {
-  setRefresh();
+  initRefresh();
 });
 </script>
 
 <template>
   <div>
     <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-      <cu-button size="small" type="primary" @click="setRefresh">重新刷新</cu-button>
-      <cu-button size="small" type="primary" @click="tabooRefresh">禁止刷新</cu-button>
+      <cu-button size="small" type="primary" @click="add" name="oneClickRescue:add">新增</cu-button>
+      <cu-button size="small" type="success" @click="handleRefresh">重新刷新</cu-button>
+      <cu-button size="small" type="danger" @click="tabooRefresh">禁止刷新</cu-button>
     </cu-action>
     <!-- <cu-table rowKey="id" :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData"> -->
-    <cu-table :columns="tableCols" actionWidth="140px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+    <cu-table :columns="tableCols" :dataList="tableData" actionWidth="120px" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }">
         <button-grp>
-          <!-- <cu-button @click="look(scope)" size="small" shape="round" name="answerQuestion:eye" iconName="eye" color="green"> </cu-button> -->
+          <cu-button v-if="scope.status == '1'" @click="statusChg(scope)" size="small" shape="round" name="oneClickRescue:switch" iconName="edit" color="blue" label="切换状态"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <!-- <cu-dialog width="800px" title="答题详情" :visible="cycleVisible" okText="" @cancel="handleCancel">
-      <cu-table :columns="innerTableCols" actionWidth="140px" :pagination="innerPageOptions" @pagechange="getInnerTableData" :dataList="innerTableData" :loading="innerLoading" :defaultExpandAll="true"> </cu-table>
-    </cu-dialog> -->
+    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" width="600px" @ok="handleOk" @cancel="handleCancel">
+      <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
+    </cu-dialog>
   </div>
 </template>
 
