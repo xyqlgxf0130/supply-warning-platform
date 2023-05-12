@@ -281,8 +281,8 @@ export const statuss = [
 
 //党员类型
 export const isParty = [
-  { value: '党员', label: '党员', color: 'blue' },
-  { value: '非党员', label: '非党员', color: 'red' },
+  { value: '1', label: '党员', color: 'blue' },
+  { value: '2', label: '非党员', color: 'red' },
 ]
 
 export const sysBankstatus = [
