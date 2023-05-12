@@ -3,6 +3,7 @@ import vue from '@vitejs/plugin-vue'
 import path, { resolve } from "path"
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 
+// 按需引入element-plus
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
@@ -72,19 +73,26 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     //port: 3000,
-    //open: true,
+    open: true,
     hmr: true,
     proxy: {
       "/api": {
-        //target: 'http://127.0.0.1:18070/',//线上
-        // target: 'http://192.168.100.199:18070/',//小勇本地
-        // target: 'http://192.168.100.234:18070/',//邓永成本地
+        // target: 'http://192.168.2.197:18070/',//
+        // target: 'http://192.168.100.232:18070/', //yuan本地
+        target: 'http://192.168.100.162:18070/',//邓永成本地
         // target: 'http://192.168.2.195:18081/',// 老测试地址
-        target: 'http://192.168.100.137:18070/',// 陆世伟地址
-        // target: 'http://192.168.2.190:28078/',// 新测试地址
+        // target: 'http://192.168.100.137:18070/',// 陆世伟地址
+        // target: 'http://192.168.2.190:18080/',// 新测试地址
         // target: "https://fqqtest.woyeepay.com/",
         // target: "http://192.168.2.195:8080/",
         rewrite: path => path.replace(/^\/api/, ''), // 重写传过来的path路径，比如 `/api/index/1?id=10&name=zs`（注意:path路径最前面有斜杠（/），因此，正则匹配的时候不要忘了是斜杠（/）开头的；选项的 key 也是斜杠（/）开头的）
+        changeOrigin: true,
+        secure: false,
+      },
+      "/svip": {
+        // target: 'http://192.168.100.232:18071/', //yuan本地
+        target: 'http://192.168.100.162:18071/',//邓永成本地
+        rewrite: path => path.replace(/^\/svip/, ''), // 重写传过来的path路径，比如 `/svip/index/1?id=10&name=zs`（注意:path路径最前面有斜杠（/），因此，正则匹配的时候不要忘了是斜杠（/）开头的；选项的 key 也是斜杠（/）开头的）
         changeOrigin: true,
         secure: false,
       },
