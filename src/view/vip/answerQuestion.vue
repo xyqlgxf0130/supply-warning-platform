@@ -3,7 +3,7 @@ import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { answerQuestionList, answerDownload, cycleList } from '@/api/vip/answerQuestion';
 import { answerQuestionFace, partyQuestionCycleFaceA } from '@/interface/vip';
-import { isParty } from '@/api/cfg';
+import { isPartys } from '@/api/cfg';
 import { message, Modal } from '@/utils/ui';
 import { downloadTemp } from '@/api/export/xls';
 import jsonTool from '@/utils/jsonTool';
@@ -129,7 +129,7 @@ const tableCols = refdata.columnsRef([
   {
     label: '党员',
     propName: 'isParty',
-    options: isParty,
+    options: isPartys,
   },
   // {
   //   label: '答题起始时间',
@@ -184,7 +184,7 @@ const searchFiled = refdata.itemsRef([
     // inputProps: {},
     label: '党员',
     propName: 'isParty',
-    options: isParty,
+    options: isPartys,
     placeholder: '选择党员类型',
   },
 ]);
@@ -224,7 +224,6 @@ async function getTableData() {
   let params = { pageSize, page: current };
   let data = await answerQuestionList<answerQuestionFace>(search.value, params);
   tableData.value = data.rows;
-  console.log(isParty, '1111');
 
   pageOptions.total = data.total;
   loading.value = false;
