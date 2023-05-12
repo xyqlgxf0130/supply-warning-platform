@@ -10,11 +10,11 @@ import { useUserStore } from '@/store/user'
 const key = 'httpTip'
 // const BASE_URL="/api/service-admin/" //process.env.VUE_APP_BASE_API
 const BASE_URL = <string>import.meta.env.VITE_APP_BASE_URL
-const BASE_URL_SVIP = <string>import.meta.env.VITE_APP_BASE_SVIPURL
+// const BASE_URL_SVIP = <string>import.meta.env.VITE_APP_BASE_SVIPURL
 
 // create an axios instance
 const toServer = axios.create({
-  // baseURL: BASE_URL, // url = base url + request url
+  baseURL: BASE_URL, // url = base url + request url
   // withCredentials: true, // send cookies when cross-domain requests
   timeout: 30 * 1000 //  requesttimeout
 })
@@ -150,11 +150,11 @@ interface requestConfig {
   headers?: { [key: string]: string },
   responseType?: ResponseType,
   transFlag?: Boolean
-  urlType?: Boolean
+  // urlType?: Boolean
 }
 
 export default function request<T>(options: requestConfig): Promise<T> {
-  options.baseURL = options.urlType ? BASE_URL_SVIP : BASE_URL
+  // options.baseURL = options.urlType ? BASE_URL_SVIP : BASE_URL
   if (!options.headers) {
     options.headers = { 'Content-Type': 'application/json' }
   }

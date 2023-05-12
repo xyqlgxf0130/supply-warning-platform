@@ -10,7 +10,7 @@ export function rescueWorkOrderList<T>(data: object, params: object) {
       method: "post",
       data,
       params,
-      urlType: true
+      // urlType: true
     }
   )
 }
@@ -23,7 +23,7 @@ export function addRescueWork(data: object) {
       url: "rescueWorkOrder/add",
       method: "POST",
       data,
-      urlType: true
+      // urlType: true
     }
   )
 }
@@ -35,7 +35,7 @@ export function editRescueWork(id: string) {
     {
       url: `rescueWorkOrder/update/${id}`,
       method: "PUT",
-      urlType: true
+      // urlType: true
     }
   )
 }
@@ -45,7 +45,7 @@ export function delRescueWork(id: string) {
     {
       url: "rescueWorkOrder/" + id,
       method: "DELETE",
-      urlType: true
+      // urlType: true
     }
   )
 }
