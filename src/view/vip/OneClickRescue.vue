@@ -305,7 +305,7 @@ onMounted(() => {
     <cu-table :columns="tableCols" :dataList="tableData" actionWidth="120px" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }">
         <button-grp>
-          <cu-button v-if="scope.status == '1'" @click="statusChg(scope)" size="small" shape="round" name="oneClickRescue:switch" iconName="edit" color="blue" label="切换状态"> </cu-button>
+          <cu-button v-if="scope.status == '1'" @click="statusChg(scope)" size="small" shape="round" name="oneClickRescue:switch" iconName="edit" color="blue" label="已处理"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
