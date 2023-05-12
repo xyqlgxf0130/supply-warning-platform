@@ -79,7 +79,7 @@ const props = defineProps({
   },
   columnWidth: {
     type: String,
-    default: '100px',
+    default: '150px',
   },
   // labelWidth: {
   //   type: String,
