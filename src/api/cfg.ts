@@ -406,8 +406,8 @@ export const menuTypes = [
 ]
 
 export const displayList = [
-  { value: '0', label: '员工', color: 'red' },
-  { value: '1', label: '会员', color: 'green' },
+  { value: '0', label: '会员', color: 'red' },
+  { value: '1', label: '员工', color: 'green' },
 ]
 
 export const menuFileTypes = [
