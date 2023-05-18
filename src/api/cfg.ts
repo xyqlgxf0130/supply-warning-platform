@@ -178,6 +178,7 @@ export const gradeStatus = [
 export const stationTypes = [
   { value: '1', label: '油站', color: 'blue' },
   { value: '2', label: '充电站', color: 'green' },
+  { value: '3', label: '无感加油', color: 'red' },
 ]
 
 
@@ -398,14 +399,15 @@ export const settleStatus = [
 ]
 
 export const menuTypes = [
-  { value: '1', label: '内部', color: 'green' },
-  { value: '2', label: '外部', color: 'blue' },
-  { value: '3', label: '外部超链', color: 'orange' },
+  { value: '1', label: '内部小程序', color: 'green' },
+  { value: '2', label: '第三方小程序', color: 'blue' },
+  { value: '3', label: 'web-view', color: 'orange' },
+  { value: '4', label: '联合登陆web-view', color: 'red' },
 ]
 
 export const displayList = [
-  { value: '0', label: '否', color: 'red' },
-  { value: '1', label: '是', color: 'green' },
+  { value: '0', label: '员工', color: 'red' },
+  { value: '1', label: '会员', color: 'green' },
 ]
 
 export const menuFileTypes = [

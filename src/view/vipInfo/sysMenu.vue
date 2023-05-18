@@ -26,6 +26,7 @@ const tableCols = refdata.columnsRef([
     label: '菜单类型',
     propName: 'menuType',
     options: menuTypes,
+    width: '180px',
   },
   {
     label: '菜单路径',
@@ -41,7 +42,7 @@ const tableCols = refdata.columnsRef([
     span: 2,
   },
   {
-    label: '仅内部展示',
+    label: '会员权限',
     propName: 'isDisplay',
     options: displayList,
   },
@@ -221,17 +222,17 @@ const fieldData = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: '菜单内部显示',
+    label: '会员权限',
     propName: 'isDisplay',
-    placeholder: '请选择菜单是否内部显示',
+    placeholder: '请选择会员权限',
     options: displayList,
     rules: [
       {
         required: true,
-        message: '请选择状态',
+        message: '请选择会员权限',
       },
     ],
-    defaultValue: '0',
+    defaultValue: '1',
     span: 12,
   },
   {

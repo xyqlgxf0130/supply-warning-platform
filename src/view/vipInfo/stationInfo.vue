@@ -23,12 +23,12 @@ const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
-  {
-    label: "服务区",
-    propName: "serviceNo",
-    propCode: "serviceName",
-    width: "220px",
-  },
+  // {
+  //   label: "服务区",
+  //   propName: "serviceNo",
+  //   propCode: "serviceName",
+  //   width: "220px",
+  // },
   {
     label: "站点",
     propName: "stationNo",
@@ -57,6 +57,7 @@ const tableCols = refdata.columnsRef([
     label: "联系电话",
     propName: "phone",
     copy: true,
+    width: "190px",
   },
   {
     label: "经度",
@@ -67,6 +68,10 @@ const tableCols = refdata.columnsRef([
     label: "纬度",
     propName: "latitude",
     width: "120px",
+  },
+  {
+    label: "地址",
+    propName: "stationAddress",
   },
   {
     label: "状态",
@@ -91,12 +96,12 @@ const tableCols = refdata.columnsRef([
   },
 ]);
 const searchFiled = refdata.itemsRef([
-  {
-    inputProps: {},
-    label: "服务区编号",
-    propName: "serviceNo",
-    placeholder: "请填写服务区编号",
-  },
+  // {
+  //   inputProps: {},
+  //   label: "服务区编号",
+  //   propName: "serviceNo",
+  //   placeholder: "请填写服务区编号",
+  // },
   {
     inputProps: {},
     label: "服务区名称",
@@ -137,18 +142,18 @@ const searchFiled = refdata.itemsRef([
   },
 ]);
 const fieldData = refdata.itemsRef([
-  {
-    label: "服务区编号",
-    propName: "serviceNo",
-    placeholder: "请输入服务区编号",
-    rules: [
-      {
-        required: true,
-        message: "请输入服务区编号",
-      },
-    ],
-    span: 12,
-  },
+  // {
+  //   label: "服务区编号",
+  //   propName: "serviceNo",
+  //   placeholder: "请输入服务区编号",
+  //   rules: [
+  //     {
+  //       required: true,
+  //       message: "请输入服务区编号",
+  //     },
+  //   ],
+  //   span: 12,
+  // },
   {
     radioBtn: {},
     label: "站点类型",
@@ -192,12 +197,6 @@ const fieldData = refdata.itemsRef([
     label: "联系电话",
     propName: "phone",
     placeholder: "请输入联系电话",
-    rules: [
-      {
-        required: true,
-        message: "请输入联系电话",
-      },
-    ],
     span: 12,
   },
   {
@@ -351,7 +350,7 @@ function edit(row: stationDataFace) {
   let {
     id,
     status,
-    serviceNo,
+    // serviceNo,
     stationType,
     stationNo,
     stationName,
@@ -375,7 +374,7 @@ function edit(row: stationDataFace) {
     if (editForm.value) {
       editForm.value.setFormVal({
         status,
-        serviceNo,
+        // serviceNo,
         stationType,
         stationNo,
         stationName,

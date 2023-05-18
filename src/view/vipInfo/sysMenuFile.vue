@@ -15,6 +15,7 @@ import {
 import { uploadImage } from "@/api/basicInformation/img";
 import jsonTool from "@/utils/jsonTool";
 import { message, Modal } from "@/utils/ui";
+import richEditor from '@/components/editorTiny.vue';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -138,52 +139,38 @@ const fieldData = refdata.itemsRef([
     ],
   },
   {
-    inputProps: {},
-    label: "周一菜单",
-    propName: "mondayMenu",
-    placeholder: "周一菜单",
+    propName: 'mondayMenu', 
+    slot: 'oneSlot',
     span: 24,
   },
   {
-    inputProps: {},
-    label: "周二菜单",
-    propName: "tuesdayMenu",
-    placeholder: "周二菜单",
+    propName: 'tuesdayMenu', 
+    slot: 'twoSlot',
     span: 24,
   },
   {
-    inputProps: {},
-    label: "周三菜单",
-    propName: "wednesdayMenu",
-    placeholder: "周三菜单",
+    propName: 'wednesdayMenu', 
+    slot: 'threeSlot',
     span: 24,
   },
   {
-    inputProps: {},
-    label: "周四菜单",
-    propName: "thursdayMenu",
-    placeholder: "周四菜单",
+    propName: 'thursdayMenu', 
+    slot: 'fourSlot',
     span: 24,
   },
   {
-    inputProps: {},
-    label: "周五菜单",
-    propName: "fridayMenu",
-    placeholder: "周五菜单",
+    propName: 'fridayMenu', 
+    slot: 'fiveSlot',
     span: 24,
   },
   {
-    inputProps: {},
-    label: "周六菜单",
-    propName: "saturdayMenu",
-    placeholder: "周六菜单",
+    propName: 'saturdayMenu', 
+    slot: 'sixSlot',
     span: 24,
   },
   {
-    inputProps: {},
-    label: "周日菜单",
-    propName: "sundayMenu",
-    placeholder: "周日菜单",
+    propName: 'sundayMenu', 
+    slot: 'sevenSlot',
     span: 24,
   },
   {
@@ -221,6 +208,13 @@ const tableData = ref([] as MenuFileDataFace[]);
 const form = refdata.formOper();
 let search = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
+const one = ref('')
+const two = ref('')
+const three = ref('')
+const four = ref('')
+const five = ref('')
+const six = ref('')
+const seven = ref('')
 
 // 获取食堂列表
 async function getCanteenList() {
@@ -314,13 +308,6 @@ function edit(row: MenuFileDataFace) {
     type,
     endDate,
     startDate,
-    mondayMenu,
-    tuesdayMenu,
-    wednesdayMenu,
-    thursdayMenu,
-    fridayMenu,
-    saturdayMenu,
-    sundayMenu,
   } = row;
   form.value.operType = false;
   form.value = {
@@ -328,6 +315,13 @@ function edit(row: MenuFileDataFace) {
     id,
   };
   let txntimeRange = [startDate, endDate];
+  one.value = row.mondayMenu
+  two.value = row.tuesdayMenu
+  three.value = row.wednesdayMenu
+  four.value = row.thursdayMenu
+  five.value = row.fridayMenu
+  six.value = row.saturdayMenu
+  seven.value = row.sundayMenu
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
@@ -339,13 +333,6 @@ function edit(row: MenuFileDataFace) {
         canteenId,
         type,
         txntimeRange,
-        mondayMenu,
-        tuesdayMenu,
-        wednesdayMenu,
-        thursdayMenu,
-        fridayMenu,
-        saturdayMenu,
-        sundayMenu,
       });
     }
   });
@@ -361,6 +348,13 @@ function handleCancel() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
+  one.value = ''
+  two.value = ''
+  three.value = ''
+  four.value = ''
+  five.value = ''
+  six.value = ''
+  seven.value = ''
   dlgVisible.value = false;
   lookVisible.value = false;
 }
@@ -370,8 +364,13 @@ function editFormChange(queryParams: MenuFileDataFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
-  // console.log('params', params);
-  // return false;
+  params.mondayMenu = one.value;
+  params.tuesdayMenu = two.value
+  params.wednesdayMenu = three.value
+  params.thursdayMenu = four.value
+  params.fridayMenu = five.value
+  params.saturdayMenu = six.value
+  params.sundayMenu = seven.value
   if (form.value.operType) {
     if (!imagePath.value) {
       message.error("请上传图片");
@@ -478,7 +477,7 @@ onMounted(() => {
       </template>
     </cu-table>
     <cu-dialog
-      width="700px"
+      width="1000px"
       :title="form.operType ? '新增' : '修改'"
       :visible="dlgVisible"
       @ok="handleOk"
@@ -490,6 +489,48 @@ onMounted(() => {
         :span="24"
         labelWidth="130px"
       >
+      <template #oneSlot>
+        <div style="display: flex;margin-left: -68px;">
+          <span style="width: 82px;">周一菜谱</span>
+          <rich-Editor v-model="one" v-if="dlgVisible" :height="400"></rich-Editor>
+        </div>
+      </template>
+      <template #twoSlot>
+        <div style="display: flex;margin-left: -68px;">
+          <span style="width: 82px;">周二菜谱</span>
+          <rich-Editor v-model="two" v-if="dlgVisible" :height="400"></rich-Editor>
+        </div>
+      </template>
+      <template #threeSlot>
+        <div style="display: flex;margin-left: -68px;">
+          <span style="width: 82px;">周三菜谱</span>
+          <rich-Editor v-model="three" v-if="dlgVisible" :height="400"></rich-Editor>
+        </div>
+      </template>
+      <template #fourSlot>
+        <div style="display: flex;margin-left: -68px;">
+          <span style="width: 82px;">周四菜谱</span>
+          <rich-Editor v-model="four" v-if="dlgVisible" :height="400"></rich-Editor>
+        </div>
+      </template>
+      <template #fiveSlot>
+        <div style="display: flex;margin-left: -68px;">
+          <span style="width: 82px;">周五菜谱</span>
+          <rich-Editor v-model="five" v-if="dlgVisible" :height="400"></rich-Editor>
+        </div>
+      </template>
+      <template #sixSlot>
+        <div style="display: flex;margin-left: -68px;">
+          <span style="width: 82px;">周六菜谱</span>
+          <rich-Editor v-model="six" v-if="dlgVisible" :height="400"></rich-Editor>
+        </div>
+      </template>
+      <template #sevenSlot>
+        <div style="display: flex;margin-left: -68px;">
+          <span style="width: 82px;">周日菜谱</span>
+          <rich-Editor v-model="seven" v-if="dlgVisible" :height="400"></rich-Editor>
+        </div>
+      </template>
       </cu-form>
     </cu-dialog>
     <cu-dialog

@@ -16,7 +16,7 @@ const BASE_URL = <string>import.meta.env.VITE_APP_BASE_URL
 const toServer = axios.create({
   baseURL: BASE_URL, // url = base url + request url
   // withCredentials: true, // send cookies when cross-domain requests
-  timeout: 30 * 1000 //  requesttimeout
+  timeout: 60 * 1000 //  requesttimeout
 })
 
 
