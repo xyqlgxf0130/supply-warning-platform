@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
-import { openType, whetherTypes, menuTypes } from '@/api/cfg';
+import { openType, whetherTypes, menuTypes,displayList } from '@/api/cfg';
 import { sysMenuList, addSysMenu, editSysMenu, delSysMenu } from '@/api/basicInformation/sysMenu';
 import { sysMenuDataFace } from '@/interface/basicInformation';
 import { uploadImage } from '@/api/basicInformation/img';
@@ -39,6 +39,11 @@ const tableCols = refdata.columnsRef([
     imageProps: true, //是否是图片
     // preview: true, // 图片是否预览
     span: 2,
+  },
+  {
+    label: '仅内部展示',
+    propName: 'isDisplay',
+    options: displayList,
   },
   {
     label: '优先级',
@@ -215,6 +220,21 @@ const fieldData = refdata.itemsRef([
     span: 12,
   },
   {
+    selectProps: {},
+    label: '菜单内部显示',
+    propName: 'isDisplay',
+    placeholder: '请选择菜单是否内部显示',
+    options: displayList,
+    rules: [
+      {
+        required: true,
+        message: '请选择状态',
+      },
+    ],
+    defaultValue: '0',
+    span: 12,
+  },
+  {
     inputProps: {},
     label: '菜单路径',
     propName: 'menuPath',
@@ -225,7 +245,7 @@ const fieldData = refdata.itemsRef([
         message: '请填写菜单路径',
       },
     ],
-    span: 24,
+    span: 12,
   },
   {
     inputProps: {},
@@ -315,7 +335,7 @@ function edit(row: sysMenuDataFace) {
       item.disabled = true;
     }
   });
-  let { id, orgCode, appId, menuImg, menuName, menuPath, menuType, priority, status, vipRightsType } = row;
+  let { id, orgCode, appId, menuImg, menuName, menuPath, menuType, priority, status, vipRightsType,isDisplay } = row;
   form.value = {
     operType: false,
     id,
@@ -323,7 +343,7 @@ function edit(row: sysMenuDataFace) {
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ orgCode, appId, menuImg, menuName, menuPath, menuType, priority, status, vipRightsType });
+      editForm.value.setFormVal({ orgCode, appId, menuImg, menuName, menuPath, menuType, priority, status, vipRightsType,isDisplay });
     }
   });
 }

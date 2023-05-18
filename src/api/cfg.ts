@@ -403,6 +403,11 @@ export const menuTypes = [
   { value: '3', label: '外部超链', color: 'orange' },
 ]
 
+export const displayList = [
+  { value: '0', label: '否', color: 'red' },
+  { value: '1', label: '是', color: 'green' },
+]
+
 export const menuFileTypes = [
   { value: 'pdf', label: 'pdf', color: 'green' },
   // { value: '2', label: '外部', color: 'blue' },

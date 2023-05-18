@@ -112,14 +112,14 @@ export const asyncRouterMap = [
   {
     path: "/acc-params",
     name: "accParams",
-    title: "账户参数",
+    title: "账户管理",
     component: layout,
     children: [
       {
         path: '/sys-issuBank',
         name: 'sysIssuBank',
         meta: {
-          title: '银行信息',
+          title: '机构钱包',
         },
         component: () => import('@/view/accParams/sysIssuBank.vue'),
       },
@@ -143,7 +143,7 @@ export const asyncRouterMap = [
         path: '/sys-issuAccType',
         name: 'sysIssuAccType',
         meta: {
-          title: '银行账户类型',
+          title: '机构账户类型',
         },
         component: () => import('@/view/accParams/sysIssuAccType.vue'),
       },
@@ -151,7 +151,7 @@ export const asyncRouterMap = [
         path: '/sys-paySequence',
         name: 'sysPaySequence',
         meta: {
-          title: '账户支付顺序',
+          title: '支付顺序',
         },
         component: () => import('@/view/accParams/sysPaySequence.vue'),
       },
@@ -159,7 +159,7 @@ export const asyncRouterMap = [
         path: '/sys-bank',
         name: 'sysBank',
         meta: {
-          title: '渠道方/银行',
+          title: '资金管理渠道',
         },
         component: () => import('@/view/accParams/sysBank.vue'),
       },
@@ -184,7 +184,7 @@ export const asyncRouterMap = [
         path: '/user-walletInfo',
         name: 'userWalletInfo',
         meta: {
-          title: '钱包信息查询',
+          title: '用户钱包',
         },
         component: () => import('@/view/accManage/userWalletInfo.vue'),
       },
@@ -192,9 +192,33 @@ export const asyncRouterMap = [
         path: '/user-account',
         name: 'userAccount',
         meta: {
-          title: '账户资金查询',
+          title: '账户资金',
         },
         component: () => import('@/view/accManage/userAccount.vue'),
+      },
+      {
+        path: '/trans',
+        name: 'trans',
+        meta: {
+          title: '钱包交易',
+        },
+        component: () => import('@/view/accManage/trans.vue'),
+      },
+      {
+        path: '/trans-acc',
+        name: 'transAcc',
+        meta: {
+          title: '交易流水',
+        },
+        component: () => import('@/view/accManage/transAcc.vue'),
+      },
+      {
+        path: '/trans-accLock',
+        name: 'transAccLock',
+        meta: {
+          title: '锁定流水',
+        },
+        component: () => import('@/view/accManage/transAccLock.vue'),
       },
       {
         path: '/user-walletChg',
@@ -208,7 +232,7 @@ export const asyncRouterMap = [
         path: '/walletBillChk',
         name: 'walletBillChk',
         meta: {
-          title: '充值审核',
+          title: '钱包充值审核',
         },
         component: () => import('@/view/accManage/walletBillChk.vue'),
       },
@@ -221,34 +245,10 @@ export const asyncRouterMap = [
       //   component: () => import('@/view/accManage/userWalletTotal.vue'),
       // }, 
       {
-        path: '/trans',
-        name: 'trans',
-        meta: {
-          title: '账户交易',
-        },
-        component: () => import('@/view/accManage/trans.vue'),
-      },
-      {
-        path: '/trans-acc',
-        name: 'transAcc',
-        meta: {
-          title: '账户流水',
-        },
-        component: () => import('@/view/accManage/transAcc.vue'),
-      },
-      {
-        path: '/trans-accLock',
-        name: 'transAccLock',
-        meta: {
-          title: '账户锁定流水',
-        },
-        component: () => import('@/view/accManage/transAccLock.vue'),
-      },
-      {
         path: '/charge-records',
         name: 'chargeRecords',
         meta: {
-          title: '会员充值记录',
+          title: '充值记录',
         },
         component: () => import('@/view/accManage/chargeRecords.vue'),
       },
@@ -301,38 +301,6 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/vip/vipCar.vue'),
       },
-      {
-        path: '/party-question',
-        name: 'partyQuestion',
-        meta: {
-          title: '党员题库',
-        },
-        component: () => import('@/view/vip/partyQuestion.vue'),
-      },
-      {
-        path: '/answer-question',
-        name: 'answerQuestion',
-        meta: {
-          title: '党员答题',
-        },
-        component: () => import('@/view/vip/answerQuestion.vue'),
-      },
-      {
-        path: '/party-questionCycle',
-        name: 'partyQuestionCycle',
-        meta: {
-          title: '答题周期',
-        },
-        component: () => import('@/view/vip/partyQuestionCycle.vue'),
-      },
-      {
-        path: '/OneClick-Rescue',
-        name: 'OneClickRescue',
-        meta: {
-          title: '一键救援',
-        },
-        component: () => import('@/view/vip/OneClickRescue.vue'),
-      },
     ]
   },
 
@@ -376,6 +344,106 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/vipInfo/companyImg.vue'),
       },
+    ]
+  },
+  // 党员管理
+  {
+    path: "/partyManage",
+    name: "partyManage",
+    title: "党员管理",
+    component: layout,
+    children: [
+      {
+        path: '/party-question',
+        name: 'partyQuestion',
+        meta: {
+          title: '题库管理',
+        },
+        component: () => import('@/view/vip/partyQuestion.vue'),
+      },
+      {
+        path: '/party-questionCycle',
+        name: 'partyQuestionCycle',
+        meta: {
+          title: '周期控制',
+        },
+        component: () => import('@/view/vip/partyQuestionCycle.vue'),
+      },
+      {
+        path: '/answer-question',
+        name: 'answerQuestion',
+        meta: {
+          title: '答题汇总',
+        },
+        component: () => import('@/view/vip/answerQuestion.vue'),
+      },
+    ]
+  },
+  // 救援管理
+  {
+    path: "/rescueManage",
+    name: "rescueManage",
+    title: "救援管理",
+    component: layout,
+    children: [
+      {
+        path: '/OneClick-Rescue',
+        name: 'OneClickRescue',
+        meta: {
+          title: '一键救援',
+        },
+        component: () => import('@/view/vip/OneClickRescue.vue'),
+      },
+    ]
+  },
+  // 食堂管理
+  {
+    path: "/CanteenManage",
+    name: "CanteenManage",
+    title: "食堂管理",
+    component: layout,
+    children: [
+      {
+        path: '/sys-canteen',
+        name: 'sysCanteen',
+        meta: {
+          title: '食堂信息',
+        },
+        component: () => import('@/view/vipInfo/sysCanteen.vue'),
+      },
+      {
+        path: '/sys-menu-file',
+        name: 'sysMenuFile',
+        meta: {
+          title: '菜单文件',
+        },
+        component: () => import('@/view/vipInfo/sysMenuFile.vue'),
+      },
+      {
+        path: '/canteen-order',
+        name: 'canteenOrder',
+        meta: {
+          title: '订单汇总',
+        },
+        component: () => import('@/view/canteenManage/canteenOrder.vue'),
+      },
+      {
+        path: '/affair-card-sum',
+        name: 'affairCardSum',
+        meta: {
+          title: '公务卡汇总',
+        },
+        component: () => import('@/view/canteenManage/affairCardSum.vue'),
+      },
+    ]
+  },
+  // 基础资料
+  {
+    path: "/basicData",
+    name: "basicData",
+    title: "基础资料",
+    component: layout,
+    children: [
       {
         path: '/scenic-spot',
         name: 'scenicSpot',
@@ -407,22 +475,6 @@ export const asyncRouterMap = [
           title: '站点信息',
         },
         component: () => import('@/view/vipInfo/stationInfo.vue'),
-      },
-      {
-        path: '/sys-canteen',
-        name: 'sysCanteen',
-        meta: {
-          title: '食堂信息',
-        },
-        component: () => import('@/view/vipInfo/sysCanteen.vue'),
-      },
-      {
-        path: '/sys-menu-file',
-        name: 'sysMenuFile',
-        meta: {
-          title: '食堂菜单',
-        },
-        component: () => import('@/view/vipInfo/sysMenuFile.vue'),
       },
     ]
   },
@@ -739,32 +791,6 @@ export const asyncRouterMap = [
       },
     ]
   },
-  // 食堂汇总
-  {
-    path: "/canteen-manage",
-    name: "CanteenManage",
-    title: "食堂报表",
-    component: layout,
-    children: [
-      {
-        path: '/canteen-order',
-        name: 'canteenOrder',
-        meta: {
-          title: '食堂交易',
-        },
-        component: () => import('@/view/canteenManage/canteenOrder.vue'),
-      },
-      {
-        path: '/affair-card-sum',
-        name: 'affairCardSum',
-        meta: {
-          title: '公务卡汇总',
-        },
-        component: () => import('@/view/canteenManage/affairCardSum.vue'),
-      },
-
-    ]
-  }
 ]
 
 

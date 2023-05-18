@@ -50,7 +50,7 @@ const tableCols = refdata.columnsRef([
   {
     label: '会员号',
     propName: 'vipNo',
-    propCode: 'vipName',
+    propCode: 'realName',
     width: '280px',
   },
   // {
@@ -220,6 +220,12 @@ const searchFiled = refdata.itemsRef([
     label: '会员号',
     propName: 'vipNo',
     placeholder: '请填写会员号',
+  },
+  {
+    inputProps: {},
+    label: '手机号',
+    propName: 'mobilePhone',
+    placeholder: '请填写手机号',
   },
 ]);
 

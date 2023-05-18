@@ -167,7 +167,7 @@ export interface sysMenuDataFace {
   crtTime: Date
   updName: string
   updTime: Date
-
+  isDisplay:string
 }
 
 //菜单文件管理
@@ -186,6 +186,13 @@ export interface MenuFileDataFace {
   canteenId: string
   endDate: Date
   startDate: Date
+  mondayMenu: string
+  tuesdayMenu: string
+  wednesdayMenu: string
+  thursdayMenu: string
+  fridayMenu: string
+  saturdayMenu: string
+  sundayMenu: string
 }
 
 //食堂管理

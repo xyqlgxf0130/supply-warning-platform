@@ -31,7 +31,7 @@ const tableCols = refdata.columnsRef([
   {
     label: '用户编号',
     propName: 'vipNo',
-    propCode: 'vipName',
+    propCode:'realName',
     width: '280px',
   },
   {
@@ -156,12 +156,12 @@ const searchFiled = refdata.itemsRef([
     propName: 'name',
     placeholder: '请填写钱包名称',
   },
-  {
-    inputProps: {},
-    label: '银行编号',
-    propName: 'bankId',
-    placeholder: '请填写银行编号',
-  },
+  // {
+  //   inputProps: {},
+  //   label: '银行编号',
+  //   propName: 'bankId',
+  //   placeholder: '请填写银行编号',
+  // },
   {
     inputProps: {},
     label: '用户编号',

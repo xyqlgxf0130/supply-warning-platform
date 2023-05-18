@@ -488,7 +488,7 @@ onMounted(() => {
   <div>
     <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
       <cu-button name="vipManage:add" type="primary" @click="add"> + 新增 </cu-button>
-      <cu-button name="vipManage:check" @click="turnWeCom"> 企业微信 </cu-button>
+      <cu-button name="vipManage:check" @click="turnWeCom"> 企业会员 </cu-button>
       <cu-button name="vipManage:party" @click="turnParty"> 转为党员 </cu-button>
       <cu-button size="small" type="primary" name="vipManage:export" @click="putOut">导出</cu-button>
       <cu-button name="vipManage:download" @click="downTmpXls"> 下载模板 </cu-button>

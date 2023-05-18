@@ -51,3 +51,14 @@ export function delStationInfo(id: string) {
 		}
 	)
 }
+
+
+export function getStations(data: object) {
+	return request(
+		{
+			url: "sysStationInfo/station",
+			method: "post",
+			data,
+		}
+	)
+}
