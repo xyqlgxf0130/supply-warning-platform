@@ -415,9 +415,17 @@ export const asyncRouterMap = [
         path: '/sys-menu-file',
         name: 'sysMenuFile',
         meta: {
-          title: '菜单文件',
+          title: '每周菜谱',
         },
         component: () => import('@/view/vipInfo/sysMenuFile.vue'),
+      },
+      {
+        path: '/canteenSup',
+        name: 'canteenSup',
+        meta: {
+          title: '食堂商超',
+        },
+        component: () => import('@/view/vipInfo/canteenSup.vue'),
       },
       {
         path: '/canteen-order',

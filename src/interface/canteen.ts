@@ -82,3 +82,21 @@ export interface CardSumFace {
   transDate: Date
 
 }
+
+
+export interface KhdGoodFace {
+  canteenName: string
+  canteenNo: string
+  categoryId: string
+  categoryName: string
+  crtName: string
+  crtTime: string | Date
+  goodsId: string
+  goodsImg: string
+  goodsName: string
+  goodsPricce: number | string
+  id: string
+  updName: string
+  updTime: string | Date
+
+}

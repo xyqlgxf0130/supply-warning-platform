@@ -40,3 +40,24 @@ export function delSysCanteen(id: string) {
     }
   )
 }
+
+export function khdGoodsTrans(data: object) {
+  return request(
+    {
+      url: "shopOrderSum/khdGoodsTrans",
+      method: "post",
+      data
+    }
+  )
+}
+
+export function queryGoods<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "shopOrderSum/queryGoods",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
