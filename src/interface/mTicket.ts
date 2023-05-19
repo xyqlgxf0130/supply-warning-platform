@@ -1,5 +1,16 @@
 export interface MCarDataFace {
   id: string
+  address:string
+  applyCrtTime:string | Date
+  applyId:string
+  applyUpdTime:string | Date
+  businessLicense:string
+  householdRegistrationBook:string
+  idCard:any
+  leaseContract:string
+  linkMan:string
+  monthlyTicket:string
+  vipNo:string
   monthCarId: string
   applyName: string
   applyStartDate: string | Date
@@ -12,5 +23,5 @@ export interface MCarDataFace {
   plateType: string
   carType: string
   cardNumber: string
-  vehicleLicenceDisc: string
+  vehicleLicenceDisc: any
 }

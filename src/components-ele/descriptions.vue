@@ -16,7 +16,8 @@
                     {{(itemValues[item.propName]).toFixed(2)}}
                 </span> -->
         <div v-else-if="item.imageProps">
-          <cu-image :src="itemValues[item.propName]" :preview="item.preview" />
+          <cu-image v-if="typeof itemValues[item.propName] == 'string'" :src="itemValues[item.propName]" :preview="item.preview" />
+          <cu-image v-else :previewSrc="itemValues[item.propName]" :preview="item.preview" />
         </div>
         <div v-else-if="item.overflow">
           <cu-tip :value="itemValues[item.propName]" />
@@ -42,7 +43,7 @@
   </el-descriptions>
 </template>
 <script lang="ts">
-import { computed, defineComponent, ref, PropType } from 'vue';
+import { computed, defineComponent, ref, PropType,onMounted } from 'vue';
 import { ColumnFace, SizeType, AlignType } from '@/components/types/uiFace';
 export default defineComponent({
   name: 'cuDescriptions',
