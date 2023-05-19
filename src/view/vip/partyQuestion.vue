@@ -62,11 +62,11 @@ const tableCols = refdata.columnsRef([
     width: "100px",
   },
 
-  {
-    label: "会员编号",
-    propName: "vipNo",
-    // width: '200px',
-  },
+  // {
+  //   label: "会员编号",
+  //   propName: "vipNo",
+  //   // width: '200px',
+  // },
   {
     label: "更新人",
     propName: "updName",

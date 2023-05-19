@@ -158,7 +158,7 @@ export const openType = [
 // 处理状态
 export const handleType = [
   { value: '1', label: '未处理', color: 'red', },
-  { value: '2', label: '已处理', color: 'green', active: true }
+  { value: '2', label: '已处理', color: 'blue', active: true }
 ]
 
 //上传图片图片类型
@@ -586,8 +586,8 @@ export const idType = [
 
 //是与否 通用
 export const whetherTypes = [
-  { value: "1", label: '是', color: 'green' },
-  { value: "2", label: '否', color: 'red' },
+  { value: "1", label: '是', color: 'red' },
+  { value: "2", label: '否', color: 'blue' },
 ]
 
 
