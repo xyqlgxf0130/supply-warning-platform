@@ -486,7 +486,7 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm" :showCount="15">
       <cu-button name="vipManage:add" type="primary" @click="add"> + 新增 </cu-button>
       <cu-button name="vipManage:check" @click="turnWeCom"> 企业会员 </cu-button>
       <cu-button name="vipManage:party" @click="turnParty"> 转为党员 </cu-button>

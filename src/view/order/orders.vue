@@ -197,7 +197,7 @@ const buttons = [
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm" :showCount="15">
       <!-- <cu-button name="notice:add" type="primary" @click="add">
         新 增
       </cu-button> -->

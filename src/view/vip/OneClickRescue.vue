@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
+import { onMounted, ref, nextTick, onUnmounted } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { rescueWorkOrderList, editRescueWork, addRescueWork } from '@/api/vip/OneClickRescue';
 import { OneClickRescueFace } from '@/interface/vip';
@@ -291,6 +291,10 @@ function editFormChange(queryParams: OneClickRescueFace) {
 
 onMounted(() => {
   initRefresh();
+});
+
+onUnmounted(() => {
+  clearInterval(timeInterval.value);
 });
 </script>
 
