@@ -486,6 +486,23 @@ export const asyncRouterMap = [
       },
     ]
   },
+  // 月票管理
+  {
+    path: "/mTicketManage",
+    name: "mTicketManage",
+    title: "月票管理",
+    component: layout,
+    children: [
+      {
+        path: '/carManage',
+        name: 'carManage',
+        meta: {
+          title: '车辆管理',
+        },
+        component: () => import('@/view/vipInfo/carManage.vue'),
+      }
+    ]
+  },
   // 营销管理
   {
     path: "/mktAct",

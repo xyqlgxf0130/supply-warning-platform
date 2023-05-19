@@ -27,6 +27,13 @@ export const plateType = [
   { value: '3', label: '其他', color: 'gray' },
 ]
 
+//车类型
+export const carTypeList = [
+  { value: '1', label: '公交车', color: 'blue' },
+  { value: '2', label: '单位车', color: 'green' },
+  { value: '3', label: '私家车', color: 'gray' },
+]
+
 //钱包类型
 export const moneyTypes = [
   { value: '1', label: '个人钱包', color: 'green' },
@@ -403,6 +410,7 @@ export const menuTypes = [
   { value: '2', label: '第三方小程序', color: 'blue' },
   { value: '3', label: 'web-view', color: 'orange' },
   { value: '4', label: '联合登陆web-view', color: 'red' },
+  { value: '5', label: '内部小程序带参数', color: 'gray' },
 ]
 
 export const displayList = [
