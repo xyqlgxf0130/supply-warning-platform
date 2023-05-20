@@ -11,3 +11,13 @@ export function monthCarInfo<T>(data: object, params: object) {
     }
   )
 }
+
+export function editCarManage(id: string) {
+  return request(
+    {
+      url: `VipMonthCar/update/${id}`,
+      method: "PUT",
+      // urlType: true
+    }
+  )
+}

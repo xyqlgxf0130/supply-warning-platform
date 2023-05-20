@@ -1,9 +1,10 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { monthCarInfo } from "@/api/mTicket/index";
+import { monthCarInfo, editCarManage } from "@/api/mTicket/index";
 import { MCarDataFace } from "@/interface/mTicket";
 import { statuss, plateType, carTypeList } from "@/api/cfg";
+import { message, Modal } from '@/utils/ui';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -52,10 +53,10 @@ const tableCols = refdata.columnsRef([
     label: "ETC号",
     propName: "cardNumber",
   },
-  {
-    label: "租凭合同",
-    propName: "leaseContract",
-  },
+  // {
+  //   label: "租凭合同",
+  //   propName: "leaseContract",
+  // },
   {
     label: "申请人",
     propName: "applyName",
@@ -225,6 +226,14 @@ function handleRefundOk(e: any) {
 function handleCancel() {
   dlgVisible.value = false;
 }
+
+// 状态切换
+function statusChg(row: MCarDataFace) {
+  editCarManage(row.applyId).then(() => {
+    getTableData();
+    message.success('状态切换成功');
+  });
+}
 </script>
 
 <template>
@@ -237,7 +246,7 @@ function handleCancel() {
     </cu-action>
     <cu-table
       :columns="tableCols"
-      actionWidth="120px"
+      actionWidth="160px"
       :dataList="tableData"
       :pagination="pageOptions"
       :loading="loading"
@@ -248,6 +257,7 @@ function handleCancel() {
         <cu-button  color="blue" shape="round" @click="handleInfo(scope)">
           预览
         </cu-button>
+        <cu-button v-if="scope.status == '1'" @click="statusChg(scope)" size="small" shape="round" name="carManagee:switch" iconName="edit" color="blue" label="处理"> </cu-button>
       </template>
     </cu-table>
 

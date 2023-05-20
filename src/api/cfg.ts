@@ -289,8 +289,9 @@ export const othBankFlags = [
 ]
 
 export const statuss = [
-  { value: '1', label: '有效', color: 'green' },
-  { value: '2', label: '无效', color: 'red' },
+  { value: '1', label: '待处理', color: 'blue' },
+  { value: '2', label: '已处理', color: 'red' },
+  { value: '3', label: '已过期', color: 'green' },
 ]
 
 //党员类型
