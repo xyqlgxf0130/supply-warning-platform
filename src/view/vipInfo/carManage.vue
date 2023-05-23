@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick,reactive } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { monthCarInfo, editCarManage } from "@/api/mTicket/index";
+import { monthCarInfo, editCarManage,Download } from "@/api/mTicket/index";
 import { MCarDataFace } from "@/interface/mTicket";
 import { statuss, plateType, carTypeList,bankDefault,carPropertiesList,isPayList } from "@/api/cfg";
 import { message, Modal } from '@/utils/ui';
@@ -11,14 +11,18 @@ const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: "会员编号",
-    propName: "vipNo",
-    width:'190px'
+    label: "申请人",
+    propName: "applyName",
   },
-  {
-    label: "联系人姓名",
-    propName: "linkMan",
-  },
+  // {
+  //   label: "会员编号",
+  //   propName: "vipNo",
+  //   width:'190px'
+  // },
+  // {
+  //   label: "联系人姓名",
+  //   propName: "linkMan",
+  // },
   {
     label: "联系电话",
     propName: "mobilePhone",
@@ -49,29 +53,29 @@ const tableCols = refdata.columnsRef([
     propName: "carProperties",
     options: carPropertiesList,
   },
-  {
-    label: "月票车辆",
-    propName: "isMonthCar",
-    options: bankDefault,
-  },
+  // {
+  //   label: "月票车辆",
+  //   propName: "isMonthCar",
+  //   options: bankDefault,
+  // },
   {
     label: "状态",
-    propName: "status",
+    propName: "applyStatus",
     options: statuss,
     width:'100px'
   },
-  {
-    label: "签订免密续费",
-    propName: "isPay",
-    options: isPayList,
-    width:'120px'
-  },
-  {
-    label: "油品",
-    propName: "oilType",
-    width:'200px',
-    slot: 'oilType',
-  },
+  // {
+  //   label: "签订免密续费",
+  //   propName: "isPay",
+  //   options: isPayList,
+  //   width:'120px'
+  // },
+  // {
+  //   label: "油品",
+  //   propName: "oilType",
+  //   width:'200px',
+  //   slot: 'oilType',
+  // },
   {
     label: "ETC号",
     propName: "cardNumber",
@@ -80,10 +84,6 @@ const tableCols = refdata.columnsRef([
   //   label: "租凭合同",
   //   propName: "leaseContract",
   // },
-  {
-    label: "申请人",
-    propName: "applyName",
-  },
   {
     label: "月票开始时间",
     propName: "applyStartDate",
@@ -177,16 +177,12 @@ const fieldData = refdata.itemsRef([
     propName: "cardNumber",
   },
   {
-    imageProps: {},
-    label: "营业执照",
-    propName: "businessLicense",
-    span:2
+    label: "月票开始时间",
+    propName: "applyStartDate",
   },
   {
-    imageProps: {},
-    label: "租赁合同",
-    propName: "leaseContract",
-    span:2
+    label: "月票结束时间",
+    propName: "applyEndDate",
   },
   {
     imageProps: {},
@@ -204,6 +200,18 @@ const fieldData = refdata.itemsRef([
     imageProps: {},
     label: "身份证",
     propName: "idCard",
+    span:2
+  },
+  {
+    imageProps: {},
+    label: "营业执照",
+    propName: "businessLicense",
+    span:2
+  },
+  {
+    imageProps: {},
+    label: "租赁合同",
+    propName: "leaseContract",
     span:2
   },
   {
@@ -277,6 +285,20 @@ let printObj = reactive({
   id: "printCar", //绑定打印区域id
 });
 
+// 车辆信息
+function carInfo() {
+  Download('/xls/queryCar', seach.value, '车辆信息').then(() => {
+    message.success('导出成功');
+  });
+}
+
+// 财务报表
+function cwExcel() {
+  Download('/xls/queryCw', seach.value, '财务报表').then(() => {
+    message.success('导出成功');
+  });
+}
+
 </script>
 
 <template>
@@ -286,6 +308,8 @@ let printObj = reactive({
       @search="searchChange"
       ref="searchForm"
     >
+    <cu-button size="small" type="primary" name="carManage:car" @click="carInfo">车辆信息</cu-button>
+    <cu-button size="small" type="primary" name="carManage:cw" @click="cwExcel">财务报表</cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"
@@ -303,7 +327,7 @@ let printObj = reactive({
       <cu-button  color="blue" shape="round" @click="handleInfo(scope)">
           预览
       </cu-button>
-      <cu-button v-if="scope.status == '1'" @click="statusChg(scope)" size="small" shape="round" name="carManagee:switch" iconName="edit" color="blue" label="处理"> </cu-button>
+      <cu-button v-if="scope.applyStatus == '1'" @click="statusChg(scope)" size="small" shape="round" name="carManagee:switch" iconName="edit" color="blue" label="处理"> </cu-button>
     </template>
     </cu-table>
 

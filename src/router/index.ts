@@ -285,22 +285,22 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/vip/vipCoupon.vue'),
       },
-      {
-        path: '/vip-carOperating',
-        name: 'vipCarOperating',
-        meta: {
-          title: '营运车辆',
-        },
-        component: () => import('@/view/vip/vipCarOperating.vue'),
-      },
-      {
-        path: '/vip-car',
-        name: 'vipCar',
-        meta: {
-          title: '会员车辆',
-        },
-        component: () => import('@/view/vip/vipCar.vue'),
-      },
+      // {
+      //   path: '/vip-carOperating',
+      //   name: 'vipCarOperating',
+      //   meta: {
+      //     title: '营运车辆',
+      //   },
+      //   component: () => import('@/view/vip/vipCarOperating.vue'),
+      // },
+      // {
+      //   path: '/vip-car',
+      //   name: 'vipCar',
+      //   meta: {
+      //     title: '会员车辆',
+      //   },
+      //   component: () => import('@/view/vip/vipCar.vue'),
+      // },
     ]
   },
 
@@ -336,14 +336,14 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/vipInfo/sysImg.vue'),
       },
-      {
-        path: '/company-img',
-        name: 'companyImg',
-        meta: {
-          title: '公司简介',
-        },
-        component: () => import('@/view/vipInfo/companyImg.vue'),
-      },
+      // {
+      //   path: '/company-img',
+      //   name: 'companyImg',
+      //   meta: {
+      //     title: '公司简介',
+      //   },
+      //   component: () => import('@/view/vipInfo/companyImg.vue'),
+      // },
     ]
   },
   // 党员管理
