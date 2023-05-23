@@ -306,13 +306,11 @@ onMounted(() => {
     </cu-action>
 
     <cu-table :columns="tableCols" :data-list="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData" :scroll="{ x: 4000 }">
-      <template #provinceName="{ scope }">
-        <span>{{ `${scope.provinceName} - ${scope.cityName} - ${scope.areaName}` }}</span>
-      </template>
-
       <template #action="{ scope }">
-        <cu-button iconName="edit" @click="edit(scope)" shape="round" size="small" name="posTeller:edit"> </cu-button>
-        <cu-button @click="del(scope)" size="small" shape="round" name="posTeller:del" iconName="del" color="red"> </cu-button>
+        <button-grp>
+          <cu-button iconName="edit" @click="edit(scope)" shape="round" size="small" name="posTeller:edit"> </cu-button>
+          <cu-button @click="del(scope)" size="small" shape="round" name="posTeller:del" iconName="del" color="red"> </cu-button>
+        </button-grp>
       </template>
     </cu-table>
     <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">

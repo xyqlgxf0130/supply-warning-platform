@@ -10,6 +10,7 @@
               <!-- <button-grp v-bind="props" ></button-grp> -->
                 <cu-button @click="onOk" type="primary" size="default" v-if="props.okText">{{okText}}</cu-button>
                 <cu-button @click="onCancel" size="default" v-if="props.cancelText">{{cancelText}}</cu-button>
+                <cu-button v-print="props.printObj" size="primary" v-if="props.isprint">打印</cu-button>
             </slot>
         </template>
       </el-dialog>
@@ -46,6 +47,10 @@ const props = defineProps({
         type: String,
         default: '取 消'
       },
+      isprint:{
+        type: Boolean,
+        default: false
+      },
       footer:{
         type: Array as PropType<BtnFace[]>,
       },
@@ -56,6 +61,12 @@ const props = defineProps({
             name: 'name',
             label:'label'
           }
+        }
+      },
+      printObj:{
+        type:Object,
+        default:()=>{
+          return {}
         }
       }
   })

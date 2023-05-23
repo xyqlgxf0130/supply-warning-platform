@@ -90,12 +90,6 @@ const fieldData = refdata.itemsRef([
     span: 24,
   },
   {
-    inputProps: {},
-    label: '备注',
-    propName: 'memo',
-    placeholder: '请输入备注',
-  },
-  {
     type: 'textarea',
     label: '支付参数',
     propName: 'appParam',
@@ -107,6 +101,12 @@ const fieldData = refdata.itemsRef([
       },
     ],
     span: 24,
+  },
+  {
+    type: 'textarea',
+    label: '备注',
+    propName: 'memo',
+    placeholder: '请输入备注',
   },
 ]);
 

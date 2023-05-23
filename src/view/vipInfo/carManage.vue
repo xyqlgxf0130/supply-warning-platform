@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from "vue";
+import { onMounted, ref, nextTick,reactive } from "vue";
 import { refdata } from "@/hooks/refdata";
 import { monthCarInfo, editCarManage } from "@/api/mTicket/index";
 import { MCarDataFace } from "@/interface/mTicket";
-import { statuss, plateType, carTypeList } from "@/api/cfg";
+import { statuss, plateType, carTypeList,bankDefault,carPropertiesList,isPayList } from "@/api/cfg";
 import { message, Modal } from '@/utils/ui';
 
 const loading = ref(false);
@@ -13,6 +13,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "会员编号",
     propName: "vipNo",
+    width:'190px'
   },
   {
     label: "联系人姓名",
@@ -44,10 +45,32 @@ const tableCols = refdata.columnsRef([
     width:'100px'
   },
   {
+    label: "车辆性质",
+    propName: "carProperties",
+    options: carPropertiesList,
+  },
+  {
+    label: "月票车辆",
+    propName: "isMonthCar",
+    options: bankDefault,
+  },
+  {
     label: "状态",
     propName: "status",
     options: statuss,
     width:'100px'
+  },
+  {
+    label: "签订免密续费",
+    propName: "isPay",
+    options: isPayList,
+    width:'120px'
+  },
+  {
+    label: "油品",
+    propName: "oilType",
+    width:'200px',
+    slot: 'oilType',
   },
   {
     label: "ETC号",
@@ -155,28 +178,39 @@ const fieldData = refdata.itemsRef([
   },
   {
     imageProps: {},
-    label: "行车证",
-    propName: "vehicleLicenceDisc",
-  },
-  {
-    imageProps: {},
     label: "营业执照",
     propName: "businessLicense",
+    span:2
   },
   {
     imageProps: {},
     label: "租赁合同",
     propName: "leaseContract",
+    span:2
   },
   {
     imageProps: {},
     label: "户口本",
     propName: "householdRegistrationBook",
+    span:2
+  },
+  {
+    imageProps: {},
+    label: "行车证",
+    propName: "vehicleLicenceDisc",
+    span:2
   },
   {
     imageProps: {},
     label: "身份证",
     propName: "idCard",
+    span:2
+  },
+  {
+    imageProps: {},
+    label: "其他",
+    propName: "otherImg",
+    span:2
   },
 ]);
 
@@ -189,11 +223,14 @@ async function getTableData() {
   let params = { pageSize, page: current };
   let data = await monthCarInfo<MCarDataFace>(seach.value, params);
   data.rows.forEach(item => {
-    if(item.idCard){
-      item.idCard = JSON.parse(item.idCard)
-    }
     if(item.vehicleLicenceDisc){
       item.vehicleLicenceDisc = JSON.parse(item.vehicleLicenceDisc)
+    }
+    if(item.otherImg){
+      item.otherImg = JSON.parse(item.otherImg)
+    }
+    if(item.oilType){
+      item.oilType = JSON.parse(item.oilType)
     }
   })
   tableData.value = data.rows;
@@ -223,10 +260,11 @@ function handleRefundOk(e: any) {
   //启动from表单里的提交editFormChange回调处理方法
   dlgVisible.value = false;
 }
-function handleCancel() {
+
+function handleRefundCancel(e: any) {
+  //启动from表单里的提交editFormChange回调处理方法
   dlgVisible.value = false;
 }
-
 // 状态切换
 function statusChg(row: MCarDataFace) {
   editCarManage(row.applyId).then(() => {
@@ -234,6 +272,11 @@ function statusChg(row: MCarDataFace) {
     message.success('状态切换成功');
   });
 }
+
+let printObj = reactive({
+  id: "printCar", //绑定打印区域id
+});
+
 </script>
 
 <template>
@@ -253,22 +296,29 @@ function statusChg(row: MCarDataFace) {
       :defaultExpandAll="true"
       @pagechange="getTableData"
     >
+    <template #oilType="{ scope }">
+      <cu-tag v-for="item,index in scope.oilType" :key="index">{{ item }}</cu-tag>
+    </template>
     <template #action="{ scope }">
-        <cu-button  color="blue" shape="round" @click="handleInfo(scope)">
+      <cu-button  color="blue" shape="round" @click="handleInfo(scope)">
           预览
-        </cu-button>
-        <cu-button v-if="scope.status == '1'" @click="statusChg(scope)" size="small" shape="round" name="carManagee:switch" iconName="edit" color="blue" label="处理"> </cu-button>
-      </template>
+      </cu-button>
+      <cu-button v-if="scope.status == '1'" @click="statusChg(scope)" size="small" shape="round" name="carManagee:switch" iconName="edit" color="blue" label="处理"> </cu-button>
+    </template>
     </cu-table>
 
     <cu-dialog
       title="详情"
       :visible="dlgVisible"
       @ok="handleRefundOk"
-      @cancel="handleCancel"
+      @cancel="handleRefundCancel"
+      cancelText=""
+      :isprint="true"
+      :printObj="printObj"
     >
-    <cu-descriptions :items="fieldData" :value="srcRow"></cu-descriptions>
-
+    <div id="printCar" class="print">
+      <cu-descriptions :items="fieldData" :value="srcRow"></cu-descriptions>
+    </div>
     </cu-dialog>
   </div>
 </template>

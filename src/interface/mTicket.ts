@@ -24,4 +24,6 @@ export interface MCarDataFace {
   carType: string
   cardNumber: string
   vehicleLicenceDisc: any
+  oilType:string
+  otherImg:string
 }

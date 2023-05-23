@@ -1,6 +1,6 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
-import { orderTypes, payTypes, txnStatus } from "@/api/cfg";
+import { orderTypes, payTypes, txnStatus,plateType,settFlagList } from "@/api/cfg";
 
 
 export function orderList<T>(data: object, params: object) {
@@ -84,11 +84,6 @@ export const orderCols = [
 		width: '90px'
 	},
 	{
-		label: '交易时间',
-		propName: 'reqTime',
-		width: '160px',
-	},
-	{
 		label: '商户编号',
 		propName: 'merNo',
 		propCode: "merName",
@@ -105,6 +100,18 @@ export const orderCols = [
 	{
 		label: '商户订单号',
 		propName: 'merOrderNo',
+		width: '300px',
+		copy: true,
+	},
+	{
+		label: '平台商户订单号',
+		propName: 'txnOrderNo',
+		width: '300px',
+		copy: true,
+	},
+	{
+		label: '银行订单编号',
+		propName: 'platOrderNo',
 		width: '300px',
 		copy: true,
 	},
@@ -129,6 +136,16 @@ export const orderCols = [
 		precision: 2,
 	},
 	{
+		label: '交易时间',
+		propName: 'txnTime',
+		width: '160px'
+	},
+	{
+		label: '交易上送时间',
+		propName: 'reqTime',
+		width: '160px',
+	},
+	{
 		label: '状态',
 		propName: 'status',
 		options: txnStatus,
@@ -145,48 +162,35 @@ export const orderCols = [
 		width: '160px',
 	},
 	{
-		label: '平台商户订单号',
-		propName: 'txnOrderNo',
-		width: '300px',
-		copy: true,
-	},
-	// {
-	// 	label: '银行订单编号',
-	// 	propName: 'platOrderNo',
-	// 	width: '300px',
-	// 	copy: true,
-	// },
-	{
-		label: '实付金额',
-		propName: 'payAmt',
-		width: '90px',
-		align: 'right',
-		precision: 2,
-	},
-	{
-		label: '会员号',
-		propName: 'vipNo',
-		width: '160px',
-	},
-	{
-		label: '二维码id',
-		propName: 'qrcode',
-		width: '160px',
-	},
-	{
 		label: '原商户订单号',
 		propName: 'srcOrderNo',
 		width: '160px',
 	},
-	// {
-	// 	label: '备注',
-	// 	propName: 'memo',
-	// 	width: '100px',
-	// 	expand: true,
-	// },
 	{
-		label: '更新时间',
-		propName: 'updTime',
-		width: '160px'
-	}
+		label: '车牌号码',
+		propName: 'carPlate',
+		width: '160px',
+	},
+	{
+		label: '车牌类型',
+		propName: 'carType',
+		options: plateType,
+		width: '90px'
+	},
+	{
+		label: '车道编号',
+		propName: 'landNo',
+		width: '160px',
+	},
+	{
+		label: '订单结算',
+		propName: 'settFlag',
+		options: settFlagList,
+		width: '90px'
+	},
+	{
+		label: '班次号',
+		propName: 'shiftNo',
+		width: '160px',
+	},
 ]

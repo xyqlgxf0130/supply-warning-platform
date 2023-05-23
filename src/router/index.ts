@@ -554,14 +554,6 @@ export const asyncRouterMap = [
     component: layout,
     children: [
       {
-        path: '/mch-pay',
-        name: 'mchPay',
-        meta: {
-          title: '收单商户',
-        },
-        component: () => import('@/view/merchant/mchPay.vue'),
-      },
-      {
         path: '/mch-app',
         name: 'mchApp',
         meta: {
@@ -570,28 +562,12 @@ export const asyncRouterMap = [
         component: () => import('@/view/merchant/mchApp.vue'),
       },
       {
-        path: '/print-device',
-        name: 'printDevice',
+        path: '/mch-pay',
+        name: 'mchPay',
         meta: {
-          title: '语音播报设备',
+          title: '收单商户',
         },
-        component: () => import('@/view/merchant/printDevice.vue'),
-      },
-      {
-        path: '/qrcode-info',
-        name: 'qrcodeInfo',
-        meta: {
-          title: '二维码信息',
-        },
-        component: () => import('@/view/merchant/qrcodeInfo.vue'),
-      },
-      {
-        path: '/qrcode-url',
-        name: 'qrcodeUrl',
-        meta: {
-          title: '二维码类型',
-        },
-        component: () => import('@/view/merchant/qrcodeUrl.vue'),
+        component: () => import('@/view/merchant/mchPay.vue'),
       },
       {
         path: '/shop',
@@ -617,6 +593,30 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/merchant/posTeller.vue'),
       },
+      {
+        path: '/qrcode-url',
+        name: 'qrcodeUrl',
+        meta: {
+          title: '二维码类型',
+        },
+        component: () => import('@/view/merchant/qrcodeUrl.vue'),
+      },
+      {
+        path: '/qrcode-info',
+        name: 'qrcodeInfo',
+        meta: {
+          title: '二维码信息',
+        },
+        component: () => import('@/view/merchant/qrcodeInfo.vue'),
+      },
+      {
+        path: '/print-device',
+        name: 'printDevice',
+        meta: {
+          title: '语音播报设备',
+        },
+        component: () => import('@/view/merchant/printDevice.vue'),
+      }
     ]
   },
   // 收单管理

@@ -12,7 +12,7 @@
                 :disabled="getDisabled"
                 :clearable="formItem.allowClear"
                 @change="formItem.change"
-            />
+            />-->
             <el-input
                 v-if="formItem.type === 'textarea'"
                     v-model="formVal[formItem.propName]"
@@ -20,7 +20,7 @@
                 type="textarea"
                 :placeholder="formItem.placeholder"
             />
-            <el-input 
+            <!--<el-input 
                 type="password" 
                 v-if="formItem.type === 'password'"
                 :placeholder="formItem.placeholder"
@@ -52,6 +52,7 @@
     <el-date-picker v-else-if="formItem.datePicker?.showTime" v-bind="formItem.datePicker" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :default-time="defaultTime1" :placeholder="formItem.datePicker?.isRange ? '选择时间' : formItem.placeholder" @change="dateChange" />
     <el-date-picker v-else-if="formItem.datePicker" v-bind="formItem.datePicker" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" :type="formItem.datePicker.isRange ? 'daterange' : 'date'" value-format="YYYY-MM-DD" :rangeSeparator="formItem.rangeSeparator" start-placeholder="开始日期" end-placeholder="结束日期" :placeholder="formItem.datePicker.isRange ? '选择日期' : formItem.placeholder" @change="dateChange" />
     <el-time-picker v-else-if="formItem.timePicker" v-bind="formItem.timePicker" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" :is-range="formItem.timePicker.isRange" value-format="hh:ii:ss" :start-placeholder="formItem.placeholder?.length ? formItem.placeholder[0] : '开始时间'" :end-placeholder="formItem.placeholder?.length ? formItem.placeholder[1] : '结束时间'" :placeholder="formItem.timePicker.isRange ? '选择时间' : formItem.placeholder" @change="formItem.onChange" />
+    <!-- <el-input v-else-if="formItem.inputAreaProps" v-bind="formItem.inputAreaProps" :style="{ width: props.inline ? formItem.width || '180px' : 'atuo' }" :placeholder="formItem.placeholder" :size="formItem.size" v-model="formVal[formItem.propName]" :disabled="getDisabled" :clearable="formItem.allowClear"/> -->
     <el-input v-else v-bind="formItem.inputProps" :style="{ width: props.inline ? formItem.width || '180px' : 'atuo' }" :placeholder="formItem.placeholder" :size="formItem.size" v-model="formVal[formItem.propName]" :disabled="getDisabled" :clearable="formItem.allowClear" @change="formItem.onChange" />
   </el-form-item>
 </template>

@@ -23,15 +23,16 @@ export const carType = [
 //会员车牌类型
 export const plateType = [
   { value: '1', label: '蓝牌', color: 'blue' },
-  { value: '2', label: '绿牌', color: 'green' },
-  { value: '3', label: '其他', color: 'gray' },
+  { value: '2', label: '黄牌', color: 'yellow' },
+  { value: '3', label: '黄绿', color: 'gray' },
+  { value: '4', label: '白绿', color: 'orange' },
 ]
 
 //车类型
 export const carTypeList = [
-  { value: '1', label: '公交车', color: 'blue' },
-  { value: '2', label: '单位车', color: 'green' },
-  { value: '3', label: '私家车', color: 'gray' },
+  { value: '1', label: '小型车', color: 'blue' },
+  { value: '2', label: '大型车', color: 'green' },
+  // { value: '3', label: '私家车', color: 'gray' },
 ]
 
 //钱包类型
@@ -111,6 +112,13 @@ export const posStatus = [
 export const channelType = [
   { value: 'cups', label: '银联商户' },
   { value: 'o2o', label: 'o2o商户' },
+]
+
+export const carPropertiesList = [
+  { value: '1', label: '公交车' },
+  { value: '2', label: '单位车' },
+  { value: '3', label: '私家车' },
+  { value: '4', label: '营运车' },
 ]
 
 // 商户是不是默认商户
@@ -294,6 +302,11 @@ export const statuss = [
   { value: '3', label: '已过期', color: 'green' },
 ]
 
+export const isPayList = [
+  { value: '1', label: '不续费', color: 'red' },
+  { value: '2', label: '续费', color: 'blue' },
+]
+
 //党员类型
 export const isPartys = [
   { value: '党员', label: '党员', color: 'blue' },
@@ -404,6 +417,11 @@ export const settleStatus = [
   { value: 'T', label: '结算中' },
   { value: 'S', label: '结算成功', color: 'green' },
   { value: 'O', label: '初始' },
+]
+
+export const settFlagList = [
+  { value: '0', label: '未结算', color: 'red' },
+  { value: '1', label: '已结算', color: 'green' },
 ]
 
 export const menuTypes = [
