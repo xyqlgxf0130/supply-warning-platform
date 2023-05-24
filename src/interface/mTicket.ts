@@ -26,4 +26,16 @@ export interface MCarDataFace {
   vehicleLicenceDisc: any
   oilType:string
   otherImg:string
+  carProperties:string
+  isMonthCar:string
+}
+
+export interface MPriceFace {
+  id?: string
+  carType:string
+  typePrice:string | number
+  crtTime:string | Date
+  crtName:string
+  updTime:string | Date
+  updName:string
 }

@@ -288,4 +288,20 @@ export interface posTellerDataFace {
   tellerFunc: string
   updTime: Date
   updName: string
+  shopNo:string 
+  shopName:string 
+}
+
+export interface LandDataFace {
+  id: string
+  stationNo: string
+  stationName:string
+  landName: string
+  landNo: string
+  status: string | number
+  priority: string | number
+  crtTime: Date
+  crtName: string
+  updTime: Date
+  updName: string
 }

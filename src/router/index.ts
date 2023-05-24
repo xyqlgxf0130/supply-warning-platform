@@ -494,12 +494,28 @@ export const asyncRouterMap = [
     component: layout,
     children: [
       {
+        path: '/monthlyTApplly',
+        name: 'monthlyTApplly',
+        meta: {
+          title: '月票申请',
+        },
+        component: () => import('@/view/vipInfo/monthlyTicketApplly.vue'),
+      },
+      {
         path: '/carManage',
         name: 'carManage',
         meta: {
           title: '车辆管理',
         },
         component: () => import('@/view/vipInfo/carManage.vue'),
+      },
+      {
+        path: '/tPrice',
+        name: 'tPrice',
+        meta: {
+          title: '月票单价',
+        },
+        component: () => import('@/view/vipInfo/tPrice.vue'),
       }
     ]
   },
@@ -553,6 +569,22 @@ export const asyncRouterMap = [
     title: "商户管理",
     component: layout,
     children: [
+      {
+        path: '/batchManage',
+        name: 'batchManage',
+        meta: {
+          title: '班次管理',
+        },
+        component: () => import('@/view/merchant/batchManage.vue'),
+      },
+      {
+        path: '/landManage',
+        name: 'landManage',
+        meta: {
+          title: '车道管理',
+        },
+        component: () => import('@/view/merchant/landManage.vue'),
+      },
       {
         path: '/mch-app',
         name: 'mchApp',

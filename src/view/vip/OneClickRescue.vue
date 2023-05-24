@@ -19,23 +19,19 @@ const tableCols = refdata.columnsRef([
   {
     label: '会员编号',
     propName: 'vipNo',
-    width: '200px',
   },
   {
     label: '手机号',
     propName: 'mobilePhone',
     copy: true,
-    width: '120px',
   },
   {
     label: '经度',
     propName: 'lng',
-    width: '110px',
   },
   {
     label: '纬度',
     propName: 'lat',
-    width: '110px',
   },
   {
     label: '详细地址',
@@ -51,12 +47,11 @@ const tableCols = refdata.columnsRef([
     //   onChange: statusChg,
     //   title: (scope: any) => (scope.status == '1' ? '已处理' : '未处理'),
     // },
-    width: '130px',
   },
-  {
-    label: '备注',
-    propName: 'memo',
-  },
+  // {
+  //   label: '备注',
+  //   propName: 'memo',
+  // },
   // {
   //   label: '创建人',
   //   propName: 'crtName',
@@ -66,15 +61,14 @@ const tableCols = refdata.columnsRef([
   //   propName: 'crtTime',
   //   width: '180px',
   // },
+  // {
+  //   label: '更新人',
+  //   propName: 'updName',
+  //   width: '120px',
+  // },
   {
-    label: '更新人',
-    propName: 'updName',
-    width: '120px',
-  },
-  {
-    label: '更新时间',
+    label: '申请时间',
     propName: 'updTime',
-    width: '180px',
   },
 ]);
 const fieldData = refdata.itemsRef([

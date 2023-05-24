@@ -151,6 +151,18 @@ const fieldData = refdata.itemsRef([
       },
     ],
   },
+  {
+    selectProps: {},
+    label: '默认车道编号',
+    propName: 'laneNo',
+    placeholder: '请选择默认车道编号',
+    rules: [
+      {
+        required: true,
+        message: '请选择默认车道编号',
+      },
+    ],
+  },
 ]);
 const searchFiled = refdata.itemsRef([
   {

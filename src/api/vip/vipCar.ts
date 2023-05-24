@@ -11,3 +11,14 @@ export function vipCarList<T>(data: object, params: object) {
         }
     )
 }
+
+export function VipMonthCarList<T>(data: object, params: object) {
+    return request<respFace<T>>(
+        {
+            url: "VipMonthCar/select",
+            method: "post",
+            data,
+            params,
+        }
+    )
+}

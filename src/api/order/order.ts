@@ -84,18 +84,53 @@ export const orderCols = [
 		width: '90px'
 	},
 	{
-		label: '商户编号',
+		label: '商户',
 		propName: 'merNo',
 		propCode: "merName",
 		width: '300px',
 		copy: true,
 	},
 	{
-		label: '门店编号',
+		label: '站点',
 		propName: 'shopNo',
 		propCode: "shopName",
 		width: '300px',
 		copy: true,
+	},
+	{
+		label: '支付类型',
+		propName: 'payType',
+		options: payTypes,
+		width: '90px'
+	},
+	{
+		label: '交易金额',
+		propName: 'txnAmt',
+		width: '90px',
+		align: 'right',
+		precision: 2,
+	},
+	{
+		label: '交易时间',
+		propName: 'txnTime',
+		width: '160px'
+	},
+	{
+		label: '状态',
+		propName: 'status',
+		options: txnStatus,
+		width: '90px'
+	},
+	{
+		label: '车牌号码',
+		propName: 'carPlate',
+		width: '160px',
+	},
+	{
+		label: '车牌类型',
+		propName: 'carType',
+		options: plateType,
+		width: '90px'
 	},
 	{
 		label: '商户订单号',
@@ -116,17 +151,10 @@ export const orderCols = [
 		copy: true,
 	},
 	{
-		label: '支付类型',
-		propName: 'payType',
-		options: payTypes,
-		width: '90px'
-	},
-	{
-		label: '交易金额',
-		propName: 'txnAmt',
-		width: '90px',
-		align: 'right',
-		precision: 2,
+		label: '交易流水',
+		propName: 'otherOrderNo',
+		width: '300px',
+		copy: true,
 	},
 	{
 		label: '已退金额',
@@ -136,20 +164,9 @@ export const orderCols = [
 		precision: 2,
 	},
 	{
-		label: '交易时间',
-		propName: 'txnTime',
-		width: '160px'
-	},
-	{
 		label: '交易上送时间',
 		propName: 'reqTime',
 		width: '160px',
-	},
-	{
-		label: '状态',
-		propName: 'status',
-		options: txnStatus,
-		width: '90px'
 	},
 	{
 		label: 'pos编号',
@@ -165,17 +182,6 @@ export const orderCols = [
 		label: '原商户订单号',
 		propName: 'srcOrderNo',
 		width: '160px',
-	},
-	{
-		label: '车牌号码',
-		propName: 'carPlate',
-		width: '160px',
-	},
-	{
-		label: '车牌类型',
-		propName: 'carType',
-		options: plateType,
-		width: '90px'
 	},
 	{
 		label: '车道编号',

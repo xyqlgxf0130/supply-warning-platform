@@ -45,6 +45,12 @@ const searchFiled = refdata.itemsRef([
     placeholder: '请填写商户编号',
   },
   {
+    inputProps: {},
+    label: '站点编号',
+    propName: 'shopNo',
+    placeholder: '请填写站点编号',
+  },
+  {
     label: '订单筛选',
     titleProps: {},
     propName: 'title',

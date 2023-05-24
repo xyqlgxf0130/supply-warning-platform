@@ -157,6 +157,13 @@ export const signType = [
   { value: '1', label: 'MD5' }
 ]
 
+
+//车辆状态
+export const tCarType = [
+  { value: '1', label: '正常', color: 'green', active: true },
+  { value: '2', label: '禁用', color: 'red' }
+]
+
 //启用状态
 export const openType = [
   { value: '1', label: '启用', color: 'green', active: true },
