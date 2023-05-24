@@ -314,7 +314,7 @@ onMounted(() => {
       <cu-button name="land:add" type="primary" icon="plus" @click="add">新增</cu-button>
     </cu-action>
 
-    <cu-table :columns="tableCols" :data-list="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData" :scroll="{ x: 4000 }">
+    <cu-table :columns="tableCols" :data-list="tableData" :pagination="pageOptions"  :loading="loading" @pagechange="getTableData" :scroll="{ x: 4000 }">
       <template #action="{ scope }">
         <button-grp>
           <cu-button iconName="edit" @click="edit(scope)" shape="round" size="small" name="land:edit"> </cu-button>

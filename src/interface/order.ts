@@ -86,36 +86,56 @@ export interface orderFace {
 }
 
 //查询提交参数
-export interface OrderLookupFace{
-    merOrderNo: number|string
-    orgCode:string
+export interface OrderLookupFace {
+    merOrderNo: number | string
+    orgCode: string
 }
 
 //退款
-export interface OrderRefundFormFace{
-    addType:boolean
+export interface OrderRefundFormFace {
+    addType: boolean
     merOrderNo?: number | string
     payAmt: number
     amount: number
     memo: string
-    srcMerOrderNo:string
-    orgCode?:string
+    srcMerOrderNo: string
+    orgCode?: string
 }
 
-export interface RefundFormFace{
-    addType:boolean
+export interface RefundFormFace {
+    addType: boolean
 }
 //退款提交参数
-export interface OrderRefundHandleFace{
+export interface OrderRefundHandleFace {
     merOrderNo?: number | string
     amount: number
     memo?: string
-    srcMerOrderNo:string
-    orgCode?:string
+    srcMerOrderNo: string
+    orgCode?: string
 }
 
 //退款审核参数
-export interface OrderAuditFace{
+export interface OrderAuditFace {
     merOrderNo: number | string
-    orgCode:string
+    orgCode: string
+}
+
+//退款审核参数
+export interface OrderJoggleFace {
+    id: string
+    enStationHex: string
+    entryTime: Date
+    entryVehicleLicense: string
+    entryVehicleClass: string
+    exitStation: string
+    exitTime: Date
+    vehicleClass: string
+    payMethod: string
+    mvLicense: string
+    mblPayPlatNumber: string
+    totalToll: string | number
+    ticketType: string
+    invoiceId: string
+    status: string
+    ecardId: string
 }

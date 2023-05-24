@@ -682,6 +682,14 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/order/refundAudit.vue'),
       },
+      {
+        path: '/invoiceOrder',
+        name: 'invoiceOrder',
+        meta: {
+          title: '发票订单',
+        },
+        component: () => import('@/view/order/invoiceOrder.vue'),
+      },
     ]
   },
   // 对账管理

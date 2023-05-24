@@ -35,6 +35,35 @@ export const carTypeList = [
   // { value: '3', label: '私家车', color: 'gray' },
 ]
 
+export const entryVehicleClass = [
+  { value: '0', label: '蓝' },
+  { value: '1', label: '黄' },
+  { value: '2', label: '黑' },
+  { value: '3', label: '白' },
+  { value: '4', label: '渐变绿' },
+  { value: '5', label: '黄绿双拼' },
+  { value: '6', label: '蓝白渐变' },
+  { value: '9', label: '未确定' },
+  { value: '11', label: '绿' },
+  { value: '12', label: '红' },
+]
+
+export const payMethodList = [
+  { value: '0', label: '现金' },
+  { value: '16', label: '线上支付' },
+]
+
+export const ticketType = [
+  { value: '0', label: '未开票' },
+  { value: '1', label: '已开票' },
+]
+
+export const statusList = [
+  { value: '1', label: '线上支付发送' },
+  { value: '2', label: '现金支付发送' },
+  { value: '3', label: '未匹配发送' },
+]
+
 //钱包类型
 export const moneyTypes = [
   { value: '1', label: '个人钱包', color: 'green' },
