@@ -1,79 +1,42 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
-import { posInfoList, addPosInfo, editPosInfo, delPosInfo } from '@/api/merchant/posInfo';
-import { shopList } from '@/api/merchant/shop';
-import { posInfoDataFace, ShopDataFace } from '@/interface/merchant';
+import { stationShiftList, addStationShift, editStationShift, delStationShift } from '@/api/merchant/batch';
+import { BatchDataFace } from '@/interface/merchant';
 import { message, Modal } from '@/utils/ui';
-import { email, mobile, integer } from '@/utils/ui/RegExp';
-import { posStatus, channelType } from '@/api/cfg';
-import jsonTool from '@/utils/jsonTool';
+import { openType } from '@/api/cfg';
 import { refdata } from '@/hooks/refdata';
-import dayjs from 'dayjs';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
-  {
+{
     label: '机构号',
     propName: 'orgName',
     propCode: 'orgCode',
   },
   {
-    label: 'pos名称',
-    propName: 'posName',
+    label: '班次',
+    propName: 'shiftNo',
+    propCode: 'shiftName',
+    wdith:'300px'
   },
-  {
-    label: 'pos号',
-    propName: 'posNo',
-  },
-  {
-    label: '门店号',
-    propName: 'shopNo',
-  },
-  // {
-  //   label: "渠道号",
-  //   propName: "channelNo",
-  //   width: "300px",
-  // },
-  // {
-  //   label: "渠道类型",
-  //   propName: "channelType",
-  //   options: channelType,
-  //   width: "100px",
-  // },
-  // {
-  //   label: "机具产权",
-  //   propName: "belong",
-  //   width: "100px",
-  // },
-  // {
-  //   label: "机具型号",
-  //   propName: "model",
-  //   width: "120px",
-  // },
-  {
-    label: '机具序列号',
-    propName: 'serialNo',
-  },
-  // {
-  //   label: "押金",
-  //   propName: "depositFee",
-  //   precision: 2,
-  //   width: "120px",
-  // },
   {
     label: '状态',
     propName: 'status',
-    options: posStatus,
+    switchProps: {
+      name: "batch:switch",
+      onChange: statusChg,
+    },
+    options: openType,
   },
   {
-    label: '更新时间',
-    propName: 'updTime',
+    label: '开始时间',
+    propName: 'startTime',
   },
   {
-    label: '更新人',
-    propName: 'updName',
+    label: '结束时间',
+    propName: 'endTime',
   },
 ]);
 
@@ -91,58 +54,10 @@ const fieldData = refdata.itemsRef([
     ],
   },
   {
-    inputProps: {},
-    label: 'pos名称',
-    propName: 'posName',
-    placeholder: '请输入pos名称',
-    rules: [
-      {
-        required: true,
-        message: '请填写pos名称',
-      },
-    ],
-  },
-  {
-    inputProps: {},
-    label: 'pos号',
-    propName: 'posNo',
-    placeholder: '请输入pos号',
-    rules: [
-      {
-        required: true,
-        message: '请填写pos号',
-      },
-    ],
-  },
-  {
-    selectProps: {},
-    label: '门店号',
-    propName: 'shopNo',
-    placeholder: '请选择门店号',
-    rules: [
-      {
-        required: true,
-        message: '请选择门店号',
-      },
-    ],
-  },
-  {
-    inputProps: {},
-    label: '机具序列号',
-    propName: 'serialNo',
-    placeholder: '请输入机具序列号',
-    rules: [
-      {
-        required: true,
-        message: '请填写机具序列号',
-      },
-    ],
-  },
-  {
     selectProps: {},
     label: '状态',
     propName: 'status',
-    options: posStatus,
+    options: openType,
     placeholder: '请选择状态',
     rules: [
       {
@@ -150,19 +65,80 @@ const fieldData = refdata.itemsRef([
         message: '请选择状态',
       },
     ],
+    span: 24,
   },
   {
-    selectProps: {},
-    label: '默认车道编号',
-    propName: 'laneNo',
-    placeholder: '请选择默认车道编号',
+    inputProps: {},
+    label: '班次名称',
+    propName: 'shiftName',
+    placeholder: '请输入班次名称',
     rules: [
       {
         required: true,
-        message: '请选择默认车道编号',
+        message: '请填写班次名称',
       },
     ],
+    span: 24,
   },
+  {
+    inputProps: {},
+    label: '班次编号',
+    propName: 'shiftNo',
+    placeholder: '请输入班次编号',
+    rules: [
+      {
+        required: true,
+        message: '请填写班次编号',
+      },
+    ],
+    span: 24,
+  },
+  {
+    inputProps: {},
+    label: '开始时间',
+    propName: 'startTime',
+    placeholder: '请输入开始时间',
+    rules: [
+      {
+        required: true,
+        message: '请填写开始时间',
+      },
+    ],
+    span: 24,
+  },
+  {
+    inputProps: {},
+    label: '结束时间',
+    propName: 'endTime',
+    placeholder: '请输入结束时间',
+    rules: [
+      {
+        required: true,
+        message: '请填写结束时间',
+      },
+    ],
+    span: 24,
+  },
+  // {
+  //   datePicker: {
+  //     isRange: true,
+  //     showTime: true,
+  //   },
+  //   label: '班次时间',
+  //   propName: 'txntimeRange',
+  //   propNames: {
+  //     start: 'startTime',
+  //     end: 'endTime',
+  //   },
+  //   placeholder: '班次时间',
+  //   rules: [
+  //     {
+  //       required: true,
+  //       message: '请选择班次时间',
+  //     },
+  //   ],
+  //   span: 24,
+  // }
 ]);
 const searchFiled = refdata.itemsRef([
   {
@@ -171,69 +147,29 @@ const searchFiled = refdata.itemsRef([
     propName: 'orgCode',
     placeholder: '请选择机构名称',
   },
-  {
-    selectProps: {},
-    label: '门店号',
-    propName: 'shopNo',
-    placeholder: '请填写门店号',
-  },
-  {
-    inputProps: {},
-    label: 'pos名称',
-    propName: 'posName',
-    placeholder: '请填写pos名称',
-  },
-  {
-    inputProps: {},
-    label: 'pos号',
-    propName: 'posNo',
-    placeholder: '请填写pos号',
-  },
-  {
-    selectProps: {},
-    label: '状态',
-    propName: 'status',
-    placeholder: '请选择状态',
-    options: posStatus,
-  },
-  {
-    inputProps: {},
-    label: '机具序列号',
-    propName: 'serialNo',
-    placeholder: '请填写机具序列号',
-  },
+  // {
+  //   datePicker: {
+  //     isRange: true,
+  //     showTime: true,
+  //   },
+  //   propName: 'txntimeRange',
+  //   propNames: {
+  //     start: 'startTime',
+  //     end: 'endTime',
+  //   },
+  //   placeholder: '请求时间',
+  // },
 ]);
-const actFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
-const tableItems = jsonTool.arrayToJson(tableCols.value, 'propName');
-const searchItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
-const tableData = ref([] as posInfoDataFace[]);
+const tableData = ref([] as BatchDataFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
-
-/**
- * 获取支付商户数组
- * 参数 orgCode：value
- * @param value
- */
-async function getshopData() {
-  const mchPayOptions = await shopList<ShopDataFace>({}, { page: 1, pageSize: 99 });
-  actFormItems.shopNo.options =
-    tableItems.shopNo.options =
-    searchItems.shopNo.options =
-      mchPayOptions.rows.map(item => {
-        return {
-          label: item.shopName,
-          value: item.shopNo,
-        };
-      });
-}
 
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await posInfoList<posInfoDataFace>(seach.value, params);
+  let data = await stationShiftList<BatchDataFace>(seach.value, params);
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
@@ -257,7 +193,15 @@ function searchChange(searchParams: object) {
  * start
  */
 
-function editFormChange(queryParams: posInfoDataFace) {
+ function statusChg(checked: Boolean, row: BatchDataFace) {
+  row.status = checked ? 1 : 2;
+  editStationShift(row,row.id).then(() => {
+    getTableData();
+    message.success("修改成功");
+  });
+}
+
+function editFormChange(queryParams: BatchDataFace) {
   if (!queryParams) {
     return;
   }
@@ -265,7 +209,7 @@ function editFormChange(queryParams: posInfoDataFace) {
 
   if (form.value.operType) {
     delete params.id;
-    addPosInfo(params).then(res => {
+    addStationShift(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');
       setTimeout(() => {
@@ -273,7 +217,7 @@ function editFormChange(queryParams: posInfoDataFace) {
       }, 1000);
     });
   } else {
-    editPosInfo(params.id, params).then(res => {
+    editStationShift(params,params.id).then(res => {
       dlgVisible.value = false;
       message.success('修改成功');
       setTimeout(() => {
@@ -314,13 +258,13 @@ function add() {
   dlgVisible.value = true;
 }
 //修改
-async function edit(row: posInfoDataFace) {
+async function edit(row: BatchDataFace) {
   fieldData.value.forEach(item => {
     if (item.propName == 'orgCode') {
       item.disabled = true;
     }
   });
-  let { id, orgCode, posName, posNo, shopNo, serialNo, status } = row;
+  let { id, orgCode, shiftName, shiftNo, status,startTime,endTime } = row;
   form.value = {
     operType: false,
     id,
@@ -330,22 +274,17 @@ async function edit(row: posInfoDataFace) {
   nextTick(() => {
     if (editForm.value) {
       editForm.value.setFormVal({
-        orgCode,
-        posName,
-        posNo,
-        shopNo,
-        serialNo,
-        status,
+        orgCode, shiftName, shiftNo, status,startTime,endTime 
       });
     }
   });
 }
 //删除操作
-function del(row: posInfoDataFace) {
+function del(row: BatchDataFace) {
   Modal.confirm({
     title: '确定删除操作？',
     onOk() {
-      delPosInfo(row.id).then(() => {
+      delStationShift(row.id).then(() => {
         message.success('删除成功');
         setTimeout(() => {
           getTableData();
@@ -356,26 +295,23 @@ function del(row: posInfoDataFace) {
   });
 }
 
-onMounted(() => {
-  getshopData();
-});
 </script>
 
 <template>
   <div>
     <cu-action :form-items="searchFiled" @search="searchChange">
-      <cu-button name="posInfo:add" type="primary" icon="plus" @click="add">新增</cu-button>
+      <cu-button name="batch:add" type="primary" icon="plus" @click="add">新增</cu-button>
     </cu-action>
 
     <cu-table :columns="tableCols" :data-list="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData" :scroll="{ x: 4000 }">
       <template #action="{ scope }">
         <button-grp>
-          <cu-button iconName="edit" @click="edit(scope)" shape="round" size="small" name="posInfo:edit"> </cu-button>
-          <cu-button @click="del(scope)" size="small" shape="round" name="posInfo:del" iconName="del" color="red"> </cu-button>
+          <cu-button iconName="edit" @click="edit(scope)" shape="round" size="small" name="batch:edit"> </cu-button>
+          <cu-button @click="del(scope)" size="small" shape="round" name="batch:del" iconName="del" color="red"> </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
+    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel" width="550px">
       <cu-form :form-items="fieldData" ref="editForm" label-width="120px"> </cu-form>
     </cu-dialog>
   </div>

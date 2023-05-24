@@ -208,7 +208,7 @@ function searchChange(searchParams: object) {
 
  function statusChg(checked: Boolean, row: LandDataFace) {
   row.status = checked ? 1 : 2;
-  editStationLand(row.id, row).then(() => {
+  editStationLand(row,row.id).then(() => {
     getTableData();
     message.success("修改成功");
   });
@@ -221,7 +221,7 @@ function editFormChange(queryParams: LandDataFace) {
   let params = Object.assign(queryParams, form.value);
 
   if (form.value.operType) {
-    // delete params.id;
+    delete params.id;
     addStationLand(params).then(res => {
       dlgVisible.value = false;
       message.success('新增成功');
@@ -230,7 +230,7 @@ function editFormChange(queryParams: LandDataFace) {
       }, 1000);
     });
   } else {
-    editStationLand(params.id, params).then(res => {
+    editStationLand(params,params.id).then(res => {
       dlgVisible.value = false;
       message.success('修改成功');
       setTimeout(() => {

@@ -293,7 +293,7 @@ export interface posTellerDataFace {
 }
 
 export interface LandDataFace {
-  id: string
+  id?: string
   stationNo: string
   stationName:string
   landName: string
@@ -304,4 +304,20 @@ export interface LandDataFace {
   crtName: string
   updTime: Date
   updName: string
+}
+
+export interface BatchDataFace {
+  id?: string
+  orgCode:string
+  shiftNo: string
+  shiftName:string
+  status: string | number
+  priority: string | number
+  startTime:Date | string
+  endTime:Date | string
+  crtTime: Date
+  crtName: string
+  updTime: Date
+  updName: string
+  orgName:string
 }

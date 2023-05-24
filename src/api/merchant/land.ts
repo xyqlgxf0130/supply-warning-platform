@@ -22,7 +22,7 @@ export function addStationLand(data: object) {
 	)
 }
 
-export function editStationLand(id: string, data: object) {
+export function editStationLand(data: object,id?: string) {
 	return request(
 		{
 			url: "StationLand/" + id,
@@ -32,7 +32,7 @@ export function editStationLand(id: string, data: object) {
 	)
 }
 
-export function delStationLand(id: string) {
+export function delStationLand(id?: string) {
 	return request(
 		{
 			url: "StationLand/" + id,
