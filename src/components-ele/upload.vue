@@ -178,11 +178,10 @@ function handleUpload(uploadInfo: any) {
         console.log('======finish upload ====>', res);
         if (res) {
           let res0 = res[0];
-          emits('update:modelValue', res0.tmpFileName);
+          emits('update:modelValue', res0.detail);
           // uploadInfo.onSuccess(res,uploadInfo.file)
           // fileInfo = {
           //     srcFile:res.,
-          //     tmpFileName:res0.tmpFileName
           // }
           //me.$emit('input', filename)
           emits('uploadEnd', res0, file?.name);
