@@ -2,7 +2,8 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { posInfoList, addPosInfo, editPosInfo, delPosInfo } from '@/api/merchant/posInfo';
 import { shopList } from '@/api/merchant/shop';
-import { posInfoDataFace, ShopDataFace } from '@/interface/merchant';
+import { stationLandList } from '@/api/merchant/land';
+import { posInfoDataFace, ShopDataFace,LandDataFace } from '@/interface/merchant';
 import { message, Modal } from '@/utils/ui';
 import { email, mobile, integer } from '@/utils/ui/RegExp';
 import { posStatus, channelType } from '@/api/cfg';
@@ -229,6 +230,17 @@ async function getshopData() {
       });
 }
 
+ async function getlandData() {
+  const mchPayOptions = await stationLandList<LandDataFace>({}, { page: 1, pageSize: 99 });
+  actFormItems.laneNo.options =
+      mchPayOptions.rows.map(item => {
+        return {
+          label: item.landName,
+          value: item.landNo,
+        };
+      });
+}
+
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
@@ -320,7 +332,7 @@ async function edit(row: posInfoDataFace) {
       item.disabled = true;
     }
   });
-  let { id, orgCode, posName, posNo, shopNo, serialNo, status } = row;
+  let { id, orgCode, posName, posNo, shopNo, serialNo, status,laneNo } = row;
   form.value = {
     operType: false,
     id,
@@ -336,6 +348,7 @@ async function edit(row: posInfoDataFace) {
         shopNo,
         serialNo,
         status,
+        laneNo
       });
     }
   });
@@ -358,6 +371,7 @@ function del(row: posInfoDataFace) {
 
 onMounted(() => {
   getshopData();
+  getlandData()
 });
 </script>
 

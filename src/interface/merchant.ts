@@ -276,6 +276,7 @@ export interface posInfoDataFace {
   updTime: Date
   updName: string
   crtName: string
+  laneNo:string
 }
 
 export interface posTellerDataFace {
