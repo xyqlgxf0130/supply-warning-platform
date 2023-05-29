@@ -42,3 +42,8 @@ export function cycleList<T>(data: object, params: object) {
 export function answerDownload(url: string, params: any, saveFile: string) {
   return file.export(url, params, saveFile)
 }
+
+// 导出
+export function answerAvary(url: string, params: any, saveFile: string) {
+  return file.export(url, params, saveFile)
+}

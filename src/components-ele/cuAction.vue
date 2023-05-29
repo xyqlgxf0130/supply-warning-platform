@@ -28,7 +28,6 @@
 </template>
 <script lang="ts">
 import { computed, defineComponent, ref, PropType } from 'vue';
-import { el } from 'element-plus/es/locale';
 
 export default defineComponent({
   name: 'cuAction',

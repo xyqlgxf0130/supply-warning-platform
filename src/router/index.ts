@@ -377,6 +377,14 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/vip/answerQuestion.vue'),
       },
+      {
+        path: '/answerAvary',
+        name: 'answerAvary',
+        meta: {
+          title: '答题管理',
+        },
+        component: () => import('@/view/vip/answerAvary.vue'),
+      },
     ]
   },
   // 救援管理
