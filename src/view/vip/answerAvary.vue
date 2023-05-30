@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, reactive } from "vue";
 import { refdata } from "@/hooks/refdata";
 import { answerAvary, cycleList } from "@/api/vip/answerQuestion";
-import { getDepartList } from "@/api/canteenManage/canteenOrder";
-import { departListFace } from "@/interface/canteen";
+import { vipDepartList } from '@/api/base/vipDepart';
+import { vipDepartFace } from '@/interface/baseuserFace';
 import { answerQuestionFace } from "@/interface/vip";
 import { message, Modal } from "@/utils/ui";
 import datetool from "@/utils/dateTool";
@@ -35,8 +35,8 @@ const tableCols = refdata.columnsRef([
     propName: "answerPoint",
   },
   {
-    label: "答题用时(秒)",
-    propName: "duration",
+    label: "答题用时",
+    propName: "answerDuration",
   },
   {
     label: "答题时间",
@@ -78,29 +78,29 @@ const sumCols = refdata.columnsRef([
   {
     label: '总人数',
     propName: 'sumAmt',
-    precision: 2,
   },
 ]);
 
 const tableData = ref([] as answerQuestionFace[]);
 let search = ref({} as { [key: string]: any });
 const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
-const showCol = ref()
+const other:any = reactive({})
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
   let data = await cycleList<answerQuestionFace>(search.value, params);
   tableData.value = data.rows;
-  showCol.value = data.showCol
+  other.sumAmt = data.showCol
   pageOptions.total = data.total;
   loading.value = false;
 }
 
 // 获取部门
 async function getDepartOptions() {
-  const departOptions = await getDepartList<departListFace[]>();
-  searchFormItems.departNo.options = departOptions.map((item) => {
+  let params = { pageSize:99, page: 1 };
+  const departOptions = await vipDepartList<vipDepartFace>({},params);
+  searchFormItems.departNo.options = departOptions.rows.map((item) => {
     return {
       label: item.departName,
       value: item.departNo,
@@ -150,7 +150,7 @@ onMounted(() => {
         >导出</cu-button
       >
     </cu-action>
-    <cu-card :items="sumCols" :data-list="showCol"></cu-card>
+    <cu-card :items="sumCols" :data-list="other"></cu-card>
     <cu-table
       :columns="tableCols"
       actionWidth="140px"

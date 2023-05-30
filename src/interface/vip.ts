@@ -183,6 +183,7 @@ export interface answerQuestionFace {
     endTime: Date
     memo: string
     cycleTime: string
+    answerDuration:string
 }
 
 export interface partyQuestionCycleFace {
