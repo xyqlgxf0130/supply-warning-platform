@@ -1,12 +1,16 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick, onUnmounted } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { rescueWorkOrderList, editRescueWork, addRescueWork } from '@/api/vip/OneClickRescue';
-import { OneClickRescueFace } from '@/interface/vip';
-import { handleType } from '@/api/cfg';
-import { message, Modal } from '@/utils/ui';
-import jsonTool from '@/utils/jsonTool';
-import datetool from '@/utils/dateTool';
+import { onMounted, ref, nextTick, onUnmounted } from "vue";
+import { refdata } from "@/hooks/refdata";
+import {
+  rescueWorkOrderList,
+  editRescueWork,
+  addRescueWork,
+} from "@/api/vip/OneClickRescue";
+import { OneClickRescueFace } from "@/interface/vip";
+import { handleType } from "@/api/cfg";
+import { message, Modal } from "@/utils/ui";
+import jsonTool from "@/utils/jsonTool";
+import datetool from "@/utils/dateTool";
 const txnSearchDate = datetool.dayRange(-1);
 
 const loading = ref(false);
@@ -17,30 +21,30 @@ const dlgVisible = ref(false);
 const cycleVisible = ref(false);
 const tableCols = refdata.columnsRef([
   {
-    label: '会员编号',
-    propName: 'vipNo',
+    label: "会员编号",
+    propName: "vipNo",
   },
   {
-    label: '手机号',
-    propName: 'mobilePhone',
+    label: "手机号",
+    propName: "mobilePhone",
     copy: true,
   },
   {
-    label: '经度',
-    propName: 'lng',
+    label: "经度",
+    propName: "lng",
   },
   {
-    label: '纬度',
-    propName: 'lat',
+    label: "纬度",
+    propName: "lat",
   },
   {
-    label: '详细地址',
-    propName: 'addr',
-    width: '250px',
+    label: "详细地址",
+    propName: "addr",
+    width: "250px",
   },
   {
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     options: handleType,
     // switchProps: {
     //   name: 'oneClickRescue:switch',
@@ -67,83 +71,83 @@ const tableCols = refdata.columnsRef([
   //   width: '120px',
   // },
   {
-    label: '申请时间',
-    propName: 'updTime',
+    label: "申请时间",
+    propName: "updTime",
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
     inputProps: {},
-    label: '会员编号',
-    propName: 'vipNo',
-    placeholder: '请填写会员编号',
+    label: "会员编号",
+    propName: "vipNo",
+    placeholder: "请填写会员编号",
     span: 24,
     rules: [
       {
         required: true,
-        message: '请填写会员编号',
+        message: "请填写会员编号",
       },
     ],
   },
   {
     inputProps: {},
-    label: '详细地址',
-    propName: 'addr',
-    placeholder: '请输入详细地址',
+    label: "详细地址",
+    propName: "addr",
+    placeholder: "请输入详细地址",
     span: 24,
     rules: [
       {
         required: true,
-        message: '请输入详细地址',
+        message: "请输入详细地址",
       },
     ],
   },
   {
     inputProps: {},
-    label: '经度',
-    propName: 'lng',
-    placeholder: '请输入经度',
+    label: "经度",
+    propName: "lng",
+    placeholder: "请输入经度",
     span: 24,
     rules: [
       {
         required: true,
-        message: '请输入经度',
+        message: "请输入经度",
       },
     ],
   },
   {
     inputProps: {},
-    label: '纬度',
-    propName: 'lat',
-    placeholder: '请输入纬度',
+    label: "纬度",
+    propName: "lat",
+    placeholder: "请输入纬度",
     span: 24,
     rules: [
       {
         required: true,
-        message: '请输入纬度',
+        message: "请输入纬度",
       },
     ],
   },
   {
     selectProps: {},
-    label: '状态',
-    propName: 'status',
-    placeholder: '请选择状态',
+    label: "状态",
+    propName: "status",
+    placeholder: "请选择状态",
     options: handleType,
     rules: [
       {
         required: true,
-        message: '请选择状态',
+        message: "请选择状态",
       },
     ],
-    defaultValue: '1',
+    defaultValue: "1",
     span: 24,
   },
   {
     inputProps: {},
-    label: '描述',
-    propName: 'memo',
-    placeholder: '请输入描述',
+    label: "描述",
+    propName: "memo",
+    placeholder: "请输入描述",
     span: 24,
   },
 ]);
@@ -151,51 +155,54 @@ const fieldData = refdata.itemsRef([
 const searchFiled = refdata.itemsRef([
   {
     inputProps: {},
-    label: '会员号',
-    propName: 'vipNo',
-    placeholder: '请输入会员号',
+    label: "会员号",
+    propName: "vipNo",
+    placeholder: "请输入会员号",
   },
   {
     inputProps: {},
-    label: '手机号',
-    propName: 'mobilePhone',
-    placeholder: '请输入手机号',
+    label: "手机号",
+    propName: "mobilePhone",
+    placeholder: "请输入手机号",
   },
   {
     inputProps: {},
-    label: '详细地址',
-    propName: 'addr',
-    placeholder: '请输入详细地址',
+    label: "详细地址",
+    propName: "addr",
+    placeholder: "请输入详细地址",
   },
   {
     selectProps: {},
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     options: handleType,
-    placeholder: '请选择状态',
+    placeholder: "请选择状态",
   },
 ]);
-const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+const fieldFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const tableData = ref([] as OneClickRescueFace[]);
 let search = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
 const form = refdata.formOper();
+const isFlag = ref(0);
+const sum = ref(0);
 
 // 写一个定时器 每一分钟刷新一次
 let timeInterval = ref();
 // 重新刷新
 function handleRefresh() {
   initRefresh();
-  message.success('重新刷新成功');
+  message.success("重新刷新成功");
 }
 // 禁止刷新
 function tabooRefresh() {
   clearInterval(timeInterval.value);
-  message.success('禁止刷新成功');
+  message.success("禁止刷新成功");
 }
 // 初始刷新
 function initRefresh() {
   timeInterval.value = setInterval(() => {
+    isFlag.value = 1;
     getTableData();
   }, 60000);
 }
@@ -204,13 +211,30 @@ async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await rescueWorkOrderList<OneClickRescueFace>(search.value, params);
+  let data = await rescueWorkOrderList<OneClickRescueFace>(
+    search.value,
+    params
+  );
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
+  console.log(isFlag.value);
+  if(isFlag.value == 0){
+    sum.value = data.total;
+  }
+  if (isFlag.value == 1 && sum.value != data.total) {
+    let ssu = new window.SpeechSynthesisUtterance();
+    ssu.lang = "zh-CN";
+    ssu.text = "您有新的救援信息请及时处理";
+    window.speechSynthesis.speak(ssu);
+    sum.value = data.total;
+  } else {
+    return;
+  }
 }
 
 function searchChange(searchParams: OneClickRescueFace) {
+  isFlag.value = 0;
   if (searchParams) {
     // 执行查询
     search.value = searchParams;
@@ -230,7 +254,7 @@ function searchChange(searchParams: OneClickRescueFace) {
 function statusChg(row: OneClickRescueFace) {
   editRescueWork(row.id).then(() => {
     getTableData();
-    message.success('状态切换成功');
+    message.success("状态切换成功");
   });
 }
 
@@ -261,13 +285,13 @@ function editFormChange(queryParams: OneClickRescueFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
-  params.downTodayTrans = '1';
+  params.downTodayTrans = "1";
   // console.log('params', params);
   // return false;
   if (form.value.operType) {
-    addRescueWork(params).then(res => {
+    addRescueWork(params).then((res) => {
       dlgVisible.value = false;
-      message.success('新增成功');
+      message.success("新增成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -294,20 +318,58 @@ onUnmounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-      <cu-button size="small" type="primary" @click="add" name="oneClickRescue:add">新增</cu-button>
-      <cu-button size="small" type="success" @click="handleRefresh">重新刷新</cu-button>
-      <cu-button size="small" type="danger" @click="tabooRefresh">禁止刷新</cu-button>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+    >
+      <cu-button
+        size="small"
+        type="primary"
+        @click="add"
+        name="oneClickRescue:add"
+        >新增</cu-button
+      >
+      <cu-button size="small" type="success" @click="handleRefresh"
+        >重新刷新</cu-button
+      >
+      <cu-button size="small" type="danger" @click="tabooRefresh"
+        >禁止刷新</cu-button
+      >
     </cu-action>
     <!-- <cu-table rowKey="id" :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData"> -->
-    <cu-table :columns="tableCols" :dataList="tableData" actionWidth="120px" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+    <cu-table
+      :columns="tableCols"
+      :dataList="tableData"
+      actionWidth="120px"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="getTableData"
+    >
       <template #action="{ scope }">
         <button-grp>
-          <cu-button v-if="scope.status == '1'" @click="statusChg(scope)" size="small" shape="round" name="oneClickRescue:switch" iconName="edit" color="blue" label="处理"> </cu-button>
+          <cu-button
+            v-if="scope.status == '1'"
+            @click="statusChg(scope)"
+            size="small"
+            shape="round"
+            name="oneClickRescue:switch"
+            iconName="edit"
+            color="blue"
+            label="处理"
+          >
+          </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" width="600px" @ok="handleOk" @cancel="handleCancel">
+    <cu-dialog
+      :title="form.operType ? '新增' : '修改'"
+      :visible="dlgVisible"
+      width="600px"
+      @ok="handleOk"
+      @cancel="handleCancel"
+    >
       <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
     </cu-dialog>
   </div>

@@ -11,6 +11,57 @@ const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
+    label: "出口站HEX编码",
+    propName: "exitStation",
+  },
+  {
+    label: "出口时间",
+    propName: "exitTime",
+    width:'200px'
+  },
+  {
+    label: "车型",
+    propName: "vehicleClass",
+    options: entryVehicleClass,
+    width: "100px",
+  },
+  {
+    label: "车辆牌照",
+    propName: "mvLicense",
+    width: "140px",
+  },
+  {
+    label: "移动支付平台订单号",
+    propName: "mblPayPlatNumber",
+  },
+  {
+    label: "实收总费额(分)",
+    propName: "totalToll",
+    precision: 2,
+  },
+  {
+    label: "付费方式",
+    propName: "payMethod",
+    options: payMethodList,
+    width: "100px",
+  },
+  {
+    label: "打票标记",
+    propName: "ticketType",
+    options: ticketType,
+    width: "100px",
+  },
+  {
+    label: "发票号",
+    propName: "invoiceId",
+  },
+  {
+    label: "发送标识",
+    propName: "status",
+    options: statusList,
+    width: "150px",
+  },
+  {
     label: "入口站hex编码",
     propName: "enStationHex",
     width:'200px'
@@ -30,103 +81,72 @@ const tableCols = refdata.columnsRef([
     options: entryVehicleClass,
     width: "100px",
   },
-  {
-    label: "出口站HEX编码",
-    propName: "exitStation",
-  },
-  {
-    label: "出口时间",
-    propName: "exitTime",
-    width:'200px'
-  },
-  {
-    label: "车型",
-    propName: "vehicleClass",
-    options: entryVehicleClass,
-    width: "100px",
-  },
-  {
-    label: "付费方式",
-    propName: "payMethod",
-    options: payMethodList,
-    width: "100px",
-  },
-  {
-    label: "车辆牌照",
-    propName: "mvLicense",
-  },
-  {
-    label: "移动支付平台订单号",
-    propName: "mblPayPlatNumber",
-  },
-  {
-    label: "实收总费额(分)",
-    propName: "totalToll",
-    precision: 2,
-  },
-  {
-    label: "打票标记",
-    propName: "ticketType",
-    options: ticketType,
-    width: "100px",
-  },
-  {
-    label: "发票号",
-    propName: "invoiceId",
-  },
-  {
-    label: "发送标识",
-    propName: "status",
-    options: statusList,
-    width: "150px",
-  },
 ]);
 
 const searchFiled = refdata.itemsRef([
+  // {
+  //   inputProps: {},
+  //   label: "移动支付平台订单号",
+  //   propName: "mblPayPlatNumber",
+  //   placeholder: "请填写移动支付平台订单号",
+  // },
+  // {
+  //   selectProps: {},
+  //   label: "入口车型",
+  //   propName: "entryVehicleClass",
+  //   options: entryVehicleClass,
+  //   placeholder: "请选择入口车型",
+  // },
+  // {
+  //   inputProps: {},
+  //   label: "手机号",
+  //   propName: "mobilePhone",
+  //   placeholder: "请填写手机号",
+  // },
   {
     inputProps: {},
-    label: "移动支付平台订单号",
-    propName: "mblPayPlatNumber",
-    placeholder: "请填写移动支付平台订单号",
-  },
-  {
-    selectProps: {},
-    label: "入口车型",
-    propName: "entryVehicleClass",
-    options: entryVehicleClass,
-    placeholder: "请选择入口车型",
+    label: "车辆牌照",
+    propName: "mvLicense",
+    placeholder: "请填写车辆牌照",
   },
   {
     inputProps: {},
-    label: "手机号",
-    propName: "mobilePhone",
-    placeholder: "请填写手机号",
-  },
-  {
-    inputProps: {},
-    label: "出口站HEX编码",
+    label: "出站编码",
     propName: "exitStation",
-    placeholder: "请填写出口站HEX编码",
+    placeholder: "请填写出站编码",
   },
-  {
-    selectProps: {},
-    label: "付费方式",
-    propName: "payMethod",
-    options: payMethodList,
-    placeholder: "请选择付费方式",
-  },
-  {
-    inputProps: {},
-    label: "发票号",
-    propName: "invoiceId",
-    placeholder: "请填写发票号",
-  },
+  // {
+  //   selectProps: {},
+  //   label: "付费方式",
+  //   propName: "payMethod",
+  //   options: payMethodList,
+  //   placeholder: "请选择付费方式",
+  // },
+  // {
+  //   inputProps: {},
+  //   label: "发票号",
+  //   propName: "invoiceId",
+  //   placeholder: "请填写发票号",
+  // },
   {
     selectProps: {},
     label: "发送标识",
     propName: "status",
     options: statusList,
     placeholder: "请选择发送标识",
+  },
+  {
+    datePicker: {
+      isRange: true,
+      showTime: true,
+    },
+    label: '出站时间',
+    propName: 'txntimeRange',
+    propNames: {
+      start: 'startTime',
+      end: 'endTime',
+    },
+    placeholder: '出站时间',
   },
 ]);
 const tableData = ref([] as OrderJoggleFace[]);
