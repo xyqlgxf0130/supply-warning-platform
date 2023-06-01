@@ -674,13 +674,37 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/order/orders.vue'),
       },
+      // {
+      //   path: '/orders-his',
+      //   name: 'ordersHis',
+      //   meta: {
+      //     title: '历史交易',
+      //   },
+      //   component: () => import('@/view/order/ordersHis.vue'),
+      // },
       {
-        path: '/orders-his',
-        name: 'ordersHis',
+        path: '/ordersWeek',
+        name: 'ordersWeek',
         meta: {
-          title: '历史交易',
+          title: '周历史交易',
         },
-        component: () => import('@/view/order/ordersHis.vue'),
+        component: () => import('@/view/order/ordersWeek.vue'),
+      },
+      {
+        path: '/ordersMonth',
+        name: 'ordersMonth',
+        meta: {
+          title: '月历史交易',
+        },
+        component: () => import('@/view/order/ordersMonth.vue'),
+      },
+      {
+        path: '/ordersYear',
+        name: 'ordersYear',
+        meta: {
+          title: '年历史交易',
+        },
+        component: () => import('@/view/order/ordersYear.vue'),
       },
       {
         path: '/refund-audit',
@@ -697,6 +721,79 @@ export const asyncRouterMap = [
           title: '发票订单',
         },
         component: () => import('@/view/order/invoiceOrder.vue'),
+      },
+    ]
+  },
+  // 汇总管理
+  {
+    path: "/sumManage",
+    name: "sumManage",
+    title: "汇总管理",
+    component: layout,
+    children: [
+      {
+        path: '/storeTerminalSum',
+        name: 'storeTerminalSum',
+        meta: {
+          title: '终端汇总',
+        },
+        component: () => import('@/view/sumManage/storeTerminalSum.vue'),
+      },
+      {
+        path: '/payTypeSum',
+        name: 'payTypeSum',
+        meta: {
+          title: '支付方式汇总',
+        },
+        component: () => import('@/view/sumManage/payTypeSum.vue'),
+      },
+      {
+        path: '/PosTellerSum',
+        name: 'PosTellerSum',
+        meta: {
+          title: '门店操作员汇总',
+        },
+        component: () => import('@/view/sumManage/PosTellerSum.vue'),
+      },
+      {
+        path: '/shiftSum',
+        name: 'shiftSum',
+        meta: {
+          title: '班次汇总',
+        },
+        component: () => import('@/view/sumManage/shiftSum.vue'),
+      },
+      {
+        path: '/TellershiftSum',
+        name: 'TellershiftSum',
+        meta: {
+          title: '操作员班次汇总',
+        },
+        component: () => import('@/view/sumManage/TellershiftSum.vue'),
+      },
+      {
+        path: '/ShopSum',
+        name: 'ShopSum',
+        meta: {
+          title: '门店汇总',
+        },
+        component: () => import('@/view/sumManage/ShopSum.vue'),
+      },
+      {
+        path: '/ByPosTellerSum',
+        name: 'ByPosTellerSum',
+        meta: {
+          title: '终端操作员汇总',
+        },
+        component: () => import('@/view/sumManage/ByPosTellerSum.vue'),
+      },
+      {
+        path: '/ShopPosStationSum',
+        name: 'ShopPosStationSum',
+        meta: {
+          title: '门店终端操作员班次汇总',
+        },
+        component: () => import('@/view/sumManage/ShopPosStationSum.vue'),
       },
     ]
   },
