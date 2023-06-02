@@ -130,22 +130,57 @@ const searchFiled = refdata.itemsRef([
   // },
 ]);
 
+const fieldData = refdata.itemsRef([
+  {
+    selectProps: {},
+    label: "站点",
+    propName: "shopNo",
+    placeholder: "请选择站点",
+    rules: [
+      {
+        required: true,
+        message: "请选择站点",
+      },
+    ],
+    span: 24,
+  },
+  {
+    datePicker: {
+      // isRange: true,
+      // showTime: true,
+    },
+    label: "交易时间",
+    propName: "transDate",
+    placeholder: "交易时间",
+    rules: [
+      {
+        required: true,
+        message: "请选择交易时间",
+      },
+    ],
+    span: 24,
+  },
+]);
+
 const tableCols = refdata.columnsRef(orderCols);
 const tableData = ref([] as orderFace[]);
 let seach = ref({} as { [key: string]: any });
 const searchItems = jsonTool.arrayToJson(searchFiled.value, "propName");
+const actFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
+const editForm = ref<null | HTMLFormElement>(null);
 
 async function getshopData() {
   const mchPayOptions = await shopList<ShopDataFace>(
     {},
     { page: 1, pageSize: 99 }
   );
-  searchItems.shopNo.options = mchPayOptions.rows.map((item) => {
-    return {
-      label: item.shopName,
-      value: item.shopNo,
-    };
-  });
+  searchItems.shopNo.options = actFormItems.shopNo.options =
+    mchPayOptions.rows.map((item) => {
+      return {
+        label: item.shopName,
+        value: item.shopNo,
+      };
+    });
 }
 
 async function getTableData() {
@@ -229,13 +264,37 @@ const buttons = [
 ];
 
 function statistics() {
+  if (editForm.value) {
+    editForm.value.resetForm();
+  }
+  dlgVisible.value = true;
+}
+
+function handleOk(e: HTMLElement) {
+  //启动from表单里的提交editFormChange回调处理方法
+  if (editForm.value) {
+    editForm.value.submitForm(onFormListChange);
+  }
+}
+
+function handleCancel() {
+  if (editForm.value) {
+    editForm.value.resetForm();
+  }
+  dlgVisible.value = false;
+}
+
+function onFormListChange(queryParams: any) {
+  if (!queryParams) {
+    return;
+  }
   let params = {
-    shopNo: seach.value.shopNo,
-    startTime: seach.value.startTime,
-    endTime: seach.value.endTime,
+    shopNo: queryParams.shopNo,
+    transDate: queryParams.transDate,
   };
   statisticss(params).then((res) => {
     message.success("汇总成功");
+    dlgVisible.value = false;
   });
 }
 
@@ -269,6 +328,23 @@ onMounted(() => {
     </cu-table>
 
     <refund-form ref="refundRef"></refund-form>
+
+    <cu-dialog
+      title="汇总"
+      :visible="dlgVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+      width="500px"
+    >
+      <cu-form
+        :form-items="fieldData"
+        ref="editForm"
+        :span="24"
+        labelWidth="150px"
+        btnHidden
+      >
+      </cu-form>
+    </cu-dialog>
   </div>
 </template>
 
