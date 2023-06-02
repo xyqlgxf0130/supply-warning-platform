@@ -38,11 +38,18 @@ const tableCols = refdata.columnsRef([
   },
 ]);
 const searchFiled = refdata.itemsRef([
-{
-    datePicker: {},
-    label: "交易时间",
-    propName: "transDate",
-    placeholder: "交易时间",
+  {
+    datePicker: {
+      isRange: true,
+      showTime: false,
+    },
+    label: "交易日期",
+    propName: "txntimeRange",
+    propNames: {
+      start: "startTime",
+      end: "endTime",
+    },
+    placeholder: "交易日期",
   },
   {
     selectProps: {},
@@ -109,6 +116,10 @@ function searchChange(searchParams: TellerShiftNoDataFace) {
   getTableData();
 }
 
+function searchReset(){
+  search.value = {}
+}
+
 onMounted(() => {
   getshopData();
 });
@@ -120,6 +131,7 @@ onMounted(() => {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      @reset="searchReset"
     >
     </cu-action>
     <cu-table

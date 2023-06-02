@@ -257,10 +257,40 @@ const initMap = () => {
     enableDefaultStyle: true, //使用默认样式
     minimumClusterSize: 2, //最小聚合点数：2个
     geometries: markerArr,
-    zoomOnClick: true, //点击聚合数字放大展开
+    zoomOnClick: false, //点击聚合数字放大展开
     gridSize: 60, //聚合算法的可聚合距离，即距离小于该值的点会聚合至一起，默认为60，以像素为单位
     averageCenter: false, //每个聚和簇的中心是否应该是聚类中所有标记的平均值
     maxZoom: 8, //采用聚合策略的最大缩放级别，若地图缩放级别大于该值，则不进行聚合，标点将全部被展开
+  });
+
+  const infoWindow = new TMap.InfoWindow({
+    map: map,
+    position: new TMap.LatLng("32.041544", "118.767413"),
+    offset: { x: -10, y: -37 }, //设置信息窗相对position偏移像素
+  });
+  infoWindow.close(); //关闭信息窗
+
+  markerCluster.on("click", function (evt: any) {
+    console.log("evt", evt);
+    //设置infoWindow
+    var mgrName = evt.cluster.geometries[0].properties.mgrName;
+    var subBrName = evt.cluster.geometries[0].properties.subBrName;
+    var mgrNo = evt.cluster.geometries[0].properties.mgrNo;
+    var createTime = evt.cluster.geometries[0].properties.createTime;
+    var properties = evt.cluster.center;
+    // infoWindow.open(); //打开信息窗
+    // infoWindow.setPosition(properties); //设置信息窗位置
+    // infoWindow.setContent(
+    //   `<div style="width:auto;text-align:left;padding:0 10px;">
+    //           <div>机构名称：${subBrName}</div>
+    //           <div>客户经理姓名：${mgrName}</div>
+    //           <div>客户经理工号：${mgrNo}</div>
+    //           <div>创建时间：${createTime}</div>
+    //           <div class="btns" style="display: flex; justify-content: center; padding: 0 10px;">
+    //               <a href="javascript:;">查看更多</a>
+    //           </div>
+    //         </div>`
+    // ); //设置信息窗内容
   });
 };
 
