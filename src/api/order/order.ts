@@ -69,6 +69,17 @@ export function auditOrder<T>(data: object) {
     )
 }
 
+//汇总
+export function statisticss<T>(data: object) {
+    return request<respFace<T>>(
+        {
+            url: "statisticsOrder/statistics",
+            method: "post",
+            data
+        }
+    )
+}
+
 //order全字段==========>
 export const orderCols = [
 	{
