@@ -11,6 +11,11 @@ const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
+    label: "交易日期",
+    propName: "transDate",
+    width:'300px'
+  },
+  {
     label: "门店",
     propName: "shopNo",
     propCode: "shopName",
@@ -25,12 +30,14 @@ const tableCols = refdata.columnsRef([
     propName: "txnAmt",
     width: "200px",
   },
-  {
-    label: "交易日期",
-    propName: "transDate",
-  },
 ]);
 const searchFiled = refdata.itemsRef([
+  {
+    datePicker: {},
+    label: "交易时间",
+    propName: "transDate",
+    placeholder: "交易时间",
+  },
   {
     selectProps: {},
     label: "门店号",

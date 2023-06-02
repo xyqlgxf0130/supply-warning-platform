@@ -20,38 +20,38 @@ const innerPageOptions = refdata.pageOptions();
 const dlgVisible = ref(false);
 const cycleVisible = ref(false);
 const tableCols = refdata.columnsRef([
-  {
-    label: "会员编号",
-    propName: "vipNo",
-  },
+  // {
+  //   label: "会员编号",
+  //   propName: "vipNo",
+  // },
   {
     label: "手机号",
     propName: "mobilePhone",
     copy: true,
   },
-  {
-    label: "经度",
-    propName: "lng",
-  },
-  {
-    label: "纬度",
-    propName: "lat",
-  },
+  // {
+  //   label: "经度",
+  //   propName: "lng",
+  // },
+  // {
+  //   label: "纬度",
+  //   propName: "lat",
+  // },
   {
     label: "详细地址",
     propName: "addr",
     width: "250px",
   },
-  {
-    label: "状态",
-    propName: "status",
-    options: handleType,
-    // switchProps: {
-    //   name: 'oneClickRescue:switch',
-    //   onChange: statusChg,
-    //   title: (scope: any) => (scope.status == '1' ? '已处理' : '未处理'),
-    // },
-  },
+  // {
+  //   label: "状态",
+  //   propName: "status",
+  //   options: handleType,
+  //   // switchProps: {
+  //   //   name: 'oneClickRescue:switch',
+  //   //   onChange: statusChg,
+  //   //   title: (scope: any) => (scope.status == '1' ? '已处理' : '未处理'),
+  //   // },
+  // },
   // {
   //   label: '备注',
   //   propName: 'memo',
@@ -177,6 +177,7 @@ const searchFiled = refdata.itemsRef([
     propName: "status",
     options: handleType,
     placeholder: "请选择状态",
+    defaultValue: "1",
   },
 ]);
 const fieldFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
@@ -218,8 +219,8 @@ async function getTableData() {
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
-  console.log(isFlag.value);
-  if(isFlag.value == 0){
+  initMap();
+  if (isFlag.value == 0) {
     sum.value = data.total;
   }
   if (isFlag.value == 1 && sum.value != data.total) {
@@ -232,6 +233,36 @@ async function getTableData() {
     return;
   }
 }
+
+const TMap = (window as any).TMap;
+// 初始化地图
+const initMap = () => {
+  let center = new TMap.LatLng("32.041544", "118.767413");
+  let map = new TMap.Map(document.getElementById("amp-container"), {
+    center: center, //设置地图中心点坐标
+    zoom: 10, //设置地图缩放级别
+    viewMode: "2D",
+  });
+  //地图地点数据
+  const markerArr = tableData.value.map((item, key) => {
+    return {
+      position: new TMap.LatLng(item.lat, item.lng),
+    };
+  });
+
+  //创建点聚合对象
+  const markerCluster = new TMap.MarkerCluster({
+    id: "cluster", //图层id
+    map: map, //设置点聚合显示在哪个map对象中（创建map的段落省略）
+    enableDefaultStyle: true, //使用默认样式
+    minimumClusterSize: 2, //最小聚合点数：2个
+    geometries: markerArr,
+    zoomOnClick: true, //点击聚合数字放大展开
+    gridSize: 60, //聚合算法的可聚合距离，即距离小于该值的点会聚合至一起，默认为60，以像素为单位
+    averageCenter: false, //每个聚和簇的中心是否应该是聚类中所有标记的平均值
+    maxZoom: 8, //采用聚合策略的最大缩放级别，若地图缩放级别大于该值，则不进行聚合，标点将全部被展开
+  });
+};
 
 function searchChange(searchParams: OneClickRescueFace) {
   isFlag.value = 0;
@@ -307,8 +338,8 @@ function editFormChange(queryParams: OneClickRescueFace) {
   }
 }
 
-onMounted(() => {
-  initRefresh();
+onMounted(async () => {
+  await initRefresh();
 });
 
 onUnmounted(() => {
@@ -337,32 +368,45 @@ onUnmounted(() => {
         >禁止刷新</cu-button
       >
     </cu-action>
-    <!-- <cu-table rowKey="id" :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData"> -->
-    <cu-table
-      :columns="tableCols"
-      :dataList="tableData"
-      actionWidth="120px"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
-    >
-      <template #action="{ scope }">
-        <button-grp>
-          <cu-button
-            v-if="scope.status == '1'"
-            @click="statusChg(scope)"
-            size="small"
-            shape="round"
-            name="oneClickRescue:switch"
-            iconName="edit"
-            color="blue"
-            label="处理"
-          >
-          </cu-button>
-        </button-grp>
-      </template>
-    </cu-table>
+    <el-row :gutter="10">
+      <el-col :span="12">
+        <!-- 地图 -->
+        <el-card class="count-card" style="margin-top: 10px">
+          <template #header>
+            <div class="card-header">
+              <div class="header-left">地图</div>
+            </div>
+          </template>
+          <div id="amp-container" style="height: 580px"></div>
+        </el-card>
+      </el-col>
+      <el-col :span="12">
+        <cu-table
+          :columns="tableCols"
+          :dataList="tableData"
+          actionWidth="120px"
+          :pagination="pageOptions"
+          :loading="loading"
+          :defaultExpandAll="true"
+          @pagechange="getTableData"
+        >
+          <template #action="{ scope }">
+            <button-grp>
+              <cu-button
+                v-if="scope.status == '1'"
+                @click="statusChg(scope)"
+                size="small"
+                shape="round"
+                name="oneClickRescue:switch"
+                iconName="edit"
+                color="blue"
+                label="处理"
+              >
+              </cu-button>
+            </button-grp>
+          </template> </cu-table
+      ></el-col>
+    </el-row>
     <cu-dialog
       :title="form.operType ? '新增' : '修改'"
       :visible="dlgVisible"

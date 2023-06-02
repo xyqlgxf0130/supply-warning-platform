@@ -1,16 +1,20 @@
 <script lang="ts" setup>
-import { ref,onMounted } from "vue";
+import { ref, onMounted } from "vue";
 import { queryByPayType } from "@/api/summery/index"; //接口
 import { PayTypeDataFace } from "@/interface/summery";
 import { shopList } from "@/api/merchant/shop";
 import { ShopDataFace } from "@/interface/merchant";
 import { refdata } from "@/hooks/refdata";
 import jsonTool from "@/utils/jsonTool";
-import { payTypes } from '@/api/cfg'
+import { payTypes } from "@/api/cfg";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
+  {
+    label: "交易日期",
+    propName: "transDate",
+  },
   {
     label: "门店",
     propName: "shopNo",
@@ -26,13 +30,15 @@ const tableCols = refdata.columnsRef([
     propName: "payType",
     options: payTypes,
   },
-  {
-    label: "交易日期",
-    propName: "transDate",
-  },
 ]);
 const searchFiled = refdata.itemsRef([
-{
+  {
+    datePicker: {},
+    label: "交易时间",
+    propName: "transDate",
+    placeholder: "交易时间",
+  },
+  {
     selectProps: {},
     label: "门店号",
     propName: "shopNo",

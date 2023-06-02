@@ -10,6 +10,10 @@ import jsonTool from "@/utils/jsonTool";
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
+{
+    label: "交易日期",
+    propName: "transDate",
+  },
   {
     label: "门店",
     propName: "shopNo",
@@ -26,12 +30,14 @@ const tableCols = refdata.columnsRef([
     label: "交易金额",
     propName: "txnAmt",
   },
-  {
-    label: "交易日期",
-    propName: "transDate",
-  },
 ]);
 const searchFiled = refdata.itemsRef([
+{
+    datePicker: {},
+    label: "交易时间",
+    propName: "transDate",
+    placeholder: "交易时间",
+  },
 {
     selectProps: {},
     label: "门店号",
