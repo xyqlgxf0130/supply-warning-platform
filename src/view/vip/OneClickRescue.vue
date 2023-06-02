@@ -247,6 +247,7 @@ const initMap = () => {
   const markerArr = tableData.value.map((item, key) => {
     return {
       position: new TMap.LatLng(item.lat, item.lng),
+      info: item,
     };
   });
 
@@ -271,26 +272,20 @@ const initMap = () => {
   infoWindow.close(); //关闭信息窗
 
   markerCluster.on("click", function (evt: any) {
-    console.log("evt", evt);
-    //设置infoWindow
-    var mgrName = evt.cluster.geometries[0].properties.mgrName;
-    var subBrName = evt.cluster.geometries[0].properties.subBrName;
-    var mgrNo = evt.cluster.geometries[0].properties.mgrNo;
-    var createTime = evt.cluster.geometries[0].properties.createTime;
+    // 设置infoWindow
+    var addr = evt.cluster.geometries[0].info.addr;
+    var mobilePhone = evt.cluster.geometries[0].info.mobilePhone;
+    var updTime = evt.cluster.geometries[0].info.updTime;
     var properties = evt.cluster.center;
-    // infoWindow.open(); //打开信息窗
-    // infoWindow.setPosition(properties); //设置信息窗位置
-    // infoWindow.setContent(
-    //   `<div style="width:auto;text-align:left;padding:0 10px;">
-    //           <div>机构名称：${subBrName}</div>
-    //           <div>客户经理姓名：${mgrName}</div>
-    //           <div>客户经理工号：${mgrNo}</div>
-    //           <div>创建时间：${createTime}</div>
-    //           <div class="btns" style="display: flex; justify-content: center; padding: 0 10px;">
-    //               <a href="javascript:;">查看更多</a>
-    //           </div>
-    //         </div>`
-    // ); //设置信息窗内容
+    infoWindow.open(); //打开信息窗
+    infoWindow.setPosition(properties); //设置信息窗位置
+    infoWindow.setContent(
+      `<div style="width:auto;text-align:left;padding:0 10px;">
+              <div>地址：${addr}</div>
+              <div>手机号：${mobilePhone}</div>
+              <div>申请时间：${updTime}</div>
+            </div>`
+    ); //设置信息窗内容
   });
 };
 

@@ -732,28 +732,12 @@ export const asyncRouterMap = [
     component: layout,
     children: [
       {
-        path: '/storeTerminalSum',
-        name: 'storeTerminalSum',
+        path: '/ShopSum',
+        name: 'ShopSum',
         meta: {
-          title: '终端汇总',
+          title: '站点汇总',
         },
-        component: () => import('@/view/sumManage/storeTerminalSum.vue'),
-      },
-      {
-        path: '/payTypeSum',
-        name: 'payTypeSum',
-        meta: {
-          title: '支付方式汇总',
-        },
-        component: () => import('@/view/sumManage/payTypeSum.vue'),
-      },
-      {
-        path: '/PosTellerSum',
-        name: 'PosTellerSum',
-        meta: {
-          title: '门店操作员汇总',
-        },
-        component: () => import('@/view/sumManage/PosTellerSum.vue'),
+        component: () => import('@/view/sumManage/ShopSum.vue'),
       },
       {
         path: '/shiftSum',
@@ -764,20 +748,20 @@ export const asyncRouterMap = [
         component: () => import('@/view/sumManage/shiftSum.vue'),
       },
       {
-        path: '/TellershiftSum',
-        name: 'TellershiftSum',
+        path: '/storeTerminalSum',
+        name: 'storeTerminalSum',
         meta: {
-          title: '操作员班次汇总',
+          title: '站点终端汇总',
         },
-        component: () => import('@/view/sumManage/TellershiftSum.vue'),
+        component: () => import('@/view/sumManage/storeTerminalSum.vue'),
       },
       {
-        path: '/ShopSum',
-        name: 'ShopSum',
+        path: '/PosTellerSum',
+        name: 'PosTellerSum',
         meta: {
-          title: '门店汇总',
+          title: '站点操作员汇总',
         },
-        component: () => import('@/view/sumManage/ShopSum.vue'),
+        component: () => import('@/view/sumManage/PosTellerSum.vue'),
       },
       {
         path: '/ByPosTellerSum',
@@ -788,12 +772,28 @@ export const asyncRouterMap = [
         component: () => import('@/view/sumManage/ByPosTellerSum.vue'),
       },
       {
+        path: '/TellershiftSum',
+        name: 'TellershiftSum',
+        meta: {
+          title: '操作员班次汇总',
+        },
+        component: () => import('@/view/sumManage/TellershiftSum.vue'),
+      },
+      {
         path: '/ShopPosStationSum',
         name: 'ShopPosStationSum',
         meta: {
-          title: '门店终端操作员班次汇总',
+          title: '站点终端操作员班次汇总',
         },
         component: () => import('@/view/sumManage/ShopPosStationSum.vue'),
+      },
+      {
+        path: '/payTypeSum',
+        name: 'payTypeSum',
+        meta: {
+          title: '支付方式汇总',
+        },
+        component: () => import('@/view/sumManage/payTypeSum.vue'),
       },
     ]
   },

@@ -15,7 +15,7 @@ const tableCols = refdata.columnsRef([
     propName: "transDate",
   },
   {
-    label: "门店",
+    label: "站点",
     propName: "shopNo",
     propCode: "shopName",
   },
@@ -40,7 +40,7 @@ const searchFiled = refdata.itemsRef([
   },
 {
     selectProps: {},
-    label: "门店号",
+    label: "站点",
     propName: "shopNo",
     placeholder: "请选择",
   },
