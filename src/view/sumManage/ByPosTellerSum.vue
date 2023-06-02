@@ -1,11 +1,13 @@
 <script lang="ts" setup>
 import { ref, onMounted } from "vue";
-import { queryByPosTeller } from "@/api/summery/index"; //接口
+import { queryByPosTeller,Download } from "@/api/summery/index"; //接口
 import { BaseDataFace } from "@/interface/summery";
 import { shopList } from "@/api/merchant/shop";
 import { ShopDataFace } from "@/interface/merchant";
 import { refdata } from "@/hooks/refdata";
 import jsonTool from "@/utils/jsonTool";
+import { message, Modal } from "@/utils/ui";
+
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -117,6 +119,15 @@ function searchReset(){
 onMounted(() => {
   getshopData();
 });
+
+// 导出
+function putOut() {
+  Download("/xls/orderSumByPosTeller", search.value, "终端操作员汇总").then(
+    () => {
+      message.success("导出成功");
+    }
+  );
+}
 </script>
 
 <template>
@@ -127,6 +138,7 @@ onMounted(() => {
       ref="searchForm"
       @reset="searchReset"
     >
+    <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"

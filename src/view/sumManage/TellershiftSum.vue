@@ -1,11 +1,12 @@
 <script lang="ts" setup>
 import { ref, onMounted } from "vue";
-import { countByPosTellerAndShiftNo } from "@/api/summery/index"; //接口
+import { countByPosTellerAndShiftNo, Download } from "@/api/summery/index"; //接口
 import { TellerShiftNoDataFace } from "@/interface/summery";
 import { shopList } from "@/api/merchant/shop";
 import { ShopDataFace } from "@/interface/merchant";
 import { refdata } from "@/hooks/refdata";
 import jsonTool from "@/utils/jsonTool";
+import { message, Modal } from "@/utils/ui";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -116,13 +117,20 @@ function searchChange(searchParams: TellerShiftNoDataFace) {
   getTableData();
 }
 
-function searchReset(){
-  search.value = {}
+function searchReset() {
+  search.value = {};
 }
 
 onMounted(() => {
   getshopData();
 });
+
+// 导出
+function putOut() {
+  Download("/xls/exportByPosTellerAndShiftNo", search.value, "操作员汇总").then(() => {
+    message.success("导出成功");
+  });
+}
 </script>
 
 <template>
@@ -133,6 +141,7 @@ onMounted(() => {
       ref="searchForm"
       @reset="searchReset"
     >
+      <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"

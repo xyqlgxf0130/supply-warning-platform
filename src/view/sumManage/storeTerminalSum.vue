@@ -1,10 +1,11 @@
 <script lang="ts" setup>
 import { onMounted, ref } from "vue";
-import { queryByPosNo } from "@/api/summery/index"; //接口
+import { queryByPosNo, Download } from "@/api/summery/index"; //接口
 import { PosNoDataFace } from "@/interface/summery";
 import { shopList } from "@/api/merchant/shop";
 import { ShopDataFace } from "@/interface/merchant";
 import { refdata } from "@/hooks/refdata";
+import { message, Modal } from "@/utils/ui";
 import jsonTool from "@/utils/jsonTool";
 
 const loading = ref(false);
@@ -13,7 +14,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "交易日期",
     propName: "transDate",
-    width:'300px'
+    width: "300px",
   },
   {
     label: "站点",
@@ -32,18 +33,18 @@ const tableCols = refdata.columnsRef([
   },
 ]);
 const searchFiled = refdata.itemsRef([
-{
+  {
     datePicker: {
       isRange: true,
       showTime: false,
     },
-    label: '交易日期',
-    propName: 'txntimeRange',
+    label: "交易日期",
+    propName: "txntimeRange",
     propNames: {
-      start: 'startTime',
-      end: 'endTime',
+      start: "startTime",
+      end: "endTime",
     },
-    placeholder: '交易日期',
+    placeholder: "交易日期",
   },
   {
     selectProps: {},
@@ -107,8 +108,17 @@ function searchChange(searchParams: PosNoDataFace) {
   getTableData();
 }
 
-function searchReset(){
-  search.value = {}
+function searchReset() {
+  search.value = {};
+}
+
+// 导出
+function putOut() {
+  Download("/xls/exportPosNo", search.value, "站点终端汇总").then(
+    () => {
+      message.success("导出成功");
+    }
+  );
 }
 
 onMounted(() => {
@@ -124,6 +134,7 @@ onMounted(() => {
       ref="searchForm"
       @reset="searchReset"
     >
+      <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"

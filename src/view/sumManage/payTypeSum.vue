@@ -1,12 +1,13 @@
 <script lang="ts" setup>
 import { ref, onMounted } from "vue";
-import { queryByPayType } from "@/api/summery/index"; //接口
+import { queryByPayType,Download } from "@/api/summery/index"; //接口
 import { PayTypeDataFace } from "@/interface/summery";
 import { shopList } from "@/api/merchant/shop";
 import { ShopDataFace } from "@/interface/merchant";
 import { refdata } from "@/hooks/refdata";
 import jsonTool from "@/utils/jsonTool";
 import { payTypes } from "@/api/cfg";
+import { message, Modal } from "@/utils/ui";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -106,6 +107,15 @@ function searchReset(){
   search.value = {}
 }
 
+// 导出
+function putOut() {
+  Download("/xls/exportPayType", search.value, "支付方式汇总").then(
+    () => {
+      message.success("导出成功");
+    }
+  );
+}
+
 onMounted(() => {
   getshopData();
 });
@@ -119,6 +129,7 @@ onMounted(() => {
       ref="searchForm"
       @reset="searchReset"
     >
+    <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"

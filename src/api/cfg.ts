@@ -581,6 +581,8 @@ export const payTypes = [
   { value: '1', label: '银行卡', color: 'gray' },
   { value: '32', label: '数币', color: 'orange' },
   { value: '99', label: '现金', color: 'orange' },
+  { value: '0', label: '未知', color: 'gray' },
+  { value: '25', label: '未知', color: 'gray' },
 ]
 //代缴类型 
 export const replacePays = [
