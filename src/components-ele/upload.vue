@@ -164,6 +164,7 @@ const handleChange = (info: any) => {
   }
 };
 //=======================================================
+const picList = ref([] as any)
 function handleUpload(uploadInfo: any) {
   // console.log("======begin handleUpload =====>",uploadInfo )
   const file = uploadInfo.file;
@@ -178,8 +179,12 @@ function handleUpload(uploadInfo: any) {
         console.log('======finish upload ====>', res);
         if (res) {
           let res0 = res[0];
-          console.log('res0',res0)
-          emits('update:modelValue', res0.detail);
+          if(props.maxCount == 1){
+            emits('update:modelValue', res0.detail);
+          }else{
+            picList.value.push(res0.detail)
+            emits('update:modelValue', JSON.stringify(picList.value));
+          }
           // uploadInfo.onSuccess(res,uploadInfo.file)
           // fileInfo = {
           //     srcFile:res.,
@@ -196,6 +201,7 @@ function handleUpload(uploadInfo: any) {
       }
     );
 }
+
 
 function handleSuccess() {
   uploadExl.value.clearFiles(); //上传成功之后清除历史记录

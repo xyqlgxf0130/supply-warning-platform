@@ -156,6 +156,12 @@ export const shopIsDefault = [
   { value: "1", label: '是', color: 'green' },
 ]
 
+// 默认地址
+export const addressDefault = [
+  { value: 0, label: '否', color: 'red' },
+  { value: 1, label: '是', color: 'green' },
+]
+
 // 银行是不是默认商户
 export const bankDefault = [
   { value: "2", label: '否', color: '' },
@@ -441,6 +447,8 @@ export const transstatus = [
   { value: 'S', label: '交易成功', color: 'green' },
   { value: 'E', label: '交易失败', color: 'red' },
   { value: 'C', label: '交易关闭', color: 'gray' },
+  { value: 'N', label: '未知状态', color: 'gray' },
+  { value: 'F', label: '转入退款', color: 'green' },
 ]
 
 export const clearStatus = [
@@ -523,6 +531,38 @@ export const quesAnswers = [
   { value: 'B', label: 'B' },
   { value: 'C', label: 'C' },
   { value: 'D', label: 'D' },
+]
+
+//规格
+export const specsTypes = [
+  { value: '0', label: '无效' },
+  { value: '1', label: '有效', active: true },
+]
+
+//商城订单状态
+export const goodOrdersOpts = [
+  { value: 0, label: '待付款', color: 'blue' },
+  { value: 1, label: '已完成', color: 'green' },
+  { value: 2, label: '已退款', color: 'green' },
+  { value: 3, label: '待发货', color: 'blue' },
+  { value: 4, label: '待收货', color: 'blue' },
+  { value: 5, label: '未付款超时系统取消', color: 'gray' },
+  { value: 6, label: '已付款用户取消', color: 'gray' },
+  { value: 7, label: '手工退款', color: 'pink' },
+  { value: 8, label: '未付款用户取消', color: 'gray' },
+  { value: 9, label: '支付中', color: 'orange' },
+  { value: 10, label: '退款中', color: 'orange' },
+  { value: 11, label: '退款失败', color: 'red' },
+  { value: 12, label: '未抢购成功，已退款', color: 'red' },
+  { value: 13, label: '出劵中', color: 'orange' },
+  { value: 14, label: '出劵失败', color: 'red' },
+  { value: 15, label: '下单成功，请及时付款', color: 'red' },
+]
+
+//取货方式
+export const receiverOpts = [
+  { value: '1', label: '自取' },
+  { value: '2', label: '邮寄', color: 'green' },
 ]
 
 
@@ -612,8 +652,9 @@ export const qrcodeTypeStr = [
 
 //上下架状态
 export const uppStatusStr = [
-  { value: '0', label: '下架', color: 'green' },
-  { value: '1', label: '上架', color: 'blue' },
+  { value: '0', label: '下架', color: 'red' },
+  { value: '1', label: '上架', color: 'green' },
+  { value: '2', label: '待上架', color: 'red' },
 ]
 
 //合作伙伴状态

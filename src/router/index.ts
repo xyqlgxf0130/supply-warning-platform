@@ -108,6 +108,63 @@ export const asyncRouterMap = [
       },
     ]
   },
+  // 商城管理
+  {
+    path: "/shopGoods",
+    name: "shopGoods",
+    title: "商城管理",
+    component: layout,
+    children: [
+      {
+        path: '/goods',
+        name: 'goods',
+        meta: {
+          title: '商品管理',
+        },
+        component: () => import('@/view/shopManage/goods.vue'),
+      },
+      {
+        path: '/goodSpecs',
+        name: 'goodSpecs',
+        meta: {
+          title: '商品规格',
+        },
+        component: () => import('@/view/shopManage/goodSpecs.vue'),
+      },
+      {
+        path: '/goodType',
+        name: 'goodType',
+        meta: {
+          title: '商品类型',
+        },
+        component: () => import('@/view/shopManage/goodType.vue'),
+      },
+      {
+        path: '/address',
+        name: 'address',
+        meta: {
+          title: '收货地址',
+        },
+        component: () => import('@/view/shopManage/address.vue'),
+      },
+      {
+        path: '/cart',
+        name: 'cart',
+        meta: {
+          title: '购物车',
+        },
+        component: () => import('@/view/shopManage/cart.vue'),
+      },
+      {
+        path: '/goodOrder',
+        name: 'goodOrder',
+        meta: {
+          title: '订单管理',
+        },
+        component: () => import('@/view/shopManage/goodOrder.vue'),
+      }
+    ]
+  },
   // 账户参数
   {
     path: "/acc-params",
