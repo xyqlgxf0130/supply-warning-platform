@@ -5,6 +5,7 @@ export interface PosNoDataFace {
     posNo: string
     posName: string
     txnAmt: string
+    txnCnt: string | number
 }
 
 export interface PayTypeDataFace {
@@ -13,6 +14,7 @@ export interface PayTypeDataFace {
     shopName: string
     txnAmt: string
     payType: string
+    txnCnt: string | number
 }
 
 export interface PosTellerDataFace {
@@ -21,15 +23,16 @@ export interface PosTellerDataFace {
     transDate: string
     posTeller: string
     shiftNo: string
-    payType:string
-    txnAmt:string | number
-    crtTime:string 
-    crtName:string 
-    updTime:string 
-    updName:string 
-    shopName:string 
-    tellerName:string 
-    shiftName:string
+    payType: string
+    txnAmt: string | number
+    crtTime: string
+    crtName: string
+    updTime: string
+    updName: string
+    shopName: string
+    tellerName: string
+    shiftName: string
+    txnCnt: string | number
 }
 
 export interface ShiftNoDataFace {
@@ -38,15 +41,16 @@ export interface ShiftNoDataFace {
     transDate: string
     posTeller: string
     shiftNo: string
-    payType:string
-    txnAmt:string | number
-    crtTime:string 
-    crtName:string 
-    updTime:string 
-    updName:string 
-    shopName:string 
-    tellerName:string 
-    shiftName:string
+    payType: string
+    txnAmt: string | number
+    crtTime: string
+    crtName: string
+    updTime: string
+    updName: string
+    shopName: string
+    tellerName: string
+    shiftName: string
+    txnCnt: string | number
 }
 
 export interface TellerShiftNoDataFace {
@@ -55,15 +59,16 @@ export interface TellerShiftNoDataFace {
     transDate: string
     posTeller: string
     shiftNo: string
-    payType:string
-    txnAmt:string | number
-    crtTime:string 
-    crtName:string 
-    updTime:string 
-    updName:string 
-    shopName:string 
-    tellerName:string 
-    shiftName:string
+    payType: string
+    txnAmt: string | number
+    crtTime: string
+    crtName: string
+    updTime: string
+    updName: string
+    shopName: string
+    tellerName: string
+    shiftName: string
+    txnCnt: string | number
 }
 
 export interface BaseDataFace {
@@ -72,9 +77,10 @@ export interface BaseDataFace {
     shopName: string
     posNo: string
     posName: string
-    posTeller:string
-    tellerName:string | number
-    shiftNo:string 
-    shiftName:string 
-    txnAmt:string 
+    posTeller: string
+    tellerName: string | number
+    shiftNo: string
+    shiftName: string
+    txnAmt: string
+    txnCnt: string | number
 }

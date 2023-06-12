@@ -41,6 +41,10 @@ const tableCols = refdata.columnsRef([
     propName: "txnAmt",
     width:'200px'
   },
+  {
+    label: "交易笔数",
+    propName: "txnCnt",
+  },
 ]);
 const searchFiled = refdata.itemsRef([
 {

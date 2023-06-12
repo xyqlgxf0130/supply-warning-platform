@@ -31,6 +31,10 @@ const tableCols = refdata.columnsRef([
     propName: "payType",
     options: payTypes,
   },
+  {
+    label: "交易笔数",
+    propName: "txnCnt",
+  },
 ]);
 const searchFiled = refdata.itemsRef([
 {

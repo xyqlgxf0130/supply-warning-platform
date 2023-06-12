@@ -500,12 +500,34 @@ function handleEditFormData(formData: []) {
 
 function editStatus(row: GoodsDataFace) {
   let statusTitle = row.status == "1" ? "下架" : "上架";
+  let status = row.status == "1" ? "0" : "1";
+  let productInfoListDto = [];
+  productInfoListDto.push({
+    specsId: row.specsId,
+    salePrice: row.salePrice,
+    purchasPrice: row.purchasPrice,
+    buyLimitMax: row.buyLimitMax,
+    buyLimitMin: row.buyLimitMin,
+    productDetail: row.productDetail,
+  });
+  let params = {
+    productId: row.productId,
+    orgCode: row.orgCode,
+    productNo: row.productNo,
+    status: status,
+    productName: row.productName,
+    shopNo: row.shopNo,
+    typeId: row.typeId,
+    productImg: row.productImg,
+    imgCarousel: row.imgCarousel,
+    sort: row.sort,
+    productDesc: row.productDesc,
+    productInfoListDto:productInfoListDto
+  };
   Modal.confirm({
     title: "确定" + statusTitle + "吗？",
     onOk() {
-      let status = row.status == "1" ? "0" : "1";
-      row.status = status
-      editGoods(row, row.productId).then((res) => {
+      editGoods(params, params.productId).then((res) => {
         message.success("修改成功");
         setTimeout(() => {
           getTableData();

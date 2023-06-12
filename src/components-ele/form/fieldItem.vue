@@ -31,8 +31,19 @@
                 @change="formItem.change"
             /> -->
     <el-input-number v-else-if="formItem.numberProps" v-bind="formItem.numberProps" :size="formItem.size" controls-position="right" :placeholder="formItem.placeholder" :disabled="getDisabled" :style="{ width: props.inline ? formItem.width || '120px' : 'atuo' }" :precision="formItem.numberPops?.precision || formItem.precision" :clearable="formItem.allowClear" v-model="formVal[formItem.propName]" @change="formItem.onChange" />
-    <el-select v-else-if="formItem.selectProps" v-bind="formItem.selectProps" :size="formItem.size" :placeholder="formItem.placeholder" :disabled="getDisabled" :clearable="formItem.allowClear" filterable :style="{ width: props.inline ? formItem.width || '150px' : 'atuo' }" v-model="formVal[formItem.propName]" @change="formItem.onChange">
-      <el-option v-for="option in formItem.options" :value="option.value" :label="option.label" />
+    <el-select v-else-if="formItem.selectProps" v-bind="formItem.selectProps" :size="formItem.size" :placeholder="formItem.placeholder" :disabled="getDisabled" :clearable="formItem.allowClear" filterable remote :remote-method="formItem.remoteMethod" :style="{ width: props.inline ? formItem.width || '150px' : 'atuo' }" v-model="formVal[formItem.propName]" @change="formItem.onChange">
+      <el-option v-for="option in formItem.options" :value="option.value" :label="option.label">
+      <span style="float: left" v-if="formItem.showSpecs">{{ option.label }}</span>
+      <span
+        v-if="formItem.showSpecs"
+        style="
+          float: right;
+          color: var(--el-text-color-secondary);
+          font-size: 13px;
+        "
+        >规格:{{ option.flag }}</span
+      >
+    </el-option>
     </el-select>
     <el-cascader v-else-if="formItem.cascaderProps" v-bind="formItem.cascaderProps" :size="formItem.size" :placeholder="formItem.placeholder" :options="formItem.options" :props="formItem.cascaderProps" :disabled="getDisabled" :clearable="formItem.allowClear" filterable :style="{ width: formItem.width || '200px' }" v-model="formVal[formItem.propName]" @change="formItem.onChange" />
     <org-select v-else-if="formItem.orgSelect" v-bind="formItem" v-model="formVal[formItem.propName]" :clearable="formItem.allowClear" @change="formItem.onChange" @select="formItem.onChange" />

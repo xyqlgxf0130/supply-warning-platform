@@ -132,6 +132,14 @@ export const asyncRouterMap = [
         component: () => import('@/view/shopManage/goodSpecs.vue'),
       },
       {
+        path: '/goodStock',
+        name: 'goodStock',
+        meta: {
+          title: '商品库存',
+        },
+        component: () => import('@/view/shopManage/goodStock.vue'),
+      },
+      {
         path: '/goodType',
         name: 'goodType',
         meta: {

@@ -148,4 +148,16 @@ export interface GoodsDataFace {
   realStock: string | number
   saleNums: string | number
   shopName: string
+  paramName:string
+}
+
+export interface StockDataFace {
+  stockId?: string
+  productId: string
+  orgCode: string
+  status: string
+  startTime: string
+  endTime: string
+  stock: number | string
+  realStock: number | string
 }

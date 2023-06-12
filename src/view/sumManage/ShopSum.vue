@@ -20,10 +20,15 @@ const tableCols = refdata.columnsRef([
     label: "站点",
     propName: "shopNo",
     propCode: "shopName",
+    width:'300px'
   },
   {
     label: "交易金额",
     propName: "txnAmt",
+  },
+  {
+    label: "交易笔数",
+    propName: "txnCnt",
   },
 ]);
 const searchFiled = refdata.itemsRef([
