@@ -42,6 +42,16 @@ export function delGoods(id?: string) {
 	)
 }
 
+// 按id查询
+export function isEmptyStock<T>(id?: string) {
+	return request<respFace<T>>(
+		{
+			url: "productInfo/isEmptyStock/" + id,
+			method: "GET",
+		}
+	)
+}
+
 export function uploadImage(data: FormData, params: any, url = '/file/uploadImage') {
 	return file.upload(data, params, url)
 }

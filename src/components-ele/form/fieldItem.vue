@@ -19,6 +19,7 @@
                 :rows="formItem.textRows?formItem.textRows:2"
                 type="textarea"
                 :placeholder="formItem.placeholder"
+                :disabled="getDisabled"
             />
             <!--<el-input 
                 type="password" 

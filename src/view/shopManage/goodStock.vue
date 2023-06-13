@@ -13,7 +13,9 @@ import { goodsList } from "@/api/shopGoods/goods";
 import { GoodsDataFace } from "@/interface/shopGoods";
 import { message, Modal } from "@/utils/ui";
 import jsonTool from "@/utils/jsonTool";
+import { useRoute } from "vue-router";
 
+const route = useRoute();
 const loading = ref(false);
 const dlgVisible = ref(false);
 const productList = ref([]);
@@ -159,7 +161,7 @@ const fieldItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const tableData = ref([] as StockDataFace[]);
 let seach = ref({} as { [key: string]: any });
 
-async function searchGood(query: string) {
+async function searchGood(query: any) {
   const mchPayOptions = await goodsList<GoodsDataFace>(
     { paramName: query },
     { page: 1, pageSize: 20 }
@@ -242,7 +244,7 @@ function add() {
     editForm.value.resetForm();
   }
   fieldData.value.forEach((item) => {
-    if (item.propName == "orgCode") {
+    if (item.propName == "orgCode" || item.propName == "productId") {
       item.disabled = false;
     }
   });
@@ -254,6 +256,9 @@ function edit(row: StockDataFace) {
   fieldData.value.forEach((item) => {
     if (item.propName == "orgCode") {
       item.disabled = true;
+    }
+    if (item.propName == "productId") {
+      item.disabled = false;
     }
   });
   let { stockId, productId, orgCode, stock, realStock, status } = row;
@@ -273,7 +278,7 @@ function edit(row: StockDataFace) {
         status,
       });
     }
-    searchGood(productId)
+    searchGood(productId);
   });
 }
 
@@ -293,6 +298,32 @@ function del(row: StockDataFace) {
   });
 }
 
+onMounted(() => {
+  let orgCode = route.query.orgCode;
+  let productId = route.query.productId;
+  if (orgCode && productId) {
+    if (editForm.value) {
+      editForm.value.resetForm();
+    }
+    fieldData.value.forEach((item) => {
+      if (item.propName == "orgCode" || item.propName == "productId") {
+        item.disabled = true;
+      }
+    });
+    form.value.operType = true;
+    dlgVisible.value = true;
+
+    nextTick(() => {
+      if (editForm.value) {
+        editForm.value.setFormVal({
+          productId,
+          orgCode,
+        });
+      }
+      searchGood(productId);
+    });
+  }
+});
 // function statusChg(checked: Boolean, row: any) {
 //   row.status = checked ? "1" : "0";
 //   editStock(row, row.typeId).then(() => {

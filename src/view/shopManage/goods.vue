@@ -7,6 +7,7 @@ import {
   editGoods,
   delGoods,
   uploadImage,
+  isEmptyStock,
 } from "@/api/shopGoods/goods";
 import {
   GoodsDataFace,
@@ -21,7 +22,9 @@ import jsonTool from "@/utils/jsonTool";
 import { uppStatusStr } from "@/api/cfg";
 import Goods from "@/view/shopManage/addGoods.vue";
 import { message, Modal } from "@/utils/ui";
+import { useRouter, useRoute } from "vue-router";
 
+const router = useRouter();
 const dlgVisible = ref(false);
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -50,6 +53,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "商品简介",
     propName: "productDesc",
+    width:'300px'
   },
   {
     label: "商品二维码",
@@ -171,6 +175,19 @@ const fieldData = refdata.itemsRef([
     span: 12,
   },
   {
+    selectProps: {},
+    label: "类型",
+    propName: "typeId",
+    placeholder: "请选择类型",
+    rules: [
+      {
+        required: true,
+        message: "请选择类型",
+      },
+    ],
+    span: 12,
+  },
+  {
     label: "商品名称",
     propName: "productName",
     placeholder: "请输入商品名称",
@@ -206,35 +223,11 @@ const fieldData = refdata.itemsRef([
         message: "请选择状态",
       },
     ],
-    defaultValue: "1",
+    defaultValue: "2",
     span: 12,
   },
   {
-    selectProps: {},
-    label: "类型",
-    propName: "typeId",
-    placeholder: "请选择类型",
-    rules: [
-      {
-        required: true,
-        message: "请选择类型",
-      },
-    ],
-    span: 12,
-  },
-  {
-    label: "商品简介",
-    propName: "productDesc",
-    placeholder: "请输入商品简介",
-    rules: [
-      {
-        required: true,
-        message: "请输入商品简介",
-      },
-    ],
-    span: 12,
-  },
-  {
+    numberProps: {},
     label: "排序",
     propName: "sort",
     placeholder: "请输入排序",
@@ -245,6 +238,19 @@ const fieldData = refdata.itemsRef([
       },
     ],
     span: 12,
+  },
+  {
+    type: "textarea",
+    label: "商品简介",
+    propName: "productDesc",
+    placeholder: "请输入商品简介",
+    rules: [
+      {
+        required: true,
+        message: "请输入商品简介",
+      },
+    ],
+    span: 24,
   },
   {
     uploadProps: {
@@ -291,6 +297,7 @@ const fieldItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const tableData = ref([] as GoodsDataFace[]);
 let seach = ref({} as { [key: string]: any });
 const specsL = ref([] as any);
+const isAddSpecs = ref("0");
 
 // 门店
 async function getshopData() {
@@ -365,8 +372,20 @@ function searchChange(searchParams: GoodsDataFace) {
 
 const specsInfo = ref([] as any);
 function add() {
+  isAddSpecs.value = "0";
   fieldData.value.forEach((item) => {
-    if (item.propName == "orgCode") {
+    if (
+      item.propName == "orgCode" ||
+      item.propName == "shopNo" ||
+      item.propName == "typeId" ||
+      item.propName == "productName" ||
+      item.propName == "productNo" ||
+      item.propName == "status" ||
+      item.propName == "sort" ||
+      item.propName == "productDesc" ||
+      item.propName == "productImg" ||
+      item.propName == "imgCarousel"
+    ) {
       item.disabled = false;
     }
   });
@@ -388,6 +407,7 @@ function handleCancel() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
+  isAddSpecs.value = "0";
   specsInfo.value = [];
   dlgVisible.value = false;
 }
@@ -402,14 +422,14 @@ function editFormChange(queryParams: GoodsDataFace) {
   }
   let params = Object.assign(queryParams, form.value);
   params.productInfoListDto = specsInfo.value;
+  params.isAddSpecs = isAddSpecs.value;
   if (form.value.operType) {
     delete params.productId;
     addGoods(params).then((res) => {
-      console.log("res", res);
       dlgVisible.value = false;
       message.success("新增成功");
       setTimeout(() => {
-        getTableData();
+        // getTableData();
         location.reload();
       }, 1000);
     });
@@ -425,13 +445,24 @@ function editFormChange(queryParams: GoodsDataFace) {
 }
 
 function edit(row: GoodsDataFace) {
+  isAddSpecs.value = "0";
   specsInfo.value = [];
   fieldData.value.forEach((item) => {
-    if (item.propName == "orgCode") {
+    if (
+      item.propName == "orgCode" ||
+      item.propName == "shopNo" ||
+      item.propName == "typeId" ||
+      item.propName == "productName" ||
+      item.propName == "productNo" ||
+      item.propName == "status" ||
+      item.propName == "sort" ||
+      item.propName == "productDesc" ||
+      item.propName == "productImg" ||
+      item.propName == "imgCarousel"
+    ) {
       item.disabled = true;
     }
   });
-  console.log("row", row);
   let {
     productId,
     orgCode,
@@ -503,6 +534,16 @@ function handleEditFormData(formData: []) {
 }
 
 function editStatus(row: GoodsDataFace) {
+  if (row.status == "1") {
+    checkStock(row);
+  } else {
+    isEmptyStock(row.productId).then((res) => {
+      checkStock(row);
+    });
+  }
+}
+
+function checkStock(row: GoodsDataFace) {
   let statusTitle = row.status == "1" ? "下架" : "上架";
   let status = row.status == "1" ? "0" : "1";
   let productInfoListDto = [];
@@ -526,7 +567,7 @@ function editStatus(row: GoodsDataFace) {
     imgCarousel: row.imgCarousel,
     sort: row.sort,
     productDesc: row.productDesc,
-    productInfoListDto:productInfoListDto
+    productInfoListDto: productInfoListDto,
   };
   Modal.confirm({
     title: "确定" + statusTitle + "吗？",
@@ -539,6 +580,69 @@ function editStatus(row: GoodsDataFace) {
       });
     },
     onCancel() {},
+  });
+}
+
+function addSpecs(row: GoodsDataFace) {
+  isAddSpecs.value = "1";
+  specsInfo.value = [];
+  fieldData.value.forEach((item) => {
+    if (
+      item.propName == "orgCode" ||
+      item.propName == "shopNo" ||
+      item.propName == "typeId" ||
+      item.propName == "productName" ||
+      item.propName == "productNo" ||
+      item.propName == "status" ||
+      item.propName == "sort" ||
+      item.propName == "productDesc" ||
+      item.propName == "productImg" ||
+      item.propName == "imgCarousel"
+    ) {
+      item.disabled = true;
+    }
+  });
+  let {
+    productId,
+    orgCode,
+    productNo,
+    status,
+    productName,
+    shopNo,
+    typeId,
+    productImg,
+    imgCarousel,
+    sort,
+    productDesc,
+  } = row;
+  form.value.operType = true;
+  dlgVisible.value = true;
+  nextTick(() => {
+    if (editForm.value) {
+      editForm.value.setFormVal({
+        productId,
+        orgCode,
+        productNo,
+        status,
+        productName,
+        shopNo,
+        typeId,
+        productImg,
+        imgCarousel,
+        sort,
+        productDesc,
+      });
+    }
+  });
+}
+
+function addStock(row: GoodsDataFace) {
+  router.push({
+    path: "/goodStock",
+    query: {
+      orgCode: row.orgCode,
+      productId: row.productId,
+    },
   });
 }
 
@@ -560,7 +664,7 @@ onMounted(() => {
     </cu-action>
     <cu-table
       :columns="tableCols"
-      actionWidth="150px"
+      actionWidth="100px"
       :dataList="tableData"
       :pagination="pageOptions"
       :loading="loading"
@@ -568,35 +672,63 @@ onMounted(() => {
       @pagechange="getTableData"
     >
       <template #action="{ scope }">
-        <button-grp>
-          <cu-button
-            @click="edit(scope)"
-            size="small"
-            shape="round"
-            name="goods:edit"
-            iconName="edit"
-            color="blue"
-          >
-          </cu-button>
-          <cu-button
-            @click="editStatus(scope)"
-            size="small"
-            shape="round"
-            name="goods:editStatus"
-            :label="scope.status == '1' ? '下架' : '上架'"
-            color="blue"
-          >
-          </cu-button>
-          <cu-button
-            @click="del(scope)"
-            size="small"
-            shape="round"
-            name="goods:del"
-            iconName="del"
-            color="red"
-          >
-          </cu-button>
-        </button-grp>
+        <el-dropdown @click.prevent placement="left">
+          <el-button style="margin: 0 0" circle>
+            <svg-icon name="setting2" color="black"></svg-icon>
+          </el-button>
+          <template #dropdown>
+            <el-dropdown-menu
+              style="display: flex; flex-direction: column; padding: 8px"
+            >
+              <cu-button
+                @click="edit(scope)"
+                size="small"
+                shape="round"
+                name="goods:edit"
+                iconName="edit"
+                color="blue"
+              >
+              </cu-button>
+              <cu-button
+                @click="addSpecs(scope)"
+                size="small"
+                shape="round"
+                name="goods:addSpecs"
+                label="新增规格"
+                color="blue"
+              >
+              </cu-button>
+              <cu-button
+                @click="editStatus(scope)"
+                size="small"
+                shape="round"
+                name="goods:editStatus"
+                :label="scope.status == '1' ? '下架' : '上架'"
+                color="blue"
+              >
+              </cu-button>
+              <cu-button
+                @click="addStock(scope)"
+                size="small"
+                shape="round"
+                name="goods:addStock"
+                label="新增库存"
+                color="blue"
+                v-if="scope.realStock == null"
+              >
+              </cu-button>
+              <!-- <cu-button
+                @click="del(scope)"
+                size="small"
+                shape="round"
+                name="goods:del"
+                iconName="del"
+                color="red"
+              >
+              </cu-button> -->
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
       </template>
     </cu-table>
     <cu-dialog
