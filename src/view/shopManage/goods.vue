@@ -95,7 +95,11 @@ const tableCols = refdata.columnsRef([
   //   propName: "salePriceMax",
   // },
   {
-    label: "库存",
+    label: "售卖库存",
+    propName: "stock",
+  },
+  {
+    label: "实际库存",
     propName: "realStock",
   },
 ]);
