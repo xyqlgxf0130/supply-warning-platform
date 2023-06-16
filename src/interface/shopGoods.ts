@@ -149,6 +149,8 @@ export interface GoodsDataFace {
   saleNums: string | number
   shopName: string
   paramName:string
+  stock:string
+  startTime:string
 }
 
 export interface StockDataFace {

@@ -53,7 +53,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "商品简介",
     propName: "productDesc",
-    width:'300px'
+    width: "300px",
   },
   {
     label: "商品二维码",
@@ -105,6 +105,10 @@ const tableCols = refdata.columnsRef([
   {
     label: "实际库存",
     propName: "realStock",
+  },
+  {
+    label: "上架时间",
+    propName: "startTime",
   },
 ]);
 const searchFiled = refdata.itemsRef([
@@ -212,21 +216,6 @@ const fieldData = refdata.itemsRef([
     span: 12,
   },
   {
-    selectProps: {},
-    label: "状态",
-    propName: "status",
-    placeholder: "请选择状态",
-    options: uppStatusStr,
-    rules: [
-      {
-        required: true,
-        message: "请选择状态",
-      },
-    ],
-    defaultValue: "2",
-    span: 12,
-  },
-  {
     numberProps: {},
     label: "排序",
     propName: "sort",
@@ -237,6 +226,48 @@ const fieldData = refdata.itemsRef([
         message: "请输入排序",
       },
     ],
+    span: 12,
+  },
+  {
+    selectProps: {},
+    label: "状态",
+    propName: "status",
+    placeholder: "请选择状态",
+    options: [
+      { value: "1", label: "上架" },
+      { value: "2", label: "待上架" },
+    ],
+    rules: [
+      {
+        required: true,
+        message: "请选择状态",
+      },
+    ],
+    defaultValue: "2",
+    span: 12,
+  },
+  {
+    datePicker: {
+      isRange: false,
+      showTime: true,
+    },
+    label: "上架时间",
+    propName: "startTime",
+    placeholder: "上架时间",
+    rules: (scope: any) => {
+      if (scope.status == "2") {
+        let a = [
+          {
+            required: true,
+            message: "请选择上架时间",
+          },
+        ];
+        return a;
+      }
+    },
+    visible: (scope: any) => {
+      return scope.status == "2";
+    },
     span: 12,
   },
   {
@@ -255,6 +286,9 @@ const fieldData = refdata.itemsRef([
   {
     uploadProps: {
       uploadMethod: uploadImage,
+      listType: "picture-card",
+      showFileList: true,
+      maxCount: 1,
     },
     label: "商品主图",
     propName: "productImg",
@@ -271,6 +305,11 @@ const fieldData = refdata.itemsRef([
     uploadProps: {
       uploadMethod: uploadImage,
       maxCount: 5,
+      listType: "banner",
+      showFileList: false,
+      multiple: true,
+      imgWidth: 375,
+      imgHeight: 200,
     },
     label: "商品轮播图",
     propName: "imgCarousel",
@@ -384,7 +423,8 @@ function add() {
       item.propName == "sort" ||
       item.propName == "productDesc" ||
       item.propName == "productImg" ||
-      item.propName == "imgCarousel"
+      item.propName == "imgCarousel" || 
+      item.propName == "startTime"
     ) {
       item.disabled = false;
     }
@@ -458,7 +498,8 @@ function edit(row: GoodsDataFace) {
       item.propName == "sort" ||
       item.propName == "productDesc" ||
       item.propName == "productImg" ||
-      item.propName == "imgCarousel"
+      item.propName == "imgCarousel" || 
+      item.propName == "startTime"
     ) {
       item.disabled = true;
     }
@@ -481,6 +522,7 @@ function edit(row: GoodsDataFace) {
     buyLimitMax,
     buyLimitMin,
     productDetail,
+    startTime
   } = row;
   form.value = {
     operType: false,
@@ -500,6 +542,7 @@ function edit(row: GoodsDataFace) {
         imgCarousel,
         sort,
         productDesc,
+        startTime
       });
     }
     specsInfo.value.push({
@@ -597,7 +640,9 @@ function addSpecs(row: GoodsDataFace) {
       item.propName == "sort" ||
       item.propName == "productDesc" ||
       item.propName == "productImg" ||
-      item.propName == "imgCarousel"
+      item.propName == "imgCarousel" || 
+      item.propName == "startTime"
+
     ) {
       item.disabled = true;
     }
@@ -637,6 +682,7 @@ function addSpecs(row: GoodsDataFace) {
 }
 
 function addStock(row: GoodsDataFace) {
+  console.log(row);
   router.push({
     path: "/goodStock",
     query: {
@@ -678,18 +724,25 @@ onMounted(() => {
           </el-button>
           <template #dropdown>
             <el-dropdown-menu
-              style="display: flex; flex-direction: column; padding: 8px"
+              style="
+                display: flex;
+                flex-direction: column;
+                padding: 8px 8px 8px 0;
+              "
             >
               <cu-button
+                link
                 @click="edit(scope)"
                 size="small"
                 shape="round"
                 name="goods:edit"
                 iconName="edit"
+                label="编辑"
                 color="blue"
               >
               </cu-button>
               <cu-button
+                link
                 @click="addSpecs(scope)"
                 size="small"
                 shape="round"
@@ -699,6 +752,7 @@ onMounted(() => {
               >
               </cu-button>
               <cu-button
+                link
                 @click="editStatus(scope)"
                 size="small"
                 shape="round"
@@ -708,24 +762,15 @@ onMounted(() => {
               >
               </cu-button>
               <cu-button
+                link
                 @click="addStock(scope)"
                 size="small"
                 shape="round"
                 name="goods:addStock"
-                label="新增库存"
+                label="库存"
                 color="blue"
-                v-if="scope.realStock == null"
               >
               </cu-button>
-              <!-- <cu-button
-                @click="del(scope)"
-                size="small"
-                shape="round"
-                name="goods:del"
-                iconName="del"
-                color="red"
-              >
-              </cu-button> -->
             </el-dropdown-menu>
           </template>
         </el-dropdown>

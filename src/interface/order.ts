@@ -120,7 +120,6 @@ export interface OrderAuditFace {
     orgCode: string
 }
 
-//退款审核参数
 export interface OrderJoggleFace {
     id: string
     enStationHex: string
@@ -138,4 +137,8 @@ export interface OrderJoggleFace {
     invoiceId: string
     status: string
     ecardId: string
+    enTime:string
+    exTime:string
+    carType:string
+    carPlate:string
 }

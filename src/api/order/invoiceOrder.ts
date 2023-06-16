@@ -21,3 +21,23 @@ export function joggleDataDo<T>(data: object) {
 	  }
 	)
   }
+
+  export function addJoggleData<T>(data: object) {
+	return request<T>(
+	  {
+		url: "tOrderJoggle/addJoggleData",
+		method: "post",
+		data,
+	  }
+	)
+  }
+
+  export function updJoggleData(data: object) {
+	return request(
+		{
+			url: "tOrderJoggle/updJoggleData",
+			method: "post",
+			data
+		}
+	)
+}

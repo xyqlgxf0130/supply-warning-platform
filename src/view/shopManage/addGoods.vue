@@ -87,7 +87,7 @@ function addRow() {
     salePrice: "",
     purchasPrice: "",
     buyLimitMax: "",
-    buyLimitMin: "",
+    buyLimitMin: "0",
     productDetail: "",
   });
 }

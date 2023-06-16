@@ -106,6 +106,18 @@ const searchFiled = refdata.itemsRef([
     placeholder: "请填写平银行订单",
   },
   {
+    inputProps: {},
+    label: "交易流水",
+    propName: "otherOrderNo",
+    placeholder: "请填写交易流水",
+  },
+  {
+    inputProps: {},
+    label: "操作员号",
+    propName: "posTeller",
+    placeholder: "请填写操作员号",
+  },
+  {
     label: "会员筛选",
     titleProps: {},
     propName: "title",

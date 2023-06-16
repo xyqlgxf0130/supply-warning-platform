@@ -197,6 +197,9 @@ const walletChgField = refdata.itemsRef([
   {
     uploadProps: {
       uploadMethod: uploadImageInfo,
+      listType: "picture-card",
+      showFileList: true,
+      maxCount: 1,
     },
     label: '图片',
     propName: 'imagePath',

@@ -35,17 +35,37 @@ export const carTypeList = [
   // { value: '3', label: '私家车', color: 'gray' },
 ]
 
-export const entryVehicleClass = [
-  { value: '0', label: '蓝' },
-  { value: '1', label: '黄' },
-  { value: '2', label: '黑' },
-  { value: '3', label: '白' },
-  { value: '4', label: '渐变绿' },
-  { value: '5', label: '黄绿双拼' },
-  { value: '6', label: '蓝白渐变' },
+export const PlateInfo = [
+  { value: '0', label: '蓝色' },
+  { value: '1', label: '黄色' },
+  { value: '2', label: '黑色' },
+  { value: '3', label: '白色' },
+  { value: '4', label: '渐变绿色' },
+  { value: '5', label: '黄绿双拼色' },
+  { value: '6', label: '蓝白渐变色' },
   { value: '9', label: '未确定' },
-  { value: '11', label: '绿' },
-  { value: '12', label: '红' },
+  { value: '11', label: '绿色' },
+  { value: '12', label: '红色'},
+]
+
+export const entryVehicleClass = [
+  { value: '0', label: '未确定' },
+  { value: '1', label: '一型客车' },
+  { value: '2', label: '二型客车' },
+  { value: '3', label: '三型客车' },
+  { value: '4', label: '四型客车' },
+  { value: '11', label: '一型货车' },
+  { value: '12', label: '二型货车' },
+  { value: '13', label: '三型货车' },
+  { value: '14', label: '四型货车' },
+  { value: '15', label: '五型货车' },
+  { value: '16', label: '六型货车' },
+  { value: '21', label: '一型专项作业车' },
+  { value: '22', label: '二型专项作业车' },
+  { value: '23', label: '三型专项作业车' },
+  { value: '24', label: '四型专项作业车' },
+  { value: '25', label: '五型专项作业车' },
+  { value: '26', label: '六型专项作业车' },
 ]
 
 export const payMethodList = [
@@ -62,6 +82,7 @@ export const statusList = [
   { value: '1', label: '线上支付发送' },
   { value: '2', label: '现金支付发送' },
   { value: '3', label: '未匹配发送' },
+  { value: '4', label: '待推送' },
 ]
 
 //钱包类型

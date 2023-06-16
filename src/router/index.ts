@@ -116,6 +116,14 @@ export const asyncRouterMap = [
     component: layout,
     children: [
       {
+        path: '/goodHome',
+        name: 'goodHome',
+        meta: {
+          title: '首页',
+        },
+        component: () => import('@/view/shopManage/goodHome.vue'),
+      },
+      {
         path: '/goodType',
         name: 'goodType',
         meta: {

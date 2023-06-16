@@ -1,66 +1,82 @@
 <template>
-  <!-- action='/api/woyee-admin/file/uploadFile'
-  list-type="picture-card" -->
   <el-upload
     :disabled="disabled"
-    v-model:file-list="fileList"
+    v-model:file-list="uploadValue"
+    v-loading="loading"
     :name="props.uploadName"
-    ref="uploadExl"
     action=""
     :accept="accept"
-    :multiple="false"
-    :list-type="props.listType"
-    class="avatar-uploader"
-    :show-upload-list="false"
+    :multiple="multiple"
+    :list-type="getListType"
+    :show-upload-list="props.showFileList"
+    :show-file-list="props.showFileList"
     :limit="maxCount"
     :before-upload="beforeUpload"
-    :on-success="handleSuccess"
     :http-request="handleUpload"
-    :show-file-list="false"
-    @remove="handleRemove"
+    @preview="handlePictureCardPreview"
     @change="handleChange"
+    @remove="handleRemove"
+    :class="{ hide: hideUploadBtn }"
   >
-    <template #tip v-if="showTip">
+    <template #tip>
       <div class="el-upload__tip text-red">
-        上传文件小于{{ props.maxSize }}MB！
+        <div v-show="props.maxSize > 1">
+          上传文件小于{{ props.maxSize }}MB！
+        </div>
       </div>
     </template>
-    <div>
+    <div v-if="props.listType == 'picture-card'">
+      <el-icon><Plus /></el-icon>
+    </div>
+    <!-- banner -->
+    <div v-if="props.listType == 'banner'">
       <el-button text icon="plus" :disabled="disabled">{{
         props.placeholder
       }}</el-button
       ><br />
-      <cu-image
-        v-if="!isArray && imageUrl"
-        :src="imageUrl"
-        :width="imgWidth"
-        :height="imgHeight"
-        :preview="false"
-        alt="avatar"
-      />
-      <cu-image
-        v-if="isArray && imageUrl"
-        :previewSrc="imageUrl"
-        :width="imgWidth"
-        :height="imgHeight"
-      />
+      <div v-if="uploadValue.length != 0" class="banner-box">
+        <!-- 上传图片初始 -->
+        <!-- <el-icon><Plus /></el-icon> -->
+        <div v-for="img in uploadValue" :key="img.url" style="display: flex">
+          <div
+            class="banner-item"
+            :style="{
+              height: props.imgHeight + 'px',
+              width: props.imgWidth + 'px',
+            }"
+          >
+            <cu-image
+              :src="img.url"
+              :width="props.imgWidth + 'px'"
+              :height="props.imgHeight + 'px'"
+            ></cu-image>
+            <div class="del-box" style="line-height: 200px" v-if="!disabled">
+              <el-icon @click.stop="removeBannerImage(img.url as string)">
+                <Delete />
+              </el-icon>
+              <!-- <span v-if="props.maxCount > 1">点击空白处继续上传</span> -->
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <!-- <el-button v-else :disabled="disabled" icon="plus">
-        {{props.placeholder}}
-    </el-button> -->
   </el-upload>
-</template>
-<script lang="ts">
-import { computed, defineComponent, PropType, ref } from "vue";
-import { message } from "@/utils/ui";
-import { resolve } from "path";
-import { reject, result } from "lodash";
 
-function getBase64(img: Blob, callback: (base64Url: string) => void) {
-  const reader = new FileReader();
-  reader.addEventListener("load", () => callback(reader.result as string));
-  reader.readAsDataURL(img);
-}
+  <el-dialog v-model="dialogVisible">
+    <img w-full :src="dialogImageUrl" alt="Preview Image" />
+  </el-dialog>
+</template>
+
+<script lang="ts">
+import {
+  computed,
+  defineComponent,
+  PropType,
+  ref,
+  reactive,
+  nextTick,
+} from "vue";
+import { message } from "@/utils/ui";
 
 export default defineComponent({
   name: "cuUpload",
@@ -68,16 +84,16 @@ export default defineComponent({
 </script>
 
 <script lang="ts" setup>
+import type { UploadProps, UploadUserFile } from "element-plus";
 import { file } from "@/api/fileApi";
-import { type } from "os";
 const props = defineProps({
-  modelValue: {
-    type: String,
+  value: {
+    type: String as any,
   },
   /** 大小限制 */
   listType: {
     type: String,
-    default: "picture", //"picture-card"
+    default: "picture-card", //"picture-card"
   },
   maxSize: {
     type: Number,
@@ -105,59 +121,69 @@ const props = defineProps({
   },
   params: {
     type: Object,
-    default: {},
+    default: () => {
+      return {};
+    },
   },
   disabled: {
     type: Boolean,
     default: false,
   },
-  /** 是否显示 */
-  visible: {
-    type: Boolean,
-    default: true,
-  },
   placeholder: {
     type: String,
     default: "点击上传",
   },
-  showTip: {
+  multiple: {
+    type: Boolean,
+    default: false,
+  },
+  showFileList: {
     type: Boolean,
     default: true,
   },
   imgWidth: {
-    type: String,
+    type: Number,
+    default: 375,
   },
   imgHeight: {
-    type: String,
+    type: Number,
+    default: 200,
   },
 });
 
-const emits = defineEmits(["uploadEnd", "change", "update:modelValue"]);
-const fileList = ref([]);
-const uploadExl = ref();
-const isArray = ref(false);
-const loading = ref<boolean>(false);
-const imageUrl = computed<string>({
-  get() {
-    if (props.modelValue) {
-      if (
-        props.modelValue.indexOf("[") !== -1 ||
-        props.modelValue.indexOf("]") !== -1
-      ) {
-        isArray.value = true;
-        return JSON.parse(props.modelValue);
-      } else {
-        isArray.value = false;
-        return props.modelValue;
-      }
+const hideUploadBtn = computed(() => {
+  return uploadValue.value.length >= props.maxCount;
+});
+
+const uploadValue = computed((): UploadUserFile[] => {
+  const newVal = ref<UploadUserFile[]>([]);
+  if (props.value) {
+    if (props.value.indexOf("[") !== -1 || props.value.indexOf("]") !== -1) {
+      console.log("props.value", props.value);
+      newVal.value = JSON.parse(props.value).map(
+        (url: string, index: number) => {
+          return {
+            name: "uploadImg_" + index,
+            url,
+            status: "success",
+          };
+        }
+      );
+    } else {
+      newVal.value = [
+        {
+          name: "uploadImg_0",
+          url: props.value,
+          status: "success",
+        },
+      ];
     }
-    return "";
-  },
-  set(val: String) {
-    emits("update:modelValue", val);
-  },
+  }
+  return newVal.value;
 });
 
+const emits = defineEmits(["uploadEnd", "change", "update:value"]);
+const loading = ref<boolean>(false);
 const isImage = computed(() => {
   return props.fileType.indexOf("image") > -1;
 });
@@ -172,8 +198,15 @@ const accept = computed(() => {
   return "";
 });
 
+const getListType = computed(() => {
+  if (props.listType == "picture-card" || props.listType == "picture") {
+    return props.listType;
+  }
+  return "picture";
+});
+
 const beforeUpload = (file: any) => {
-  console.log("beforeUpload===>", file);
+  // console.log("beforeUpload===>", file);
   let fileType = props.fileType;
   let isFileType = true;
   if (props.fileType.indexOf("image") > -1)
@@ -194,18 +227,11 @@ const beforeUpload = (file: any) => {
 };
 
 const handleChange = (info: any) => {
-  // console.log('handleChange==> ', info )
   if (info.status === "ready") {
     loading.value = true;
     return;
   }
   if (info.status === "success") {
-    // Get this url from response in real world.
-    // if(info.file.originFileObj)
-    //   getBase64(info.file.originFileObj, (base64Url: string) => {
-    //     imageUrl.value = base64Url;
-    //     loading.value = false;
-    //   });
     loading.value = false;
   }
   if (info.status === "error") {
@@ -213,54 +239,71 @@ const handleChange = (info: any) => {
     message.error("文件上传发生错误！");
   }
 };
-//=======================================================
-const picList = ref([] as any);
+
 function handleUpload(uploadInfo: any) {
-  // console.log("======begin handleUpload =====>",uploadInfo )
+  // console.log("======begin handleUpload =====>", uploadInfo);
   const file = uploadInfo.file;
   const formData = new FormData();
   formData.append(props.uploadName, file); // uploadFileNames
   //formData.append("test", 'test' )
   if (props.uploadMethod)
-    props.uploadMethod(formData, props.params).then(
+    return props.uploadMethod(formData, props.params).then(
       (res: any) => {
         message.success("上传成功");
         loading.value = false;
         console.log("======finish upload ====>", res);
-        if (res) {
-          let res0 = res[0];
-          if (props.maxCount == 1) {
-            emits("update:modelValue", res0.detail);
-          } else {
-            picList.value.push(res0.detail);
-            emits("update:modelValue", JSON.stringify(picList.value));
+        let res0 = res[0];
+        let images: string[] = [];
+
+        if (props.maxCount == 1) {
+          emits("update:value", res0.detail);
+        } else {
+          for (let img of uploadValue.value) {
+            if (img.status == "success") {
+              images.push(img.url as string);
+            }
           }
-          // uploadInfo.onSuccess(res,uploadInfo.file)
-          // fileInfo = {
-          //     srcFile:res.,
-          // }
-          //me.$emit('input', filename)
-          emits("uploadEnd", res0, file?.name);
-          emits("change", res0, file?.name);
+          images.push(res0.detail);
+          emits("update:value", JSON.stringify(images));
         }
+        emits("uploadEnd", res0, file?.name);
+        emits("change", res0, file?.name);
       },
       (res: any) => {
-        // message.error(res.message);
         loading.value = false;
-        //this.upLock = false
       }
     );
 }
 
-function handleSuccess() {
-  uploadExl.value.clearFiles(); //上传成功之后清除历史记录
+function removeBannerImage(url: string) {
+  let image = uploadValue.value.filter((item: any) => {
+    return item.url != url;
+  });
+  // emits("update:value", JSON.stringify(image));
+  let img = image.map((item) => {
+    return item.url;
+  });
+  emits(
+    "update:value",JSON.stringify(img)
+  );
+  return false;
 }
 
-function handleRemove(info: any) {
-  // console.log("=handleRemove==>",info)
+function handleRemove(file: any) {
+  emits("update:value", "");
+  // hideUploadBtn.value = uploadValue.length >=props.maxCount
+  // console.log("=handleRemove==>",file,rawFile)
 }
+
+const dialogImageUrl = ref("");
+const dialogVisible = ref(false);
+const handlePictureCardPreview: UploadProps["onPreview"] = (uploadFile) => {
+  dialogImageUrl.value = uploadFile.url!;
+  dialogVisible.value = true;
+};
 </script>
-<style>
+
+<style lang="less" scoped>
 .avatar-uploader > .ant-upload {
   width: 128px;
   height: 128px;
@@ -273,5 +316,46 @@ function handleRemove(info: any) {
 .ant-upload-select-picture-card .ant-upload-text {
   margin-top: 8px;
   color: #666;
+}
+
+.hide {
+  :deep(.el-upload--picture-card) {
+    display: none !important;
+  }
+}
+.banner-box {
+  background-color: var(--el-fill-color-lighter);
+  border: 1px dashed var(--el-border-color-darker);
+  border-radius: 6px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, 400px);
+
+  .banner-item {
+    height: 200px;
+    position: relative;
+    &:hover {
+      .del-box {
+        display: block;
+      }
+    }
+    .del-box {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 200px;
+      background-color: var(--el-overlay-color-lighter);
+      color: #fff;
+      line-height: 30px;
+      span {
+        font-size: 14px;
+        display: block;
+      }
+    }
+  }
 }
 </style>

@@ -1,36 +1,7 @@
 <template>
-  <el-form-item v-if="dynamicShow" :label="formItem.label" :prop="formItem.propName" :rules="dynamicRules" :label-width="formItem.labelWidth">
+    <el-form-item v-if="dynamicShow" :label="formItem.label" :prop="formItem.propName" :rules="dynamicRules" :label-width="formItem.labelWidth">
     <cu-tag v-if="formItem.tagProps" v-bind="formItem.tagProps" :options="formItem.options" :style="{ width: formItem.width }" :placeholder="formItem.placeholder" :size="formItem.size" :value="formVal[formItem.propName]" :disabled="getDisabled" :clearable="formItem.allowClear" @change="formItem.onChange" />
-    <!-- <el-input 
-                type="text" 
-                v-if="formItem.type === 'text'"
-                :style="{width:formItem.width}"
-                v-bind="formItem"
-                :placeholder="formItem.placeholder"
-                :size="formItem.size"
-                v-model="formVal[formItem.propName]"
-                :disabled="getDisabled"
-                :clearable="formItem.allowClear"
-                @change="formItem.change"
-            />-->
-            <el-input
-                v-if="formItem.type === 'textarea'"
-                    v-model="formVal[formItem.propName]"
-                :rows="formItem.textRows?formItem.textRows:2"
-                type="textarea"
-                :placeholder="formItem.placeholder"
-                :disabled="getDisabled"
-            />
-            <!--<el-input 
-                type="password" 
-                v-if="formItem.type === 'password'"
-                :placeholder="formItem.placeholder"
-                :disabled="getDisabled"
-                :size="formItem.size"
-                :clearable="formItem.allowClear"
-                v-model="formVal[formItem.propName]"
-                @change="formItem.change"
-            /> -->
+    <el-input v-if="formItem.type === 'textarea'" v-model="formVal[formItem.propName]" :rows="formItem.textRows?formItem.textRows:2" type="textarea" :placeholder="formItem.placeholder" :disabled="getDisabled"/>
     <el-input-number v-else-if="formItem.numberProps" v-bind="formItem.numberProps" :size="formItem.size" controls-position="right" :placeholder="formItem.placeholder" :disabled="getDisabled" :style="{ width: props.inline ? formItem.width || '120px' : 'atuo' }" :precision="formItem.numberPops?.precision || formItem.precision" :clearable="formItem.allowClear" v-model="formVal[formItem.propName]" @change="formItem.onChange" />
     <el-select v-else-if="formItem.selectProps" v-bind="formItem.selectProps" :size="formItem.size" :placeholder="formItem.placeholder" :disabled="getDisabled" :clearable="formItem.allowClear" filterable remote :remote-method="formItem.remoteMethod" :style="{ width: props.inline ? formItem.width || '150px' : 'atuo' }" v-model="formVal[formItem.propName]" @change="formItem.onChange">
       <el-option v-for="option in formItem.options" :value="option.value" :label="option.label">
@@ -38,18 +9,19 @@
       <span
         v-if="formItem.showSpecs"
         style="
+        margin-left: 20px;
           float: right;
           color: var(--el-text-color-secondary);
           font-size: 13px;
         "
-        >规格:{{ option.flag }}</span
+        >{{ option.flag }}</span
       >
     </el-option>
     </el-select>
     <el-cascader v-else-if="formItem.cascaderProps" v-bind="formItem.cascaderProps" :size="formItem.size" :placeholder="formItem.placeholder" :options="formItem.options" :props="formItem.cascaderProps" :disabled="getDisabled" :clearable="formItem.allowClear" filterable :style="{ width: formItem.width || '200px' }" v-model="formVal[formItem.propName]" @change="formItem.onChange" />
     <org-select v-else-if="formItem.orgSelect" v-bind="formItem" v-model="formVal[formItem.propName]" :clearable="formItem.allowClear" @change="formItem.onChange" @select="formItem.onChange" />
     <mer-select v-else-if="formItem.merSelect" v-bind="formItem" v-model="formVal[formItem.propName]" :clearable="formItem.allowClear" @change="formItem.onChange" />
-    <cu-upload v-else-if="formItem.uploadProps" v-bind="formItem.uploadProps" v-model="formVal[formItem.propName]" @change="formItem.onChange" :disabled="getDisabled" />
+    <cu-upload v-else-if="formItem.uploadProps" v-bind="formItem.uploadProps" v-model:value="formVal[formItem.propName]" @change="formItem.onChange" :disabled="getDisabled" />
     <el-radio-group v-else-if="formItem.radioBtn" v-bind="formItem.radioProps" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" :clearable="formItem.allowClear" @change="formItem.onChange">
       <el-radio-button v-for="option in formItem.options" :label="option.value">
         {{ option.label }}
@@ -65,12 +37,32 @@
     <el-date-picker v-else-if="formItem.datePicker" v-bind="formItem.datePicker" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" :type="formItem.datePicker.isRange ? 'daterange' : 'date'" value-format="YYYY-MM-DD" :rangeSeparator="formItem.rangeSeparator" start-placeholder="开始日期" end-placeholder="结束日期" :placeholder="formItem.datePicker.isRange ? '选择日期' : formItem.placeholder" @change="dateChange" />
     <el-time-picker v-else-if="formItem.timePicker" v-bind="formItem.timePicker" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" :is-range="formItem.timePicker.isRange" value-format="hh:ii:ss" :start-placeholder="formItem.placeholder?.length ? formItem.placeholder[0] : '开始时间'" :end-placeholder="formItem.placeholder?.length ? formItem.placeholder[1] : '结束时间'" :placeholder="formItem.timePicker.isRange ? '选择时间' : formItem.placeholder" @change="formItem.onChange" />
     <!-- <el-input v-else-if="formItem.inputAreaProps" v-bind="formItem.inputAreaProps" :style="{ width: props.inline ? formItem.width || '180px' : 'atuo' }" :placeholder="formItem.placeholder" :size="formItem.size" v-model="formVal[formItem.propName]" :disabled="getDisabled" :clearable="formItem.allowClear"/> -->
-    <el-input v-else v-bind="formItem.inputProps" :style="{ width: props.inline ? formItem.width || '180px' : 'atuo' }" :placeholder="formItem.placeholder" :size="formItem.size" v-model="formVal[formItem.propName]" :disabled="getDisabled" :clearable="formItem.allowClear" @change="formItem.onChange" />
+    <el-input v-else v-bind="formItem.inputProps" :style="{ width: props.inline ? formItem.width || '180px' : 'atuo' }" :placeholder="formItem.placeholder" :size="formItem.size" v-model="formVal[formItem.propName]" :disabled="getDisabled" :clearable="formItem.allowClear" @change="formItem.onChange">
+    <template #suffix v-if="formItem.pop">
+      <el-tooltip
+        class="box-item"
+        effect="dark"
+        placement="right"
+      >
+        <template #content>
+          <div v-for="item,index in PlateInfo" :key="index" >
+            {{ item.value }} - {{ item.label }}
+          </div>
+        </template>
+        <template #default>
+          <el-icon size="18">
+            <Warning />
+          </el-icon>
+        </template>
+      </el-tooltip>
+    </template>
+    </el-input>
   </el-form-item>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import { PlateInfo } from "@/api/cfg"
 
 const props = defineProps({
   formItem: {

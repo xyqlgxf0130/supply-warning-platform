@@ -220,7 +220,7 @@ function editFormChange(queryParams: StockDataFace) {
   }
   let params = Object.assign(queryParams, form.value);
   if (form.value.operType) {
-    delete params.typeId;
+    delete params.stockId;
     addStock(params).then((res) => {
       dlgVisible.value = false;
       message.success("新增成功");
@@ -229,7 +229,7 @@ function editFormChange(queryParams: StockDataFace) {
       }, 1000);
     });
   } else {
-    editStock(params, params.typeId).then((res) => {
+    editStock(params, params.stockId).then((res) => {
       dlgVisible.value = false;
       message.success("修改成功");
       setTimeout(() => {
@@ -326,7 +326,7 @@ onMounted(() => {
 });
 // function statusChg(checked: Boolean, row: any) {
 //   row.status = checked ? "1" : "0";
-//   editStock(row, row.typeId).then(() => {
+//   editStock(row, row.stockId).then(() => {
 //     getTableData();
 //     message.success("状态切换成功");
 //   });
