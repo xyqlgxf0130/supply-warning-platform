@@ -25,6 +25,11 @@
         </div>
       </div>
     </template>
+    <div v-if="props.listType == 'xls'">
+      <el-button text icon="plus" :disabled="disabled">{{
+        props.placeholder
+      }}</el-button>
+    </div>
     <div v-if="props.listType == 'picture-card'">
       <el-icon><Plus /></el-icon>
     </div>
@@ -199,7 +204,11 @@ const accept = computed(() => {
 });
 
 const getListType = computed(() => {
-  if (props.listType == "picture-card" || props.listType == "picture") {
+  if (
+    props.listType == "picture-card" ||
+    props.listType == "picture" ||
+    props.listType == "xls"
+  ) {
     return props.listType;
   }
   return "picture";
@@ -249,25 +258,27 @@ function handleUpload(uploadInfo: any) {
   if (props.uploadMethod)
     return props.uploadMethod(formData, props.params).then(
       (res: any) => {
-        message.success("上传成功");
-        loading.value = false;
-        console.log("======finish upload ====>", res);
-        let res0 = res[0];
-        let images: string[] = [];
+        if (res) {
+          message.success("上传成功");
+          loading.value = false;
+          console.log("======finish upload ====>", res);
+          let res0 = res[0];
+          let images: string[] = [];
 
-        if (props.maxCount == 1) {
-          emits("update:value", res0.detail);
-        } else {
-          for (let img of uploadValue.value) {
-            if (img.status == "success") {
-              images.push(img.url as string);
+          if (props.maxCount == 1) {
+            emits("update:value", res0.detail);
+          } else {
+            for (let img of uploadValue.value) {
+              if (img.status == "success") {
+                images.push(img.url as string);
+              }
             }
+            images.push(res0.detail);
+            emits("update:value", JSON.stringify(images));
           }
-          images.push(res0.detail);
-          emits("update:value", JSON.stringify(images));
+          emits("uploadEnd", res0, file?.name);
+          emits("change", res0, file?.name);
         }
-        emits("uploadEnd", res0, file?.name);
-        emits("change", res0, file?.name);
       },
       (res: any) => {
         loading.value = false;
@@ -283,9 +294,7 @@ function removeBannerImage(url: string) {
   let img = image.map((item) => {
     return item.url;
   });
-  emits(
-    "update:value",JSON.stringify(img)
-  );
+  emits("update:value", JSON.stringify(img));
   return false;
 }
 

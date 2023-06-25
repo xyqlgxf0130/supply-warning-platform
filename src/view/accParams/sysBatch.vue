@@ -177,7 +177,7 @@ const searchField = refdata.itemsRef([
   //   uploadProps: {
   //     uploadMethod: chargeUpload,
   //     fileType: "xls",
-  //     listType: "text",
+  //     listType: "xls",
   //     query: {},
   //   },
   //   propName: "import",

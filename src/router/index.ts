@@ -262,6 +262,14 @@ export const asyncRouterMap = [
         component: () => import('@/view/accManage/userWalletInfo.vue'),
       },
       {
+        path: '/walletBalance',
+        name: 'walletBalance',
+        meta: {
+          title: '钱包余额',
+        },
+        component: () => import('@/view/accManage/walletBalance.vue'),
+      },
+      {
         path: '/user-account',
         name: 'userAccount',
         meta: {

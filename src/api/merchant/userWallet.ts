@@ -30,3 +30,14 @@ export function walletDownload(url: string, params: any, saveFile: string) {
 	return file.export(url, params, saveFile)
 }
 
+
+export function walletQuerySalary<T>(data: object, params: object) {
+	return request<respFace<T>>(
+		{
+			url: "userAccount/querySalary",
+			method: "post",
+			data,
+			params,
+		}
+	)
+}

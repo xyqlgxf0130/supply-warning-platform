@@ -99,6 +99,15 @@ export interface userWalletInfoDataFace {
   orgName: string
 }
 
+export interface WalletBalanceDataFace {
+  vipNo: string
+  vipName: string
+  departNo: string
+  departName: string
+  amt: string | number
+  saleAmt: string | number
+}
+
 
 export interface userWalletTotalDataFace {
   id: string
@@ -276,7 +285,7 @@ export interface posInfoDataFace {
   updTime: Date
   updName: string
   crtName: string
-  laneNo:string
+  laneNo: string
 }
 
 export interface posTellerDataFace {
@@ -289,14 +298,14 @@ export interface posTellerDataFace {
   tellerFunc: string
   updTime: Date
   updName: string
-  shopNo:string 
-  shopName:string 
+  shopNo: string
+  shopName: string
 }
 
 export interface LandDataFace {
   id?: string
   stationNo: string
-  stationName:string
+  stationName: string
   landName: string
   landNo: string
   status: string | number
@@ -309,16 +318,16 @@ export interface LandDataFace {
 
 export interface BatchDataFace {
   id?: string
-  orgCode:string
+  orgCode: string
   shiftNo: string
-  shiftName:string
+  shiftName: string
   status: string | number
   priority: string | number
-  startTime:Date | string
-  endTime:Date | string
+  startTime: Date | string
+  endTime: Date | string
   crtTime: Date
   crtName: string
   updTime: Date
   updName: string
-  orgName:string
+  orgName: string
 }
