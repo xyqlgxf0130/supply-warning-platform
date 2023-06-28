@@ -90,6 +90,17 @@ export function queryByShopAndPosAndStation<T>(data: object, params: object) {
   )
 }
 
+export function queryTransSum<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "trans/querySum",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
 // 导出
 export function Download(url: string, params: any, saveFile: string) {
   return file.export(url, params, saveFile)

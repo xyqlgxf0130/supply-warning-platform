@@ -84,3 +84,14 @@ export interface BaseDataFace {
     txnAmt: string
     txnCnt: string | number
 }
+
+export interface TransSumDataFace {
+    transDate: string
+    chargeSum: string | number
+    qxSaleAmt: string | number
+    zxSaleAmt: string | number
+    fsSaleAmt: string | number
+    saleSum: string | number
+    gwSaleAmt: string | number
+    accSum: string | number
+}

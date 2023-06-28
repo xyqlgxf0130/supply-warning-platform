@@ -116,14 +116,6 @@ export const asyncRouterMap = [
     component: layout,
     children: [
       {
-        path: '/goodHome',
-        name: 'goodHome',
-        meta: {
-          title: '首页',
-        },
-        component: () => import('@/view/shopManage/goodHome.vue'),
-      },
-      {
         path: '/goodType',
         name: 'goodType',
         meta: {
@@ -867,6 +859,14 @@ export const asyncRouterMap = [
           title: '站点终端操作员班次汇总',
         },
         component: () => import('@/view/sumManage/ShopPosStationSum.vue'),
+      },
+      {
+        path: '/transSummary',
+        name: 'transSummary',
+        meta: {
+          title: '交易汇总',
+        },
+        component: () => import('@/view/sumManage/transSummary.vue'),
       },
       {
         path: '/payTypeSum',
