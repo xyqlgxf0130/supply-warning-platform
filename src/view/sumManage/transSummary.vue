@@ -45,7 +45,7 @@ const tableCols = refdata.columnsRef([
 const searchFiled = refdata.itemsRef([
   {
     datePicker: {
-      isMonth: 'month',
+      isMonth: "month",
     },
     label: "交易时间",
     propName: "crtTime",
@@ -57,13 +57,13 @@ const tableData = ref([] as TransSumDataFace[]);
 let search = ref({} as { [key: string]: any });
 
 async function getTableData() {
-  loading.value = true;
-  let { pageSize, current } = pageOptions;
-  let params = { pageSize, page: current };
-  let data = await queryTransSum<TransSumDataFace>(search.value, params);
-  tableData.value = data.rows;
-  pageOptions.total = data.total;
-  loading.value = false;
+    loading.value = true;
+    let { pageSize, current } = pageOptions;
+    let params = { pageSize, page: current };
+    let data = await queryTransSum<TransSumDataFace>(search.value, params);
+    tableData.value = data.rows;
+    pageOptions.total = data.total;
+    loading.value = false;
 }
 
 function searchChange(searchParams: TransSumDataFace) {
