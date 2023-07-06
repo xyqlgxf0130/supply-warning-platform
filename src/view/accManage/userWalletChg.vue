@@ -135,6 +135,16 @@ const vipCols = refdata.columnsRef([
   //   width: "180px",
   // },
 ]);
+const payCols = refdata.columnsRef([
+  {
+    label: "充值总笔数",
+    propName: "txnCnt",
+  },
+  {
+    label: "充值总金额",
+    propName: "txnAmt",
+  },
+]);
 const searchField = refdata.itemsRef([
   {
     label: "机构",
@@ -343,6 +353,8 @@ function onOrgSelect(code: String) {
   };
 }
 
+const payTxn: any = ref({});
+const isShow = ref(false);
 async function preChargeBatch(data: FormData, params: any) {
   let uploadItem = searchField.value[1];
   params = uploadItem.uploadProps.query;
@@ -351,12 +363,13 @@ async function preChargeBatch(data: FormData, params: any) {
     return;
   }
   let url = "/userAccount/chargeBatch";
-  const res = await file.upload(data, params, url);
-  // if (res == true) isShowInto.value = false;
-  setTimeout(() => {
-    // getTableData();
-    location.reload();
-  }, 1000);
+  payTxn.value = await file.upload(data, params, url);
+  isShow.value = true;
+}
+
+function payOk() {
+  isShow.value = false;
+  location.reload();
 }
 </script>
 
@@ -410,6 +423,18 @@ async function preChargeBatch(data: FormData, params: any) {
       ><br />
       <cu-form :form-items="walletChgField" ref="chgForm" :span="12"></cu-form>
     </cu-dialog>
+
+    <cu-dialog
+      width="680px"
+      title="充值信息"
+      :visible="isShow"
+      @ok="payOk"
+      @cancel="payOk"
+      cancelText=""
+    >
+      <cu-descriptions :items="payCols" :value="payTxn"></cu-descriptions>
+    </cu-dialog>
+
     <cu-descriptions
       :items="resultCols"
       :value="res"

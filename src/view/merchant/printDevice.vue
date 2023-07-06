@@ -6,8 +6,42 @@ import { PrintDeviceDataFace } from '@/interface/merchant';
 import { message, Modal } from '@/utils/ui';
 
 const loading = ref(false);
+const type = ref('list')
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
+const cardCol = refdata.columnsRef([
+  {
+    label: '机构',
+    propName: 'orgCode',
+    propCode: 'orgName',
+    width: '200px',
+  },
+  {
+    label: '商户编号',
+    propName: 'mchNo',
+    width: '190px',
+  },
+  {
+    label: '门店编号',
+    propName: 'shopNo',
+    width: '110px',
+  },
+  {
+    label: '播报类型',
+    propName: 'printType',
+    width: '100px',
+  },
+  {
+    label: '播报接口',
+    propName: 'printMethod',
+    width: '100px',
+  },
+  {
+    label: '语音播报打印设备id',
+    propName: 'deviceId',
+    width: '160px',
+  }
+]);
 const tableCols = refdata.columnsRef([
   {
     label: '机构',
@@ -351,21 +385,35 @@ function del(row: PrintDeviceDataFace) {
     onCancel() {},
   });
 }
+
+function changeType(){
+  if(type.value == 'list'){
+    type.value = 'card'
+  }else{
+    type.value = 'list'
+  }
+}
 </script>
 
 <template>
   <div>
     <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
       <cu-button name="printDevice:add" type="primary" @click="add"> 新 增 </cu-button>
+      <cu-button type="primary" name="printDevice:change" @click="changeType" style="margin-left: 10px;"> 视图切换 </cu-button>
     </cu-action>
-    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
-      <template #action="{ scope }">
-        <button-grp>
-          <cu-button @click="edit(scope)" size="small" shape="round" name="printDevice:edit" iconName="edit" color="blue"> </cu-button>
-          <cu-button @click="del(scope)" size="small" shape="round" name="printDevice:del" iconName="del" color="red"> </cu-button>
-        </button-grp>
-      </template>
-    </cu-table>
+    <div v-if="type == 'list'">
+      <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+        <template #action="{ scope }">
+          <button-grp>
+            <cu-button @click="edit(scope)" size="small" shape="round" name="printDevice:edit" iconName="edit" color="blue"> </cu-button>
+            <cu-button @click="del(scope)" size="small" shape="round" name="printDevice:del" iconName="del" color="red"> </cu-button>
+          </button-grp>
+        </template>
+      </cu-table>
+    </div>
+    <div v-else class="cardBox">
+      <cuCardList :dataList="tableData" :itemsCol="cardCol" :pagination="pageOptions" @pagechange="getTableData" @editCard="edit" @delCard="del"></cuCardList>
+    </div>
     <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="120px"> </cu-form>
     </cu-dialog>

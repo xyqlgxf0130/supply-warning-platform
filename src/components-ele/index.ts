@@ -18,6 +18,7 @@ import descriptions from "./descriptions.vue"
 import orgSelect from './orgSelect.vue'
 import merSelect from './merSelect.vue'
 import cuCard from "./cuCard.vue"
+import cuCardList from "./cuCardList.vue"
 
 // import { message } from 'ant-design-vue'
 const components:object[]= [   
@@ -35,6 +36,7 @@ const components:object[]= [
   orgSelect,merSelect,
   descriptions,
   cuCard,
+  cuCardList
 ]
 
 

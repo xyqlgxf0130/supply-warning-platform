@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, reactive } from "vue";
 import { queryTransSum, Download } from "@/api/summery/index"; //接口
 import { TransSumDataFace } from "@/interface/summery";
 import { refdata } from "@/hooks/refdata";
@@ -37,10 +37,6 @@ const tableCols = refdata.columnsRef([
     label: "公务卡消费金额",
     propName: "gwSaleAmt",
   },
-  {
-    label: "钱包总余额",
-    propName: "accSum",
-  },
 ]);
 const searchFiled = refdata.itemsRef([
   {
@@ -52,9 +48,19 @@ const searchFiled = refdata.itemsRef([
     placeholder: "交易时间",
   },
 ]);
+const payTypeCols = refdata.columnsRef([
+  {
+    label: "钱包总余额",
+    propName: "accSum",
+    precision: 2,
+  },
+]);
 
 const tableData = ref([] as TransSumDataFace[]);
 let search = ref({} as { [key: string]: any });
+let mapData:any = reactive({
+  accSum:''
+});
 
 async function getTableData() {
     loading.value = true;
@@ -63,6 +69,7 @@ async function getTableData() {
     let data = await queryTransSum<TransSumDataFace>(search.value, params);
     tableData.value = data.rows;
     pageOptions.total = data.total;
+    mapData.accSum = data.rows[0].accSum;
     loading.value = false;
 }
 
@@ -109,6 +116,7 @@ function putOut() {
         >导出</cu-button
       >
     </cu-action>
+    <cu-card :items="payTypeCols" :data-list="mapData"></cu-card>
     <cu-table
       :columns="tableCols"
       actionWidth="120px"
