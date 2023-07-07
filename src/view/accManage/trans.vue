@@ -2,12 +2,13 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { accTxnType, transStatus, carProperty, moneyTypes } from '@/api/cfg';
-import { transList } from '@/api/order/trans';
+import { transList,transDownload } from '@/api/order/trans';
 import { transFace } from '@/interface/order';
 import { sysTransList } from '@/api/merchant/transType';
 import { transDataFace } from '@/interface/merchant';
 import jsonTool from '@/utils/jsonTool';
 import datetool from '@/utils/dateTool';
+import { message, Modal } from '@/utils/ui';
 import { useRoute, useRouter } from 'vue-router';
 
 const loading = ref(false);
@@ -227,6 +228,12 @@ const searchFiled = refdata.itemsRef([
     propName: 'mobilePhone',
     placeholder: '请填写手机号',
   },
+  {
+    inputProps: {},
+    label: '银行编号',
+    propName: 'bankId',
+    placeholder: '请填写银行编号',
+  },
 ]);
 
 const tableData = ref([] as transFace[]);
@@ -317,6 +324,13 @@ function toTransAccLock(row: transFace) {
   });
 }
 
+function putOut() {
+  let exportPage = 'xls/exportTrans';
+  transDownload(exportPage, seach.value, '钱包交易汇总').then(() => {
+    message.success('导出成功');
+  });
+}
+
 onMounted(() => {
   getTxnType();
 });
@@ -324,7 +338,9 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm"> </cu-action>
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
+      <cu-button type="primary" @click="putOut"> 导 出 </cu-button>
+    </cu-action>
     <cu-table :columns="tableCols" actionWidth="180px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }" v-if="true">
         <button-grp style="display: flex; justify-content: center">

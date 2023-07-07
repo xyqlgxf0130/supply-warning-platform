@@ -2,11 +2,12 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { carProperty, accStatus } from '@/api/cfg';
-import { userAccountList } from '@/api/account/userAccount';
+import { userAccountList,accountDownload } from '@/api/account/userAccount';
 import { sysAccTypeList } from '@/api/account/sysAccType';
 import { userAccountDataFace, sysAccTypeFace } from '@/interface/account';
 import jsonTool from '@/utils/jsonTool';
 import { useRoute } from 'vue-router';
+import { message, Modal } from '@/utils/ui';
 
 const route = useRoute();
 const walletId = route.query.walletId;
@@ -173,6 +174,13 @@ async function getAccType() {
   });
 }
 
+function putOut() {
+  let exportPage = 'xls/exportUserAccount';
+  accountDownload(exportPage, seach.value, '账户资金汇总').then(() => {
+    message.success('导出成功');
+  });
+}
+
 onMounted(() => {
   getAccType();
 });
@@ -180,7 +188,9 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm"> </cu-action>
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm"> 
+      <cu-button type="primary" @click="putOut" name="userAccount:export"> 导 出 </cu-button>
+    </cu-action>
     <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData"> </cu-table>
   </div>
 </template>

@@ -2,13 +2,15 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { accTxnType, accProperty, carProperty,moneyTypes } from '@/api/cfg';
-import { transAccLockList } from '@/api/account/transAccLock';
+import { transAccLockList,transLockDownload } from '@/api/account/transAccLock';
 import { transAccFace, sysAccTypeFace } from '@/interface/account';
 import { sysTransList } from '@/api/merchant/transType';
 import { sysAccTypeList } from '@/api/account/sysAccType';
 import { transDataFace } from '@/interface/merchant';
 import jsonTool from '@/utils/jsonTool';
 import { useRoute, useRouter } from 'vue-router';
+import { message, Modal } from "@/utils/ui";
+
 const router = useRouter();
 const route = useRoute();
 const loading = ref(false);
@@ -243,6 +245,13 @@ async function getAccType() {
     });
 }
 
+function putOut() {
+  let exportPage = "xls/exportTransAccLockRecord";
+  transLockDownload(exportPage, seach.value, "锁定流水汇总").then(() => {
+    message.success("导出成功");
+  });
+}
+
 onMounted(() => {
   getTxnType();
   getAccType();
@@ -256,6 +265,7 @@ onMounted(() => {
       @search="searchChange"
       ref="searchForm"
     >
+    <cu-button type="primary" @click="putOut"> 导 出 </cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"

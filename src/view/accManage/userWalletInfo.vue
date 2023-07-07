@@ -236,15 +236,8 @@ function toAcc(row: userWalletInfoDataFace) {
 }
 
 function putOut() {
-  // console.log('search.value', search.value);
-  // console.log('tableData.value', tableData.value);
-  // if (tableData.value.length === 0) {
-  //   message.error('请查询出数据后再导出');
-  //   return false;
-  // }
   let exportPage = 'xls/exportAccUserWalletInfo';
-  // 方山食堂单独接口
-  walletDownload(exportPage, search.value, '食堂交易汇总').then(() => {
+  walletDownload(exportPage, search.value, '用户钱包汇总').then(() => {
     message.success('导出成功');
   });
 }
@@ -253,7 +246,7 @@ function putOut() {
 <template>
   <div>
     <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-      <cu-button type="primary" @click="putOut" name="userWalletInfo:export"> 导 出 </cu-button>
+      <cu-button type="primary" @click="putOut" name="acc:export"> 导 出 </cu-button>
     </cu-action>
     <cu-table :columns="tableCols" actionWidth="180px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }" v-if="true">

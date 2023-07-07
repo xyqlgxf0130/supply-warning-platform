@@ -2,7 +2,7 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { accTxnType, transStatus, moneyTypes } from '@/api/cfg';
-import { transBillList, preChargeAudit } from '@/api/order/trans';
+import { transBillList, preChargeAudit,transDownload } from '@/api/order/trans';
 import { transFace } from '@/interface/order';
 import { sysTransList } from '@/api/merchant/transType';
 import { transDataFace } from '@/interface/merchant';
@@ -157,24 +157,24 @@ const searchFiled = refdata.itemsRef([
     propName: 'orgCode',
     placeholder: '请选择机构',
   },
-  {
-    inputProps: {},
-    label: '单据号',
-    propName: 'transOrderId',
-    placeholder: '请填写单据号',
-  },
-  {
-    inputProps: {},
-    label: '平台订单号',
-    propName: 'platformTransId1',
-    placeholder: '请填写平台订单号',
-  },
-  {
-    inputProps: {},
-    label: '钱包编号',
-    propName: 'walletId',
-    placeholder: '请填写钱包编号',
-  },
+  // {
+  //   inputProps: {},
+  //   label: '单据号',
+  //   propName: 'transOrderId',
+  //   placeholder: '请填写单据号',
+  // },
+  // {
+  //   inputProps: {},
+  //   label: '平台订单号',
+  //   propName: 'platformTransId1',
+  //   placeholder: '请填写平台订单号',
+  // },
+  // {
+  //   inputProps: {},
+  //   label: '钱包编号',
+  //   propName: 'walletId',
+  //   placeholder: '请填写钱包编号',
+  // },
   {
     selectProps: {},
     label: '交易类型',
@@ -372,6 +372,13 @@ function chkTxn(row: any) {
   dlgVisible.value = true;
 }
 
+function putOut() {
+  let exportPage = "xls/exportTransBillRecord";
+  transDownload(exportPage, seach.value, "资金审核汇总").then(() => {
+    message.success("导出成功");
+  });
+}
+
 onMounted(() => {
   getTxnType();
 });
@@ -379,7 +386,9 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm"> </cu-action>
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
+      <cu-button type="primary" @click="putOut"> 导 出 </cu-button>
+    </cu-action>
     <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }" v-if="true">
         <button-grp style="display: flex; justify-content: center">

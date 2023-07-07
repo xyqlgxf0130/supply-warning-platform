@@ -1,5 +1,6 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
+import { file } from '../fileApi'
 
 export function transAccLockList<T>(data:object,params:object) {
 	return request<respFace<T>>(
@@ -10,4 +11,9 @@ export function transAccLockList<T>(data:object,params:object) {
       		params,
 		}
 	)
+}
+
+// 导出
+export function transLockDownload(url: string, params: any, saveFile: string) {
+	return file.export(url, params, saveFile)
 }
