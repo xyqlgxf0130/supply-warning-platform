@@ -2,16 +2,23 @@
   <div v-if="props.previewSrc">
     <el-image
       v-bind="props"
-      :style="{ width: props.width, height: props.height }"
+      :style="{
+        height: props.height,
+        width: props.width,
+      }"
       v-for="(url, index) in props.previewSrc"
       :key="index"
       :src="url"
+      @click="choose(url)"
     />
   </div>
   <el-image
     v-else
     v-bind="props"
-    :style="{ width: props.width, height: props.height }"
+    :style="{
+      height: props.height,
+      width: props.width,
+    }"
     :preview-src-list="srcList"
   />
 </template>
@@ -28,7 +35,7 @@ const props = defineProps({
     type: String,
   },
   previewSrc: {
-    type: Array,
+    type: Array as any,
   },
   width: {
     type: String,
@@ -63,7 +70,14 @@ const srcList = computed(() => {
 //       //console.log("=======tagOptions===========>", item)
 //   })
 
-onMounted(() => {});
+const emits = defineEmits(["change"]);
+
+function choose(val:string){
+  emits("change", val);
+}
+
+onMounted(() => {
+});
 </script>
 
 <style scoped lang="less">

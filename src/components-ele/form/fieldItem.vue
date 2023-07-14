@@ -27,6 +27,7 @@
         {{ option.label }}
       </el-radio-button>
     </el-radio-group>
+    <cu-image v-else-if="formItem.imgList" v-bind="formItem.imgList" :previewSrc="formVal[formItem.propName]" @change="formItem.onChange"/>
     <el-checkbox-group v-else-if="formItem.checkGrpProps" v-bind="formItem.checkGrpProps" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" :clearable="formItem.allowClear" @change="formItem.onChange">
       <el-checkbox v-for="option in formItem.options" :label="option.value">
         {{ option.label }}

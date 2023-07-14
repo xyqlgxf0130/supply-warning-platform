@@ -5,6 +5,8 @@ import {
   joggleDataDo,
   addJoggleData,
   updJoggleData,
+  uploadImage,
+  examine,
 } from "@/api/order/invoiceOrder";
 import { OrderJoggleFace } from "@/interface/order";
 import {
@@ -21,6 +23,7 @@ import { message, Modal } from "@/utils/ui";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
+const isShow = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
@@ -354,12 +357,108 @@ const fieldData = refdata.itemsRef([
   //     return val.ticketType == "1";
   //   },
   // },
+  {
+    uploadProps: {
+      uploadMethod: uploadImage,
+      maxCount: 5,
+      listType: "banner",
+      showFileList: false,
+      multiple: true,
+      imgWidth: 200,
+      imgHeight: 200,
+    },
+    label: "上传图片",
+    propName: "img",
+    placeholder: "请上传图片",
+    rules: [
+      {
+        required: true,
+        message: "请上传图片",
+      },
+    ],
+    span: 24,
+  },
+]);
+
+const shenheData = refdata.itemsRef([
+  {
+    label: "交易ID号",
+    propName: "id",
+    span: 24,
+    disabled: true,
+  },
+  {
+    label: "入站口编号",
+    propName: "enStationHex",
+    span: 24,
+    disabled: true,
+  },
+  {
+    datePicker: {
+      isRange: false,
+      showTime: true,
+    },
+    label: "入口时间",
+    propName: "enTime",
+    span: 24,
+    disabled: true,
+  },
+  {
+    selectProps: {},
+    label: "出站口编号",
+    propName: "exitStation",
+    span: 24,
+    showSpecs: true,
+    disabled: true,
+  },
+  {
+    datePicker: {
+      isRange: false,
+      showTime: true,
+    },
+    label: "出口时间",
+    propName: "exTime",
+    span: 24,
+    disabled: true,
+  },
+  {
+    selectProps: {},
+    label: "车辆类型",
+    propName: "carType",
+    options: entryVehicleClass,
+    span: 24,
+    disabled: true,
+  },
+  {
+    label: "牌照信息",
+    propName: "carPlate",
+    span: 24,
+    pop: true,
+    disabled: true,
+  },
+  {
+    label: "实收总费额(分)",
+    propName: "totalToll",
+    span: 24,
+    disabled: true,
+  },
+  {
+    imgList: {
+      width: "120px",
+      height: "120px",
+    },
+    label: "上传图片",
+    propName: "img",
+    span: 24,
+    onChange: choosePic,
+  },
 ]);
 
 const tableData = ref([] as OrderJoggleFace[]);
 let seach = ref({} as { [key: string]: any });
 const form = refdata.formOper();
 const editForm = ref<null | HTMLFormElement>(null);
+const shenheForm = ref<null | HTMLFormElement>(null);
 const actFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const searchItems = jsonTool.arrayToJson(searchFiled.value, "propName");
 
@@ -472,6 +571,7 @@ function bianji(row: OrderJoggleFace) {
     vehicleClass,
     mvLicense,
     totalToll,
+    img,
   } = row;
   form.value = {
     operType: false,
@@ -492,8 +592,92 @@ function bianji(row: OrderJoggleFace) {
         carType,
         carPlate,
         totalToll,
+        img,
       });
     }
+  });
+}
+
+const showPic = ref("");
+const showPicList = ref([] as any);
+function shenhe(row: OrderJoggleFace) {
+  let {
+    id,
+    enStationHex,
+    exitStation,
+    entryTime,
+    exitTime,
+    vehicleClass,
+    mvLicense,
+    totalToll,
+    img,
+  } = row;
+  let enTime = entryTime;
+  let exTime = exitTime;
+  let carType = vehicleClass;
+  let carPlate = mvLicense;
+  isShow.value = true;
+  nextTick(() => {
+    if (shenheForm.value) {
+      shenheForm.value.setFormVal({
+        id,
+        enStationHex,
+        exitStation,
+        enTime,
+        exTime,
+        carType,
+        carPlate,
+        totalToll,
+        img: JSON.parse(img),
+      });
+    }
+    showPic.value = JSON.parse(img)[0];
+    showPicList.value = [showPic.value];
+  });
+}
+
+function choosePic(e: string) {
+  showPic.value = e;
+  showPicList.value = [showPic.value];
+}
+
+function cancelShenhe() {
+  if (shenheForm.value) {
+    shenheForm.value.resetForm();
+  }
+  isShow.value = false;
+}
+
+const isFlag = ref("");
+function okShenhe() {
+  isFlag.value = "4";
+  if (shenheForm.value) {
+    shenheForm.value.submitForm(shenheFormChange);
+  }
+}
+
+function failShenhe() {
+  isFlag.value = "6";
+  if (shenheForm.value) {
+    shenheForm.value.submitForm(shenheFormChange);
+  }
+}
+
+function shenheFormChange(queryParams: OrderJoggleFace) {
+  if (!queryParams) {
+    return;
+  }
+  queryParams.img = JSON.stringify(queryParams.img);
+  queryParams.statusStr = isFlag.value;
+  examine(queryParams).then((res) => {
+    isShow.value = false;
+    isFlag.value = "";
+    showPic.value = ''
+    showPicList.value = []
+    message.success("操作成功");
+    setTimeout(() => {
+      getTableData();
+    }, 1000);
   });
 }
 
@@ -526,7 +710,17 @@ onMounted(() => {
           name="invoice:bianji"
           iconName="edit"
           color="blue"
-          v-if="scope.status == '4'"
+          v-if="scope.status == '6'"
+        >
+        </cu-button>
+        <cu-button
+          @click="shenhe(scope)"
+          size="small"
+          shape="round"
+          name="invoice:shenhe"
+          label="审核"
+          color="blue"
+          v-else-if="scope.status == '5'"
         >
         </cu-button>
         <cu-button
@@ -536,13 +730,14 @@ onMounted(() => {
           name="invoice:edit"
           label="推送发票中心"
           color="blue"
+          v-else
         >
         </cu-button>
       </template>
     </cu-table>
 
     <cu-dialog
-      width="900px"
+      width="80%"
       :title="form.operType ? '新增' : '修改'"
       :visible="dlgVisible"
       @ok="handleOk"
@@ -555,6 +750,41 @@ onMounted(() => {
         labelWidth="150px"
       >
       </cu-form>
+    </cu-dialog>
+
+    <cu-dialog
+      width="80%"
+      title="订单信息"
+      :visible="isShow"
+      @cancel="cancelShenhe"
+      @ok="okShenhe"
+      @slotFun="failShenhe"
+      cancelText=""
+      okText="审核通过"
+      slotFunText="审核不通过"
+    >
+      <el-row :gutter="20" style="height: 650px">
+        <el-col :span="11">
+          <cu-form
+            :form-items="shenheData"
+            ref="shenheForm"
+            :span="24"
+            labelWidth="150px"
+          >
+          </cu-form
+        ></el-col>
+        <el-divider direction="vertical" style="height: 100%" />
+        <el-col :span="11" style="overflow: auto; height: 100%">
+          <!-- <img :src="showPic" style="width: 100%" alt="" srcset="" /> -->
+          <el-image
+            style="width: 100%"
+            :src="showPic"
+            :zoom-rate="1.2"
+            :preview-src-list="showPicList"
+            fit="cover"
+          />
+        </el-col>
+      </el-row>
     </cu-dialog>
   </div>
 </template>

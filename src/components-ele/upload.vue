@@ -339,8 +339,10 @@ const handlePictureCardPreview: UploadProps["onPreview"] = (uploadFile) => {
   box-sizing: border-box;
   text-align: center;
   font-size: 28px;
-  display: grid;
-  grid-template-columns: repeat(2, 400px);
+  display: flex;
+  flex-wrap: wrap;
+  // display: grid;
+  // grid-template-columns: repeat(2, 200px);
 
   .banner-item {
     height: 200px;

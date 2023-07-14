@@ -45,7 +45,7 @@ export const PlateInfo = [
   { value: '6', label: '蓝白渐变色' },
   { value: '9', label: '未确定' },
   { value: '11', label: '绿色' },
-  { value: '12', label: '红色'},
+  { value: '12', label: '红色' },
 ]
 
 export const entryVehicleClass = [
@@ -83,6 +83,8 @@ export const statusList = [
   { value: '2', label: '现金支付发送' },
   { value: '3', label: '未匹配发送' },
   { value: '4', label: '待推送' },
+  { value: '5', label: '待审核' },
+  { value: '6', label: '审核不通过' },
 ]
 
 //钱包类型

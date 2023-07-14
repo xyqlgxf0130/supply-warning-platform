@@ -118,6 +118,7 @@ export interface OrderRefundHandleFace {
 export interface OrderAuditFace {
     merOrderNo: number | string
     orgCode: string
+    statue:string
 }
 
 export interface OrderJoggleFace {
@@ -141,4 +142,6 @@ export interface OrderJoggleFace {
     exTime:string
     carType:string
     carPlate:string
+    img:string
+    statusStr:string
 }

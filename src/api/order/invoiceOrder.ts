@@ -1,5 +1,6 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
+import { file } from '../fileApi'
 
 export function OrderJoggleList<T>(data: object, params: object) {
 	return request<respFace<T>>(
@@ -14,25 +15,25 @@ export function OrderJoggleList<T>(data: object, params: object) {
 
 export function joggleDataDo<T>(data: object) {
 	return request<T>(
-	  {
-		url: "tOrderJoggle/joggleDataDo",
-		method: "post",
-		data,
-	  }
+		{
+			url: "tOrderJoggle/joggleDataDo",
+			method: "post",
+			data,
+		}
 	)
-  }
+}
 
-  export function addJoggleData<T>(data: object) {
+export function addJoggleData<T>(data: object) {
 	return request<T>(
-	  {
-		url: "tOrderJoggle/addJoggleData",
-		method: "post",
-		data,
-	  }
+		{
+			url: "tOrderJoggle/addJoggleData",
+			method: "post",
+			data,
+		}
 	)
-  }
+}
 
-  export function updJoggleData(data: object) {
+export function updJoggleData(data: object) {
 	return request(
 		{
 			url: "tOrderJoggle/updJoggleData",
@@ -40,4 +41,18 @@ export function joggleDataDo<T>(data: object) {
 			data
 		}
 	)
+}
+
+export function examine(data: object) {
+	return request(
+		{
+			url: "tOrderJoggle/examine",
+			method: "post",
+			data
+		}
+	)
+}
+
+export function uploadImage(data: FormData, params: any, url = '/file/uploadImage') {
+	return file.upload(data, params, url)
 }

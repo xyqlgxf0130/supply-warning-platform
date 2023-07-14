@@ -10,6 +10,7 @@
               <!-- <button-grp v-bind="props" ></button-grp> -->
                 <cu-button @click="onOk" type="primary" size="default" v-if="props.okText">{{okText}}</cu-button>
                 <cu-button @click="onCancel" size="default" v-if="props.cancelText">{{cancelText}}</cu-button>
+                <cu-button @click="onSlotFun" size="default" v-if="props.slotFunText">{{slotFunText}}</cu-button>
                 <cu-button v-print="props.printObj" size="primary" v-if="props.isprint">打印</cu-button>
             </slot>
         </template>
@@ -47,6 +48,9 @@ const props = defineProps({
         type: String,
         default: '取 消'
       },
+      slotFunText:{
+        type: String,
+      },
       isprint:{
         type: Boolean,
         default: false
@@ -79,12 +83,15 @@ const props = defineProps({
        btnOptions.set(item[props.fieldNames.name],item)
        //console.log("=======tagOptions===========>", item)
   })
-  const emits=defineEmits(['ok','cancel'])
+  const emits=defineEmits(['ok','cancel','slotFun'])
   function onOk(evt:any){
     emits('ok', evt)
   }
   function onCancel(evt:any){
     emits('cancel', evt)
+  }
+  function onSlotFun(evt:any){
+    emits('slotFun', evt)
   }
 </script>
 
