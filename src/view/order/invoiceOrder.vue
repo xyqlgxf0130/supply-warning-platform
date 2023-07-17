@@ -29,18 +29,19 @@ const tableCols = refdata.columnsRef([
   {
     label: "交易ID号",
     propName: "id",
-    width: "360px",
+    width: "320px",
     copy: true,
   },
   {
     label: "出口站HEX编码",
     propName: "exitStation",
     propCode: "shopName",
+    width: "180px",
   },
   {
     label: "出口时间",
     propName: "exitTime",
-    width: "200px",
+    width: "180px",
   },
   {
     label: "车型",
@@ -58,9 +59,10 @@ const tableCols = refdata.columnsRef([
     propName: "mblPayPlatNumber",
   },
   {
-    label: "实收总费额(分)",
+    label: "金额(分)",
     propName: "totalToll",
     precision: 2,
+    width: "80px",
   },
   {
     label: "付费方式",
@@ -68,41 +70,51 @@ const tableCols = refdata.columnsRef([
     options: payMethodList,
     width: "100px",
   },
-  {
-    label: "打票标记",
-    propName: "ticketType",
-    options: ticketType,
-    width: "100px",
-  },
-  {
-    label: "发票号",
-    propName: "invoiceId",
-    width: "200px",
-  },
+  // {
+  //   label: "打票标记",
+  //   propName: "ticketType",
+  //   options: ticketType,
+  //   width: "100px",
+  // },
+  // {
+  //   label: "发票号",
+  //   propName: "invoiceId",
+  //   width: "200px",
+  // },
   {
     label: "发送标识",
     propName: "status",
     options: statusList,
     width: "150px",
   },
+  // {
+  //   label: "入口站hex编码",
+  //   propName: "enStationHex",
+  //   width: "200px",
+  // },
+  // {
+  //   label: "入口时间",
+  //   propName: "entryTime",
+  //   width: "200px",
+  // },
+  // {
+  //   label: "入口车辆牌照",
+  //   propName: "entryVehicleLicense",
+  // },
+  // {
+  //   label: "入口车型",
+  //   propName: "entryVehicleClass",
+  //   options: entryVehicleClass,
+  //   width: "100px",
+  // },
   {
-    label: "入口站hex编码",
-    propName: "enStationHex",
-    width: "200px",
+    label: "更新时间",
+    propName: "updTime",
+    width: "180px",
   },
   {
-    label: "入口时间",
-    propName: "entryTime",
-    width: "200px",
-  },
-  {
-    label: "入口车辆牌照",
-    propName: "entryVehicleLicense",
-  },
-  {
-    label: "入口车型",
-    propName: "entryVehicleClass",
-    options: entryVehicleClass,
+    label: "修改次数",
+    propName: "cnt",
     width: "100px",
   },
 ]);
@@ -190,8 +202,10 @@ const fieldData = refdata.itemsRef([
         required: true,
         message: "请输入出站口交易id（tradeid）",
       },
+      // { min: 32, max: 32, message: '长度为32个字符', trigger: 'blur' }
     ],
     span: 24,
+    // maxlength:32
   },
   {
     label: "入站口编号",
@@ -370,12 +384,12 @@ const fieldData = refdata.itemsRef([
     label: "上传图片",
     propName: "img",
     placeholder: "请上传图片",
-    rules: [
-      {
-        required: true,
-        message: "请上传图片",
-      },
-    ],
+    // rules: [
+    //   {
+    //     required: true,
+    //     message: "请上传图片",
+    //   },
+    // ],
     span: 24,
   },
 ]);
