@@ -729,6 +729,14 @@ export const asyncRouterMap = [
           title: '语音播报设备',
         },
         component: () => import('@/view/merchant/printDevice.vue'),
+      },
+      {
+        path: '/entryManage',
+        name: 'entryManage',
+        meta: {
+          title: '入站口管理',
+        },
+        component: () => import('@/view/merchant/entryManage.vue'),
       }
     ]
   },

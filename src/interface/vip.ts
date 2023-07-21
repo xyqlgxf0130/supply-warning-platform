@@ -23,6 +23,9 @@ export interface vipInfoFace {
     departDis: string
     departName: string
     vipLevel: string
+    menuInfo:any
+    auditType:any
+    auditLevel:any
 }
 
 // 表格数据

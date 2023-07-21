@@ -51,7 +51,7 @@ const tableCols = refdata.columnsRef([
     propName: 'priority',
   },
   {
-    label: '外包部链接appId',
+    label: 'appId',
     propName: 'appId',
     overflow: true,
   },
@@ -110,9 +110,9 @@ const searchFiled = refdata.itemsRef([
   },
   {
     inputProps: {},
-    label: '外部链接appId',
+    label: 'appId',
     propName: 'appId',
-    placeholder: '外部链接appId',
+    placeholder: 'appId',
   },
   {
     selectProps: {},
@@ -179,6 +179,13 @@ const fieldData = refdata.itemsRef([
     span: 12,
   },
   {
+    inputProps: {},
+    label: 'appId',
+    propName: 'appId',
+    placeholder: 'appId',
+    span: 12,
+  },
+  {
     numberProps: {},
     label: '优先级',
     propName: 'priority',
@@ -190,20 +197,6 @@ const fieldData = refdata.itemsRef([
       },
     ],
     span: 12,
-  },
-  {
-    selectProps: {},
-    label: '会员权益类型',
-    propName: 'vipRightsType',
-    options: whetherTypes,
-    placeholder: '会员权益类型',
-    span: 12,
-    rules: [
-      {
-        required: true,
-        message: '请选择会员权益类型',
-      },
-    ],
   },
   {
     selectProps: {},
@@ -222,14 +215,28 @@ const fieldData = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: '会员权限',
+    label: '会员权益类型',
+    propName: 'vipRightsType',
+    options: whetherTypes,
+    placeholder: '会员权益类型',
+    span: 12,
+    rules: [
+      {
+        required: true,
+        message: '请选择会员权益类型',
+      },
+    ],
+  },
+  {
+    selectProps: {},
+    label: '展示类型',
     propName: 'isDisplay',
-    placeholder: '请选择会员权限',
+    placeholder: '请选择展示类型',
     options: displayList,
     rules: [
       {
         required: true,
-        message: '请选择会员权限',
+        message: '请选择展示类型',
       },
     ],
     defaultValue: '1',
@@ -247,13 +254,6 @@ const fieldData = refdata.itemsRef([
       },
     ],
     span: 12,
-  },
-  {
-    inputProps: {},
-    label: '外部链接appId',
-    propName: 'appId',
-    placeholder: '外部链接appId',
-    span: 24,
   },
   {
     uploadProps: {

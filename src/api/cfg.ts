@@ -20,12 +20,18 @@ export const carType = [
   { value: '2', label: '营运车辆', color: 'gray' },
 ]
 
-//会员车牌类型
+//车牌颜色
 export const plateType = [
-  { value: '1', label: '蓝牌', color: 'blue' },
-  { value: '2', label: '黄牌', color: 'yellow' },
-  { value: '3', label: '黄绿', color: 'gray' },
-  { value: '4', label: '白绿', color: 'orange' },
+  { value: '0', label: '蓝色', color: 'blue' },
+  { value: '1', label: '黄色', color: 'orange' },
+  { value: '2', label: '黑色', color: 'blank' },
+  { value: '3', label: '白色', color: 'blue' },
+  { value: '4', label: '渐变绿色', color: 'green' },
+  { value: '5', label: '黄绿双拼色', color: 'orange' },
+  { value: '6', label: '蓝白渐变色', color: 'blue' },
+  { value: '9', label: '未确定', color: 'blue' },
+  { value: '11', label: '绿色', color: 'green' },
+  { value: '12', label: '红色', color: 'red' },
 ]
 
 //车类型
@@ -173,6 +179,13 @@ export const carPropertiesList = [
   { value: '4', label: '营运车' },
 ]
 
+
+export const carPayType = [
+  { value: "3", label: "微信" },
+  { value: "101", label: "公对公" },
+  { value: "102", label: "免票" },
+]
+
 // 商户是不是默认商户
 export const shopIsDefault = [
   { value: "0", label: '否', color: '' },
@@ -185,10 +198,15 @@ export const addressDefault = [
   { value: 1, label: '是', color: 'green' },
 ]
 
-// 银行是不是默认商户
-export const bankDefault = [
-  { value: "2", label: '否', color: '' },
-  { value: "1", label: '是', color: 'green' },
+export const carTypeMap = [
+  { value: "1", label: '月票车辆', color: 'green' },
+  { value: "2", label: '普通车辆', },
+  { value: "3", label: '白名单车辆', color: 'orange' },
+]
+
+export const carTypeMap1 = [
+  { value: "1", label: '月票车辆', color: 'green' },
+  { value: "3", label: '白名单车辆', color: 'orange' },
 ]
 
 
@@ -218,8 +236,10 @@ export const signType = [
 
 //车辆状态
 export const tCarType = [
-  { value: '1', label: '正常', color: 'green', active: true },
-  { value: '2', label: '禁用', color: 'red' }
+  { value: '0', label: '一审', color: 'blue' },
+  { value: '1', label: '正常', color: 'green' },
+  { value: '2', label: '解绑', color: 'red' },
+  { value: '3', label: '二审', color: 'blue' }
 ]
 
 //启用状态
@@ -362,9 +382,8 @@ export const othBankFlags = [
 ]
 
 export const statuss = [
-  { value: '1', label: '待处理', color: 'blue' },
-  { value: '2', label: '已处理', color: 'red' },
-  { value: '3', label: '已过期', color: 'green' },
+  { value: '1', label: '待付款', color: 'blue' },
+  { value: '2', label: '已付款', color: 'green' },
 ]
 
 export const isPayList = [
@@ -492,16 +511,17 @@ export const settFlagList = [
 ]
 
 export const menuTypes = [
-  { value: '1', label: '内部小程序', color: 'green' },
+  { value: '1', label: '宁通宝', color: 'green' },
   { value: '2', label: '第三方小程序', color: 'blue' },
   { value: '3', label: 'web-view', color: 'orange' },
   { value: '4', label: '联合登陆web-view', color: 'red' },
-  { value: '5', label: '内部小程序带参数', color: 'gray' },
+  { value: '5', label: '第三方小程序带参数', color: 'gray' },
 ]
 
 export const displayList = [
   { value: '0', label: '会员', color: 'red' },
   { value: '1', label: '员工', color: 'green' },
+  { value: '2', label: '员工权限', color: 'blue' },
 ]
 
 export const menuFileTypes = [
@@ -922,4 +942,14 @@ export const vipLevels = [
 export const companyTypes = [
   { value: '1', label: '企业会员', color: 'green' },
   { value: '2', label: '非企业会员', color: 'blue' },
+]
+
+export const auditTypes = [
+  { value: '1', label: '月票车辆审核' },
+  { value: '2', label: '白名单车辆审核' },
+]
+
+export const auditLevels = [
+  { value: '1', label: '一审' },
+  { value: '2', label: '二审' },
 ]

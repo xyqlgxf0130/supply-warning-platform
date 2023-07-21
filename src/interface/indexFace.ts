@@ -85,6 +85,7 @@
 
 export interface OperFace {
     operType: boolean | String
+    isUser?:any
     row?: any
     [key: string]: any
 }

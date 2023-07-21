@@ -331,3 +331,14 @@ export interface BatchDataFace {
   updName: string
   orgName: string
 }
+
+export interface EntryDataFace {
+  id?: string
+  stationHex: string
+  stationName: string
+  stationNo: string
+  crtTime: Date
+  crtName: string
+  updTime: Date
+  updName: string
+}

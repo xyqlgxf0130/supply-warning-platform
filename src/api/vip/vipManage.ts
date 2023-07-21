@@ -23,12 +23,22 @@ export function addVip(data: object) {
 		}
 	)
 }
-// 新增会员
+
 export function editVip(id: string, data: object) {
 	return request(
 		{
 			url: `vipInfo/${id}`,
 			method: "PUT",
+			data,
+		}
+	)
+}
+
+export function editVipUser(data: object) {
+	return request(
+		{
+			url: `vipInfo/editVip`,
+			method: "POST",
 			data,
 		}
 	)
@@ -64,6 +74,15 @@ export function vipMenuRoleList<T>(data: object, params: object) {
 			method: "post",
 			data,
 			params,
+		}
+	)
+}
+
+export function queryMenu<T>() {
+	return request<respFace<T>>(
+		{
+			url: "sysMenu/queryMenu",
+			method: "get",
 		}
 	)
 }

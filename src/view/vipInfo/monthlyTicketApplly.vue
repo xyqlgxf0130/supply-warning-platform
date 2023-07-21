@@ -1,13 +1,29 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick,reactive } from "vue";
+import { onMounted, ref, nextTick, reactive } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { monthCarInfo, editCarManage,Download } from "@/api/mTicket/index";
+import {
+  monthCarInfo,
+  editCarManage,
+  Download,
+  queryAmt,
+  addApplyInfo,
+} from "@/api/mTicket/index";
 import { MCarDataFace } from "@/interface/mTicket";
-import { statuss, plateType, carTypeList,bankDefault,carPropertiesList,isPayList } from "@/api/cfg";
-import { message, Modal } from '@/utils/ui';
+import { VipMonthCarList } from "@/api/vip/vipCar";
+import {
+  statuss,
+  plateType,
+  carTypeList,
+  carPropertiesList,
+  isPayList,
+  carPayType
+} from "@/api/cfg";
+import { message, Modal } from "@/utils/ui";
+import jsonTool from "@/utils/jsonTool";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
+const isShow = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
@@ -30,7 +46,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "联系地址",
     propName: "address",
-    width:'200px'
+    width: "200px",
   },
   {
     label: "车牌号码",
@@ -40,13 +56,13 @@ const tableCols = refdata.columnsRef([
     label: "车牌颜色",
     propName: "plateType",
     options: plateType,
-    width:'100px'
+    width: "100px",
   },
   {
     label: "车辆类型",
     propName: "carType",
     options: carTypeList,
-    width:'100px'
+    width: "100px",
   },
   {
     label: "车辆性质",
@@ -62,7 +78,13 @@ const tableCols = refdata.columnsRef([
     label: "状态",
     propName: "applyStatus",
     options: statuss,
-    width:'100px'
+    width: "100px",
+  },
+  {
+    label: "支付方式",
+    propName: "payType",
+    options: carPayType,
+    width: "100px",
   },
   // {
   //   label: "签订免密续费",
@@ -161,10 +183,10 @@ const fieldData = refdata.itemsRef([
     propName: "plateNo",
   },
   {
-      tagProps:{},
-      label: '车牌颜色',
-      propName:'plateType',
-      options: plateType,
+    tagProps: {},
+    label: "车牌颜色",
+    propName: "plateType",
+    options: plateType,
   },
   {
     tagProps: {},
@@ -188,59 +210,147 @@ const fieldData = refdata.itemsRef([
     imageProps: {},
     label: "户口本",
     propName: "householdRegistrationBook",
-    span:2
+    span: 2,
   },
   {
     imageProps: {},
     label: "行车证",
     propName: "vehicleLicenceDisc",
-    span:2
+    span: 2,
   },
   {
     imageProps: {},
     label: "身份证",
     propName: "idCard",
-    span:2
+    span: 2,
   },
   {
     imageProps: {},
     label: "营业执照",
     propName: "businessLicense",
-    span:2
+    span: 2,
   },
   {
     imageProps: {},
     label: "租赁合同",
     propName: "leaseContract",
-    span:2
+    span: 2,
   },
   {
     imageProps: {},
     label: "其他",
     propName: "otherImg",
-    span:2
+    span: 2,
+  },
+]);
+const addData = refdata.itemsRef([
+  {
+    selectProps: {},
+    label: "车牌号",
+    propName: "plateNo",
+    placeholder: "请选择车牌号",
+    rules: [
+      {
+        required: true,
+        message: "请选择车牌号",
+      },
+    ],
+    span: 12,
+    showSpecs: true,
+    onChange: getCarInfo,
+  },
+  {
+    selectProps: {},
+    label: "车牌颜色",
+    propName: "plateType",
+    options: plateType,
+    span: 12,
+  },
+  {
+    label: "苏通卡号",
+    propName: "cardNumber",
+    span: 12,
+  },
+  {
+    selectProps: {},
+    label: "支付方式",
+    propName: "payType",
+    options: carPayType,
+    placeholder: "请选择支付方式",
+    rules: [
+      {
+        required: true,
+        message: "请选择支付方式",
+      },
+    ],
+    span: 12,
+  },
+  {
+    monthPicker: {
+      isRange: false,
+    },
+    label: "月份",
+    propName: "chooseDate",
+    placeholder: "月份",
+    span: 12,
+    rules: [
+      {
+        required: true,
+        message: "请选择月份",
+      },
+    ],
+    onChange: getPrice,
+  },
+  {
+    label: "月票费用",
+    propName: "txnAmt",
+    span: 12,
+    visible: () => {
+      return amtInfo.value != null;
+    },
   },
 ]);
 
 const tableData = ref([] as MCarDataFace[]);
 let seach = ref({} as { [key: string]: any });
+const editForm = ref<null | HTMLFormElement>(null);
+const formFieds = jsonTool.arrayToJson(addData.value, "propName");
+
+async function getCarData() {
+  const mchPayOptions = await VipMonthCarList<MCarDataFace>(
+    {},
+    { page: 1, pageSize: 99 }
+  );
+  formFieds.plateNo.options = mchPayOptions.rows.map((item) => {
+    plateType.map((site) => {
+      if (item.plateType == site.value) {
+        item.plateTypeAmt = site.label;
+      }
+    });
+    return {
+      label: item.plateNo,
+      value: item.plateNo,
+      flag: item.plateTypeAmt,
+    };
+  });
+}
 
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
   let data = await monthCarInfo<MCarDataFace>(seach.value, params);
-  data.rows.forEach(item => {
-    if(item.vehicleLicenceDisc){
-      item.vehicleLicenceDisc = JSON.parse(item.vehicleLicenceDisc)
+  data.rows.forEach((item) => {
+    if (item.vehicleLicenceDisc) {
+      item.vehicleLicenceDisc = JSON.parse(item.vehicleLicenceDisc);
     }
-    if(item.otherImg){
-      item.otherImg = JSON.parse(item.otherImg)
+    if (item.otherImg) {
+      item.otherImg = JSON.parse(item.otherImg);
     }
-    if(item.oilType){
-      item.oilType = JSON.parse(item.oilType)
+    if (item.oilType) {
+      item.oilType = JSON.parse(item.oilType);
     }
-  })
+  });
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
@@ -258,9 +368,9 @@ function searchChange(searchParams: MCarDataFace) {
   getTableData();
 }
 
-const srcRow = ref()
-function handleInfo(row:MCarDataFace){
-  srcRow.value = row
+const srcRow = ref();
+function handleInfo(row: MCarDataFace) {
+  srcRow.value = row;
   dlgVisible.value = true;
 }
 
@@ -277,7 +387,7 @@ function handleRefundCancel(e: any) {
 function statusChg(row: MCarDataFace) {
   editCarManage(row.applyId).then(() => {
     getTableData();
-    message.success('状态切换成功');
+    message.success("状态切换成功");
   });
 }
 
@@ -287,18 +397,130 @@ let printObj = reactive({
 
 // 车辆信息
 function carInfo() {
-  Download('/xls/queryCar', seach.value, '车辆信息').then(() => {
-    message.success('导出成功');
+  Download("/xls/queryCar", seach.value, "车辆信息").then(() => {
+    message.success("导出成功");
   });
 }
 
 // 财务报表
 function cwExcel() {
-  Download('/xls/queryCw', seach.value, '财务报表').then(() => {
-    message.success('导出成功');
+  Download("/xls/queryCw", seach.value, "财务报表").then(() => {
+    message.success("导出成功");
   });
 }
 
+const info:any = ref(null);
+function add() {
+  if (editForm.value) {
+    editForm.value.resetForm();
+  }
+  formFieds.plateType.disabled = true;
+  formFieds.cardNumber.disabled = true;
+  isShow.value = true;
+}
+
+async function getCarInfo(e: any) {
+  const car = await VipMonthCarList<MCarDataFace>(
+    { plateNo: e },
+    { page: 1, pageSize: 99 }
+  );
+  info.value = car.rows[0];
+  let { plateType, cardNumber } = info.value;
+  nextTick(() => {
+    if (editForm.value) {
+      editForm.value.setFormVal({
+        plateType,
+        cardNumber,
+      });
+    }
+  });
+}
+
+function handleOk() {
+  //启动from表单里的提交editFormChange回调处理方法
+  if (editForm.value) {
+    editForm.value.submitForm(editFormChange);
+  }
+}
+function handleCancel() {
+  if (editForm.value) {
+    editForm.value.resetForm();
+  }
+  amtInfo.value = null;
+  info.value = {};
+  isShow.value = false;
+}
+
+function editFormChange(queryParams: MCarDataFace) {
+  if (!queryParams) {
+    return;
+  }
+  console.log(queryParams);
+  let tempEnd =
+    queryParams.chooseDate +
+    "-" +
+    getDaysInMonth(
+      queryParams.chooseDate.split("-")[0],
+      queryParams.chooseDate.split("-")[1]
+    );
+  let params = {
+    applyStartDate: queryParams.chooseDate + "-01",
+    applyEndDate: tempEnd,
+    id: info.value.id,
+    orgCode: "01001",
+    txnAmt: amtInfo.value.txnAmt,
+    payType: queryParams.payType,
+  };
+  addApplyInfo(params).then((res: any) => {
+    amtInfo.value = null;
+    info.value = null;
+    isShow.value = false;
+    message.success("新增成功");
+    setTimeout(() => {
+      getTableData();
+    }, 1000);
+  });
+}
+
+const amtInfo: any = ref(null);
+function getPrice(e: any) {
+  let tempEnd = e + "-" + getDaysInMonth(e.split("-")[0], e.split("-")[1]);
+  let params = {
+    applyStartDate: e + "-01",
+    applyEndDate: tempEnd,
+    carType: info.value.carType,
+  };
+  queryAmt(params).then((res: any) => {
+    amtInfo.value = res;
+    let { txnAmt } = res;
+    formFieds.txnAmt.disabled = true;
+    nextTick(() => {
+      if (editForm.value) {
+        editForm.value.setFormVal({
+          txnAmt,
+        });
+      }
+    });
+  });
+}
+
+function getDaysInMonth(year: any, month: any) {
+  // 创建一个指定年份和月份的Date对象，将日期设置为1号
+  const date = new Date(year, month - 1, 1);
+
+  // 将日期设置为下个月的1号
+  date.setMonth(date.getMonth() + 1);
+
+  // 将日期设置为上个月的最后一天
+  date.setDate(date.getDate() - 1);
+
+  // 返回日期的天数
+  return date.getDate();
+}
+
+onMounted(() => {
+  getCarData();
+});
 </script>
 
 <template>
@@ -308,27 +530,48 @@ function cwExcel() {
       @search="searchChange"
       ref="searchForm"
     >
-    <cu-button size="small" type="primary" name="tApply:car" @click="carInfo">车辆信息</cu-button>
-    <cu-button size="small" type="primary" name="tApply:cw" @click="cwExcel">财务报表</cu-button>
+      <cu-button name="tApply:add" shape="round" type="primary" @click="add">
+        新 增
+      </cu-button>
+      <cu-button size="small" type="primary" name="tApply:car" @click="carInfo"
+        >车辆信息</cu-button
+      >
+      <cu-button size="small" type="primary" name="tApply:cw" @click="cwExcel"
+        >财务报表</cu-button
+      >
     </cu-action>
     <cu-table
       :columns="tableCols"
-      actionWidth="160px"
+      actionWidth="200px"
       :dataList="tableData"
       :pagination="pageOptions"
       :loading="loading"
       :defaultExpandAll="true"
       @pagechange="getTableData"
     >
-    <template #oilType="{ scope }">
-      <cu-tag v-for="item,index in scope.oilType" :key="index">{{ item }}</cu-tag>
-    </template>
-    <template #action="{ scope }">
-      <cu-button  color="blue" shape="round" @click="handleInfo(scope)">
-          预览
-      </cu-button>
-      <cu-button v-if="scope.applyStatus == '1'" @click="statusChg(scope)" size="small" shape="round" name="tApply:switch" iconName="edit" color="blue" label="处理"> </cu-button>
-    </template>
+      <template #oilType="{ scope }">
+        <cu-tag v-for="(item, index) in scope.oilType" :key="index">{{
+          item
+        }}</cu-tag>
+      </template>
+      <template #action="{ scope }">
+        <button-grp>
+          <cu-button color="blue" shape="round" @click="handleInfo(scope)">
+            预览
+          </cu-button>
+          <!-- <cu-button
+            v-if="scope.applyStatus == '1'"
+            @click="statusChg(scope)"
+            size="small"
+            shape="round"
+            name="tApply:switch"
+            iconName="edit"
+            color="blue"
+            label="处理"
+          >
+          </cu-button> -->
+        </button-grp>
+      </template>
     </cu-table>
 
     <cu-dialog
@@ -340,9 +583,25 @@ function cwExcel() {
       :isprint="true"
       :printObj="printObj"
     >
-    <div id="printCar" class="print">
-      <cu-descriptions :items="fieldData" :value="srcRow"></cu-descriptions>
-    </div>
+      <div id="printCar" class="print">
+        <cu-descriptions :items="fieldData" :value="srcRow"></cu-descriptions>
+      </div>
+    </cu-dialog>
+
+    <cu-dialog
+      width="800px"
+      title="新增"
+      :visible="isShow"
+      @ok="handleOk"
+      @cancel="handleCancel"
+    >
+      <cu-form
+        :form-items="addData"
+        ref="editForm"
+        :span="24"
+        labelWidth="150px"
+      >
+      </cu-form>
     </cu-dialog>
   </div>
 </template>

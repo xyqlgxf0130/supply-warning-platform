@@ -9,6 +9,8 @@ import {
   examine,
 } from "@/api/order/invoiceOrder";
 import { OrderJoggleFace } from "@/interface/order";
+import { stationHexList } from "@/api/merchant/entryManage"; //接口
+import { EntryDataFace } from "@/interface/merchant";
 import {
   entryVehicleClass,
   payMethodList,
@@ -62,7 +64,7 @@ const tableCols = refdata.columnsRef([
     label: "金额(分)",
     propName: "totalToll",
     precision: 2,
-    width: "80px",
+    width: "140px",
   },
   {
     label: "付费方式",
@@ -208,13 +210,14 @@ const fieldData = refdata.itemsRef([
     // maxlength:32
   },
   {
+    selectProps: {},
     label: "入站口编号",
     propName: "enStationHex",
-    placeholder: "请输入入站口编号（全国站代码 8位）",
+    placeholder: "请选择入站口",
     rules: [
       {
         required: true,
-        message: "请输入入站口编号（全国站代码 8位）",
+        message: "请选择入站口",
       },
     ],
     span: 12,
@@ -261,20 +264,20 @@ const fieldData = refdata.itemsRef([
   //   ],
   //   span: 12,
   // },
-  {
-    selectProps: {},
-    label: "出站口编号",
-    propName: "exitStation",
-    placeholder: "请选择本站",
-    rules: [
-      {
-        required: true,
-        message: "请选择本站",
-      },
-    ],
-    span: 12,
-    showSpecs: true,
-  },
+  // {
+  //   selectProps: {},
+  //   label: "出站口编号",
+  //   propName: "exitStation",
+  //   placeholder: "请选择本站",
+  //   rules: [
+  //     {
+  //       required: true,
+  //       message: "请选择本站",
+  //     },
+  //   ],
+  //   span: 12,
+  //   showSpecs: true,
+  // },
   {
     datePicker: {
       isRange: false,
@@ -326,6 +329,15 @@ const fieldData = refdata.itemsRef([
       {
         required: true,
         message: "请输入实收总费额(分)",
+      },
+      {
+        validator: (rule: any, value: any, callback: any) => {
+          if (value && value.slice(-2) !== "00") {
+            callback("金额后两位必须以0结尾");
+          } else {
+            callback();
+          }
+        },
       },
     ],
     span: 12,
@@ -491,6 +503,19 @@ async function getshopData() {
     });
 }
 
+async function getEntryData() {
+  const mchPayOptions = await stationHexList<EntryDataFace>(
+    {},
+    { page: 1, pageSize: 99 }
+  );
+  actFormItems.enStationHex.options = mchPayOptions.rows.map((item) => {
+    return {
+      label: item.stationName + "/" + item.stationHex,
+      value: item.stationHex,
+    };
+  });
+}
+
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
@@ -546,6 +571,12 @@ function handleCancel() {
 
 function editFormChange(queryParams: OrderJoggleFace) {
   if (!queryParams) {
+    return;
+  }
+  var enTime = new Date(queryParams.enTime);
+  var exTime = new Date(queryParams.exTime);
+  if (enTime >= exTime) {
+    message.error("入口时间必须小于出口时间，请重新选择！");
     return;
   }
   let params = Object.assign(queryParams, form.value);
@@ -686,8 +717,8 @@ function shenheFormChange(queryParams: OrderJoggleFace) {
   examine(queryParams).then((res) => {
     isShow.value = false;
     isFlag.value = "";
-    showPic.value = ''
-    showPicList.value = []
+    showPic.value = "";
+    showPicList.value = [];
     message.success("操作成功");
     setTimeout(() => {
       getTableData();
@@ -697,6 +728,7 @@ function shenheFormChange(queryParams: OrderJoggleFace) {
 
 onMounted(() => {
   getshopData();
+  getEntryData();
 });
 </script>
 

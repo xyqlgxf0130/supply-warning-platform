@@ -35,9 +35,12 @@
     </div>
     <!-- banner -->
     <div v-if="props.listType == 'banner'">
-      <el-button text icon="plus" :disabled="disabled">{{
-        props.placeholder
-      }}</el-button
+      <el-button
+        text
+        icon="plus"
+        :disabled="disabled"
+        style="margin-bottom: 10px"
+        >{{ props.placeholder }}</el-button
       ><br />
       <div v-if="uploadValue.length != 0" class="banner-box">
         <!-- 上传图片初始 -->
@@ -55,8 +58,11 @@
               :width="props.imgWidth + 'px'"
               :height="props.imgHeight + 'px'"
             ></cu-image>
-            <div class="del-box" style="line-height: 200px" v-if="!disabled">
-              <el-icon @click.stop="removeBannerImage(img.url as string)">
+            <div class="del-box" style="line-height: 200px">
+              <el-icon @click.stop="seeDetail(img.url as string)">
+                <ZoomIn />
+              </el-icon>
+              <el-icon @click.stop="removeBannerImage(img.url as string)" style="margin-left: 10px;" v-if="!disabled">
                 <Delete />
               </el-icon>
               <!-- <span v-if="props.maxCount > 1">点击空白处继续上传</span> -->
@@ -310,6 +316,11 @@ const handlePictureCardPreview: UploadProps["onPreview"] = (uploadFile) => {
   dialogImageUrl.value = uploadFile.url!;
   dialogVisible.value = true;
 };
+
+function seeDetail(url: string) {
+  dialogImageUrl.value = url!;
+  dialogVisible.value = true;
+}
 </script>
 
 <style lang="less" scoped>

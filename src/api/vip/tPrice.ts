@@ -13,6 +13,17 @@ export function vipCarTypePriceList<T>(data: object, params: object) {
   )
 }
 
+export function querySelect<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "tMchPay/query",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
 // 答题周期新增
 export function addVipCarTypePrice(data: object) {
   return request(

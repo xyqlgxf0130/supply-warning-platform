@@ -24,7 +24,27 @@ export function editCarManage(id: string) {
   )
 }
 
+export function queryAmt(data: object) {
+  return request(
+    {
+      url: "VipMonthCar/queryAmt",
+      method: "post",
+      data,
+    }
+  )
+}
+
+export function addApplyInfo(data: object) {
+  return request(
+    {
+      url: "VipMonthCar/addApplyInfo",
+      method: "post",
+      data,
+    }
+  )
+}
+
 // 导出
 export function Download(url: string, params: any, saveFile: string) {
-	return file.export(url, params, saveFile)
+  return file.export(url, params, saveFile)
 }
