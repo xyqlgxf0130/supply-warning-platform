@@ -86,12 +86,6 @@ const fieldData = refdata.itemsRef([
     label: "收费站站号",
     propName: "stationNo",
     placeholder: "请输入收费站站号",
-    rules: [
-      {
-        required: true,
-        message: "请填写收费站站号",
-      },
-    ],
     span: 12,
   },
 ]);

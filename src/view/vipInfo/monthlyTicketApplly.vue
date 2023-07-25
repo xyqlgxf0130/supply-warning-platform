@@ -16,10 +16,11 @@ import {
   carTypeList,
   carPropertiesList,
   isPayList,
-  carPayType
+  carPayType,
 } from "@/api/cfg";
 import { message, Modal } from "@/utils/ui";
 import jsonTool from "@/utils/jsonTool";
+import { debounce } from 'lodash';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -257,6 +258,7 @@ const addData = refdata.itemsRef([
     ],
     span: 12,
     showSpecs: true,
+    remoteMethod: searchCar,
     onChange: getCarInfo,
   },
   {
@@ -287,18 +289,12 @@ const addData = refdata.itemsRef([
   },
   {
     monthPicker: {
-      isRange: false,
+      isRange: true,
     },
     label: "月份",
     propName: "chooseDate",
     placeholder: "月份",
     span: 12,
-    rules: [
-      {
-        required: true,
-        message: "请选择月份",
-      },
-    ],
     onChange: getPrice,
   },
   {
@@ -316,9 +312,12 @@ let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
 const formFieds = jsonTool.arrayToJson(addData.value, "propName");
 
-async function getCarData() {
+async function searchCar(query: any) {
+  if (!query) {
+    return;
+  }
   const mchPayOptions = await VipMonthCarList<MCarDataFace>(
-    {},
+    { plateNo: query },
     { page: 1, pageSize: 99 }
   );
   formFieds.plateNo.options = mchPayOptions.rows.map((item) => {
@@ -409,7 +408,7 @@ function cwExcel() {
   });
 }
 
-const info:any = ref(null);
+const info: any = ref(null);
 function add() {
   if (editForm.value) {
     editForm.value.resetForm();
@@ -457,14 +456,14 @@ function editFormChange(queryParams: MCarDataFace) {
   }
   console.log(queryParams);
   let tempEnd =
-    queryParams.chooseDate +
+    queryParams.chooseDate[1] +
     "-" +
     getDaysInMonth(
-      queryParams.chooseDate.split("-")[0],
-      queryParams.chooseDate.split("-")[1]
+      queryParams.chooseDate[1].split("-")[0],
+      queryParams.chooseDate[1].split("-")[1]
     );
   let params = {
-    applyStartDate: queryParams.chooseDate + "-01",
+    applyStartDate: queryParams.chooseDate[0] + "-01",
     applyEndDate: tempEnd,
     id: info.value.id,
     orgCode: "01001",
@@ -484,9 +483,10 @@ function editFormChange(queryParams: MCarDataFace) {
 
 const amtInfo: any = ref(null);
 function getPrice(e: any) {
-  let tempEnd = e + "-" + getDaysInMonth(e.split("-")[0], e.split("-")[1]);
+  let tempEnd =
+    e[1] + "-" + getDaysInMonth(e[1].split("-")[0], e[1].split("-")[1]);
   let params = {
-    applyStartDate: e + "-01",
+    applyStartDate: e[0] + "-01",
     applyEndDate: tempEnd,
     carType: info.value.carType,
   };
@@ -519,7 +519,7 @@ function getDaysInMonth(year: any, month: any) {
 }
 
 onMounted(() => {
-  getCarData();
+  // getCarData();
 });
 </script>
 

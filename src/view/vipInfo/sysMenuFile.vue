@@ -192,14 +192,14 @@ const fieldData = refdata.itemsRef([
       },
     ],
   },
-  {
-    uploadProps: {
-      uploadMethod: uploadImageInfo,
-    },
-    label: "图片",
-    propName: "documentUrl",
-    span: 24,
-  },
+  // {
+  //   uploadProps: {
+  //     uploadMethod: uploadImageInfo,
+  //   },
+  //   label: "图片",
+  //   propName: "documentUrl",
+  //   span: 24,
+  // },
 ]);
 
 const fieldFormItems = jsonTool.arrayToJson(fieldData.value, "propName");

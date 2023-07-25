@@ -3,7 +3,7 @@ import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { partyQuestionCycleList,addPartyQuestionCycle,editPartyQuestionCycle ,delPartyQuestionCycle} from '@/api/vip/partyQuestionCycle';
 import { partyQuestionCycleFace} from '@/interface/vip';
-import { statuss } from '@/api/cfg';
+import { partyQuesStatus } from '@/api/cfg';
 import { message, Modal } from '@/utils/ui';
 import { downloadTemp } from '@/api/export/xls';
 import jsonTool from '@/utils/jsonTool';
@@ -81,7 +81,7 @@ const fieldData = refdata.itemsRef([
     label: '状态',
     propName: 'status',
     placeholder: '请选择状态',
-    options: statuss,
+    options: partyQuesStatus,
     rules: [
       {
         required: true,
@@ -149,7 +149,7 @@ const tableCols = refdata.columnsRef([
     {
     label: '状态',
     propName: 'status',
-    options: statuss,
+    options: partyQuesStatus,
     width: '80px',
   },
    {

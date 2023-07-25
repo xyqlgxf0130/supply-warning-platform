@@ -221,6 +221,7 @@ const fieldData = refdata.itemsRef([
       },
     ],
     span: 12,
+    remoteMethod: searchStation,
   },
   {
     datePicker: {
@@ -503,10 +504,13 @@ async function getshopData() {
     });
 }
 
-async function getEntryData() {
+async function searchStation(query: any) {
+  if (!query) {
+    return;
+  }
   const mchPayOptions = await stationHexList<EntryDataFace>(
-    {},
-    { page: 1, pageSize: 99 }
+    { stationName: query },
+    { page: 1, pageSize: 20 }
   );
   actFormItems.enStationHex.options = mchPayOptions.rows.map((item) => {
     return {
@@ -515,6 +519,19 @@ async function getEntryData() {
     };
   });
 }
+
+// async function getEntryData() {
+//   const mchPayOptions = await stationHexList<EntryDataFace>(
+//     {},
+//     { page: 1, pageSize: 999999 }
+//   );
+//   actFormItems.enStationHex.options = mchPayOptions.rows.map((item) => {
+//     return {
+//       label: item.stationName + "/" + item.stationHex,
+//       value: item.stationHex,
+//     };
+//   });
+// }
 
 async function getTableData() {
   loading.value = true;
@@ -728,7 +745,7 @@ function shenheFormChange(queryParams: OrderJoggleFace) {
 
 onMounted(() => {
   getshopData();
-  getEntryData();
+  // getEntryData();
 });
 </script>
 

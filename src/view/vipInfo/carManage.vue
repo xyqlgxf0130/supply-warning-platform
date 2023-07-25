@@ -231,7 +231,7 @@ const fieldData = refdata.itemsRef([
     span: 24,
   },
   {
-    label: "一审意见",
+    label: "初审意见",
     propName: "auditRemarkFirst",
     span: 12,
     visible: (scope: any) => {
@@ -248,7 +248,7 @@ const fieldData = refdata.itemsRef([
     },
   },
   {
-    label: "二审意见",
+    label: "复审意见",
     propName: "auditRemarkSecond",
     span: 12,
     visible: (scope: any) => {
@@ -690,7 +690,7 @@ function shenheFormChange(queryParams: MCarDataFace) {
             shape="round"
             name="carManage:check1"
             v-if="scope.status == '0'"
-            label="一审"
+            label="初审"
             color="blue"
           >
           </cu-button>
@@ -700,7 +700,7 @@ function shenheFormChange(queryParams: MCarDataFace) {
             shape="round"
             name="carManage:check2"
             v-if="scope.status == '3'"
-            label="二审"
+            label="复审"
             color="blue"
           >
           </cu-button>

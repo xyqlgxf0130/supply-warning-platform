@@ -1017,11 +1017,11 @@ export const appendQuery = (url, key, value) => {
 /**
  * 判断a数组是否包含b数组中
  */
-export const getArrRepeat = (arr1,arr2) =>{
-    return arr1.filter((item,index) =>{
+export const getArrRepeat = (arr1, arr2) => {
+    return arr1.filter((item, index) => {
         return arr2.includes(item)
     })
-} 
+}
 
 
 
@@ -1029,12 +1029,12 @@ export const getArrRepeat = (arr1,arr2) =>{
  * 将数组分片
  * 列子[1,2,3,4,5,6,7,8] [[1,2,3],[4,5,6],[7,8]]
  */
-export const arrChunk = (data=[],space=5) => {
+export const arrChunk = (data = [], space = 5) => {
     var result = [];
     for (var i = 0, len = data.length; i < len; i += space) {
         result.push(data.slice(i, i + space));
     }
-    return {data:result,total:data.length,space};
+    return { data: result, total: data.length, space };
 }
 
 /**

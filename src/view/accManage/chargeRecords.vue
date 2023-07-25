@@ -38,6 +38,11 @@ const tableCols = refdata.columnsRef([
     width: "180px",
   },
   {
+    label: "创建时间",
+    propName: "crtTime",
+    width: "180px",
+  },
+  {
     label: "充值金额",
     propName: "totalAmt",
     precision: 2,

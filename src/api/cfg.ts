@@ -198,15 +198,21 @@ export const addressDefault = [
   { value: 1, label: '是', color: 'green' },
 ]
 
+// 银行是不是默认商户
+export const bankDefault = [
+  { value: "2", label: '否', color: '' },
+  { value: "1", label: '是', color: 'green' },
+]
+
 export const carTypeMap = [
   { value: "1", label: '月票车辆', color: 'green' },
   { value: "2", label: '普通车辆', },
-  { value: "3", label: '白名单车辆', color: 'orange' },
+  { value: "3", label: '内部车辆', color: 'orange' },
 ]
 
 export const carTypeMap1 = [
   { value: "1", label: '月票车辆', color: 'green' },
-  { value: "3", label: '白名单车辆', color: 'orange' },
+  { value: "3", label: '内部车辆', color: 'orange' },
 ]
 
 
@@ -236,10 +242,10 @@ export const signType = [
 
 //车辆状态
 export const tCarType = [
-  { value: '0', label: '一审', color: 'blue' },
+  { value: '0', label: '初审', color: 'blue' },
   { value: '1', label: '正常', color: 'green' },
   { value: '2', label: '解绑', color: 'red' },
-  { value: '3', label: '二审', color: 'blue' }
+  { value: '3', label: '复审', color: 'blue' }
 ]
 
 //启用状态
@@ -384,6 +390,12 @@ export const othBankFlags = [
 export const statuss = [
   { value: '1', label: '待付款', color: 'blue' },
   { value: '2', label: '已付款', color: 'green' },
+]
+
+export const partyQuesStatus = [
+  { value: '1', label: '待处理', color: 'blue' },
+  { value: '2', label: '已处理', color: 'red' },
+  { value: '3', label: '已过期', color: 'green' },
 ]
 
 export const isPayList = [
@@ -950,6 +962,6 @@ export const auditTypes = [
 ]
 
 export const auditLevels = [
-  { value: '1', label: '一审' },
-  { value: '2', label: '二审' },
+  { value: '1', label: '初审' },
+  { value: '2', label: '复审' },
 ]
