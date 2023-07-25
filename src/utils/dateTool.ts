@@ -42,7 +42,7 @@ export const dateTool = {
     dayRange(num = 0, day = 'time', endNum = 0) {
         let start = this.dayStart(day, num)
         let end = this.dayEnd(day, endNum)
-        //console.log('date=dayRange=>', start.format("YYYY-MM-DD HH:mm:ss"),end.format("YYYY-MM-DD HH:mm:ss") )
+        // console.log('date=dayRange=>', start.format("YYYY-MM-DD HH:mm:ss"),end.format("YYYY-MM-DD HH:mm:ss") )
         return ref([start, end])
     }
 }

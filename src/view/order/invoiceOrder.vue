@@ -22,6 +22,8 @@ import { shopList } from "@/api/merchant/shop";
 import { ShopDataFace } from "@/interface/merchant";
 import jsonTool from "@/utils/jsonTool";
 import { message, Modal } from "@/utils/ui";
+import datetool from '@/utils/dateTool';
+const txnSearchDate = datetool.dayRange(0);
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -192,6 +194,7 @@ const searchFiled = refdata.itemsRef([
       end: "endTime",
     },
     placeholder: "出站时间",
+    defaultValue: txnSearchDate,
   },
 ]);
 const fieldData = refdata.itemsRef([
@@ -397,12 +400,12 @@ const fieldData = refdata.itemsRef([
     label: "上传图片",
     propName: "img",
     placeholder: "请上传图片",
-    // rules: [
-    //   {
-    //     required: true,
-    //     message: "请上传图片",
-    //   },
-    // ],
+    rules: [
+      {
+        required: true,
+        message: "请上传图片",
+      },
+    ],
     span: 24,
   },
 ]);
