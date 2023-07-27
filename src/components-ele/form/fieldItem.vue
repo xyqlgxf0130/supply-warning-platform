@@ -33,7 +33,8 @@
         {{ option.label }}
       </el-checkbox>
     </el-checkbox-group>
-    <el-date-picker v-else-if="formItem.datePicker?.showTime && formItem.datePicker?.isRange" v-bind="formItem.datePicker" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" :type="formItem.datePicker.isRange ? 'datetimerange' : 'datetime'" value-format="YYYY-MM-DD HH:mm:ss" :default-time="formItem.datePicker.isRange ? defaultTime2 : defaultTime1" :rangeSeparator="formItem.rangeSeparator" start-placeholder="开始时间" end-placeholder="结束时间" :placeholder="formItem.datePicker?.isRange ? '选择时间' : formItem.placeholder" @change="dateChange" />
+    <el-date-picker v-else-if="formItem.datePicker?.showTime && formItem.datePicker?.isRange" v-bind="formItem.datePicker" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" :type="formItem.datePicker.isRange ? 'datetimerange' : 'datetime'" :value-format="formItem.disabledDate ?'YYYY-MM-DD HH:mm':'YYYY-MM-DD HH:mm:ss'" :default-time="formItem.datePicker.isRange ? defaultTime2 : defaultTime1" :rangeSeparator="formItem.rangeSeparator" start-placeholder="开始时间" end-placeholder="结束时间" :placeholder="formItem.datePicker?.isRange ? '选择时间' : formItem.placeholder" @change="dateChange" :disabled-date="formItem.disabledDate?disabledDate1:disabledDate2" :disabled-hours="disabledHours"
+    :disabled-minutes="disabledMinutes" />
     <el-date-picker v-else-if="formItem.datePicker?.showTime" v-bind="formItem.datePicker" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :default-time="defaultTime1" :placeholder="formItem.datePicker?.isRange ? '选择时间' : formItem.placeholder" @change="dateChange" />
     <el-date-picker v-else-if="formItem.datePicker" v-bind="formItem.datePicker" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" :type="formItem.datePicker.isMonth ? formItem.datePicker.isMonth : formItem.datePicker.isRange ? 'daterange' : 'date'" :value-format="formItem.datePicker.isMonth ? 'YYYY-MM' : 'YYYY-MM-DD'" :rangeSeparator="formItem.rangeSeparator" start-placeholder="开始日期" end-placeholder="结束日期" :placeholder="formItem.datePicker.isRange ? '选择日期' : formItem.placeholder" @change="dateChange" />
     <el-time-picker v-else-if="formItem.timePicker" v-bind="formItem.timePicker" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" :is-range="formItem.timePicker.isRange" value-format="hh:ii:ss" :start-placeholder="formItem.placeholder?.length ? formItem.placeholder[0] : '开始时间'" :end-placeholder="formItem.placeholder?.length ? formItem.placeholder[1] : '结束时间'" :placeholder="formItem.timePicker.isRange ? '选择时间' : formItem.placeholder" @change="formItem.onChange" />
@@ -118,6 +119,37 @@ function dateChange(curDate: any) {
     props.formVal[props.formItem.propNames.start] = null;
     props.formVal[props.formItem.propNames.end] = null;
   }
+}
+
+function disabledDate1(time:any) {
+    const now = new Date();
+    return time.getTime() > now.getTime() || time.getTime() < now.getTime() - 259200000;
+}
+function disabledDate2() {
+    return
+}
+
+/* 限制时 */
+const disabledHours = () => {
+  console.log('2222',props.formVal[props.formItem.propNames]);
+  
+  const arrs = []
+  for (let i = 0; i < 24; i++) {
+  // 限制之前 < 之后 > ，下面同理
+     if (new Date().getHours() <= i) continue;
+     arrs.push(i)
+  }
+  return arrs;
+}
+
+/* 限制分 */
+const disabledMinutes = () => {
+  const arrs = []
+  for (let i = 0; i < 60; i++) {
+     if (new Date().getMinutes() <= i) continue;
+     arrs.push(i)
+  }
+  return arrs;
 }
 </script>
 

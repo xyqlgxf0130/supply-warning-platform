@@ -803,6 +803,14 @@ export const asyncRouterMap = [
         },
         component: () => import('@/view/order/invoiceOrder.vue'),
       },
+      {
+        path: '/invoiceOrderHis',
+        name: 'invoiceOrderHis',
+        meta: {
+          title: '历史发票订单',
+        },
+        component: () => import('@/view/order/invoiceOrderHis.vue'),
+      },
     ]
   },
   // 汇总管理

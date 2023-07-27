@@ -144,4 +144,5 @@ export interface OrderJoggleFace {
     carPlate:string
     img:string
     statusStr:string
+    checkFlag?:string
 }

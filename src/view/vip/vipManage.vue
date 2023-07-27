@@ -475,8 +475,7 @@ function editUser(row: vipInfoFace) {
     if (
       item.propName == "orgCode" ||
       item.propName == "departNo" ||
-      item.propName == "mobilePhone" ||
-      item.propName == "companyType"
+      item.propName == "mobilePhone"
     ) {
       item.disabled = true;
     } else {

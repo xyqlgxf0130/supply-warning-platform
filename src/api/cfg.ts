@@ -93,6 +93,11 @@ export const statusList = [
   { value: '6', label: '审核不通过' },
 ]
 
+export const invoiceCheckFlag = [
+  { value: '1', label: '存在' },
+  { value: '2', label: '不存在' },
+]
+
 //钱包类型
 export const moneyTypes = [
   { value: '1', label: '个人钱包', color: 'green' },

@@ -512,7 +512,7 @@ async function searchStation(query: any) {
     return;
   }
   const mchPayOptions = await stationHexList<EntryDataFace>(
-    { stationName: query },
+    { hexName: query },
     { page: 1, pageSize: 20 }
   );
   actFormItems.enStationHex.options = mchPayOptions.rows.map((item) => {

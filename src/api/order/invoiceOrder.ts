@@ -56,3 +56,34 @@ export function examine(data: object) {
 export function uploadImage(data: FormData, params: any, url = '/file/uploadImage') {
 	return file.upload(data, params, url)
 }
+
+export function queryTemp<T>(data: object, params: object) {
+	return request<respFace<T>>(
+		{
+			url: "tOrderJoggle/queryTemp",
+			method: "post",
+			data,
+			params,
+		}
+	)
+}
+
+export function getAllDataHis<T>(data: object) {
+	return request<T>(
+		{
+			url: "tOrderJoggle/getAllDataHis",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function doJoggleData<T>(data: object) {
+	return request<T>(
+		{
+			url: "tOrderJoggle/doJoggleData",
+			method: "post",
+			data,
+		}
+	)
+}
