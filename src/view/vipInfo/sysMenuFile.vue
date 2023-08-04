@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick,reactive } from "vue";
+import { onMounted, ref, nextTick, reactive } from "vue";
 import { refdata } from "@/hooks/refdata";
 import {
   menuFileList,
@@ -15,7 +15,7 @@ import {
 import { uploadImage } from "@/api/basicInformation/img";
 import jsonTool from "@/utils/jsonTool";
 import { message, Modal } from "@/utils/ui";
-import richEditor from '@/components/editorTiny.vue';
+import richEditor from "@/components/editorTiny.vue";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -25,54 +25,54 @@ const tableCols = refdata.columnsRef([
     label: "机构",
     propName: "orgCode",
     propCode: "orgName",
-    width:'200px'
+    width: "200px",
   },
   {
     label: "文件URl",
     propName: "documentUrl",
     overflow: true,
-    width:'300px'
+    width: "300px",
   },
   {
     label: "食堂",
     propName: "canteenId",
     propCode: "canteenName",
-    width:'300px'
+    width: "300px",
   },
   {
     label: "周一菜单",
     propName: "mondayMenu",
-    width:'300px'
+    width: "300px",
   },
   {
     label: "周二菜单",
     propName: "tuesdayMenu",
-    width:'300px'
+    width: "300px",
   },
   {
     label: "周三菜单",
     propName: "wednesdayMenu",
-    width:'300px'
+    width: "300px",
   },
   {
     label: "周四菜单",
     propName: "thursdayMenu",
-    width:'300px'
+    width: "300px",
   },
   {
     label: "周五菜单",
     propName: "fridayMenu",
-    width:'300px'
+    width: "300px",
   },
   {
     label: "周六菜单",
     propName: "saturdayMenu",
-    width:'300px'
+    width: "300px",
   },
   {
     label: "周日菜单",
     propName: "sundayMenu",
-    width:'300px'
+    width: "300px",
   },
   {
     label: "更新人",
@@ -139,38 +139,38 @@ const fieldData = refdata.itemsRef([
     ],
   },
   {
-    propName: 'mondayMenu', 
-    slot: 'oneSlot',
+    propName: "mondayMenu",
+    slot: "oneSlot",
     span: 24,
   },
   {
-    propName: 'tuesdayMenu', 
-    slot: 'twoSlot',
+    propName: "tuesdayMenu",
+    slot: "twoSlot",
     span: 24,
   },
   {
-    propName: 'wednesdayMenu', 
-    slot: 'threeSlot',
+    propName: "wednesdayMenu",
+    slot: "threeSlot",
     span: 24,
   },
   {
-    propName: 'thursdayMenu', 
-    slot: 'fourSlot',
+    propName: "thursdayMenu",
+    slot: "fourSlot",
     span: 24,
   },
   {
-    propName: 'fridayMenu', 
-    slot: 'fiveSlot',
+    propName: "fridayMenu",
+    slot: "fiveSlot",
     span: 24,
   },
   {
-    propName: 'saturdayMenu', 
-    slot: 'sixSlot',
+    propName: "saturdayMenu",
+    slot: "sixSlot",
     span: 24,
   },
   {
-    propName: 'sundayMenu', 
-    slot: 'sevenSlot',
+    propName: "sundayMenu",
+    slot: "sevenSlot",
     span: 24,
   },
   {
@@ -208,13 +208,13 @@ const tableData = ref([] as MenuFileDataFace[]);
 const form = refdata.formOper();
 let search = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
-const one = ref('')
-const two = ref('')
-const three = ref('')
-const four = ref('')
-const five = ref('')
-const six = ref('')
-const seven = ref('')
+const one = ref("");
+const two = ref("");
+const three = ref("");
+const four = ref("");
+const five = ref("");
+const six = ref("");
+const seven = ref("");
 
 // 获取食堂列表
 async function getCanteenList() {
@@ -277,6 +277,7 @@ const documentUrl = ref("");
 function look(row: MenuFileDataFace) {
   lookVisible.value = true;
   documentUrl.value = row.documentUrl;
+  console.log('documentUrl.value',documentUrl.value);
 }
 function add() {
   fieldData.value.forEach((item) => {
@@ -315,13 +316,13 @@ function edit(row: MenuFileDataFace) {
     id,
   };
   let txntimeRange = [startDate, endDate];
-  one.value = row.mondayMenu
-  two.value = row.tuesdayMenu
-  three.value = row.wednesdayMenu
-  four.value = row.thursdayMenu
-  five.value = row.fridayMenu
-  six.value = row.saturdayMenu
-  seven.value = row.sundayMenu
+  one.value = row.mondayMenu;
+  two.value = row.tuesdayMenu;
+  three.value = row.wednesdayMenu;
+  four.value = row.thursdayMenu;
+  five.value = row.fridayMenu;
+  six.value = row.saturdayMenu;
+  seven.value = row.sundayMenu;
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
@@ -348,13 +349,13 @@ function handleCancel() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
-  one.value = ''
-  two.value = ''
-  three.value = ''
-  four.value = ''
-  five.value = ''
-  six.value = ''
-  seven.value = ''
+  one.value = "";
+  two.value = "";
+  three.value = "";
+  four.value = "";
+  five.value = "";
+  six.value = "";
+  seven.value = "";
   dlgVisible.value = false;
   lookVisible.value = false;
 }
@@ -365,17 +366,17 @@ function editFormChange(queryParams: MenuFileDataFace) {
   }
   let params = Object.assign(queryParams, form.value);
   params.mondayMenu = one.value;
-  params.tuesdayMenu = two.value
-  params.wednesdayMenu = three.value
-  params.thursdayMenu = four.value
-  params.fridayMenu = five.value
-  params.saturdayMenu = six.value
-  params.sundayMenu = seven.value
+  params.tuesdayMenu = two.value;
+  params.wednesdayMenu = three.value;
+  params.thursdayMenu = four.value;
+  params.fridayMenu = five.value;
+  params.saturdayMenu = six.value;
+  params.sundayMenu = seven.value;
   if (form.value.operType) {
-    if (!imagePath.value) {
-      message.error("请上传图片");
-      return false;
-    }
+    // if (!imagePath.value) {
+    //   message.error("请上传图片");
+    //   return false;
+    // }
     params.documentUrl = imagePath.value;
     delete params.id;
     addMenuFile(params).then((res) => {
@@ -386,12 +387,13 @@ function editFormChange(queryParams: MenuFileDataFace) {
       }, 1000);
     });
   } else {
-    if (!params.documentUrl && !imagePath.value) {
-      message.error("请上传图片");
-      return false;
-    } else if (!params.documentUrl && imagePath.value) {
-      params.documentUrl = imagePath.value;
-    }
+    // if (!params.documentUrl && !imagePath.value) {
+    //   message.error("请上传图片");
+    //   return false;
+    // } else if (!params.documentUrl && imagePath.value) {
+    //   params.documentUrl = imagePath.value;
+    // }
+    params.documentUrl = imagePath.value;
     editMenuFile(params.id, params).then((res) => {
       dlgVisible.value = false;
       message.success("修改成功");
@@ -489,48 +491,76 @@ onMounted(() => {
         :span="24"
         labelWidth="130px"
       >
-      <template #oneSlot>
-        <div style="display: flex;margin-left: -68px;">
-          <span style="width: 82px;">周一菜谱</span>
-          <rich-Editor v-model="one" v-if="dlgVisible" :height="400"></rich-Editor>
-        </div>
-      </template>
-      <template #twoSlot>
-        <div style="display: flex;margin-left: -68px;">
-          <span style="width: 82px;">周二菜谱</span>
-          <rich-Editor v-model="two" v-if="dlgVisible" :height="400"></rich-Editor>
-        </div>
-      </template>
-      <template #threeSlot>
-        <div style="display: flex;margin-left: -68px;">
-          <span style="width: 82px;">周三菜谱</span>
-          <rich-Editor v-model="three" v-if="dlgVisible" :height="400"></rich-Editor>
-        </div>
-      </template>
-      <template #fourSlot>
-        <div style="display: flex;margin-left: -68px;">
-          <span style="width: 82px;">周四菜谱</span>
-          <rich-Editor v-model="four" v-if="dlgVisible" :height="400"></rich-Editor>
-        </div>
-      </template>
-      <template #fiveSlot>
-        <div style="display: flex;margin-left: -68px;">
-          <span style="width: 82px;">周五菜谱</span>
-          <rich-Editor v-model="five" v-if="dlgVisible" :height="400"></rich-Editor>
-        </div>
-      </template>
-      <template #sixSlot>
-        <div style="display: flex;margin-left: -68px;">
-          <span style="width: 82px;">周六菜谱</span>
-          <rich-Editor v-model="six" v-if="dlgVisible" :height="400"></rich-Editor>
-        </div>
-      </template>
-      <template #sevenSlot>
-        <div style="display: flex;margin-left: -68px;">
-          <span style="width: 82px;">周日菜谱</span>
-          <rich-Editor v-model="seven" v-if="dlgVisible" :height="400"></rich-Editor>
-        </div>
-      </template>
+        <template #oneSlot>
+          <div style="display: flex; margin-left: -68px">
+            <span style="width: 82px">周一菜谱</span>
+            <rich-Editor
+              v-model="one"
+              v-if="dlgVisible"
+              :height="400"
+            ></rich-Editor>
+          </div>
+        </template>
+        <template #twoSlot>
+          <div style="display: flex; margin-left: -68px">
+            <span style="width: 82px">周二菜谱</span>
+            <rich-Editor
+              v-model="two"
+              v-if="dlgVisible"
+              :height="400"
+            ></rich-Editor>
+          </div>
+        </template>
+        <template #threeSlot>
+          <div style="display: flex; margin-left: -68px">
+            <span style="width: 82px">周三菜谱</span>
+            <rich-Editor
+              v-model="three"
+              v-if="dlgVisible"
+              :height="400"
+            ></rich-Editor>
+          </div>
+        </template>
+        <template #fourSlot>
+          <div style="display: flex; margin-left: -68px">
+            <span style="width: 82px">周四菜谱</span>
+            <rich-Editor
+              v-model="four"
+              v-if="dlgVisible"
+              :height="400"
+            ></rich-Editor>
+          </div>
+        </template>
+        <template #fiveSlot>
+          <div style="display: flex; margin-left: -68px">
+            <span style="width: 82px">周五菜谱</span>
+            <rich-Editor
+              v-model="five"
+              v-if="dlgVisible"
+              :height="400"
+            ></rich-Editor>
+          </div>
+        </template>
+        <template #sixSlot>
+          <div style="display: flex; margin-left: -68px">
+            <span style="width: 82px">周六菜谱</span>
+            <rich-Editor
+              v-model="six"
+              v-if="dlgVisible"
+              :height="400"
+            ></rich-Editor>
+          </div>
+        </template>
+        <template #sevenSlot>
+          <div style="display: flex; margin-left: -68px">
+            <span style="width: 82px">周日菜谱</span>
+            <rich-Editor
+              v-model="seven"
+              v-if="dlgVisible"
+              :height="400"
+            ></rich-Editor>
+          </div>
+        </template>
       </cu-form>
     </cu-dialog>
     <cu-dialog
