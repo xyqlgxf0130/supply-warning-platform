@@ -1,13 +1,13 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
 
-export function stationHexList<T>(data:object,params:object) {
+export function stationHexList<T>(data: object, params: object) {
 	return request<respFace<T>>(
 		{
-			url:"stationHex/query",
+			url: "stationHex/query",
 			method: "post",
 			data,
-            params,
+			params,
 		}
 	)
 }
@@ -22,7 +22,7 @@ export function addStationHex(data: object) {
 	)
 }
 
-export function editStationHex(data: object,id?: string) {
+export function editStationHex(data: object, id?: string) {
 	return request(
 		{
 			url: "stationHex/" + id,
@@ -37,6 +37,16 @@ export function delStationHex(id?: string) {
 		{
 			url: "stationHex/" + id,
 			method: "DELETE",
+		}
+	)
+}
+
+export function getStationHex(params: object) {
+	return request(
+		{
+			url: "stationHex/getStationHex",
+			method: "get",
+			params,
 		}
 	)
 }

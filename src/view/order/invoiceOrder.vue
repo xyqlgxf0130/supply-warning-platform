@@ -9,7 +9,7 @@ import {
   examine,
 } from "@/api/order/invoiceOrder";
 import { OrderJoggleFace } from "@/interface/order";
-import { stationHexList } from "@/api/merchant/entryManage"; //接口
+import { stationHexList, getStationHex } from "@/api/merchant/entryManage"; //接口
 import { EntryDataFace } from "@/interface/merchant";
 import {
   entryVehicleClass,
@@ -22,7 +22,8 @@ import { shopList } from "@/api/merchant/shop";
 import { ShopDataFace } from "@/interface/merchant";
 import jsonTool from "@/utils/jsonTool";
 import { message, Modal } from "@/utils/ui";
-import datetool from '@/utils/dateTool';
+import datetool from "@/utils/dateTool";
+import { ElLoading } from "element-plus";
 const txnSearchDate = datetool.dayRange(0);
 
 const loading = ref(false);
@@ -418,6 +419,7 @@ const shenheData = refdata.itemsRef([
     disabled: true,
   },
   {
+    selectProps: {},
     label: "入站口编号",
     propName: "enStationHex",
     span: 24,
@@ -491,13 +493,15 @@ const editForm = ref<null | HTMLFormElement>(null);
 const shenheForm = ref<null | HTMLFormElement>(null);
 const actFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const searchItems = jsonTool.arrayToJson(searchFiled.value, "propName");
+const shenheItems = jsonTool.arrayToJson(shenheData.value, "propName");
 
 async function getshopData() {
   const mchPayOptions = await shopList<ShopDataFace>(
     {},
     { page: 1, pageSize: 99 }
   );
-  actFormItems.exitStation.options = searchItems.exitStation.options =
+  // actFormItems.exitStation.options =
+  searchItems.exitStation.options = shenheItems.exitStation.options =
     mchPayOptions.rows.map((item) => {
       return {
         label: item.shopName,
@@ -522,19 +526,6 @@ async function searchStation(query: any) {
     };
   });
 }
-
-// async function getEntryData() {
-//   const mchPayOptions = await stationHexList<EntryDataFace>(
-//     {},
-//     { page: 1, pageSize: 999999 }
-//   );
-//   actFormItems.enStationHex.options = mchPayOptions.rows.map((item) => {
-//     return {
-//       label: item.stationName + "/" + item.stationHex,
-//       value: item.stationHex,
-//     };
-//   });
-// }
 
 async function getTableData() {
   loading.value = true;
@@ -666,6 +657,7 @@ function bianji(row: OrderJoggleFace) {
 const showPic = ref("");
 const showPicList = ref([] as any);
 function shenhe(row: OrderJoggleFace) {
+  enteyData(row.enStationHex);
   let {
     id,
     enStationHex,
@@ -696,9 +688,21 @@ function shenhe(row: OrderJoggleFace) {
         img: JSON.parse(img),
       });
     }
-    showPic.value = JSON.parse(img)[0];
+    if (JSON.parse(img)) {
+      showPic.value = JSON.parse(img)[0];
+    }
     showPicList.value = [showPic.value];
   });
+}
+
+async function enteyData(val: string) {
+  const stationOptions: any = await getStationHex({ stationHex: val });
+  shenheItems.enStationHex.options = [
+    {
+      label: stationOptions.stationName + "/" + stationOptions.stationHex,
+      value: stationOptions.stationHex,
+    },
+  ];
 }
 
 function choosePic(e: string) {
@@ -748,7 +752,6 @@ function shenheFormChange(queryParams: OrderJoggleFace) {
 
 onMounted(() => {
   getshopData();
-  // getEntryData();
 });
 </script>
 

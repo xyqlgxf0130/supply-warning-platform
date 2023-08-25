@@ -675,6 +675,14 @@ export const asyncRouterMap = [
         component: () => import('@/view/merchant/mchApp.vue'),
       },
       {
+        path: '/fee-Type',
+        name: 'feeType',
+        meta: {
+            title: '缴费类型',
+        },
+        component:  () => import('@/view/merchant/feeType.vue'),
+      },
+      {
         path: '/mch-pay',
         name: 'mchPay',
         meta: {
@@ -705,6 +713,14 @@ export const asyncRouterMap = [
           title: '终端操作员',
         },
         component: () => import('@/view/merchant/posTeller.vue'),
+      },
+      {
+        path: '/qrcode-params',
+        name: 'qrcodeParams',
+        meta: {
+          title: '二维码参数',
+        },
+        component: () => import('@/view/merchant/qrcodeParams.vue'),
       },
       {
         path: '/qrcode-url',

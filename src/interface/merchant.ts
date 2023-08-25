@@ -15,6 +15,18 @@ export interface lssuBankDataFace {
   userWalletInfo: string | object
 }
 
+export interface FeeTypeDataFace {
+  id?: string
+  orgCode: string
+  orgName: string
+  feeTypeCode: number | string
+  feeTypeName: string
+  urlPath: string
+  updTime: Date
+  updName: string
+  addType: boolean
+}
+
 interface BankInfo {
   id: string,
   name: string
@@ -223,6 +235,20 @@ export interface QrcodeUrlDataFace {
   crtName: string
   updTime: Date
   updName: string
+}
+
+// 二维码信息查询
+export interface QrcodeParamsDataFace {
+  id: any
+  orgCode: string
+  orgName: string
+  headName: string
+  headUrl: string
+  crtTime: Date
+  crtName: string
+  updTime: Date
+  updName: string
+  type:string
 }
 
 // 门店信息查询

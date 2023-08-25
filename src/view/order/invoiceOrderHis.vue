@@ -55,30 +55,30 @@ const tableCols = refdata.columnsRef([
     propName: "mvLicense",
     width: "140px",
   },
-  {
-    label: "移动支付平台订单号",
-    propName: "mblPayPlatNumber",
-  },
+  // {
+  //   label: "移动支付平台订单号",
+  //   propName: "mblPayPlatNumber",
+  // },
   {
     label: "金额(分)",
     propName: "totalToll",
     precision: 2,
     width: "140px",
   },
+  // {
+  //   label: "付费方式",
+  //   propName: "payMethod",
+  //   options: payMethodList,
+  //   width: "100px",
+  // },
+  // {
+  //   label: "发送标识",
+  //   propName: "status",
+  //   options: statusList,
+  //   width: "150px",
+  // },
   {
-    label: "付费方式",
-    propName: "payMethod",
-    options: payMethodList,
-    width: "100px",
-  },
-  {
-    label: "发送标识",
-    propName: "status",
-    options: statusList,
-    width: "150px",
-  },
-  {
-    label: "存在标识",
+    label: "处理标识",
     propName: "checkFlag",
     options: invoiceCheckFlag,
     width: "150px",
@@ -88,11 +88,11 @@ const tableCols = refdata.columnsRef([
     propName: "updTime",
     width: "180px",
   },
-  {
-    label: "修改次数",
-    propName: "cnt",
-    width: "100px",
-  },
+  // {
+  //   label: "修改次数",
+  //   propName: "cnt",
+  //   width: "100px",
+  // },
 ]);
 
 const searchFiled = refdata.itemsRef([
@@ -115,16 +115,16 @@ const searchFiled = refdata.itemsRef([
     placeholder: "请填写出站编码",
     showSpecs: true,
   },
+  // {
+  //   selectProps: {},
+  //   label: "发送标识",
+  //   propName: "status",
+  //   options: statusList,
+  //   placeholder: "请选择发送标识",
+  // },
   {
     selectProps: {},
-    label: "发送标识",
-    propName: "status",
-    options: statusList,
-    placeholder: "请选择发送标识",
-  },
-  {
-    selectProps: {},
-    label: "存在标识",
+    label: "处理标识",
     propName: "checkFlag",
     options: invoiceCheckFlag,
     placeholder: "请选择存在标识",
@@ -167,19 +167,16 @@ const fieldData = refdata.itemsRef([
     disabledDate:true
   },
   {
-    selectProps: {},
-    label: "车牌号",
+  label: "车牌号",
     propName: "carPlate",
-    placeholder: "请选择车牌号",
+    placeholder: "请输入车牌号",
     rules: [
       {
         required: true,
-        message: "请选择车牌号",
+        message: "请输入车牌号",
       },
     ],
     span: 12,
-    showSpecs: true,
-    remoteMethod: searchCar,
   },
 ]);
 
@@ -199,28 +196,6 @@ async function getshopData() {
       label: item.shopName,
       value: item.shopNo,
       flag: item.shopNo,
-    };
-  });
-}
-
-async function searchCar(query: any) {
-  if (!query) {
-    return;
-  }
-  const mchCarOptions = await VipMonthCarList<MCarDataFace>(
-    { plateNo: query },
-    { page: 1, pageSize: 99 }
-  );
-  actFormItems.carPlate.options = mchCarOptions.rows.map((item) => {
-    plateType.map((site) => {
-      if (item.plateType == site.value) {
-        item.plateTypeAmt = site.label;
-      }
-    });
-    return {
-      label: item.plateNo,
-      value: item.plateNo,
-      flag: item.plateTypeAmt,
     };
   });
 }
@@ -314,6 +289,7 @@ onMounted(() => {
           name="invoiceHis:send"
           label="推送"
           color="blue"
+          v-if="scope.checkFlag == '2'"
         >
         </cu-button>
       </template>

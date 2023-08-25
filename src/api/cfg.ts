@@ -94,8 +94,10 @@ export const statusList = [
 ]
 
 export const invoiceCheckFlag = [
-  { value: '1', label: '存在' },
-  { value: '2', label: '不存在' },
+  { value: '1', label: '无需处理' },
+  { value: '2', label: '待处理' },
+  { value: '3', label: '已处理' },
+
 ]
 
 //钱包类型
@@ -704,10 +706,10 @@ export const tellerFuncStr = [
 
 //二维码类型
 export const qrcodeTypeStr = [
-  { value: '1', label: '首页二维码', color: 'red' },
-  { value: '2', label: '金额二维码', color: 'blue' },
-  { value: '3', label: '产品二维码', color: 'green' },
-  { value: '4', label: '增订二维码', color: 'gray' },
+  { value: '1', label: '金额二维码', color: 'red' },
+  { value: '2', label: '金额房号码', color: 'blue' },
+  { value: '3', label: '机构金额码', color: 'green' },
+  { value: '4', label: '订单二维码', color: 'gray' },
 ]
 
 //上下架状态
@@ -723,6 +725,11 @@ export const validStatusStr = [
   { value: '2', label: '无效', color: 'red' },
 ]
 
+export const headNameList = [
+  { value: 'AlipayClient', label: '支付宝', color: 'blue' },
+  { value: 'MicroMessenger', label: '微信', color: 'green' },
+  { value: 'Bankabc', label: '农行', color: 'green' },
+]
 
 //APP类型
 export const appTypeStr = [
@@ -730,6 +737,7 @@ export const appTypeStr = [
   { value: '2', label: '公众号', color: 'orange' },
   { value: '3', label: '小程序', color: 'green' },
   { value: '4', label: 'APP', color: 'pink' },
+  { value: '5', label: '农行', color: 'green' },
 ]
 
 //性别

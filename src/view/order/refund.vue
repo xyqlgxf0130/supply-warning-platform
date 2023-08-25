@@ -248,8 +248,9 @@ async function onRefundChange(queryParams: OrderRefundFormFace) {
 
 function handleRefundOk(e: any) {
   //启动from表单里的提交editFormChange回调处理方法
-  editForm.value?.submitForm(onRefundChange);
-  dlgVisible.value = false;
+  if (editForm.value) {
+    editForm.value.submitForm(onRefundChange);
+  }
 }
 function handleCancel() {
   editForm.value?.resetForm();

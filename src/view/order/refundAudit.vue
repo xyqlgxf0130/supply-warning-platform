@@ -127,6 +127,7 @@ const descCols = refdata.columnsRef([
   { label: "应缴人", propName: "replaceName", propCode: "phone" },
   { label: "状态", propName: "status", options: txnStatus },
   { label: "入账商户", propName: "merName", propCode: "merNo", span: 2 },
+  { label: "备注", propName: "memo", span: 2 },
 ]);
 
 const tableCols = refdata.columnsRef(orderCols);

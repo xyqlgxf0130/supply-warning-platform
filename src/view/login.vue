@@ -33,6 +33,7 @@ const initform = reactive({
   newPassword: '',
   newPassword1: '',
 });
+let isFirstValidation = true;
 
 let validPwd = async (rule: object, value: string) => {
   if (value === '') {
@@ -45,6 +46,10 @@ let validPwd = async (rule: object, value: string) => {
 };
 let validateValidCode = async (rule: object, value: string) => {
   if (value !== chkCode.value) {
+    if (isFirstValidation) {
+      makeCode(4);
+      isFirstValidation = false; // 将标志位设为false
+    }
     return Promise.reject('验证码错误！');
   }
   return Promise.resolve();
@@ -66,6 +71,7 @@ const initRules = reactive({
 });
 
 async function editFormChange(formEl: FormInstance | undefined) {
+  isFirstValidation = true;
   if (typeof formEl == 'undefined') return;
   await formEl.validate((valid, fields) => {
     if (valid) {

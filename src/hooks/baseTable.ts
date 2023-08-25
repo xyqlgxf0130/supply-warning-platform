@@ -1,9 +1,10 @@
 import { Ref, ref, reactive, onMounted } from 'vue'
+import { file } from '@/api/fileApi'
 
 export interface paginationFace {
     pageSizes: number[]
     total: number
-    page: number
+    current: number
     pageSize: number
     layout: string
 }
@@ -11,17 +12,19 @@ export interface paginationFace {
 export interface tablePropsFace<T> {
     api?: (
         search: Partial<T>,
-        pageParams: Partial<{ page: number; pageSize: number }>
+        pageParams: Partial<{ current: number; pageSize: number }>
     ) => Promise<T>
     pageOptions?: Partial<paginationFace> | null
     isPage?: boolean,
     resKey?: string,
     initParams?: Partial<T>
+    url?: any,
+    saveName?: any
 }
 
 export interface TableActionType<T> {
     searchTable: (params: Partial<T>) => void
-    exportTable?: (exportInfo: { key: string; saveName: string }) => void
+    exportTable?: (exportInfo: { url: string; saveName: string }) => void
     getTableData: () => void
     // addRows: (row: T) => void
     // delRows: (row: T) => void
@@ -38,6 +41,8 @@ export function useTable<T>(
         isPage = true,
         initParams,
         resKey = 'rows',
+        url,
+        saveName
     } = tableProps
     const data: Ref<T[]> = ref([])
 
@@ -45,7 +50,7 @@ export function useTable<T>(
     let pagination = reactive({
         pageSizes: [10, 20, 30, 50],
         total: 0,
-        page: 1,
+        current: 1,
         pageSize: 20,
         layout: 'total,prev,pager,next'
     } as paginationFace)
@@ -60,8 +65,8 @@ export function useTable<T>(
         let pageParams = {}
         // isPage判断是否有分页
         if (isPage) {
-            const { page, pageSize } = pagination
-            pageParams = { page, pageSize }
+            const { current, pageSize } = pagination
+            pageParams = { page: current, pageSize }
         }
         data.value = []
         // 普通表格api请求
@@ -87,10 +92,20 @@ export function useTable<T>(
         search.value = params
 
         if (isPage) {
-            pagination.page = 1
+            pagination.current = 1
             pagination.pageSize = 20
         }
         getTableData()
+    }
+
+    // 导出
+
+    const exportTable = () => {
+        try {
+            Download(url, { ...initParams, ...(search.value) }, saveName)
+        } catch (error) {
+            console.log("导出失败", "error");
+        }
     }
 
     onMounted(() => {
@@ -100,6 +115,7 @@ export function useTable<T>(
     const methods: TableActionType<T> = {
         searchTable,
         getTableData,
+        exportTable
     }
     return reactive({
         methods,
@@ -109,4 +125,8 @@ export function useTable<T>(
             loading
         }
     })
+}
+
+export function Download(url: string, params: any, saveFile: string) {
+    return file.export(url, params, saveFile)
 }
