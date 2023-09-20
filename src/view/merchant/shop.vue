@@ -1,43 +1,43 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { shopList, addShop, editShop, delShop } from '@/api/merchant/shop';
-import { mchPayList } from '@/api/merchant/mchPay';
-import { ShopDataFace, MchPayDataFace } from '@/interface/merchant';
-import { PaginationFace, FormItemFace } from '@/components/types/uiFace';
-import { message, Modal } from '@/utils/ui';
-import { provinceCityFace } from '@/interface/indexFace';
-import { email, mobile, integer } from '@/utils/ui/RegExp';
-import { shopStatus } from '@/api/cfg';
-import { getProvinceCity } from '@/api/base/index';
-import jsonTool from '@/utils/jsonTool';
-import { refdata } from '@/hooks/refdata';
-import dayjs from 'dayjs';
+import { onMounted, ref, nextTick } from "vue";
+import { shopList, addShop, editShop, delShop } from "@/api/merchant/shop";
+import { mchPayList } from "@/api/merchant/mchPay";
+import { ShopDataFace, MchPayDataFace } from "@/interface/merchant";
+import { PaginationFace, FormItemFace } from "@/components/types/uiFace";
+import { message, Modal } from "@/utils/ui";
+import { provinceCityFace } from "@/interface/indexFace";
+import { email, mobile, integer } from "@/utils/ui/RegExp";
+import { shopStatus } from "@/api/cfg";
+import { getProvinceCity } from "@/api/base/index";
+import jsonTool from "@/utils/jsonTool";
+import { refdata } from "@/hooks/refdata";
+import dayjs from "dayjs";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: '机构号',
-    propName: 'orgName',
-    propCode: 'orgCode',
-    width: '200px',
+    label: "机构号",
+    propName: "orgName",
+    propCode: "orgCode",
+    width: "200px",
   },
   {
-    label: '支付商户编号',
-    propName: 'merNo',
-    width: '150px',
+    label: "支付商户编号",
+    propName: "merNo",
+    width: "150px",
   },
   {
-    label: '线上支付商户编号',
-    propName: 'merNoLine',
-    width: '150px',
+    label: "线上支付商户编号",
+    propName: "merNoLine",
+    width: "150px",
   },
   {
-    label: '门店',
-    propName: 'shopName',
-    propCode: 'shopNo',
-    width: '300px',
+    label: "门店",
+    propName: "shopName",
+    propCode: "shopNo",
+    width: "300px",
   },
   // {
   //   label: "注册名称",
@@ -50,20 +50,20 @@ const tableCols = refdata.columnsRef([
   //     width:'100px'
   // },
   {
-    label: '地区',
-    propName: 'provinceName',
-    propShow: ['cityName', 'areaName'],
-    width: '250px',
+    label: "地区",
+    propName: "provinceName",
+    propShow: ["cityName", "areaName"],
+    width: "250px",
   },
   {
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     switchProps: {
-      name: 'shop:swtich',
+      name: "shop:swtich",
       onChange: statusChg,
     },
     options: shopStatus,
-    width: '100px',
+    width: "100px",
   },
   // {
   //   label: "楼层",
@@ -81,19 +81,19 @@ const tableCols = refdata.columnsRef([
   //   width: "100px",
   // },
   {
-    label: '商户地址',
-    propName: 'maddress',
-    width: '300px',
+    label: "商户地址",
+    propName: "maddress",
+    width: "300px",
   },
   {
-    label: '联系人',
-    propName: 'linkMan',
-    width: '100px',
+    label: "联系人",
+    propName: "linkMan",
+    width: "100px",
   },
   {
-    label: '联系电话',
-    propName: 'linkTel',
-    width: '120px',
+    label: "联系电话",
+    propName: "linkTel",
+    width: "120px",
   },
   // {
   //   label: "电子邮箱",
@@ -136,56 +136,57 @@ const tableCols = refdata.columnsRef([
   //   width: "150px",
   // },
   {
-    label: '店铺介绍',
-    propName: 'mchDesc',
-    width: '150px',
+    label: "店铺介绍",
+    propName: "mchDesc",
+    width: "150px",
   },
   {
-    label: '更新时间',
-    propName: 'updTime',
-    width: '160px',
+    label: "更新时间",
+    propName: "updTime",
+    width: "160px",
   },
   {
-    label: '更新人',
-    propName: 'updName',
-    width: '100px',
+    label: "更新人",
+    propName: "updName",
+    width: "100px",
   },
 ]);
 
 const fieldData = refdata.itemsRef([
   {
-    label: '机构名称',
+    label: "机构名称",
     orgSelect: {},
-    propName: 'orgCode',
-    placeholder: '请选择机构名称',
+    propName: "orgCode",
+    placeholder: "请选择机构名称",
+    onChange: getMchPayData,
   },
   {
-    merSelect: {},
-    label: '商户',
-    propName: 'merNo',
-    placeholder: '请选择商户',
+    selectProps: {},
+    label: "商户",
+    propName: "merNo",
+    placeholder: "请选择商户",
   },
   {
     inputProps: {},
-    label: '门店编号',
-    propName: 'shopNo',
-    placeholder: '请输入门店编号',
+    label: "门店编号",
+    propName: "shopNo",
+    placeholder: "请输入门店编号",
     rules: [
       {
         required: true,
-        message: '请填写门店编号',
+        message: "请填写门店编号",
       },
     ],
   },
   {
     inputProps: {},
-    label: '门店名称',
-    propName: 'shopName',
-    placeholder: '请输入门店名称',
+    label: "门店名称",
+    propName: "shopName",
+    placeholder: "请输入门店名称",
     rules: [
       {
         required: true,
-        message: '请填写门店名称',
+        message: "请填写门店名称",
       },
     ],
   },
@@ -226,69 +227,69 @@ const fieldData = refdata.itemsRef([
   {
     // type: "cascader",
     cascaderProps: {},
-    label: '省市区',
-    propName: 'provinceCity',
-    placeholder: '请选择省市区',
+    label: "省市区",
+    propName: "provinceCity",
+    placeholder: "请选择省市区",
     rules: [
       {
         required: true,
-        message: '请选择省市区',
+        message: "请选择省市区",
       },
     ],
     replaceFields: {
-      children: 'children',
-      label: 'label',
-      key: 'value',
-      value: 'value',
+      children: "children",
+      label: "label",
+      key: "value",
+      value: "value",
     },
   },
   {
     inputProps: {},
-    label: '商户地址',
-    propName: 'maddress',
-    placeholder: '请输入商户地址',
+    label: "商户地址",
+    propName: "maddress",
+    placeholder: "请输入商户地址",
   },
   {
     inputProps: {},
-    label: '联系人',
-    propName: 'linkMan',
-    placeholder: '请输入联系人',
+    label: "联系人",
+    propName: "linkMan",
+    placeholder: "请输入联系人",
     rules: [
       {
         max: 5,
-        message: '五个字以内',
+        message: "五个字以内",
       },
     ],
   },
   {
     inputProps: {},
-    label: '联系电话',
-    propName: 'linkTel',
-    placeholder: '请输入联系人手机号码',
+    label: "联系电话",
+    propName: "linkTel",
+    placeholder: "请输入联系人手机号码",
     rules: [
       {
         pattern: mobile,
-        message: '不是手机号',
+        message: "不是手机号",
       },
     ],
   },
   {
     inputProps: {},
-    label: '操作员编号',
-    propName: 'merTeller',
-    placeholder: '请输入操作员编号',
+    label: "操作员编号",
+    propName: "merTeller",
+    placeholder: "请输入操作员编号",
   },
   {
     inputProps: {},
-    label: '支付渠道编号',
-    propName: 'channelNo',
-    placeholder: '请输入支付渠道编号',
+    label: "支付渠道编号",
+    propName: "channelNo",
+    placeholder: "请输入支付渠道编号",
   },
   {
-    merSelect: {},
-    label: '线上支付商户号',
-    propName: 'merNoLine',
-    placeholder: '请输入线上支付商户号',
+    selectProps: {},
+    label: "线上支付商户号",
+    propName: "merNoLine",
+    placeholder: "请输入线上支付商户号",
   },
   // {
   //   inputProps: {},
@@ -371,64 +372,70 @@ const fieldData = refdata.itemsRef([
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: '机构名称',
+    label: "机构名称",
     orgSelect: {},
-    propName: 'orgCode',
-    placeholder: '请选择机构名称',
+    propName: "orgCode",
+    placeholder: "请选择机构名称",
   },
   {
     inputProps: {},
-    label: '门店编号',
-    propName: 'shopNo',
-    placeholder: '请填写门店编号',
+    label: "门店编号",
+    propName: "shopNo",
+    placeholder: "请填写门店编号",
   },
   {
     inputProps: {},
-    label: '门店名称',
-    propName: 'shopName',
-    placeholder: '请填写门店名称',
+    label: "门店名称",
+    propName: "shopName",
+    placeholder: "请填写门店名称",
   },
   {
     selectProps: {},
-    label: '状态',
-    propName: 'status',
-    placeholder: '请选择状态',
+    label: "状态",
+    propName: "status",
+    placeholder: "请选择状态",
     options: shopStatus,
   },
   {
     inputProps: {},
-    label: '联系人',
-    propName: 'linkMan',
-    placeholder: '请填写联系人',
+    label: "联系人",
+    propName: "linkMan",
+    placeholder: "请填写联系人",
   },
   {
     inputProps: {},
-    label: '联系电话',
-    propName: 'linkTel',
-    placeholder: '请填写联系人手机号码',
+    label: "联系电话",
+    propName: "linkTel",
+    placeholder: "请填写联系人手机号码",
   },
 ]);
-const actFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+const actFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const tableData = ref([] as ShopDataFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
 
 /**
- * 获取数据相关
- * start
- */
-async function getOptions() {}
-/**
  * 获取支付商户数组
  * 参数 orgCode：value
  * @param value
  */
 async function getMchPayData(value: string) {
-  const mchPayOptions = await mchPayList<MchPayDataFace>({ orgCode: value }, { page: 1, pageSize: 99 });
+  const mchPayOptions = await mchPayList<MchPayDataFace>(
+    { orgCode: value },
+    { page: 1, pageSize: 99 }
+  );
   let mchPayItem = actFormItems.merNo;
   let merNoLineItem = actFormItems.merNoLine;
-  if (mchPayItem) mchPayItem.options = merNoLineItem.options = mchPayOptions.rows;
+  if (mchPayItem)
+    mchPayItem.options = merNoLineItem.options = mchPayOptions.rows.map(
+      (item) => {
+        return {
+          label: item.merName,
+          value: item.merNo,
+        };
+      }
+    );
 }
 
 async function getPrCi() {
@@ -482,17 +489,17 @@ function editFormChange(queryParams: ShopDataFace) {
 
   if (form.value.operType) {
     delete params.id;
-    addShop(params).then(res => {
+    addShop(params).then((res) => {
       dlgVisible.value = false;
-      message.success('新增成功');
+      message.success("新增成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
     });
   } else {
-    editShop(params.id, params).then(res => {
+    editShop(params.id, params).then((res) => {
       dlgVisible.value = false;
-      message.success('修改成功');
+      message.success("修改成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -519,12 +526,16 @@ function handleCancel() {
  * start
  */
 function add() {
-  fieldData.value.forEach(item => {
+  fieldData.value.forEach((item) => {
     switch (item.propName) {
-      case 'orgCode':
+      case "orgCode":
         item.disabled = false;
         break;
-      case 'merNo':
+      case "merNo":
+        item.disabled = false;
+        item.options = [];
+        break;
+      case "merNoLine":
         item.disabled = false;
         item.options = [];
         break;
@@ -543,17 +554,47 @@ function add() {
 }
 //修改
 async function edit(row: ShopDataFace) {
-  fieldData.value.forEach(item => {
+  fieldData.value.forEach((item) => {
     switch (item.propName) {
-      case 'orgCode':
+      case "orgCode":
         item.disabled = true;
         break;
-      case 'merNo':
+      case "merNo":
         getMchPayData(row.orgCode);
         break;
     }
   });
-  let { id, orgCode, shopNo, shopName, regName, floor, mchAlias, mchPic, status, province, city, area, maddress, linkMan, linkTel, emall, merType, signDate, expDate, contractNo, settleBank, bankName, settleAccno, settleAccnoName, mchDesc, merNo, merTeller, channelNo, merNoLine } = row;
+  let {
+    id,
+    orgCode,
+    shopNo,
+    shopName,
+    regName,
+    floor,
+    mchAlias,
+    mchPic,
+    status,
+    province,
+    city,
+    area,
+    maddress,
+    linkMan,
+    linkTel,
+    emall,
+    merType,
+    signDate,
+    expDate,
+    contractNo,
+    settleBank,
+    bankName,
+    settleAccno,
+    settleAccnoName,
+    mchDesc,
+    merNo,
+    merTeller,
+    channelNo,
+    merNoLine,
+  } = row;
   form.value = {
     operType: false,
     id,
@@ -601,20 +642,20 @@ async function edit(row: ShopDataFace) {
   });
 }
 function statusChg(checked: Boolean, row: any) {
-  console.log('checked', checked);
+  console.log("checked", checked);
   row.status = checked ? 2 : 3;
   editShop(row.id, row).then(() => {
     getTableData();
-    message.success('状态切换成功');
+    message.success("状态切换成功");
   });
 }
 //删除操作
 function del(row: ShopDataFace) {
   Modal.confirm({
-    title: '确定删除操作？',
+    title: "确定删除操作？",
     onOk() {
       delShop(row.id).then(() => {
-        message.success('删除成功');
+        message.success("删除成功");
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -625,7 +666,6 @@ function del(row: ShopDataFace) {
 }
 
 onMounted(() => {
-  getOptions();
   getPrCi();
 });
 </script>
@@ -633,21 +673,53 @@ onMounted(() => {
 <template>
   <div>
     <cu-action :form-items="searchFiled" @search="searchChange">
-      <cu-button name="shop:add" type="primary" icon="plus" @click="add">新增</cu-button>
+      <cu-button name="shop:add" type="primary" icon="plus" @click="add"
+        >新增</cu-button
+      >
     </cu-action>
 
-    <cu-table :columns="tableCols" :data-list="tableData" :pagination="pageOptions" :loading="loading" @pagechange="getTableData" :scroll="{ x: 4000 }">
+    <cu-table
+      :columns="tableCols"
+      :data-list="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      @pagechange="getTableData"
+      :scroll="{ x: 4000 }"
+    >
       <template #provinceName="{ scope }">
-        <span>{{ `${scope.provinceName} - ${scope.cityName} - ${scope.areaName}` }}</span>
+        <span>{{
+          `${scope.provinceName} - ${scope.cityName} - ${scope.areaName}`
+        }}</span>
       </template>
 
       <template #action="{ scope }">
-        <cu-button iconName="edit" @click="edit(scope)" shape="round" size="small" name="shop:edit"> </cu-button>
-        <cu-button @click="del(scope)" size="small" shape="round" name="shop:del" iconName="del" color="red"> </cu-button>
+        <cu-button
+          iconName="edit"
+          @click="edit(scope)"
+          shape="round"
+          size="small"
+          name="shop:edit"
+        >
+        </cu-button>
+        <cu-button
+          @click="del(scope)"
+          size="small"
+          shape="round"
+          name="shop:del"
+          iconName="del"
+          color="red"
+        >
+        </cu-button>
       </template>
     </cu-table>
-    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
-      <cu-form :form-items="fieldData" ref="editForm" label-width="120px"> </cu-form>
+    <cu-dialog
+      :title="form.operType ? '新增' : '修改'"
+      :visible="dlgVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+    >
+      <cu-form :form-items="fieldData" ref="editForm" label-width="120px">
+      </cu-form>
     </cu-dialog>
   </div>
 </template>

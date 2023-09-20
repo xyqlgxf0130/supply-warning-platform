@@ -7,6 +7,7 @@ import { message, Modal } from '@/utils/ui';
 import { URL } from '@/utils/ui/RegExp';
 import { statusSwitch, bankDefault } from '@/api/cfg';
 import { refdata } from '@/hooks/refdata';
+import shopOrderDetail from "@/view/merchant/shopOrderDetail.vue";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -387,6 +388,11 @@ function statusChg(checked: Boolean, row: MchPayDataFace) {
     message.success('修改成功');
   });
 }
+
+const shopRef = ref();
+function orderDetail(row: MchPayDataFace){
+  shopRef.value?.handleDetail(row);
+}
 </script>
 
 <template>
@@ -397,6 +403,7 @@ function statusChg(checked: Boolean, row: MchPayDataFace) {
     <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }">
         <button-grp>
+          <!-- <cu-button @click="orderDetail(scope)" label="明细" size="small" shape="round" name="mchPay:shopDetail"  color="blue"> </cu-button> -->
           <cu-button @click="edit(scope)" size="small" shape="round" name="mchPay:edit" iconName="edit" color="blue"> </cu-button>
           <cu-button @click="del(scope)" size="small" shape="round" name="mchPay:del" iconName="del" color="red"> </cu-button>
         </button-grp>
@@ -405,6 +412,8 @@ function statusChg(checked: Boolean, row: MchPayDataFace) {
     <cu-dialog width="800px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
       <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="120px"> </cu-form>
     </cu-dialog>
+
+    <shopOrderDetail ref="shopRef"></shopOrderDetail>
   </div>
 </template>
 

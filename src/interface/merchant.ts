@@ -315,6 +315,7 @@ export interface posInfoDataFace {
 }
 
 export interface posTellerDataFace {
+  orgCode:string
   id: any
   tellerNo: string
   tellerName: string

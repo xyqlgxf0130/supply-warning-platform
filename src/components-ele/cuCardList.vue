@@ -11,7 +11,7 @@
       >
         <div style="padding: 14px">
           <span>
-            <span>{{ i.label }}：</span>
+            <span style="font-weight: bold;">{{ i.label }}：</span>
             <span
               >{{ o[i.propName]
               }}<span v-if="i.propCode">【{{ o[i.propCode] }}】</span></span

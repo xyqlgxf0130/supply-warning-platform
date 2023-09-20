@@ -43,7 +43,7 @@ const tableCols = refdata.columnsRef([
     label: "门店",
     propCode: "shopName",
     propName: "shopNo",
-    width:'200px'
+    width: "200px",
   },
   {
     label: "pos名称",
@@ -69,18 +69,19 @@ const tableCols = refdata.columnsRef([
 ]);
 
 const fieldData = refdata.itemsRef([
-  // {
-  //   label: "机构名称",
-  //   orgSelect: {},
-  //   propName: "orgCode",
-  //   placeholder: "请选择机构名称",
-  //   rules: [
-  //     {
-  //       required: true,
-  //       message: "请选择机构名称",
-  //     },
-  //   ],
-  // },
+  {
+    label: "机构名称",
+    orgSelect: {},
+    propName: "orgCode",
+    placeholder: "请选择机构名称",
+    rules: [
+      {
+        required: true,
+        message: "请选择机构名称",
+      },
+    ],
+    onChange: getMchPayData,
+  },
   {
     inputProps: {},
     label: "操作员名称",
@@ -116,6 +117,7 @@ const fieldData = refdata.itemsRef([
         message: "请选择门店号",
       },
     ],
+    onChange: getPos,
   },
   {
     selectProps: {},
@@ -176,15 +178,28 @@ const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
 
-async function getshopData() {
+async function getMchPayData(value: string) {
   const mchPayOptions = await shopList<ShopDataFace>(
-    {},
+    { orgCode: value },
     { page: 1, pageSize: 99 }
   );
   actFormItems.shopNo.options = mchPayOptions.rows.map((item) => {
     return {
       label: item.shopName,
       value: item.shopNo,
+    };
+  });
+}
+
+async function getPos(value: string) {
+  const mchPayOptions = await posInfoList<posInfoDataFace>(
+    { shopNo: value },
+    { page: 1, pageSize: 99 }
+  );
+  actFormItems.posNo.options = mchPayOptions.rows.map((item) => {
+    return {
+      label: item.posName,
+      value: item.posNo,
     };
   });
 }
@@ -204,13 +219,12 @@ async function getposData() {
     {},
     { page: 1, pageSize: 99 }
   );
-  actFormItems.posNo.options = searchItems.posNo.options =
-    mchPayOptions.rows.map((item) => {
-      return {
-        label: item.posName,
-        value: item.posNo,
-      };
-    });
+  searchItems.posNo.options = mchPayOptions.rows.map((item) => {
+    return {
+      label: item.posName,
+      value: item.posNo,
+    };
+  });
 }
 
 async function getTableData() {
@@ -288,8 +302,16 @@ function handleCancel() {
  */
 function add() {
   fieldData.value.forEach((item) => {
-    if (item.propName == "orgCode") {
-      item.disabled = false;
+    switch (item.propName) {
+      case "orgCode":
+        item.disabled = false;
+        break;
+      case "shopNo":
+        item.options = [];
+        break;
+      case "posNo":
+        item.options = [];
+        break;
     }
   });
   if (editForm.value) {
@@ -301,11 +323,19 @@ function add() {
 //修改
 async function edit(row: posTellerDataFace) {
   fieldData.value.forEach((item) => {
-    if (item.propName == "orgCode") {
-      item.disabled = true;
+    switch (item.propName) {
+      case "orgCode":
+        item.disabled = true;
+        break;
+      case "shopNo":
+        getMchPayData(row.orgCode);
+        break;
+      case "posNo":
+        getPos(row.shopNo);
+        break;
     }
   });
-  let { id, tellerName, tellerNo, posNo, pwd,shopNo } = row;
+  let { id, tellerName, tellerNo, posNo, pwd, shopNo } = row;
   form.value = {
     operType: false,
     id,
@@ -319,7 +349,7 @@ async function edit(row: posTellerDataFace) {
         tellerNo,
         posNo,
         pwd,
-        shopNo
+        shopNo,
       });
     }
   });
@@ -341,7 +371,6 @@ function del(row: posTellerDataFace) {
 }
 
 onMounted(() => {
-  getshopData();
   getposData();
 });
 </script>

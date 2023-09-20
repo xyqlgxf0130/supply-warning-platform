@@ -25,6 +25,7 @@
         </template>
       </el-table-column>
       <!--type="expand"  -->
+      <slot name="left-columns"></slot>
       <el-table-column type="expand" v-if="expandCols.length && props.expandShow">
         <template #default="{ row }">
           <slot name="expand" v-bind:scope="row">

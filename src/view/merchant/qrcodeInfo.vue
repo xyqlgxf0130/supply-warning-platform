@@ -201,7 +201,7 @@ function searchChange(searchParams: object) {
 async function getMchPayData(value?: string, merNo?: string) {
   const mchPayOptions = await mchPayList<MchPayDataFace>(
     { orgCode: value },
-    { page: 1, pageSize: 99 }
+    { page: 1, pageSize: 999 }
   );
   let mchPayItem = actFormItems.merNo;
   let mchPaySearchItem = actSearchItems.merNo;

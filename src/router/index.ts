@@ -1,7 +1,8 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import layout from '@/components/layout/index.vue'
 
-export const sysName = "公路集团管理后台"
+const VERSION = import.meta.env.VITE_APP_BASE_VERSION
+export const sysName = VERSION == '1' ? "公路集团管理后台" : "商管平台"
 export const moduleIds = ['acqManage', 'vipInfo', 'adminSys']
 /***
  * showItem: true,   not show subMenu, will only show children MenuItem
@@ -30,8 +31,7 @@ export const routes = [
     path: "/login",
     name: "login",
     hidden: true,
-    //component: Test,
-    component: () => import('@/view/login.vue'),
+    component: () => import(VERSION == '1' ? '@/view/loginHighWay.vue' : '@/view/loginYXH.vue'),
   },
 ]
 
@@ -651,6 +651,14 @@ export const asyncRouterMap = [
     component: layout,
     children: [
       {
+        path: '/indexFlow',
+        name: 'indexFlow',
+        meta: {
+          title: '操作流程',
+        },
+        component: () => import('@/view/merchant/indexFlow.vue'),
+      },
+      {
         path: '/batchManage',
         name: 'batchManage',
         meta: {
@@ -678,9 +686,9 @@ export const asyncRouterMap = [
         path: '/fee-Type',
         name: 'feeType',
         meta: {
-            title: '缴费类型',
+          title: '缴费类型',
         },
-        component:  () => import('@/view/merchant/feeType.vue'),
+        component: () => import('@/view/merchant/feeType.vue'),
       },
       {
         path: '/mch-pay',

@@ -20,6 +20,7 @@ const tableCols = refdata.columnsRef([
     label: "站点",
     propName: "shopNo",
     propCode: "shopName",
+    width:'200px',
   },
   {
     label: "pos",
@@ -39,11 +40,21 @@ const tableCols = refdata.columnsRef([
   {
     label: "交易金额",
     propName: "txnAmt",
-    width:'200px'
+    width:'200px',
+    precision: 2,
   },
   {
     label: "交易笔数",
     propName: "txnCnt",
+  },
+  {
+    label: "退款金额",
+    propName: "refundAmt",
+    precision: 2,
+  },
+  {
+    label: "退款笔数",
+    propName: "refundCnt",
   },
 ]);
 const searchFiled = refdata.itemsRef([

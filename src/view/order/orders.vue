@@ -9,12 +9,13 @@ import {
   statisticss,
 } from "@/api/order/order";
 import { orderFace, OrderLookupFace } from "@/interface/order";
+import { posInfoList } from "@/api/merchant/posInfo";
 import { shopList } from "@/api/merchant/shop";
-import { ShopDataFace } from "@/interface/merchant";
+import { ShopDataFace, posInfoDataFace } from "@/interface/merchant";
 import { message, Modal } from "@/utils/ui";
 import refundForm from "./refund.vue";
 import datetool from "@/utils/dateTool";
-import jsonTool from '@/utils/jsonTool';
+import jsonTool from "@/utils/jsonTool";
 const txnSearchDate = datetool.dayRange(-7);
 
 const loading = ref(false);
@@ -155,6 +156,20 @@ const fieldData = refdata.itemsRef([
       },
     ],
     span: 24,
+    onChange: getPos,
+  },
+  {
+    selectProps: {},
+    label: "终端",
+    propName: "posNo",
+    placeholder: "请选择终端",
+    rules: [
+      {
+        required: true,
+        message: "请选择终端",
+      },
+    ],
+    span: 24,
   },
   {
     datePicker: {
@@ -181,18 +196,30 @@ const searchItems = jsonTool.arrayToJson(searchFiled.value, "propName");
 const actFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const editForm = ref<null | HTMLFormElement>(null);
 
+async function getPos(value: string) {
+  const posOptions = await posInfoList<posInfoDataFace>(
+    { shopNo: value },
+    { page: 1, pageSize: 99 }
+  );
+  actFormItems.posNo.options = posOptions.rows.map((item) => {
+    return {
+      label: item.posName + '/' +item.posNo,
+      value: item.posNo,
+    };
+  });
+}
+
 async function getshopData() {
   const mchPayOptions = await shopList<ShopDataFace>(
     {},
     { page: 1, pageSize: 99 }
   );
-  searchItems.shopNo.options = actFormItems.shopNo.options =
-    mchPayOptions.rows.map((item) => {
-      return {
-        label: item.shopName,
-        value: item.shopNo,
-      };
-    });
+  actFormItems.shopNo.options = mchPayOptions.rows.map((item) => {
+    return {
+      label: item.shopName,
+      value: item.shopNo,
+    };
+  });
 }
 
 async function getTableData() {
@@ -276,6 +303,13 @@ const buttons = [
 ];
 
 function statistics() {
+  fieldData.value.forEach((item) => {
+    switch (item.propName) {
+      case "posNo":
+        item.options = [];
+        break;
+    }
+  });
   if (editForm.value) {
     editForm.value.resetForm();
   }
@@ -303,6 +337,7 @@ function onFormListChange(queryParams: any) {
   let params = {
     shopNo: queryParams.shopNo,
     transDate: queryParams.transDate,
+    posNo:queryParams.posNo,
   };
   statisticss(params).then((res) => {
     message.success("汇总成功");

@@ -1,13 +1,20 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted, onUpdated, onUnmounted, UnwrapRef } from 'vue';
-import { useUserStore } from '@/store/user';
-import { useRouter } from 'vue-router';
-import { Md5 } from 'ts-md5';
-import jsSha256 from 'js-sha256';
-import type { FormInstance, FormRules } from 'element-plus';
-import { expertPwd } from '@/utils/ui/RegExp';
-import { initUserPwd } from '@/api/base';
-import { message, Modal } from '@/utils/ui';
+import {
+  ref,
+  reactive,
+  onMounted,
+  onUpdated,
+  onUnmounted,
+  UnwrapRef,
+} from "vue";
+import { useUserStore } from "@/store/user";
+import { useRouter } from "vue-router";
+import { Md5 } from "ts-md5";
+import jsSha256 from "js-sha256";
+import type { FormInstance, FormRules } from "element-plus";
+import { expertPwd } from "@/utils/ui/RegExp";
+import { initUserPwd } from "@/api/base";
+import { message, Modal } from "@/utils/ui";
 // import { editUserPwd } from "@/api/base/user";
 
 interface formstate {
@@ -22,24 +29,24 @@ const route = useRouter();
 const initPwdShow = ref<boolean>(false);
 const initFormRef = ref();
 const form: UnwrapRef<formstate> = reactive({
-  loginName: '',
-  inputpassword: '',
-  password: '',
-  vcode: '',
+  loginName: "",
+  inputpassword: "",
+  password: "",
+  vcode: "",
 });
 const initform = reactive({
-  loginName: '',
-  oldPassword: '',
-  newPassword: '',
-  newPassword1: '',
+  loginName: "",
+  oldPassword: "",
+  newPassword: "",
+  newPassword1: "",
 });
 let isFirstValidation = true;
 
 let validPwd = async (rule: object, value: string) => {
-  if (value === '') {
-    return Promise.reject('请输入登录密码');
+  if (value === "") {
+    return Promise.reject("请输入登录密码");
   } else if (!expertPwd.test(value)) {
-    return Promise.reject('登录密码必须8位包含【数字、字母和字符】');
+    return Promise.reject("登录密码必须8位包含【数字、字母和字符】");
   } else {
     return Promise.resolve();
   }
@@ -50,29 +57,31 @@ let validateValidCode = async (rule: object, value: string) => {
       makeCode(4);
       isFirstValidation = false; // 将标志位设为false
     }
-    return Promise.reject('验证码错误！');
+    return Promise.reject("验证码错误！");
   }
   return Promise.resolve();
 };
 
 const rules = reactive({
-  inputpassword: [{ required: true, trigger: 'blur', message: '请输入登录密码' }],
-  loginName: [{ required: true, trigger: 'blur', message: '请输入登录账号' }],
+  inputpassword: [
+    { required: true, trigger: "blur", message: "请输入登录密码" },
+  ],
+  loginName: [{ required: true, trigger: "blur", message: "请输入登录账号" }],
   vcode: [
-    { required: true, trigger: 'blur', message: '请输入验证码' },
-    { required: true, trigger: 'blur', validator: validateValidCode },
+    { required: true, trigger: "blur", message: "请输入验证码" },
+    { required: true, trigger: "blur", validator: validateValidCode },
   ],
 });
 
 const initRules = reactive({
-  oldPassword: [{ required: true, validator: validPwd, trigger: 'blur' }],
-  newPassword: [{ required: true, validator: validPwd, trigger: 'blur' }],
-  newPassword1: [{ required: true, validator: validPwd, trigger: 'blur' }],
+  oldPassword: [{ required: true, validator: validPwd, trigger: "blur" }],
+  newPassword: [{ required: true, validator: validPwd, trigger: "blur" }],
+  newPassword1: [{ required: true, validator: validPwd, trigger: "blur" }],
 });
 
 async function editFormChange(formEl: FormInstance | undefined) {
   isFirstValidation = true;
-  if (typeof formEl == 'undefined') return;
+  if (typeof formEl == "undefined") return;
   await formEl.validate((valid, fields) => {
     if (valid) {
       let values: formstate = form;
@@ -84,11 +93,11 @@ async function editFormChange(formEl: FormInstance | undefined) {
         })
         .then(() => {
           setTimeout(() => {
-            route.push('/');
+            route.push("/");
           }, 1000);
         })
-        .catch(err => {
-          if (err.code == '21001') {
+        .catch((err) => {
+          if (err.code == "21001") {
             initform.loginName = form.loginName;
             // console.log("=====init pwd=====>", initPwdShow)
             initPwdShow.value = true;
@@ -107,18 +116,18 @@ function handleOk() {
     let params = JSON.parse(JSON.stringify(initform));
     params.oldPassword = passwdEnc(params.oldPassword, params.loginName);
     params.newPassword = passwdEnc(params.newPassword, params.loginName);
-    console.log('首次改密码===========');
+    console.log("首次改密码===========");
     // 首次改密码
-    initUserPwd(params).then(res => {
+    initUserPwd(params).then((res) => {
       initFormRef.value.resetFields();
       initPwdShow.value = false;
-      form.inputpassword = '';
+      form.inputpassword = "";
     });
   });
 }
 
 function handleCancel() {
-  initform.loginName = '';
+  initform.loginName = "";
   initPwdShow.value = false;
 }
 function passwdEnc(pwd: string, loginName: string) {
@@ -128,19 +137,19 @@ function passwdEnc(pwd: string, loginName: string) {
   return pwdEnc;
 }
 
-const identifyCodes = '1234567890';
-let chkCode = ref('');
+const identifyCodes = "1234567890";
+let chkCode = ref("");
 function randomNum(min: number, max: number) {
   return Math.floor(Math.random() * (max - min) + min);
 }
 
 function makeCode(len: number) {
-  let identifyCode = '';
+  let identifyCode = "";
   for (let i = 0; i < len; i++) {
     identifyCode += identifyCodes[randomNum(0, identifyCodes.length)];
   }
   chkCode.value = identifyCode;
-  console.log('chkCode.value====>', chkCode.value);
+  console.log("chkCode.value====>", chkCode.value);
   return identifyCode;
 }
 makeCode(4);
@@ -151,44 +160,89 @@ makeCode(4);
     <!-- <div class="bg-1"></div>
     <div class="bg-2"></div> -->
     <el-row class="content">
-      <el-col :span="12" class="content-lt">
+      <el-col :span="8" :offset="4" class="content-lt">
         <div class="lt-bg"></div>
       </el-col>
       <el-col :span="12" class="content-rt">
         <div class="login-box">
-          <div class="title">公路集团管理后台</div>
+          <div class="title">商管平台</div>
           <el-form :model="form" :rules="rules" ref="formRef">
             <el-form-item prop="loginName">
-              <el-input placeholder="请输入登录账号" prefix-icon="User" size="large" v-model="form.loginName"> </el-input>
+              <el-input
+                placeholder="请输入登录账号"
+                prefix-icon="User"
+                size="large"
+                v-model="form.loginName"
+              >
+              </el-input>
             </el-form-item>
             <el-form-item prop="inputpassword">
-              <el-input placeholder="请输入登录密码" prefix-icon="Lock" size="large" show-password v-model="form.inputpassword" @keyup.enter="editFormChange(formRef)" type="password" />
+              <el-input
+                placeholder="请输入登录密码"
+                prefix-icon="Lock"
+                size="large"
+                show-password
+                v-model="form.inputpassword"
+                @keyup.enter="editFormChange(formRef)"
+                type="password"
+              />
             </el-form-item>
             <el-form-item prop="vcode">
               <div style="display: flex">
                 <div>
-                  <el-input placeholder="请输入验证码" size="large" v-model="form.vcode" @keyup.enter="editFormChange(formRef)" />
+                  <el-input
+                    placeholder="请输入验证码"
+                    size="large"
+                    v-model="form.vcode"
+                    @keyup.enter="editFormChange(formRef)"
+                  />
                 </div>
                 <code-image :code="chkCode" @click="makeCode(4)"></code-image>
               </div>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" class="sub-btn" @click="editFormChange(formRef)"> 登录 </el-button>
+              <el-button
+                type="primary"
+                class="sub-btn"
+                @click="editFormChange(formRef)"
+              >
+                登录
+              </el-button>
             </el-form-item>
           </el-form>
         </div>
       </el-col>
     </el-row>
-    <el-dialog title="初始化密码" v-model="initPwdShow" :before-close="handleCancel">
+    <el-dialog
+      title="初始化密码"
+      v-model="initPwdShow"
+      :before-close="handleCancel"
+    >
       <el-form :model="initform" :rules="initRules" ref="initFormRef">
         <el-form-item prop="oldPassword" label="原密码">
-          <el-input type="password" placeholder="请输入原密码" prefix-icon="Lock" v-model="initform.oldPassword" />
+          <el-input
+            type="password"
+            placeholder="请输入原密码"
+            prefix-icon="Lock"
+            v-model="initform.oldPassword"
+          />
         </el-form-item>
         <el-form-item prop="newPassword" label="新密码">
-          <el-input type="password" placeholder="请输入新密码" prefix-icon="Lock" show-password v-model="initform.newPassword" />
+          <el-input
+            type="password"
+            placeholder="请输入新密码"
+            prefix-icon="Lock"
+            show-password
+            v-model="initform.newPassword"
+          />
         </el-form-item>
         <el-form-item prop="newPassword1" label="新密码">
-          <el-input type="password" placeholder="再次输入新密码" prefix-icon="Lock" v-model="initform.newPassword1" />
+          <el-input
+            type="password"
+            placeholder="再次输入新密码"
+            prefix-icon="Lock"
+            v-model="initform.newPassword1"
+          />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -205,7 +259,9 @@ makeCode(4);
 .login-body {
   width: 100vw;
   height: 100vh;
-  background: linear-gradient(180deg, #e7f3fe 0%, #45b8fc 100%);
+  background: url("../assets/images/back.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 
   .content {
     width: 1080px;
@@ -230,14 +286,13 @@ makeCode(4);
       justify-content: center;
       border-radius: 18px 0 0 18px;
       // background: linear-gradient(180deg, #8dd0f7 0%, #e7f3fe 100%);
-      background-image: linear-gradient(90deg, #78cbfc 0%, #ffffff 100%);
 
       .lt-bg {
-        background: url('../assets/images/loginbox1-bg.png');
+        background: url("../assets/images/backIcon.png");
         background-repeat: no-repeat;
         background-size: 100% 100%;
-        width: 400px;
-        height: 545px;
+        width: 330px;
+        height: 260px;
       }
     }
 
@@ -264,10 +319,9 @@ makeCode(4);
         .sub-btn {
           width: 100%;
           height: 50px;
-          // background-color: #319c8b;
-          background: linear-gradient(90deg, #0068fc 0%, #37c1ff 100%);
+          background-color: #319c8b;
           box-shadow: -1px 6px 11px -4px rgba(0, 0, 0, 0.5);
-          border-radius: 8px;
+          border-radius: 26px;
           font-size: 22px;
           font-family: PingFangSC-Medium, PingFang SC;
           border: none;
@@ -296,7 +350,7 @@ makeCode(4);
               width: 100px;
               height: 1px;
               background-color: #319c8b;
-              content: '';
+              content: "";
               position: absolute;
               left: 0;
               top: 20px;
@@ -306,7 +360,7 @@ makeCode(4);
               width: 100px;
               height: 1px;
               background-color: #319c8b;
-              content: '';
+              content: "";
               position: absolute;
               right: 0;
               top: 20px;
@@ -323,7 +377,7 @@ makeCode(4);
             .wechat {
               background-repeat: no-repeat;
               background-size: 100% 100%;
-              background: url('../assets/images/login-wechat.png');
+              background: url("../assets/images/login-wechat.png");
               width: 52px;
               height: 52px;
               border-radius: 50%;

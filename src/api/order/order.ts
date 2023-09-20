@@ -86,19 +86,19 @@ export const orderCols = [
 		label: "机构",
 		propName: "orgCode",
 		propCode: "orgName",
-		width: "200px",
+		width: "280px",
 	},
 	{
 		label: '订单类型',
 		propName: 'orderType',
 		options: orderTypes,
-		width: '90px'
+		width: '150px'
 	},
 	{
 		label: '商户',
 		propName: 'merNo',
 		propCode: "merName",
-		width: '300px',
+		width: '400px',
 		copy: true,
 	},
 	{
@@ -112,25 +112,25 @@ export const orderCols = [
 		label: '支付类型',
 		propName: 'payType',
 		options: payTypes,
-		width: '90px'
+		width: '150px'
 	},
 	{
 		label: '交易金额',
 		propName: 'txnAmt',
-		width: '90px',
+		width: '150px',
 		align: 'right',
 		precision: 2,
 	},
 	{
 		label: '交易时间',
 		propName: 'txnTime',
-		width: '160px'
+		width: '200px'
 	},
 	{
 		label: '状态',
 		propName: 'status',
 		options: txnStatus,
-		width: '90px'
+		width: '150px'
 	},
 	{
 		label: '车牌号码',
@@ -141,7 +141,7 @@ export const orderCols = [
 		label: '车牌类型',
 		propName: 'carType',
 		options: plateType,
-		width: '90px'
+		width: '150px'
 	},
 	{
 		label: '商户订单号',
@@ -170,7 +170,7 @@ export const orderCols = [
 	{
 		label: '已退金额',
 		propName: 'refundAmt',
-		width: '90px',
+		width: '150px',
 		align: 'right',
 		precision: 2,
 	},
@@ -203,7 +203,7 @@ export const orderCols = [
 		label: '订单结算',
 		propName: 'settFlag',
 		options: settFlagList,
-		width: '90px'
+		width: '150px'
 	},
 	{
 		label: '班次号',
