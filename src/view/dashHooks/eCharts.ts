@@ -153,16 +153,11 @@ export function mchPayLogData(dayNum = '7'): Promise<EChartsOption> {
 export function stationLogData(dayNum = '7'): Promise<EChartsOption> {
     return new Promise(async (resolve) => {
         const stationData: any = await shopQuery({ dayNum })
-        console.log('stationData', stationData);
-
-        var shopData = {} as any;
+        var shopData = [] as any;
         stationData.forEach(function (item: any) {
-            if (!shopData[item.shopName]) {
-                shopData[item.shopName] = [];
-            }
-            shopData[item.shopName].push({
-                amount: item.transAmt,
-                count: item.transCnt
+            shopData.push({
+                name: item.shopName,
+                value: item.transAmt
             });
         });
 
@@ -177,17 +172,11 @@ export function stationLogData(dayNum = '7'): Promise<EChartsOption> {
             series: []
         }
 
-        Object.keys(shopData).forEach(function (shopName) {
+        Object.keys(shopData).forEach(function () {
             options.series.push({
-                name: shopName,
                 type: 'pie',
                 radius: '50%',
-                data: shopData[shopName].map(function (item: any) {
-                    return {
-                        name: shopName,
-                        value: item.amount,
-                    };
-                }),
+                data: shopData,
                 emphasis: {
                     itemStyle: {
                         shadowBlur: 10,
