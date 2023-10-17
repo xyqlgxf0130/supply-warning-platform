@@ -11,6 +11,7 @@ import { downloadTemp } from "@/api/export/xls";
 import { message } from "@/utils/ui/";
 
 const loading = ref(false);
+const choosed = ref(true);
 const pageOptions = refdata.pageOptions();
 const resultCols = refdata.columnsRef([
   {
@@ -169,6 +170,7 @@ const searchField = refdata.itemsRef([
       query: {},
     },
     propName: "import",
+    disabled: choosed,
   },
   {
     inputProps: {},
@@ -346,6 +348,7 @@ function downloadBatchTemp() {
 }
 
 function onOrgSelect(code: String) {
+  choosed.value = false
   let uploadItem = searchField.value[1];
   uploadItem.disabled = !code;
   uploadItem.uploadProps.query = {

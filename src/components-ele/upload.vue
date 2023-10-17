@@ -62,7 +62,11 @@
               <el-icon @click.stop="seeDetail(img.url as string)">
                 <ZoomIn />
               </el-icon>
-              <el-icon @click.stop="removeBannerImage(img.url as string)" style="margin-left: 10px;" v-if="!disabled">
+              <el-icon
+                @click.stop="removeBannerImage(img.url as string)"
+                style="margin-left: 10px"
+                v-if="!disabled"
+              >
                 <Delete />
               </el-icon>
               <!-- <span v-if="props.maxCount > 1">点击空白处继续上传</span> -->
@@ -221,7 +225,7 @@ const getListType = computed(() => {
 });
 
 const beforeUpload = (file: any) => {
-  // console.log("beforeUpload===>", file);
+  console.log("beforeUpload===>", file);
   let fileType = props.fileType;
   let isFileType = true;
   if (props.fileType.indexOf("image") > -1)
@@ -232,10 +236,12 @@ const beforeUpload = (file: any) => {
   }
 
   if (!isFileType) {
+    loading.value = false;
     message.error(`${file.name} ` + props.acceptTip);
   }
   const isLt = file.size / 1024 / 1024 < props.maxSize;
   if (!isLt) {
+    loading.value = false;
     message.error("Image must smaller than " + props.maxSize + "MB!");
   }
   return isFileType && isLt; // || Upload.LIST_IGNORE;

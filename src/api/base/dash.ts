@@ -39,3 +39,24 @@ export function shopTop(data:object) {
 		}
 	)
 }
+
+export function vipCount(data:object) {
+	return request(
+		{
+			url:"dash/vipCount",
+			method: "post",
+			data,
+		}
+	)
+}
+
+
+export function shopMap(data:object) {
+	return request(
+		{
+			url:"dash/shopMap",
+			method: "post",
+			data,
+		}
+	)
+}

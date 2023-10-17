@@ -85,7 +85,7 @@
 
 export interface OperFace {
     operType: boolean | String
-    isUser?:any
+    isUser?: any
     row?: any
     [key: string]: any
 }
@@ -110,5 +110,3 @@ export interface provinceCityFace {
         parentValue: string
     }
 }
-
-
