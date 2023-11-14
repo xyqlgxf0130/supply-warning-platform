@@ -187,10 +187,14 @@ export interface PrintDeviceDataFace {
   id: any
   orgCode: number
   orgName: string
+  channelCode: string
   mchNo: string
+  posNo: string
+  woyeeSn: string
   deviceId: number
   printUserId: string | number
   printToken: string
+  printSecret: string
   printVol: string | number
   printSuffix: string | number
   printContext: string
@@ -203,6 +207,7 @@ export interface PrintDeviceDataFace {
   printMethod: string
   printCnt: number
   qrCode: string
+  isChecked: string
 }
 
 // 二维码信息查询
@@ -212,6 +217,7 @@ export interface QrcodeDataFace {
   orgName: string
   qrcodeId: string
   shopNo: string
+  shopName:string
   merNo: string
   status: string | number
   crtTime: Date
@@ -248,7 +254,7 @@ export interface QrcodeParamsDataFace {
   crtName: string
   updTime: Date
   updName: string
-  type:string
+  type: string
 }
 
 // 门店信息查询
@@ -315,7 +321,7 @@ export interface posInfoDataFace {
 }
 
 export interface posTellerDataFace {
-  orgCode:string
+  orgCode: string
   id: any
   tellerNo: string
   tellerName: string
@@ -364,6 +370,19 @@ export interface EntryDataFace {
   stationHex: string
   stationName: string
   stationNo: string
+  crtTime: Date
+  crtName: string
+  updTime: Date
+  updName: string
+}
+
+export interface ChannelDataFace {
+  id?: string
+  channelNo: string
+  channelName: string
+  userId: string
+  userToken: string
+  memo: string
   crtTime: Date
   crtName: string
   updTime: Date

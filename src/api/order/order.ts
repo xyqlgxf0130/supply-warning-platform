@@ -1,7 +1,7 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
 import { orderTypes, payTypes, txnStatus,plateType,settFlagList } from "@/api/cfg";
-
+import { file } from '../fileApi'
 
 export function orderList<T>(data: object, params: object) {
 	return request<respFace<T>>(
@@ -79,6 +79,11 @@ export function statisticss<T>(data: object) {
         }
     )
 }
+
+// 导出
+export function Download(url: string, params: any, saveFile: string) {
+	return file.export(url, params, saveFile)
+  }
 
 //order全字段==========>
 export const orderCols = [
@@ -210,4 +215,29 @@ export const orderCols = [
 		propName: 'shiftNo',
 		width: '160px',
 	},
+	{
+		label: '手机号',
+		propName: 'phone',
+		width: '160px',
+	},
+	{
+		label: '房号',
+		propName: 'houseNo',
+		width: '160px',
+	},
+	{
+		label: '客户订单号',
+		propName: 'custOrderNo',
+		width: '160px',
+	},
+	{
+		label: '打款人',
+		propName: 'payName',
+		width: '160px',
+	},
+	{
+		label: '缴费类型',
+		propName: 'typeName',
+		width: '160px',
+	}
 ]

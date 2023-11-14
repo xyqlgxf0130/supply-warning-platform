@@ -160,12 +160,6 @@ export const enterpriseType = [
   { value: 2, label: '个人', color: 'gray' },
 ]
 
-//渠道类型
-export const channelTypes = [
-  { value: 'cups', label: '银联商户', color: 'red' },
-  { value: 'o2o', label: 'O2O商户', color: 'blue' },
-]
-
 //pos机激活状态
 export const posStatus = [
   { value: '1', label: '初始', color: '' },
@@ -177,6 +171,17 @@ export const posStatus = [
 export const channelType = [
   { value: 'cups', label: '银联商户' },
   { value: 'o2o', label: 'o2o商户' },
+]
+
+//语音播报渠道
+export const deviceChannelTypes = [
+  { value: 'ZHIWANG', label: '智网' },
+  { value: 'MOTT', label: 'MOTT' },
+]
+
+export const printMethodList = [
+  { value: 'print', label: '打印', color: 'green' },
+  { value: 'notify', label: '播报' },
 ]
 
 export const carPropertiesList = [

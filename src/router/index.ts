@@ -23,7 +23,7 @@ export const routes = [
         meta: {
           title: '首页',
         },
-        component: () => import('@/view/Home.vue'),
+        component: () => import(VERSION == '1' ? '@/view/HomeHighWay.vue' : '@/view/HomeYXH.vue'),
       },
     ]
   },
@@ -105,6 +105,14 @@ export const asyncRouterMap = [
           title: '模块管理',
         },
         component: () => import('@/view/base/module.vue'),
+      },
+      {
+        path: "/paramsManage",
+        name: "paramsManage",
+        meta: {
+          title: '参数管理',
+        },
+        component: () => import('@/view/base/paramsManage.vue'),
       },
     ]
   },
@@ -761,6 +769,14 @@ export const asyncRouterMap = [
           title: '入站口管理',
         },
         component: () => import('@/view/merchant/entryManage.vue'),
+      },
+      {
+        path: '/channel',
+        name: 'channel',
+        meta: {
+          title: '设备渠道管理',
+        },
+        component: () => import('@/view/merchant/channel.vue'),
       }
     ]
   },

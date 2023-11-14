@@ -1,5 +1,6 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
+import { file } from '../fileApi'
 
 export function printDeviceList<T>(data:object,params:object) {
 	return request<respFace<T>>(
@@ -15,18 +16,28 @@ export function printDeviceList<T>(data:object,params:object) {
 export function addPrintDevice(data: object) {
 	return request(
 		{
-			url: "tPrintDevice",
+			url: "tPrintDevice/add",
 			method: "post",
 			data,
 		}
 	)
 }
 
-export function editPrintDevice(id: string, data: object) {
+export function testPushData(data: object) {
 	return request(
 		{
-			url: "tPrintDevice/" + id,
-			method: "PUT",
+			url: "tPrintDevice/pushData",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function editPrintDevice(data: object) {
+	return request(
+		{
+			url: "tPrintDevice/edit",
+			method: "post",
 			data,
 		}
 	)
@@ -39,4 +50,14 @@ export function delPrintDevice(id: string) {
 			method: "DELETE",
 		}
 	)
+}
+
+
+export function downloadTemp(fileName: any, saveName: string) {
+	file.download('/xls/downloadTemp?fileName=' + fileName, saveName)
+}
+
+// 批量导入/新增
+export function upload(data: FormData, params?: any, url = '/tPrintDevice/batchDeviceInfo') {
+	return file.upload(data, params, url)
 }

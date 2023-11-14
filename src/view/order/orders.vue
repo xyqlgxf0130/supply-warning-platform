@@ -7,6 +7,7 @@ import {
   getMerOrder,
   orderCols,
   statisticss,
+  Download,
 } from "@/api/order/order";
 import { orderFace, OrderLookupFace } from "@/interface/order";
 import { posInfoList } from "@/api/merchant/posInfo";
@@ -26,6 +27,7 @@ const searchFiled = refdata.itemsRef([
     label: "基础筛选",
     titleProps: {},
     propName: "title",
+    onChange: getOrgValue,
   },
   {
     label: "机构",
@@ -51,13 +53,14 @@ const searchFiled = refdata.itemsRef([
     inputProps: {},
     label: "商户编号",
     propName: "merNo",
-    placeholder: "请填写商户编号",
+    placeholder: "请填写完整商户编号",
   },
   {
     selectProps: {},
     label: "站点编号",
     propName: "shopNo",
     placeholder: "请选择",
+    remoteMethod: searchShop,
   },
   {
     inputProps: {},
@@ -156,6 +159,7 @@ const fieldData = refdata.itemsRef([
       },
     ],
     span: 24,
+    remoteMethod: fieldShop,
     onChange: getPos,
   },
   {
@@ -195,31 +199,68 @@ let seach = ref({} as { [key: string]: any });
 const searchItems = jsonTool.arrayToJson(searchFiled.value, "propName");
 const actFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const editForm = ref<null | HTMLFormElement>(null);
+const orgValue = ref("");
 
-async function getPos(value: string) {
-  const posOptions = await posInfoList<posInfoDataFace>(
-    { shopNo: value },
-    { page: 1, pageSize: 99 }
-  );
-  actFormItems.posNo.options = posOptions.rows.map((item) => {
-    return {
-      label: item.posName + '/' +item.posNo,
-      value: item.posNo,
-    };
-  });
+function getOrgValue(e: string) {
+  orgValue.value = e;
+  searchShop();
 }
 
-async function getshopData() {
+async function searchShop(value?: string) {
   const mchPayOptions = await shopList<ShopDataFace>(
-    {},
-    { page: 1, pageSize: 99 }
+    { queryParam: value, orgCode: orgValue.value },
+    { page: 1, pageSize: 10 }
   );
-  actFormItems.shopNo.options = mchPayOptions.rows.map((item) => {
+  searchItems.shopNo.options = mchPayOptions.rows.map((item) => {
     return {
       label: item.shopName,
       value: item.shopNo,
     };
   });
+}
+
+async function fieldShop(value: string) {
+  if (value != "") {
+    const mchPayOptions = await shopList<ShopDataFace>(
+      { queryParam: value },
+      { page: 1, pageSize: 10 }
+    );
+    actFormItems.shopNo.options = mchPayOptions.rows.map((item) => {
+      return {
+        label: item.shopName,
+        value: item.shopNo,
+      };
+    });
+  }
+}
+
+async function getshopData() {
+  const mchPayOptions = await shopList<ShopDataFace>(
+    {},
+    { page: 1, pageSize: 10 }
+  );
+  actFormItems.shopNo.options = searchItems.shopNo.options =
+    mchPayOptions.rows.map((item) => {
+      return {
+        label: item.shopName,
+        value: item.shopNo,
+      };
+    });
+}
+
+async function getPos(value: string) {
+  if (value != "") {
+    const posOptions = await posInfoList<posInfoDataFace>(
+      { shopNo: value },
+      { page: 1, pageSize: 99 }
+    );
+    actFormItems.posNo.options = posOptions.rows.map((item) => {
+      return {
+        label: item.posName + "/" + item.posNo,
+        value: item.posNo,
+      };
+    });
+  }
 }
 
 async function getTableData() {
@@ -337,11 +378,18 @@ function onFormListChange(queryParams: any) {
   let params = {
     shopNo: queryParams.shopNo,
     transDate: queryParams.transDate,
-    posNo:queryParams.posNo,
+    posNo: queryParams.posNo,
   };
   statisticss(params).then((res) => {
     message.success("汇总成功");
     dlgVisible.value = false;
+  });
+}
+
+// 导出
+function putOut() {
+  Download("/xls/order", seach.value, "当日交易").then(() => {
+    message.success("导出成功");
   });
 }
 
@@ -359,6 +407,7 @@ onMounted(() => {
       :showCount="15"
     >
       <cu-button type="primary" @click="statistics"> 汇总 </cu-button>
+      <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"

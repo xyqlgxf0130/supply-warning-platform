@@ -57,3 +57,9 @@ export interface vipDepartFace {
     updTime: Date
 }
 
+export interface ArgFace {
+    name: string
+    value: string
+    orgCode: string
+    memo: string
+}

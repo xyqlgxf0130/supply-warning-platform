@@ -407,8 +407,14 @@ const tbColumns = computed(() => {
   return tmpCols.value;
 });
 // as ColumnFace<{[key:string]:string}>[]
+
+const clearSelectKeys = () => {
+  selectedSet.clear();
+};
+
 onMounted(() => {});
 defineExpose({
+  clearSelectKeys,
   setSelectedKeys,
   getSelectedKeys,
 });

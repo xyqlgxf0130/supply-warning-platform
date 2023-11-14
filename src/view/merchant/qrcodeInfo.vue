@@ -133,6 +133,7 @@ const fieldData = refdata.itemsRef([
     label: "门店编码",
     propName: "shopNo",
     placeholder: "请输入门店编码",
+    onChange: selectShop,
   },
   {
     selectProps: {},
@@ -160,6 +161,30 @@ const fieldData = refdata.itemsRef([
       },
     ],
   },
+  {
+    inputProps: {},
+    label: "二维码名称",
+    propName: "qrcodeName",
+    placeholder: "请输入二维码名称",
+  },
+  // {
+  //   inputProps: {},
+  //   label: "二维码地址",
+  //   propName: "qrcodeUrl",
+  //   placeholder: "请输入二维码地址",
+  //   rules: [
+  //     {
+  //       required: true,
+  //       message: "请填写二维码地址",
+  //     },
+  //   ],
+  // },
+  {
+    inputProps: {},
+    label: "二维码参数",
+    propName: "qrcodeParam",
+    placeholder: "请输入二维码参数",
+  },
 ]);
 
 const actSearchItems = jsonTool.arrayToJson(searchFiled.value, "propName");
@@ -170,6 +195,14 @@ let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
 const qrVisible = ref(false);
 const qrUrl = ref("");
+const shopN = ref("");
+
+function selectShop(e: any) {
+  var elements = actFormItems.shopNo.options.filter(function (item: any) {
+    return item.value === e;
+  });
+  shopN.value = elements[0].label;
+}
 
 async function getTableData() {
   loading.value = true;
@@ -253,6 +286,7 @@ function editFormChange(queryParams: QrcodeDataFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
+  params.shopName = shopN.value;
   if (form.value.addType) {
     // delete params.id;
     addQrcode(params).then((res) => {
@@ -308,7 +342,18 @@ function add() {
 }
 //修改
 async function edit(row: QrcodeDataFace) {
-  let { qrcodeId, orgCode, shopNo, merNo, status, type } = row;
+  let {
+    qrcodeId,
+    orgCode,
+    shopNo,
+    shopName,
+    merNo,
+    status,
+    type,
+    qrcodeName,
+    qrcodeUrl,
+    qrcodeParam,
+  } = row;
   fieldData.value.forEach((item) => {
     if (item.propName == "orgCode" || item.propName == "merNo") {
       item.disabled = true;
@@ -316,6 +361,7 @@ async function edit(row: QrcodeDataFace) {
   });
   form.value.addType = false;
   dlgVisible.value = true;
+  shopN.value = shopName;
   nextTick(() => {
     if (editForm.value) {
       editForm.value.setFormVal({
@@ -325,6 +371,9 @@ async function edit(row: QrcodeDataFace) {
         merNo,
         status,
         type,
+        qrcodeName,
+        qrcodeUrl,
+        qrcodeParam,
       });
     }
   });

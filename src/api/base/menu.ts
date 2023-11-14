@@ -1,6 +1,7 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
 import { DataFace } from "@/interface/moduleFace"
+import { file } from '../fileApi'
 
 //菜单开始
 export function getmenuTree<T>(params:any) {
@@ -129,3 +130,48 @@ export function delElement(data:object) {
 	)
 }
 // 功能按钮结束
+
+// 参数管理
+export function sysArgList<T>(data:object,params:object) {
+	return request<respFace<T>>(
+		{
+			url:"sysArg/query",
+			method: "post",
+			data,
+            params,
+		}
+	)
+}
+
+export function addSysArg(data: object) {
+	return request(
+		{
+			url: "sysArg",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function editSysArg(name: string,data: object) {
+	return request(
+		{
+			url: "sysArg/" + name,
+			method: "put",
+			data,
+		}
+	)
+}
+
+export function delSysArg(name: string) {
+	return request(
+		{
+			url: "sysArg/" + name,
+			method: "DELETE",
+		}
+	)
+}
+
+export function uploadImage(data: FormData, params: any, url = '/file/uploadImage') {
+	return file.upload(data, params, url)
+}
