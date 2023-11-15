@@ -977,11 +977,11 @@
 </template>
 
 <style lang="less" scoped>
-  .action-btn {
+  /* .action-btn {
     margin-right: 10px;
 
     &:last-child {
       margin-right: 0px;
     }
-  }
+  } */
 </style>
