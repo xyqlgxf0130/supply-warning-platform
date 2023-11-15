@@ -217,3 +217,13 @@ export interface CycleDataFace {
 //   updName: string
 // }
 
+export interface MktActTypeFace {
+  orgCode: string
+  actTypeCode: string
+  actTypeName: string
+  status: string
+  updName: string
+  updTime: Date
+}
+
+

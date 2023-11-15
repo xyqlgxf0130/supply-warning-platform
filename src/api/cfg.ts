@@ -146,6 +146,12 @@ export const useMultiFlagType = [
   { value: 'N', label: '否', color: 'gray' },
 ]
 
+//是否消耗积分
+export const usePointsType = [
+  { value: '1', label: '是', color: 'green' },
+  { value: '0', label: '否', color: 'gray' },
+]
+
 //发票状态
 export const invoiceStatus = [
   { value: '0', label: '未开票', color: 'green' },
@@ -691,7 +697,7 @@ export const payTypes = [
   { value: '0', label: '未知', color: 'gray' },
   { value: '25', label: '未知', color: 'gray' },
 ]
-//代缴类型 
+//代缴类型
 export const replacePays = [
   { value: '01', label: '代付', color: 'green' },
   { value: '02', label: '自付', color: 'blue' },
@@ -791,6 +797,12 @@ export const actStatus = [
   { value: 'F', label: '禁用', color: 'red' },
   { value: 'E', label: '审核不通过', color: 'orange' },
 ]
+//活动类型状态status
+export const actTypeStatus = [
+  { value: 'O', label: '初始', color: 'orange' },
+  { value: 'S', label: '启用', color: 'green', active: true },
+  { value: 'F', label: '禁用', color: 'red' },
+]
 
 //showFlag动展示
 export const showFlags = [
@@ -836,7 +848,7 @@ export const multiFlag = [
 
 //商户控制类型
 export const merFlags = [
-  // { value: '1', label: '商户组', color: 'green' },
+  { value: '1', label: '商户组', color: 'green' },
   { value: '2', label: '商户号', color: 'blue' },
   { value: '-1', label: '不限', color: 'purple' },
 ]

@@ -1,5 +1,6 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
+import { file } from '../fileApi'
 
 export function mktActInfo<T>(data: object, params: object) {
   return request<respFace<T>>(
@@ -134,4 +135,49 @@ export function editMktActCycle(id: string, data: object) {
       data,
     }
   )
+}
+
+// 活动类型管理
+export function mktActType<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "mktActType/query",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
+export function addActType<T>(data: object) {
+  return request<T>(
+    {
+      url: "mktActType",
+      method: "post",
+      data,
+    }
+  )
+}
+
+export function editActType(id: string, data: object) {
+  return request(
+    {
+      url: `mktActType/${id}`,
+      method: "PUT",
+      data,
+    }
+  )
+}
+
+export function delActType(id: string) {
+  return request(
+    {
+      url: `mktActType/${id}`,
+      method: "DELETE",
+    }
+  )
+}
+
+export function uploadImage(data: FormData, params: any, url = '/file/uploadImage') {
+  return file.upload(data, params, url)
 }

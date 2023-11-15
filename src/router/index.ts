@@ -324,7 +324,7 @@ export const asyncRouterMap = [
       //     title: '资金统计',
       //   },
       //   component: () => import('@/view/accManage/userWalletTotal.vue'),
-      // }, 
+      // },
       {
         path: '/charge-records',
         name: 'chargeRecords',
@@ -646,6 +646,14 @@ export const asyncRouterMap = [
           title: '营销订单',
         },
         component: () => import('@/view/mktAct/mktOrder.vue'),
+      },
+      {
+        path: '/mkt-act-type',
+        name: 'mktActType',
+        meta: {
+          title: '活动类型管理',
+        },
+        component: () => import('@/view/mktAct/mktActType.vue'),
       },
     ]
   },
