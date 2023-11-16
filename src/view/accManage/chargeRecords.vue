@@ -22,11 +22,15 @@ const tableCols = refdata.columnsRef([
     width: "300px",
   },
   {
-    label: "部门",
-    propName: "departName",
-    propCode: "departNo",
-    width: "300px",
+    label: "类型",
+    propName: "txnType",
   },
+  // {
+  //   label: "部门",
+  //   propName: "departName",
+  //   propCode: "departNo",
+  //   width: "300px",
+  // },
   {
     label: "银行编号",
     propName: "bankId",
@@ -70,14 +74,14 @@ const searchFiled = refdata.itemsRef([
     defaultValue: txnSearchDate,
     placeholder: "选择时间",
   },
-  {
-    selectProps: {},
-    label: "部门",
-    propName: "departNo",
-    placeholder: "请选择部门",
-    width: "200px",
-    // onChange: getDepartInfo,
-  },
+  // {
+  //   selectProps: {},
+  //   label: "部门",
+  //   propName: "departNo",
+  //   placeholder: "请选择部门",
+  //   width: "200px",
+  //   // onChange: getDepartInfo,
+  // },
   {
     inputProps: {},
     label: "会员号",
@@ -144,11 +148,7 @@ function searchChange(searchParams: ChargeRecordFace) {
 // 获取部门
 async function getDepartOptions() {
   const departOptions = await getDepartList<departListFace[]>();
-  // console.log(departOptions);
-  // console.log('data', CanteenOptions);
   searchFormItems.departNo.options =
-    // filedFormItems.departNo.options =
-    // gatherFormItems.departNo.options =
     departOptions.map((item) => {
       return {
         label: item.departName,
@@ -185,7 +185,7 @@ function putOut() {
 onMounted(() => {
   // getTableData();
   // getCanteenOptions();
-  getDepartOptions();
+  // getDepartOptions();
   getBank();
 });
 </script>

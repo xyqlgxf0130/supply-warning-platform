@@ -17,12 +17,12 @@ const tableCols = refdata.columnsRef([
     propCode: "vipName",
     width: "400px",
   },
-  {
-    label: "部门",
-    propName: "departNo",
-    propCode: "departName",
-    width: "400px",
-  },
+  // {
+  //   label: "部门",
+  //   propName: "departNo",
+  //   propCode: "departName",
+  //   width: "400px",
+  // },
   {
     label: "余额",
     propName: "amt",
@@ -45,12 +45,12 @@ const searchFiled = refdata.itemsRef([
     propName: "vipName",
     placeholder: "请填写会员名称",
   },
-  {
-    selectProps: {},
-    label: '部门',
-    propName: 'departNo',
-    placeholder: '请选择部门',
-  },
+  // {
+  //   selectProps: {},
+  //   label: '部门',
+  //   propName: 'departNo',
+  //   placeholder: '请选择部门',
+  // },
 ]);
 
 const tableData = ref([] as WalletBalanceDataFace[]);
@@ -106,7 +106,7 @@ function putOut() {
 }
 
 onMounted(() => {
-  getDepartOptions();
+  // getDepartOptions();
 });
 </script>
 

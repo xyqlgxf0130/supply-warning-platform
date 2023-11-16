@@ -32,7 +32,7 @@ const tableCols = refdata.columnsRef([
   },
   {
     label: "参数描述",
-    propName: "memo",
+    propName: "description",
   },
 ]);
 const fieldData = refdata.itemsRef([
@@ -68,7 +68,7 @@ const fieldData = refdata.itemsRef([
   },
   {
     label: "备注", // 控件显示的文本
-    propName: "memo",
+    propName: "description",
     placeholder: "请输入备注", // 默认控件的空值文本
     span: 12,
   },
@@ -198,13 +198,13 @@ function edit(row: ArgFace) {
       item.disabled = true;
     }
   });
-  let { name, orgCode, value, memo } = row;
+  let { name, orgCode, value, description } = row;
   form.value.operType = false;
   dlgVisible.value = true;
   val.value = value;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ name, orgCode, value, memo });
+      editForm.value.setFormVal({ name, orgCode, value, description });
     }
   });
 }

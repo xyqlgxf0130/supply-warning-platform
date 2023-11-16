@@ -2,6 +2,7 @@ export interface queryParamsFace{
     code:string
     title:string
     sort?:string
+    vuePath:string
 }
 
 //form参数
@@ -19,6 +20,7 @@ export interface DataFace{
     icon?:string
     children?:DataFace[]
     parentId:string
+    vuePath:string
 }
 
 export interface ElementFace{

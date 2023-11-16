@@ -7,6 +7,7 @@ import checkToken from '../checkToken'
 import { useUserStore } from '@/store/user'
 //import * as commom from '@/config/common'
 
+const baseIP = import.meta.env.BASE_IP;
 const key = 'httpTip'
 // const BASE_URL="/api/service-admin/" //process.env.VUE_APP_BASE_API
 const BASE_URL = <string>import.meta.env.VITE_APP_BASE_URL
@@ -42,6 +43,8 @@ toServer.interceptors.request.use((config: configFace) => {
   }
   /** 设置令牌 */
   let accessToken = tokenStorage.getAccessToken()
+  let ipAddr = baseIP
+  if (ipAddr) config.headers ? config.headers['ipAddr'] = ipAddr : 'http://127.0.0.1:3000'
   if (accessToken) config.headers ? config.headers['Authorization'] = accessToken : false
   return config
 

@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path, { resolve } from "path"
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
+import os from 'os';
 
 // 按需引入element-plus
 import AutoImport from 'unplugin-auto-import/vite'
@@ -9,6 +10,32 @@ import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
 const isProduction = process.env.NODE_ENV === 'production'
+
+function getNetworkIp() {
+	let needHost = '';
+	try {
+	  const network = os.networkInterfaces();
+	  for (const dev in network) {
+		const iface = network[dev];
+		if (iface) { // 添加这个条件检查，确保iface有被定义
+		  for (let i = 0; i < iface.length; i++) {
+			const alias = iface[i];
+			if (
+			  alias.family === 'IPv4' &&
+			  alias.address !== '127.0.0.1' &&
+			  !alias.internal
+			) {
+			  needHost = alias.address;
+			}
+		  }
+		}
+	  }
+	} catch (e) {
+	  needHost = 'localhost';
+	}
+	return needHost;
+  }
+
 export default defineConfig({
 	base: "./",
 	plugins: [
@@ -81,7 +108,7 @@ export default defineConfig({
 				// target: 'https://tplus.njgljt.com.cn/',    //shengchan
 				// target: 'http://192.168.100.143:18070/', //范本地
 				// target: 'http://192.168.100.122:18070/', //ang本地
-				target: 'http://10.34.103.173:18070/', //小勇本地
+				target: 'http://10.34.103.173:18090/', //小勇本地
 				// target: 'https://ttest.woyeepay.com:50443/', //预生产
 				// target: 'http://192.168.100.232:18070/', //yuan本地
 				// target: 'http://192.168.100.162:18070/',//邓永成本地
@@ -99,7 +126,9 @@ export default defineConfig({
 			// },
 		}
 	},
-	define: {}
+	define: {
+		'import.meta.env.BASE_IP': JSON.stringify(`http://${getNetworkIp()}:${process.env.PORT || 3000}`),
+	}
 	//-end--------------------
 })
 

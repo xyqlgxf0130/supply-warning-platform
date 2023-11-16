@@ -35,6 +35,7 @@ export interface userInfoFace {
     modules: modulesFace[]
     funcElems: any[]
     memo: string
+    routerList:string[]
 }
 
 export interface modulesFace {
@@ -62,4 +63,5 @@ export interface ArgFace {
     value: string
     orgCode: string
     memo: string
+    description:string
 }

@@ -85,6 +85,18 @@ const fieldData = refdata.itemsRef([
     span: 24,
   },
   {
+    label: '菜单路径', // 控件显示的文本
+    propName: 'vuePath',
+    placeholder: '请输入菜单路径', // 默认控件的空值文本
+    rules: [
+      {
+        required: true,
+        message: '请输入菜单路径',
+      },
+    ],
+    span: 24,
+  },
+  {
     label: '图标名称', // 控件显示的文本
     propName: 'icon',
     placeholder: '请输入图标名称', // 默认控件的空值文本
@@ -226,7 +238,7 @@ function add(row: DataFace) {
   dlgVisible.value = true;
 }
 function edit(row: DataFace) {
-  let { id, code, title, icon } = row;
+  let { id, code, title, icon,vuePath } = row;
   form.value = {
     operType: false,
     id,
@@ -241,7 +253,7 @@ function edit(row: DataFace) {
   nextTick(() => {
     if (editForm.value) {
       editFormFields.code.disabled = true;
-      editForm.value.setFormVal({ title, code, icon });
+      editForm.value.setFormVal({ title, code, icon,vuePath });
     }
   });
 }
