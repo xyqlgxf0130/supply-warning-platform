@@ -26,8 +26,8 @@ export function addMktAct<T>(data: object) {
 export function editMktAct(id: string, data: object) {
   return request(
     {
-      url: `mktActInfo/${id}`,
-      method: "PUT",
+      url: `mktActInfo/editMktActInfo`,
+      method: "post",
       data,
     }
   )

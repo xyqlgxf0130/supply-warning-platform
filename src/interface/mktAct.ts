@@ -3,50 +3,48 @@ export type SearchType = Partial<MktActInfoFace>
 export interface MktActInfoFace {
   orgCode: string
   orgName: string
-  actId: string
-  actName: string
-  showFlag: string
-  actType: string
-  subFlag: string
-  start: Date
-  exp: Date
-  priority: number
-  multiFlag: string
-  merFlag: string
-  merId: string
-  sumType: string
-  sumNum: number
-  useNum: number
-  actImg: string
-  actParam: string
-  memo: string
-  status: string
-  auditName: string
-  auditTime: Date
-  auditMemo: string
-  vehicleType: string
-  promiseId: string
   acqOrgCode: string
   acqOrgName: string
-  martekType: string
-  cycleFlag: string
-  dayLimitCnt: number
-  userPoints: number
-  actShowName: string
+  actId: string
+  actName: string
+  actImg: string
   actNum: number
-  expNum: number
-  invNum: number
-  hdHelpState: string
-  hdHelpStatus: string
-  hdStatus: string
-  payType?: string
+  actParam: string
+  actShowName: string
+  actType: string
+  actTypeName: null
+  auditMemo: string
+  auditName: string
+  auditTime: Date
   crtName: string
   crtTime: Date
   updName: string
   updTime: Date
-  // shareTitle?: string | null
-  // actPic: string
-  // actSharePic: string
+  cycleFlag: string
+  dayLimitCnt: number
+  start: Date 
+  exp: Date
+  expNum: number
+  hdHelpState: string
+  hdHelpStatus: string
+  hdStatus: string
+  invNum: number
+  martekType: string
+  memo: string
+  merFlag: string
+  merId: string
+  multiFlag: string
+  priority: number
+  promiseId: string
+  status: string
+  showFlag: string
+  subFlag: string
+  sumType: string
+  sumNum: number
+  useNum: number
+  userPoints: number
+  vehicleType: string
+  titleImg:string
 }
 
 export interface MartekType {
@@ -218,10 +216,12 @@ export interface CycleDataFace {
 // }
 
 export interface MktActTypeFace {
+  id: string
   orgCode: string
   actTypeCode: string
   actTypeName: string
   status: string
+  martekType: string
   updName: string
   updTime: Date
 }

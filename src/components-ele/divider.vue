@@ -4,7 +4,7 @@
           :type = 'type'
           :direction="direction" 
           :content-position="position" >
-         <slot></slot>
+          <slot></slot>
       </el-divider>
 </template>
 <script lang="ts">
@@ -15,6 +15,8 @@ export default defineComponent({
 </script>
 
 <script lang="ts" setup>
+import { canteenLogData } from '@/view/dashHooks/eCharts'
+import { log } from 'console'
 const props = defineProps({
       direction:{
           type: String , //"vertical
@@ -35,8 +37,8 @@ const props = defineProps({
         default: 'blue'
       },
       fontWeight:{
-         type: String,
-         default: '560'       
+        type: String,
+        default: '560'       
       },
       /** 是否显示 */
       visible: {
@@ -44,6 +46,8 @@ const props = defineProps({
         default: true
       },
   })
+
+// console.log('visible', props.visible)
 
   //const text=ref('CU示例')
     

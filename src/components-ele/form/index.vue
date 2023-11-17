@@ -4,8 +4,7 @@
       <!-- <div style="{ border-top: 1px solid blue;}">xxx</div> -->
       <el-row
         :gutter="2"
-        style="
-           {
+        style="{
             border: 10px solid red;
           }
         "
@@ -13,11 +12,9 @@
         <!-- <el-col :span="formItem.span"  > -->
         <el-col v-if="props.inline">
           <template v-for="(item, index) in formItems" :span="item.span">
-            <template v-if="item.titleProps"
-              ><br v-if="index > 0" />
-              <el-form-item
-                ><cu-tag>{{ item.label }}</cu-tag></el-form-item
-              >
+            <template v-if="item.titleProps">
+            <br v-if="index > 0" />
+              <el-form-item><cu-tag>{{ item.label }}</cu-tag></el-form-item>
             </template>
             <el-form-item v-else-if="item.slot">
               <slot :name="item.slot"></slot>
@@ -28,7 +25,7 @@
         </el-col>
         <el-col v-else v-for="item in formItems" :span="item.span || props.span">
           <template v-if="item.dividerProps">
-            <cu-divider>{{ item.label }}</cu-divider>
+            <cu-divider :visible="item.visible">{{ item.label }}</cu-divider>
           </template>
           <el-form-item v-else-if="item.slot">
             <slot :name="item.slot"></slot>

@@ -1,16 +1,18 @@
 <script lang="ts" setup>
   import { onMounted, ref, nextTick } from 'vue';
-  import { showFlags, actTypes, useSubFlagType, useMultiFlagType, merFlags, sumTypes, actStatus, vehicleTypes, martekTypes, hdCycleFlags, userPoints, subFlag, multiFlag } from '@/api/cfg';
+  import { showFlags, actTypes, useSubFlagType, useMultiFlagType, merFlags, sumTypes, actStatus, vehicleTypes, martekTypes, hdCycleFlags, otherType, userPoints, subFlag, multiFlag } from '@/api/cfg';
   import { refdata } from '@/hooks/refdata';
   import datetool from '@/utils/dateTool';
   import jsonTool from '@/utils/jsonTool';
   import { mchPayList } from '@/api/merchant/mchPay'; //商户号接口
   import { useRouter, useRoute } from 'vue-router';
-  import { getMchGroupList } from '@/api/merchant/mchGroup'; //商户组接口
+  // import { getMchGroupList } from '@/api/merchant/mchGroup'; //商户组接口
   import { mktActInfo, addMktAct, editMktAct, getMartekType, mktActType, uploadImage } from '@/api/mktAct/mktAct'; //接口
   import { MktActInfoFace, MartekType, MktActTypeFace } from '@/interface/mktAct';
   import { MchPayDataFace } from '@/interface/merchant';
   import { message, Modal } from '@/utils/ui';
+import { log } from 'console';
+import { canteenLogData } from '../dashHooks/eCharts';
 
   const loading = ref(false);
   const dlgVisible = ref(false);
@@ -237,12 +239,12 @@
   ]);
 
   const fieldData = refdata.itemsRef([
-    // {
-    //   dividerProps: {},
-    //   label: '基础信息',
-    //   propName: 'divider',
-    //   span: 24,
-    // },
+    {
+      dividerProps: {},
+      label: '基础信息',
+      propName: 'basicDivider',
+      span: 24,
+    },
     {
       label: '运营机构',
       orgSelect: {},
@@ -289,6 +291,13 @@
       options: martekTypes,
       placeholder: '请选择营销模式',
       span: 8,
+      rules: [
+        {
+          required: true,
+          message: '请选择营销模式',
+        },
+      ],
+      onChange: changeMartekType,
     },
     {
       selectProps: {},
@@ -302,7 +311,7 @@
           message: '请填写活动类型',
         },
       ],
-      // onChange: shareInfo,
+      onChange: changeActType,
     },
 
     {
@@ -380,6 +389,12 @@
       },
       placeholder: '活动时间范围',
       span: 16,
+      rules: [
+        {
+          required: true,
+          message: '请选择活动时间范围',
+        },
+      ],
     },
 
     {
@@ -398,6 +413,7 @@
       options: merFlags,
       placeholder: '请选择商户控制类型',
       span: 8,
+      defaultValue:'-1',
       rules: [
         {
           required: true,
@@ -412,20 +428,15 @@
       propName: 'merId',
       placeholder: '请选择商户',
       span: 8,
-      rules: [
-        {
-          required: true,
-          message: '请选择商户',
-        },
-      ],
+      defaultValue:'-1',
+      disabled: true,
+      // rules: [
+      //   {
+      //     required: true,
+      //     message: '请选择商户',
+      //   },
+      // ],
     },
-
-    // {
-    //   dividerProps: {},
-    //   label: '限制条件',
-    //   propName: 'divider',
-    //   span: 24,
-    // },
     {
       selectProps: {},
       label: '数量类型',
@@ -461,6 +472,7 @@
       options: actStatus,
       placeholder: '请选择活动状态',
       span: 8,
+      defaultValue:'O',
       rules: [
         {
           required: true,
@@ -468,29 +480,13 @@
         },
       ],
     },
-
-    {
-      inputProps: {},
-      label: '活动参数',
-      propName: 'actParam',
-      placeholder: '请填写活动参数',
-      span: 24,
-    },
-
-    {
-      inputProps: {},
-      label: '活动说明',
-      propName: 'memo',
-      placeholder: '请填写活动说明',
-      span: 24,
-    },
-
     {
       selectProps: {},
       label: '周期控制',
       propName: 'cycleFlag',
       options: hdCycleFlags,
       placeholder: '请选择周期控制',
+      defaultValue: 'N',
       span: 8,
       rules: [
         {
@@ -499,33 +495,11 @@
         },
       ],
     },
-
-    {
-      numberProps: {},
-      label: '日控制次数',
-      propName: 'dayLimitCnt',
-      defaultValue: 0,
-      rules: [
-        {
-          required: true,
-          message: "请填写日控制次数",
-        },
-      ],
-      span: 8,
-    },
-    {
-      radioBtn: {},
-      label: '活动是否消耗积分',
-      propName: 'userPoints',
-      options: userPoints,
-      defaultValue: '0',
-      span: 8,
-    },
     {
       uploadProps: {
         uploadMethod: uploadImage,
-        maxCount: 5,
-        // listType: "banner",
+        maxCount: 1,
+        listType: "banner",
         showFileList: false,
         multiple: true,
         // imgWidth: 375,
@@ -540,7 +514,116 @@
           message: "请上传活动图片",
         },
       ],
-      // span: 8,
+      span: 8,
+      
+    },
+    {
+      inputProps: {
+        type:'textarea'
+      },
+      label: '活动说明',
+      propName: 'memo',
+      placeholder: '请填写活动说明',
+      span: 24,
+      rules: [
+        {
+          required: true,
+          message: "请填写活动说明",
+        },
+      ],
+    },
+    {
+      dividerProps: {},
+      label: '第三方营销信息',
+      propName: 'otherDivider',
+      visible: false,
+      span: 24,
+    },
+    {
+      numberProps: {},
+      label: '售价',
+      propName: 'salePrice',
+      placeholder: '售价',
+      span: 8,
+      visible: false,
+    },
+    {
+      selectProps: {},
+      label: '类型',
+      propName: 'type',
+      options: otherType,
+      placeholder: '请选择类型',
+      span: 8,
+      onChange: showAppId,
+      visible: false,
+    },
+    {
+      inputProps: {},
+      label: 'appId',
+      propName: 'appId',
+      placeholder: '请填写appId',
+      span: 8,
+      visible: false,
+    },
+    {
+      inputProps: {},
+      label: '跳转地址',
+      propName: 'turnUrl',
+      placeholder: '请填写跳转地址',
+      span: 16,
+      visible: false,
+    },
+    {
+      uploadProps: {
+        uploadMethod: uploadImage,
+        maxCount: 3,
+        listType: "banner",
+        showFileList: false,
+        multiple: true,
+        // imgWidth: 375,
+        // imgHeight: 200,
+      },
+      label: "显示图片",
+      propName: "titleImg",
+      placeholder: "请上传显示图片",
+      rules: [
+        {
+          required: true,
+          message: "请上传显示图片",
+        },
+      ],
+      visible: false,
+      span: 16,
+    },
+    {
+      dividerProps: {},
+      label: '转盘活动类型信息',
+      propName: 'turntableDivider',
+      visible: false,
+      span: 24,
+    },
+    {
+      numberProps: {},
+      label: '日控制次数',
+      propName: 'dayLimitCnt',
+      defaultValue: 0,
+      span: 8,
+      visible: false,
+    },
+    {
+      numberProps: {},
+      label: '消耗积分',
+      propName: 'userPoints',
+      defaultValue: 0,
+      span: 16,
+      visible: false,
+    },
+    {
+      dividerProps: {},
+      label: '邀请助力活动类型信息',
+      propName: 'invitationDivider',
+      visible: false,
+      span: 24,
     },
     {
       numberProps: {},
@@ -555,10 +638,9 @@
       label: '活动数量',
       propName: 'expNum',
       placeholder: '活动数量',
-      span: 8,
+      span: 16,
       visible: false,
     },
-
   ]);
 
   const actFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
@@ -569,7 +651,7 @@
   // const form = ref({} as MktActInfoFormFace);
   const route = useRoute();
   const router = useRouter();
-  // let actId = route.query.actId;
+  let actId = route.query.actId;
   const actPic = ref('');
   const actSharePic = ref('');
   /**
@@ -606,9 +688,18 @@
   /**
    * 弹框内部点击事件处理 start
    */
+  /**
+   * 切换营销模式 martekType
+   * 1. 切换martekType，获取不同的活动类型列表
+   * 2. 当martekType为 第三方(other) 时，出现 售价(salePrice)、类型(type)、跳转地址(turnUrl)、appId、显示图片(titleImg)等输入框
+   *  2.1. type 有两种类型 1 => h5  2 => 小程序 
+   *  2.2. appId 只有type为2 小程序时 为必填
+   *  2.3. 显示图片(titleImg)为多选，图片链接以逗号相连一起传给后端
+   */
   // 获取活动类型列表
-  async function getActTypeList () {
-    const ActTypeOptions = await mktActType < MktActTypeFace > ({});
+  async function changeMartekType (value: string) {
+    // 1. 切换martekType，获取不同的活动类型列表
+    const ActTypeOptions = await mktActType<MktActTypeFace>({ martekType: value }, { pageSize: 999, page: 1 });
     let ActTypeItem = actFormItems.actType;
     if (ActTypeItem) {
       ActTypeItem.options = ActTypeOptions.rows.map(item => {
@@ -617,8 +708,59 @@
           value: item.actTypeCode,
         };
       });
+      if(editForm.value){
+        editForm.value.setFormVal({actType:""})
+      }
+    }
+    // 当martekType为 第三方(other) 时
+    let otherItem = actFormItems.otherDivider
+    let salePriceItem = actFormItems.salePrice
+    let typeItem = actFormItems.type
+    let turnUrlItem = actFormItems.turnUrl
+    let appIdItem = actFormItems.appId
+    let titleImgItem = actFormItems.titleImg
+    if(value === 'other') {
+      salePriceItem.visible = true
+      typeItem.visible = true
+      turnUrlItem.visible = true
+      appIdItem.visible = true
+      titleImgItem.visible = true
+      otherItem.visible = true
+      nextTick(() => {
+        salePriceItem.rules = [{ required: true, message: '请填写售价' }];
+        typeItem.rules = [{ required: true, message: '请选择类型' }];
+        turnUrlItem.rules = [{ required: true, message: '请填写跳转地址' }];
+        // appIdItem.rules = [{ required: true, message: '请填写appId' }];
+        titleImgItem.rules = [{ required: true, message: '请上传图片' }];
+      });
+    } else {
+      otherItem.visible = false
+      salePriceItem.visible = false
+      typeItem.visible = false
+      turnUrlItem.visible = false
+      appIdItem.visible = false
+      titleImgItem.visible = false
+      nextTick(() => {
+        salePriceItem.rules = [];
+        typeItem.rules = [];
+        turnUrlItem.rules = [];
+        appIdItem.rules = [];
+        titleImgItem.rules = [];
+      });
     }
   }
+
+  // 切换type类型
+  function showAppId(value:string) {
+    let appIdItem = actFormItems.appId
+    if(value === "2") {
+      appIdItem.rules = [{ required: true, message: '请填写appId' }];
+    }else{
+      appIdItem.rules = []
+    }
+    
+  }
+
   //获取营销模式--搜索条件：受理机构号getOrgCode
   const orgCodeData = ref('');
   async function getOrgCode (value: string) {
@@ -662,21 +804,39 @@
     }
   }
 
-  /* 活动类型actType:
-   *     invitation：邀请部分可填
-   *     其他值：邀请部分信息不可填
+    /* 改变营销活动类型 actType:
+   *   活动类型 - 转盘(turntable) 则显示 日控制次数 dayLimitCnt + 消耗积分userPoints 否则不显示
+   *   活动类型 - 邀请助力(invitation) 则显示 活动次数 invNum + 活动数量expNum 否则不显示
    */
-  function shareInfo (value: string) {
-    // console.log('签到');
-    // let shareTitleItem = actFormItems.shareTitle;
+  function changeActType(value: string){
+    console.log('value', value)
+    let turntableItem = actFormItems.turntableDivider
+    let invitationItem = actFormItems.invitationDivider
+    let dayLimitCntItem = actFormItems.dayLimitCnt
+    let userPointsItem = actFormItems.userPoints
     let invNumItem = actFormItems.invNum;
     let expNumItem = actFormItems.expNum;
-    let actPicItem = actFormItems.actImg;
-    // let actSharePicItem = actFormItems.actSharePic;
+    // 转盘(turntable)
+    if(value === 'turntable'){
+      turntableItem.visible = true
+      dayLimitCntItem.visible = true
+      userPointsItem.visible = true
+      nextTick(() => {
+        dayLimitCntItem.rules = [{ required: true, message: '请填写日控制次数' }];
+        userPointsItem.rules = [{ required: true, message: '请填写消耗积分' }];
+      });
+    }else{
+      turntableItem.visible = false
+      dayLimitCntItem.visible = false
+      userPointsItem.visible = false
+      dayLimitCntItem.rules = [];
+      userPointsItem.rules = [];
+    }
+    // 邀请助力(invitation)
     if (value === 'invitation') {
       invNumItem.visible = true;
       expNumItem.visible = true;
-      actPicItem.visible = true;
+      invitationItem.visible = true
       nextTick(() => {
         invNumItem.rules = [{ required: true, message: '请填写活动次数' }];
         expNumItem.rules = [{ required: true, message: '请填写活动数量' }];
@@ -684,13 +844,14 @@
     } else {
       invNumItem.visible = false;
       expNumItem.visible = false;
-      actPicItem.visible = false;
+      invitationItem.visible = false
       nextTick(() => {
         invNumItem.rules = [];
         expNumItem.rules = [];
       });
     }
   }
+
 
   /* 数量类型actType:
    *     不限 -1：活动总数sumNum 默认值为-1 为不可填
@@ -784,45 +945,42 @@
     if (!queryParams) {
       return;
     }
-    console.log('params', queryParams);
-    // return false;
-    if (queryParams.invNum && queryParams.expNum) {
-      let cycle = {
-        invNum: queryParams.invNum,
-        expNum: queryParams.expNum,
-      };
-      queryParams.actParam = JSON.stringify(cycle);
-    }
     let params = Object.assign(queryParams, form.value);
-
+    if(params.titleImg){
+      params.titleImg = JSON.parse(params.titleImg).toString()
+    }
+    console.log("params", params)
+    // return false
     if (form.value.operType) {
-      params.status = 'O';
       params.useNum = 0
-      params.cycleFlag = 'N';
       addMktAct(params).then((res: any) => {
         message.success('新增成功');
+        dlgVisible.value = false;
         setTimeout(() => {
-          router.push({
-            path: '/mkt-act-detail',
-            query: {
-              actId: res,
-              visible: 1,
-            },
-          });
+          getTableData();
+          // router.push({
+          //   path: '/mkt-act-detail',
+          //   query: {
+          //     actId: res,
+          //     visible: 1,
+          //   },
+          // });
         }, 1000);
       });
     } else {
       console.log('修改');
       editMktAct(params.actId, params).then(res => {
         message.success('修改成功');
+        dlgVisible.value = false;
         setTimeout(() => {
-          router.push({
-            path: '/mkt-act-detail',
-            query: {
-              actId: actId,
-              visible: 1,
-            },
-          });
+          getTableData();
+          // router.push({
+          //   path: '/mkt-act-detail',
+          //   query: {
+          //     actId: actId,
+          //     visible: 1,
+          //   },
+          // });
         }, 1000);
       });
     }
@@ -868,23 +1026,51 @@
         item.disabled = true;
       }
     });
+
     let { actId, orgCode, acqOrgCode, actImg, actName, actParam, actShowName, actType, auditMemo, martekType, memo, merFlag, merId, multiFlag, priority, promiseId, showFlag, status, subFlag, sumNum, sumType, useNum, vehicleType, start, exp } = row;
+    // console.log('actType', actType)
     form.value.operType = false;
     dlgVisible.value = true;
+    // 营销模式 相关显示
+    let salePrice = 0
+    let type = ""
+    let appId = ""
+    let turnUrl = ""
+    let titleImg = ""
+    changeMartekType(martekType)
+    let actParamInfo = JSON.parse(actParam);
+    if(martekType === "other"){
+      salePrice = parseInt(actParamInfo.salePrice)
+      type = actParamInfo.type
+      appId = actParamInfo.appId
+      turnUrl = actParamInfo.turnUrl
+      titleImg = actParamInfo.titleImg.split(',').toString()
+      console.log('titleImg', titleImg)
+    }
+
+    // 邀请助力 相关显示
     let invNum = 0;
     let expNum = 0;
-    if (actParam) {
-      let actParamInfo = JSON.parse(actParam);
+    if(actType == "invitation"){ 
       invNum = parseInt(actParamInfo.invNum);
       expNum = parseInt(actParamInfo.expNum);
     }
+  
+    // 转盘 相关显示
+    let dayLimitCnt = 0
+    let userPoints = 0
+    if(actType == "turntable"){ 
+      dayLimitCnt = parseInt(actParamInfo.dayLimitCnt);
+      userPoints = parseInt(actParamInfo.userPoints);
+    }
+
     // 时间格式转换
     let txntimeRange = [start, exp];
     // 活动商户的下拉
     orgCodeData.value = orgCode;
     getMerIdOptions(merFlag, merId);
     //当活动类型为邀请时，邀请信息部分解封
-    shareInfo(actType);
+    changeActType(actType);
     nextTick(() => {
       if (editForm.value) {
         editForm.value.setFormVal({
@@ -917,6 +1103,13 @@
           actPic,
           actSharePic,
           txntimeRange,
+          salePrice,
+          type,
+          appId,
+          turnUrl,
+          titleImg,
+          dayLimitCnt,
+          userPoints
         });
       }
     });
@@ -943,7 +1136,7 @@
   // }
 
   onMounted(() => {
-    getActTypeList()
+    // getActTypeList()
   })
 </script>
 

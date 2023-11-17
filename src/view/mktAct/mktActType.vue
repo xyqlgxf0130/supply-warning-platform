@@ -1,6 +1,6 @@
 <script lang="ts" setup>
   import { onMounted, ref, nextTick } from 'vue';
-  import { actTypeStatus } from '@/api/cfg';
+  import { actTypeStatus, martekTypes } from '@/api/cfg';
   import { refdata } from '@/hooks/refdata';
   import datetool from '@/utils/dateTool';
   import { mktActType, addActType, editActType, delActType } from '@/api/mktAct/mktAct'; //接口
@@ -27,11 +27,16 @@
       propName: 'actTypeName',
       width: '200px',
     },
-
     {
       label: '类型状态',
       propName: 'status',
       options: actTypeStatus,
+      width: '150px',
+    },
+    {
+      label: '营销模式',
+      propName: 'martekType',
+      options: martekTypes,
       width: '150px',
     },
 
@@ -77,6 +82,13 @@
       options: actTypeStatus,
       placeholder: '请选择活动状态',
     },
+    {
+      selectProps: {},
+      label: '营销模式',
+      propName: 'martekType',
+      options: martekTypes,
+      placeholder: '请选择营销模式',
+    },
   ]);
 
   const fieldData = refdata.itemsRef([
@@ -119,6 +131,19 @@
         {
           required: true,
           message: '请填写活动类型名称',
+        },
+      ],
+    },
+    {
+      selectProps: {},
+      label: '营销模式',
+      propName: 'martekType',
+      options: martekTypes,
+      placeholder: '请选择营销模式',
+      rules: [
+        {
+          required: true,
+          message: '请选择营销模式',
         },
       ],
     },
@@ -185,7 +210,7 @@
       return;
     }
     let params = Object.assign(queryParams, form.value);
-    console.log('params', queryParams);
+    // console.log('params', queryParams);
     // return false;
     if (form.value.operType) {
       params.status = 'S';
@@ -247,12 +272,12 @@
         item.disabled = true;
       }
     });
-    let { id, orgCode, actTypeCode, actTypeName, status } = row;
+    let { id, orgCode, actTypeCode, actTypeName, status, martekType } = row;
     form.value.operType = false;
     dlgVisible.value = true;
     nextTick(() => {
       if (editForm.value) {
-        editForm.value.setFormVal({ id, orgCode, actTypeCode, actTypeName, status });
+        editForm.value.setFormVal({ id, orgCode, actTypeCode, actTypeName, status, martekType });
       }
     });
   }

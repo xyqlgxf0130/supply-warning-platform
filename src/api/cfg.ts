@@ -866,6 +866,11 @@ export const martekTypes = [
   { value: 'other', label: '第三方', color: 'blue' },
   { value: 'self', label: '自身', color: 'green' }
 ]
+// 
+export const otherType = [
+  { value: '1', label: 'H5', color: 'blue' },
+  { value: '2', label: '小程序', color: 'green' }
+]
 //活动针对类型
 export const vehicleTypes = [
   { value: 'A', label: 'all', color: 'green' },

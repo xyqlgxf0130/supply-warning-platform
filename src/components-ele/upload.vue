@@ -184,6 +184,7 @@ const uploadValue = computed((): UploadUserFile[] => {
           };
         }
       );
+      // console.log('newVal.value', newVal.value)
     } else {
       newVal.value = [
         {
@@ -284,8 +285,9 @@ function handleUpload(uploadInfo: any) {
               if (img.status == "success") {
                 images.push(img.url as string);
               }
-            }
+            }  
             images.push(res0.detail);
+            // console.log('images:', images.toString())
             emits("update:value", JSON.stringify(images));
           }
           emits("uploadEnd", res0, file?.name);
