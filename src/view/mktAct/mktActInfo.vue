@@ -697,7 +697,7 @@ import { canteenLogData } from '../dashHooks/eCharts';
    *  2.3. 显示图片(titleImg)为多选，图片链接以逗号相连一起传给后端
    */
   // 获取活动类型列表
-  async function changeMartekType (value: string) {
+  async function changeMartekType (value: string, actType?: string) {
     // 1. 切换martekType，获取不同的活动类型列表
     const ActTypeOptions = await mktActType<MktActTypeFace>({ martekType: value }, { pageSize: 999, page: 1 });
     let ActTypeItem = actFormItems.actType;
@@ -708,9 +708,16 @@ import { canteenLogData } from '../dashHooks/eCharts';
           value: item.actTypeCode,
         };
       });
-      if(editForm.value){
+      // if(editForm.value){
+      //   editForm.value.setFormVal({actType:""})
+      // }
+    }
+    if(editForm.value){
+      if(actType){
+        editForm.value.setFormVal({actType:actType})
+      }else{
         editForm.value.setFormVal({actType:""})
-      }
+      }  
     }
     // 当martekType为 第三方(other) 时
     let otherItem = actFormItems.otherDivider
@@ -1021,14 +1028,15 @@ import { canteenLogData } from '../dashHooks/eCharts';
 
   //修改
   function edit (row: MktActInfoFace) {
+    console.log("row:", row)
     fieldData.value.forEach(item => {
       if (item.propName == 'orgCode') {
         item.disabled = true;
       }
     });
 
-    let { actId, orgCode, acqOrgCode, actImg, actName, actParam, actShowName, actType, auditMemo, martekType, memo, merFlag, merId, multiFlag, priority, promiseId, showFlag, status, subFlag, sumNum, sumType, useNum, vehicleType, start, exp } = row;
-    // console.log('actType', actType)
+    let { actId, orgCode, acqOrgCode, actImg, actName, actParam, actShowName, actType, martekType, memo, merFlag, merId, multiFlag, priority, showFlag, status, subFlag, sumNum, sumType, useNum,  start, exp, dayLimitCnt, userPoints} = row;
+    console.log('actType', actType)
     form.value.operType = false;
     dlgVisible.value = true;
     // 营销模式 相关显示
@@ -1037,15 +1045,15 @@ import { canteenLogData } from '../dashHooks/eCharts';
     let appId = ""
     let turnUrl = ""
     let titleImg = ""
-    changeMartekType(martekType)
+    changeMartekType(martekType, actType)
     let actParamInfo = JSON.parse(actParam);
     if(martekType === "other"){
       salePrice = parseInt(actParamInfo.salePrice)
       type = actParamInfo.type
       appId = actParamInfo.appId
       turnUrl = actParamInfo.turnUrl
-      titleImg = actParamInfo.titleImg.split(',').toString()
-      console.log('titleImg', titleImg)
+      titleImg = JSON.stringify(actParamInfo.titleImg.split(','))
+      // console.log('titleImg', titleImg)
     }
 
     // 邀请助力 相关显示
@@ -1054,15 +1062,19 @@ import { canteenLogData } from '../dashHooks/eCharts';
     if(actType == "invitation"){ 
       invNum = parseInt(actParamInfo.invNum);
       expNum = parseInt(actParamInfo.expNum);
+      console.log('invNum', invNum)
+      console.log('expNum', expNum)
     }
   
     // 转盘 相关显示
-    let dayLimitCnt = 0
-    let userPoints = 0
-    if(actType == "turntable"){ 
-      dayLimitCnt = parseInt(actParamInfo.dayLimitCnt);
-      userPoints = parseInt(actParamInfo.userPoints);
-    }
+    // let dayLimitCnt = 0
+    // let userPoints = 0
+    // if(actType == "turntable"){ 
+    //   dayLimitCnt = parseInt(actParamInfo.dayLimitCnt);
+    //   userPoints = parseInt(actParamInfo.userPoints);
+    //   console.log("dayLimitCnt", dayLimitCnt)
+    //   console.log("userPoints", userPoints)
+    // }
 
     // 时间格式转换
     let txntimeRange = [start, exp];
@@ -1073,6 +1085,20 @@ import { canteenLogData } from '../dashHooks/eCharts';
     changeActType(actType);
     nextTick(() => {
       if (editForm.value) {
+        if(martekType === "other"){
+          editForm.value.setFormVal({
+            salePrice,type,appId,turnUrl,titleImg
+          })
+        }
+        if(actType == "invitation"){
+          editForm.value.setFormVal({
+            invNum, expNum
+          })
+        }else if(actType == "turntable"){
+          editForm.value.setFormVal({
+            dayLimitCnt, userPoints
+          })
+        }     
         editForm.value.setFormVal({
           actId,
           orgCode,
@@ -1080,36 +1106,36 @@ import { canteenLogData } from '../dashHooks/eCharts';
           actImg,
           actName,
           actShowName,
-          invNum,
-          expNum,
           actType,
-          auditMemo,
           martekType,
           memo,
           merFlag,
           merId,
           multiFlag,
           priority,
-          promiseId,
           showFlag,
           status,
           subFlag,
           sumNum,
           sumType,
           useNum,
-          vehicleType,
-          start,
-          exp,
-          actPic,
-          actSharePic,
+          startString:start,
+          expString:exp,
           txntimeRange,
-          salePrice,
-          type,
-          appId,
-          turnUrl,
-          titleImg,
-          dayLimitCnt,
-          userPoints
+          // invNum,
+          // expNum,         
+          // auditMemo,
+          // promiseId,
+          // vehicleType,
+          // actPic,
+          // actSharePic,
+          // salePrice,
+          // type,
+          // appId,
+          // turnUrl,
+          // titleImg,
+          // dayLimitCnt,
+          // userPoints
         });
       }
     });

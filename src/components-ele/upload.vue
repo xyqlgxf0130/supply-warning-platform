@@ -174,7 +174,7 @@ const uploadValue = computed((): UploadUserFile[] => {
   const newVal = ref<UploadUserFile[]>([]);
   if (props.value) {
     if (props.value.indexOf("[") !== -1 || props.value.indexOf("]") !== -1) {
-      console.log("props.value", props.value);
+      // console.log("props.value", props.value);
       newVal.value = JSON.parse(props.value).map(
         (url: string, index: number) => {
           return {
