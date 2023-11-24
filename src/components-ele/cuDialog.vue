@@ -1,17 +1,17 @@
 <template>
 <!-- :append-to-body="true" destroy-on-close :close-on-click-modal="false" -->
-    <el-dialog :title="title"  append-to-body     
-         @close="onCancel"
-        v-model="props.visible" :width="width">
+    <el-dialog :title="title"  append-to-body   @close="onCancel" v-model="props.visible" :width="width">
         <slot></slot>
         <template #footer > 
           <!-- @cancel="onCancel"   @ok="onOk"  -->
-            <slot name="footer">                
+            <slot name="footer" >  
+            <div :class="props.center?'footer-center':''">
               <!-- <button-grp v-bind="props" ></button-grp> -->
                 <cu-button @click="onOk" type="primary" size="default" v-if="props.okText">{{okText}}</cu-button>
-                <cu-button @click="onCancel" size="default" v-if="props.cancelText">{{cancelText}}</cu-button>
+                <cu-button @click="onCancel" size="default" v-if="props.cancelText && props.ifShowCancel">{{cancelText}}</cu-button>
                 <cu-button @click="onSlotFun" size="default" v-if="props.slotFunText">{{slotFunText}}</cu-button>
                 <cu-button v-print="props.printObj" size="primary" v-if="props.isprint">打印</cu-button>
+              </div>
             </slot>
         </template>
       </el-dialog>
@@ -36,6 +36,11 @@ const props = defineProps({
         type: Boolean,
         default: false
       },
+      /** 是否居中 */
+      center: {
+        type: Boolean,
+        default: false
+      },
       width:{
         type: String,
         default: '800px'
@@ -43,6 +48,10 @@ const props = defineProps({
       okText:{
         type: String,
         default: '确 定'
+      },
+      ifShowCancel:{
+        type: Boolean,
+        default: true
       },
       cancelText:{
         type: String,
@@ -78,9 +87,9 @@ const props = defineProps({
   let btnOptions = new Map()
   function getOption(key:any ){
       return btnOptions.get(key)
-   }
+  }
   props.footer?.forEach((item:any)=>{
-       btnOptions.set(item[props.fieldNames.name],item)
+    btnOptions.set(item[props.fieldNames.name],item)
        //console.log("=======tagOptions===========>", item)
   })
   const emits=defineEmits(['ok','cancel','slotFun'])
@@ -110,5 +119,9 @@ const props = defineProps({
     li{
       font-size:12px;
     }
+  }
+  .footer-center{
+    display: flex;
+    justify-content: center;
   }
 </style>

@@ -12,9 +12,10 @@ export interface MktActInfoFace {
   actParam: string
   actShowName: string
   actType: string
-  actTypeName: null
+  actTypeName: string
   auditMemo: string
   auditName: string
+  auditStatus:string
   auditTime: Date
   crtName: string
   crtTime: Date
@@ -44,7 +45,11 @@ export interface MktActInfoFace {
   useNum: number
   userPoints: number
   vehicleType: string
-  titleImg:string
+  salePrice: number
+  type: string
+  appId: string
+  turnUrl: string
+  titleImg: string
 }
 
 export interface MartekType {
@@ -100,7 +105,8 @@ export interface MktOrderFace {
 
 export interface DetailDataFace {
   id: any
-  actId: number | string
+  actId: string
+  actName: string
   calcCondition: string
   calcType: string
   rightsImg?: string | null
@@ -123,41 +129,27 @@ export interface DetailDataFace {
   updTime: Date | any
   startTime?: Date | any
   expTime?: Date | any
+  actChance: string | number
+  sort: number
+  stock: number
+  startAmt: string
+  initPoint: string
+  stepPoint: string
+  maxPoint: string
 }
-// export interface DetailFormFace {
-//   editType: boolean
-//   id: string
-//   actId: string
-//   calcCondition: string
-//   calcType: string
-//   memo: string
-//   rightsImg: string | null
-//   rightsName: string
-//   rightsType: string
-//   status: string
-//   startAmt?: string | number | null
-//   point?: string | number | null
-//   initPoint?: string | number | null
-//   stepPoint?: string | number | null
-//   maxPoint?: string | number | null
-//   discount?: string | number | null
-//   giveMax?: string | number | null
-//   hdCycleFlag?: string | null
-//   amtValue?: string | null
-//   calcParam?: string | null
-//   useCondition?: string
-//   useExp?: Date | any
-//   useStart?: Date | any
-//   useMultiFlag?: string
-//   usePriority?: number
-//   useSubFlag?: string
-//   giveDay?: boolean
-//   giveType?: boolean
-// }
-// export interface DetailParamsFace extends DetailFormFace {
-//   startTime?: Date | any
-//   expTime?: Date | any
-// }
+
+export interface ActInfoFace {
+  mktActCycleList: []
+  mktActDetailList: []
+  mktActInfo: MktActInfoFace
+}
+
+export interface calcTypeFace {
+  value: string
+  label: string
+  color: string
+}
+
 
 export interface InfoFace {
   startAmt: string | number | null

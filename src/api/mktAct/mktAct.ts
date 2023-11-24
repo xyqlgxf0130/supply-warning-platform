@@ -2,7 +2,7 @@ import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
 import { file } from '../fileApi'
 
-export function mktActInfo<T>(data: object, params: object) {
+export function getMktActInfo<T>(data: object, params: object) {
   return request<respFace<T>>(
     {
       url: "mktActInfo/query",
@@ -33,11 +33,36 @@ export function editMktAct(id: string, data: object) {
   )
 }
 
+
+
+
 export function delMktAct(id: string) {
   return request(
     {
       url: `mktActInfo/${id}`,
       method: "DELETE",
+    }
+  )
+}
+
+// 获取单条活动详细信息
+export function getActInfo<T>(data: object) {
+  return request<T>(
+    {
+      url: `mktActInfo/queryAct`,
+      method: "post",
+      data,
+    }
+  )
+}
+
+// 活动审核
+export function auditActInfo<T>(data: object) {
+  return request<T>(
+    {
+      url: `mktActInfo/auditMktActInfo`,
+      method: "post",
+      data,
     }
   )
 }
@@ -74,11 +99,11 @@ export function addMktActDetail<T>(data: object) {
   )
 }
 
-export function editMktActDetail(id: string, data: object) {
+export function editMktActDetail(data: object) {
   return request(
     {
-      url: `mktActDetail/${id}`,
-      method: "PUT",
+      url: `mktActDetail/editMktActDetail`,
+      method: "post",
       data,
     }
   )

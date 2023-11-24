@@ -1,5 +1,5 @@
 <template>
-  <el-descriptions border v-bind="props" :style="{ 'max-width': props.maxWidth }">
+  <el-descriptions border v-bind="props" :style="{ 'max-width': props.maxWidth }" :title="title">
     <template v-for="(item, index) in descItems" :key="index">
       <el-descriptions-item v-bind="item" :width="columnWidth" :span="item.span || 1" v-if="item.propName">
         <template #label>
@@ -61,6 +61,7 @@ const props = defineProps({
   },
   title: {
     type: String,
+    default: ""
   },
   column: {
     type: Number,
@@ -97,9 +98,14 @@ const itemValues = computed(() => {
 });
 
 const descItems = computed(() => {
-  props.items.forEach(item => {
+  // console.log('props.items-1',props.items)
+  props.items.forEach((item, index) => {
     item.align = item.align || props.align;
+    // if(!item.visible){
+    //   props.items.splice(index)
+    // }
   });
+  // console.log('props.items-2',props.items)
   return props.items;
 });
 // const labelStyle=computed(()=>{

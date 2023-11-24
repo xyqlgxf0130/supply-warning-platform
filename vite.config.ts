@@ -110,6 +110,8 @@ export default defineConfig({
 				// target: 'http://192.168.100.122:18070/', //ang本地
 				target: 'http://10.34.103.173:18070/', //小勇本地
 				// target: 'https://ttest.woyeepay.com:50443/', //预生产
+				// https://tplus.njgljt.com.cn/
+				// target: 'https://tplus.njgljt.com.cn/', 
 				// target: 'http://192.168.100.232:18070/', //yuan本地
 				// target: 'http://192.168.100.162:18070/',//邓永成本地
 				// target: 'http://192.168.100.137:18070/',// 陆世伟地址

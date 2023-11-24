@@ -803,6 +803,11 @@ export const actTypeStatus = [
   { value: 'S', label: '启用', color: 'green', active: true },
   { value: 'F', label: '禁用', color: 'red' },
 ]
+// 审核状态
+export const auditStatusFlags = [
+  { value: 'O', label: '通过', color: 'green' },
+  { value: 'S', label: '不通过', color: 'red'},
+]
 
 //showFlag动展示
 export const showFlags = [
@@ -882,7 +887,7 @@ export const vehicleTypes = [
 export const rightsTypes = [
   { value: 'discount', label: '打折', color: 'red' },
   { value: 'score', label: '积分', color: 'cyan' },
-  // { value: 'coupon', label: '赠券', color: 'green' },
+  { value: 'coupon', label: '赠券', color: 'green' },
   { value: 'reduce', label: '立减', color: 'pink' },
   // { value: 'stored', label: '储值', color: 'blue' },
   // { value: 'gift', label: '礼品券', color: 'orange' },
@@ -892,17 +897,17 @@ export const rightsTypes = [
 
 //算法
 export const calcTypes = [
-  { value: 'fixValue', label: '固定值', color: 'cyan' },
+  { value: 'fixValue', label: '固定值', color: 'purple' },
   { value: 'fixPoint', label: '固定积分', color: 'blue' },
-  { value: 'stepPoint', label: '阶梯积', color: 'purple' },
+  { value: 'stepPoint', label: '阶梯积', color: 'orange' },
   { value: 'discount', label: '打折', color: 'red' },
   { value: 'randomReduce', label: '随机立减', color: 'green' },
-  { value: 'stairAmt', label: '优惠券金额-订单金额换算', color: 'pink' },
+  // { value: 'stairAmt', label: '优惠券金额-订单金额换算', color: 'pink' },
 ]
 //权益周期
 export const hdCycleFlags = [
-  { value: 'Y', label: '控制', color: 'cyan' },
-  { value: 'N', label: '不控制', color: 'cyan' },
+  { value: 'Y', label: '控制', color: 'blue' },
+  { value: 'N', label: '不控制', color: 'red' },
 ]
 
 //是否消耗积分
