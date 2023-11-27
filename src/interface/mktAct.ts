@@ -127,8 +127,8 @@ export interface DetailDataFace {
   crtTime: Date | any
   updName: string
   updTime: Date | any
-  startTime?: Date | any
-  expTime?: Date | any
+  startTime?: Date
+  expTime?: Date
   actChance: string | number
   sort: number
   stock: number

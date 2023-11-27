@@ -419,8 +419,8 @@ const fieldData = refdata.itemsRef([
     label: '活动时间范围',
     propName: 'txntimeRange',
     propNames: {
-      start: 'useStart',
-      end: 'useExp',
+      start: 'startTime',
+      end: 'expTime',
     },
     placeholder: '时间范围',
     span: 16,
@@ -754,6 +754,13 @@ function showCalcType(value: string){
       break;
   }
   calcTypeItem.options = calcTypesList.value
+  nextTick(() =>{
+    if (editForm.value) {
+      editForm.value.setFormVal({
+        calcType: ""
+      })
+    }
+  })
 }
 
 //reduce立减  input的显示控制
@@ -1016,8 +1023,8 @@ function edit(row: DetailDataFace) {
   });
   form.value.operType = false;
   dlgVisible.value = true;
-  let { id, actId, calcCondition, calcType, giveDay, giveType, memo, rightsImg, rightsName, rightsType, status, useCondition, useMultiFlag, usePriority, useSubFlag, useStart, useExp, actChance, sort, stock } = row;
-  console.log('权益类型', rightsType);
+  let { id, actId, calcCondition, calcType, giveDay, giveType, memo, rightsImg, rightsName, rightsType, status, useCondition, useMultiFlag, usePriority, useSubFlag, startTime, expTime, actChance, sort, stock, useStart, useExp } = row;
+
   // 时间格式转换
   let txntimeRange = [useStart, useExp];
   getActType(actId)
@@ -1090,8 +1097,8 @@ function edit(row: DetailDataFace) {
         rightsType,
         status,
         useCondition,
-        // startTime,
-        // expTime,
+        startTime: useStart,
+        expTime: useExp ,
         useMultiFlag,
         usePriority,
         useSubFlag,
