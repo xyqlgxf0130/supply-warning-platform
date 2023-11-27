@@ -97,8 +97,8 @@ export const usePermissionStore = defineStore({
         accessedRouters.forEach(route => {
           router.addRoute(route)
         })
-        console.log('router',router);
-        
+        console.log('router', router);
+
         this.asyncRouters = accessedRouters
         this.setModuleIndex(index)
         resolve(true)
@@ -118,7 +118,11 @@ function filterRoleRouter(routers: any[], names: string[], menus: Map<string, an
   const _routers = [] as any[]
   routers.forEach(item => {
     if (names.includes(item.name)) {
-      item.component = markRaw(item.component)
+      if (typeof item.component == 'object') {
+        item.component = markRaw(item.component)
+      } else {
+        item.component = item.component
+      }
       item.meta = item.meta ? item.meta : {}
       let menu = menus.get(item.name)
       if (menu.title) {

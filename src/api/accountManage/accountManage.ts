@@ -57,6 +57,37 @@ export function accMerInfoList<T>(data:object,params:object) {
 	)
 }
 
+export function addAccMerInfo(data: object) {
+	return request(
+		{
+			url: "accMerInfo", 
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function editAccMerInfo(data: object,id?: string) {
+	return request(
+		{
+			url: "accMerInfo/" + id,
+			method: "put",
+			data,
+		}
+	)
+}
+
+export function delAccMerInfo(id?: string) {
+	return request(
+		{
+			url: "accMerInfo/" + id,
+			method: "DELETE",
+		}
+	)
+}
+
+
+
 export function accMerOrderList<T>(data:object,params:object) {
 	return request<respFace<T>>(
 		{

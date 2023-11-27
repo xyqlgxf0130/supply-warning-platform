@@ -55,7 +55,7 @@ export interface accHisTransFace {
 }
 
 export interface accMerInfoFace {
-    id: string
+    id?: string
     orgCode: string
     bankId: string
     userId: string
