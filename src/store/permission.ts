@@ -8,16 +8,13 @@ import { userInfoFace, modulesFace, } from '@/interface/baseuserFace'
 import { DataFace as menuDataFace } from "@/interface/menuFace"
 import { markRaw } from 'vue'
 import layout from '@/components/layout/index.vue'
-
-export const loadView = (view: string) => {
-  return () => import(`/src/view/${view}`)
-}
+let Module = import.meta.glob("../view/**/*.vue");
 
 export function getChildren(data: any[]) {
   const array = [] as any
   data.forEach(x => {
     const children = JSON.parse(JSON.stringify(x))
-    children.component = loadView(x.component)
+    children.component = Module[`../view/${x.component}`]
     children.meta = { title: children.title }
     array.push(children)
   })
@@ -100,6 +97,8 @@ export const usePermissionStore = defineStore({
         accessedRouters.forEach(route => {
           router.addRoute(route)
         })
+        console.log('router',router);
+        
         this.asyncRouters = accessedRouters
         this.setModuleIndex(index)
         resolve(true)

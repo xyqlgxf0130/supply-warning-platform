@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from 'vue';
-import { mktActInfo, getActCycleList, addMktActCycle, editMktActCycle, mktActDetail } from '@/api/mktAct/mktAct'; //接口
+import { getMktActInfo, getActCycleList, addMktActCycle, editMktActCycle, mktActDetail } from '@/api/mktAct/mktAct'; //接口
 import { MktActInfoFace, DetailDataFace, CycleDataFace } from '@/interface/mktAct';
 import { refdata } from '@/hooks/refdata';
 import jsonTool from '@/utils/jsonTool';
@@ -228,7 +228,7 @@ const rightsId = route.query.id;
  */
 async function getOptions() {
   //获取活动表
-  const options = await mktActInfo<MktActInfoFace>({}, { page: 1, pageSize: 99 });
+  const options = await getMktActInfo<MktActInfoFace>({}, { page: 1, pageSize: 99 });
   //获取权益列表
   // const rightsOptions = await mktActDetail<DetailDataFace>({}, { page: 1, pageSize: 99 });
   let ActIdItem = cycleFormItems.actId;
