@@ -1127,7 +1127,6 @@ onMounted(() => {
     <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
     <template #actId="{ scope }">
         <cu-tag :options="actTableItems.actId.options" :value="scope.actId"></cu-tag>
-        <!-- <cu-tag :options="actTableItems.actType.options" :value="scope.actType"></cu-tag> -->
       </template>
       <template #action="{ scope }">
         <button-grp>

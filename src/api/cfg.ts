@@ -1005,3 +1005,9 @@ export const auditLevels = [
   { value: '1', label: '初审' },
   { value: '2', label: '复审' },
 ]
+
+export const companyStatus = [
+  { value: '1', label: '录入' },
+  { value: '2', label: '激活' },
+  { value: '3', label: '注销' },
+]

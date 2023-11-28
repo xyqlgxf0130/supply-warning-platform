@@ -364,12 +364,13 @@
       ],
     },
     {
-      numberProps: {},
+      numberProps: {
+        min: 0,
+      },
       label: '优先级',
       propName: 'priority',
       placeholder: '请填写优先级',
       span: 8,
-      min: 0,
       rules: [
         {
           required: true,
@@ -454,12 +455,13 @@
       onChange: showSumNum,
     },
     {
-      numberProps: {},
+      numberProps: {
+        min: 0,
+      },
       label: '活动总数',
       propName: 'sumNum',
       placeholder: '活动总数',
       span: 8,
-      min: 0,
       rules: [
         {
           required: true,
@@ -541,12 +543,13 @@
       span: 24,
     },
     {
-      numberProps: {},
+      numberProps: {
+        min: 0,
+      },
       label: '售价',
       propName: 'salePrice',
       placeholder: '售价',
       span: 8,
-      min: 0,
       visible: false,
     },
     {
@@ -605,21 +608,23 @@
       span: 24,
     },
     {
-      numberProps: {},
+      numberProps: {
+        min: 0,
+      },
       label: '日控制次数',
       propName: 'dayLimitCnt',
       defaultValue: 0,
       span: 8,
-      min: 0,
       visible: false,
     },
     {
-      numberProps: {},
+      numberProps: {
+        min: 0,
+      },
       label: '消耗积分',
       propName: 'userPoints',
       defaultValue: 0,
       span: 16,
-      min: 0,
       visible: false,
     },
     {
@@ -630,20 +635,22 @@
       span: 24,
     },
     {
-      numberProps: {},
+      numberProps: {
+        min: 0,
+      },
       label: '活动次数',
       propName: 'invNum',
       placeholder: '活动次数',
-      min: 0,
       span: 8,
       visible: false,
     },
     {
-      numberProps: {},
+      numberProps: {
+        min: 0,
+      },
       label: '活动数量',
       propName: 'expNum',
       placeholder: '活动数量',
-      min: 0,
       span: 16,
       visible: false,
     },
@@ -1019,8 +1026,7 @@
     if(params.titleImg){
       params.titleImg = JSON.parse(params.titleImg).toString()
     }
-    console.log("params", params)
-    // return false
+    // console.log("params", params)
     if (form.value.operType) {
       params.useNum = 0
       addMktAct(params).then((res: any) => {
