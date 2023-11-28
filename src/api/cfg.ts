@@ -829,8 +829,6 @@ export const disStatus = [
 ]
 
 //装填
-
-
 export const checkOutStatus = [
   { value: 'O', label: '初始', color: 'orange' },
   { value: 'T', label: '处理中', color: 'blue' },
@@ -1006,8 +1004,3 @@ export const auditLevels = [
   { value: '2', label: '复审' },
 ]
 
-export const companyStatus = [
-  { value: '1', label: '录入' },
-  { value: '2', label: '激活' },
-  { value: '3', label: '注销' },
-]

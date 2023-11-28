@@ -4,7 +4,7 @@ import { getInvoiceCompany, addInvoiceCompany, editInvoiceCompany, delInvoiceCom
 import { mchPayList } from '@/api/merchant/mchPay'; //接口
 import { invoiceCompanyFace } from "@/interface/invoice"
 import { MchPayDataFace } from '@/interface/merchant';
-import { actStatus, cycleTypes, actCycles, companyStatus } from '@/api/cfg';
+import { actStatus, cycleTypes, actCycles, shopStatus } from '@/api/cfg';
 import { refdata } from '@/hooks/refdata';
 import jsonTool from '@/utils/jsonTool';
 import { useRouter, useRoute } from 'vue-router';
@@ -36,8 +36,14 @@ const tableCols = refdata.columnsRef([
       name: 'invoiceCompany:status',
       onChange: statusChg,
     },
-    options: companyStatus,
+    options: shopStatus,
     width: '100px',
+  },
+  {
+    label: '支付商户',
+    propName: 'merName',
+    propCode: 'merNo',
+    width: '300px',
   },
   {
     label: '航信appKey',
@@ -74,11 +80,7 @@ const tableCols = refdata.columnsRef([
     propName: 'taxRate',
     // width: '150px',
   },
-  {
-    label: '支付商户号',
-    propName: 'merNo',
-    width: '150px',
-  },
+
   {
     label: '登陆人信息',
     propName: 'clerk',
@@ -206,12 +208,12 @@ const fieldData = refdata.itemsRef([
     propName: 'mobilePhone',
     placeholder: '请填写联系方式',
     span: 12,
-    rules: [
-      {
-        required: true,
-        message: '请填写联系方式',
-      },
-    ],
+    // rules: [
+    //   {
+    //     required: true,
+    //     message: '请填写联系方式',
+    //   },
+    // ],
   },
   {
     inputProps: {},
@@ -273,7 +275,7 @@ const fieldData = refdata.itemsRef([
     selectProps: {},
     label: '状态',
     propName: 'status',
-    options: companyStatus,
+    options: shopStatus,
     placeholder: '请选择状态',
     defaultValue: '1',
     disabled: true,
@@ -329,7 +331,7 @@ const searchFiled = refdata.itemsRef([
       label: '状态',
       propName: 'status',
       placeholder: '请选择权益名称',
-      options: companyStatus,
+      options: shopStatus,
     },
 ]);
 
@@ -346,7 +348,7 @@ const editForm = ref<null | HTMLFormElement>(null);
  * start
  */
 async function getMchPayList(value:string, mchPay?:string) {
-  console.log('value', value)
+  // console.log('value', value)
   // 获取商户列表
   const options = await mchPayList<MchPayDataFace>({ orgCode: value }, { page: 1, pageSize: 99 });
   let merNoItem = fieldFormItems.merNo;
@@ -363,10 +365,6 @@ async function getMchPayList(value:string, mchPay?:string) {
 
 async function getTableData() {
   loading.value = true;
-  // if (actId && rightsId) {
-  //   search.value.actId = actId;
-  //   search.value.rightsId = rightsId;
-  // }
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
   let data = await getInvoiceCompany<invoiceCompanyFace>(search.value, params);
@@ -483,7 +481,7 @@ async function edit(row: invoiceCompanyFace) {
 }
 
 function statusChg(checked: Boolean, row: invoiceCompanyFace) {
-  row.status = checked ? 2 : 3;
+  row.status = checked ? "2" : "3";
   editInvoiceCompany(row.id, row).then(() => {
     getTableData();
     message.success('修改成功');

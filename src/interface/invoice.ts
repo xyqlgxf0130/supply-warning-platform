@@ -20,3 +20,19 @@ export interface invoiceCompanyFace {
   updName: string
   merNo: string
 }
+export interface invoiceHeader {
+  id: string
+  vipNo: string
+  phone: string
+  email: string
+  buyerName: string
+  buyerTaxNum: string
+  buyerTel: string
+  buyerAddress: string
+  buyerAccount: string
+  bankName: string
+  type: number
+  defaultFlag: number
+  crtTime: Date
+  updTime: Date
+}

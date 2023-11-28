@@ -41,3 +41,16 @@ export function delInvoiceCompany(id: string) {
     }
   )
 }
+
+// 发票抬头
+export function getInvoiceHeader<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "/invoice/queryInvoiceHeader",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
