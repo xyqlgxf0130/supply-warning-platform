@@ -54,3 +54,37 @@ export function getInvoiceHeader<T>(data: object, params: object) {
   )
 }
 
+
+// 开发票
+export function invoiceOpen<T>(data: object) {
+  return request<T>(
+    {
+      url: "invoice/open",
+      method: "post",
+      data,
+    }
+  )
+}
+
+// 开票重试
+export function invoiceOpenRetry<T>(data: object) {
+  return request<T>(
+    {
+      url: "invoice/openRetry",
+      method: "post",
+      data,
+    }
+  )
+}
+
+// 开票查询
+export function invoiceQuery<T>(data: object) {
+  return request<T>(
+    {
+      url: "invoice/query",
+      method: "post",
+      data,
+    }
+  )
+}
+

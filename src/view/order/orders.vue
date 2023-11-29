@@ -2,17 +2,13 @@
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
 import { orderTypes, payTypes, txnStatus } from "@/api/cfg";
-import {
-  orderList,
-  getMerOrder,
-  orderCols,
-  statisticss,
-  Download,
-} from "@/api/order/order";
+import { orderList, getMerOrder, orderCols, statisticss, Download} from "@/api/order/order";
 import { orderFace, OrderLookupFace } from "@/interface/order";
 import { posInfoList } from "@/api/merchant/posInfo";
 import { shopList } from "@/api/merchant/shop";
+import { invoiceOpen, invoiceOpenRetry, invoiceQuery, getInvoiceHeader} from "@/api/invoice/invoice"
 import { ShopDataFace, posInfoDataFace } from "@/interface/merchant";
+import { invoiceHeader } from "@/interface/invoice"
 import { message, Modal } from "@/utils/ui";
 import refundForm from "./refund.vue";
 import datetool from "@/utils/dateTool";
@@ -21,6 +17,8 @@ const txnSearchDate = datetool.dayRange(-7);
 
 const loading = ref(false);
 const dlgVisible = ref(false);
+const invoiceVisible = ref(false);
+const picVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const searchFiled = refdata.itemsRef([
   {
@@ -192,14 +190,31 @@ const fieldData = refdata.itemsRef([
     span: 24,
   },
 ]);
-
+const invoiceData = refdata.itemsRef([
+    {
+    selectProps: {},
+    label: '发票抬头',
+    propName: 'invoiceId',
+    placeholder: '请填写发票抬头',
+    span: 24,
+    rules: [
+      {
+        required: true,
+        message: '请填写发票抬头',
+      },
+    ],
+  },
+])
 const tableCols = refdata.columnsRef(orderCols);
 const tableData = ref([] as orderFace[]);
 let seach = ref({} as { [key: string]: any });
 const searchItems = jsonTool.arrayToJson(searchFiled.value, "propName");
 const actFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
+const invoiceFormItem = jsonTool.arrayToJson(invoiceData.value, "propName");
 const editForm = ref<null | HTMLFormElement>(null);
+const invoiceForm = ref<null | HTMLFormElement>(null);
 const orgValue = ref("");
+const form = refdata.formOper();
 
 function getOrgValue(e: string) {
   orgValue.value = e;
@@ -263,6 +278,7 @@ async function getPos(value: string) {
   }
 }
 
+
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
@@ -299,6 +315,89 @@ async function handleLookup(row: orderFace) {
   let dataList = await getMerOrder(data);
   message.success("查询成功");
   getTableData();
+}
+
+// 开票
+function handleInvoiceOpen(row: orderFace){
+  console.log('row', row)
+  let { orgCode, merOrderNo } = row
+  form.value.orgCode = orgCode;
+  form.value.merOrderNo = merOrderNo;
+  invoiceVisible.value = true;
+  invoiceHeaderList(orgCode)
+}
+// 发票抬头列表
+async function invoiceHeaderList(orgCode:string) {
+  const options = await getInvoiceHeader<invoiceHeader>({ orgCode: orgCode }, { page: 1, pageSize: 99 });
+  let invoiceIdItem = invoiceFormItem.invoiceId;
+  invoiceIdItem.options = options.rows.map(item => {
+    return {
+      label: item.buyerName,
+      value: item.id,
+    };
+  });
+}
+// 开票查询
+function  handleInvoiceQuery(row: orderFace){
+  console.log('row', row)
+  let { orgCode, merOrderNo } = row
+  let params = {
+    orgCode,
+    merOrderNo
+  }
+  invoiceQuery(params).then(res=>{
+    message.success("查询成功");
+  })
+}
+
+// 开票重试
+function handleOpenRetry(row: orderFace){
+  console.log('row', row)
+  let { orgCode, merOrderNo } = row
+  let params = {
+    orgCode,
+    merOrderNo
+  }
+  invoiceOpenRetry(params).then(res=>{
+    message.success("开票成功");
+  })
+}
+
+function handleInvoiceOk(e: HTMLElement){
+  if (invoiceForm.value) {
+    invoiceForm.value.submitForm(onFormInvoiceChange);
+  }
+}
+
+function onFormInvoiceChange(queryParams: any) {
+  if (!queryParams) {
+    return;
+  }
+  let params = Object.assign(queryParams, form.value);
+  console.log("params", params)
+  invoiceOpen(params).then((res) => {
+    message.success("开票成功");
+    invoiceVisible.value = false;
+  });
+}
+
+// 开票预览
+const invoiceImg= ref('')
+const invoiceUrl = ref('')
+function handleInvoiceLook(row: orderFace){
+  picVisible.value = true
+  // let {invoiceImg, invoiceUrl} = row
+  invoiceImg.value = row.invoiceImg
+  invoiceUrl.value = row.invoiceUrl
+  // console.log('invoiceImg.value',invoiceImg.value)
+  // console.log('invoiceUrl.value',invoiceUrl.value)
+}
+
+// 下载
+function handleDownload(){
+  // invoiceUrl.value = row.invoiceUrl
+  console.log('invoiceUrl.value', invoiceUrl.value)
+  window.location.href = invoiceUrl.value
 }
 
 const refundRef = ref();
@@ -341,6 +440,47 @@ const buttons = [
       return scope.status == "T" || scope.status == "N" ? true : false;
     },
   },
+  {
+    name: "order:open",
+    label: "开  票",
+    onClick: handleInvoiceOpen,
+    color: "green",
+    iconName: "invoicing",
+    visible: (scope: orderFace) => {
+      return scope.status == "S" &&  scope.orderType === "02" && (scope.invoiceFlag == "0" || scope.invoiceFlag == null) ? true : false;
+    },
+  },
+  {
+    name: "order:invoice",
+    label: "开票查询",
+    onClick: handleInvoiceQuery,
+    color: "blue",
+    iconName: "invoice2",
+    visible: (scope: orderFace) => {
+      return scope.status == "S" &&  scope.orderType === "02" && scope.invoiceFlag == "1" ? true : false;
+    },
+    
+  },
+  {
+    name: "order:openRetry",
+    label: "开票重试",
+    onClick: handleOpenRetry,
+    color: "green",
+    iconName: "invoice1",
+    visible: (scope: orderFace) => {
+      return scope.status == "S" &&  scope.orderType === "02" && scope.invoiceFlag == "2" ? true : false;
+    },
+  },
+  {
+    name: "order:invoiceLook",
+    label: "票据预览",
+    onClick: handleInvoiceLook,
+    color: "blue",
+    iconName: "invoice2",
+    visible: (scope: orderFace) => {
+      return scope.status == "S" &&  scope.orderType === "02" && scope.invoiceFlag == "2" ? true : false;
+    },
+  },
 ];
 
 function statistics() {
@@ -364,11 +504,18 @@ function handleOk(e: HTMLElement) {
   }
 }
 
+
+
 function handleCancel() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
   dlgVisible.value = false;
+  if (invoiceForm.value) {
+    invoiceForm.value.resetForm();
+  }
+  invoiceVisible.value = false;
+  picVisible.value = false
 }
 
 function onFormListChange(queryParams: any) {
@@ -409,37 +556,21 @@ onMounted(() => {
       <cu-button type="primary" @click="statistics"> 汇总 </cu-button>
       <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>
-    <cu-table
-      :columns="tableCols"
-      actionWidth="120px"
-      :dataList="tableData"
-      :pagination="pageOptions"
-      :loading="loading"
-      :defaultExpandAll="true"
-      @pagechange="getTableData"
+    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData"
     >
       <template #action="{ scope }">
         <cu-popup :actions="buttons" :scope="scope"></cu-popup>
       </template>
     </cu-table>
-
     <refund-form ref="refundRef"></refund-form>
-
-    <cu-dialog
-      title="汇总"
-      :visible="dlgVisible"
-      @ok="handleOk"
-      @cancel="handleCancel"
-      width="500px"
-    >
-      <cu-form
-        :form-items="fieldData"
-        ref="editForm"
-        :span="24"
-        labelWidth="150px"
-        btnHidden
-      >
-      </cu-form>
+    <cu-dialog title="汇总" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel" width="500px">
+      <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="150px" btnHidden></cu-form>
+    </cu-dialog>
+    <cu-dialog title="开票" :visible="invoiceVisible" @ok="handleInvoiceOk" @cancel="handleCancel" width="500px">
+      <cu-form :form-items="invoiceData" ref="invoiceForm" :span="24" labelWidth="150px" btnHidden></cu-form>
+    </cu-dialog>
+    <cu-dialog title="票据预览" :visible="picVisible" @ok="handleDownload" @cancel="handleCancel" okText="下载"  width="800px">
+      <cu-image :src="invoiceImg" :preview="true" width="700px" height="500px"></cu-image>
     </cu-dialog>
   </div>
 </template>

@@ -83,6 +83,12 @@ export interface orderFace {
     updTime: Date
     memo: string
     orgName: string
+    invoiceFlag: string | null
+    invoiceHeaderId: string
+    invoiceId: string
+    invoiceImg: string
+    invoiceNo: string
+    invoiceUrl: string
 }
 
 //查询提交参数
