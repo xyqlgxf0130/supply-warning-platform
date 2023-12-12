@@ -21,11 +21,11 @@
         <!-- <slot>
             <button-grp v-bind="props" ></button-grp>
         </slot> -->
-        <div :style="{ display: 'flex', 'flex-flow': props.flexFlow, 'align-items': props.align, 'justify-content': 'center', 'background-color': 'lightGray', 'border-radius': '6px 6px', padding: '8px 8px' }">
+        <!-- <div :style="{ display: 'flex', 'flex-flow': props.flexFlow, 'align-items': props.align, 'justify-content': 'center', 'background-color': 'lightGray', 'border-radius': '6px 6px', padding: '8px 8px' }">
           <slot>
             <button-grp v-bind="props"></button-grp>
           </slot>
-        </div>
+        </div> -->
       </template>
     </el-dropdown>
   </div>

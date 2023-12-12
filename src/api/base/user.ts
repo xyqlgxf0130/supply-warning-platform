@@ -166,5 +166,15 @@ export function getRoleAuth<T>(params: any) {
 		}
 	)
 }
+
+export function updateRoleOrg<T>(data:object) {
+	return request<respFace<T>>(
+		{
+			url:"baseRole/updateRoleOrg",
+			method: "post",
+			data,
+		}
+	)
+}
 //角色结束
 

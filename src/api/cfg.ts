@@ -638,6 +638,12 @@ export const receiverOpts = [
   { value: '2', label: '邮寄', color: 'green' },
 ]
 
+export const authData = [
+  { value: '1', label: '全部数据权限' },
+  { value: '2', label: '本部门及以下数据权限' },
+  { value: '3', label: '本部门数据权限' },
+  { value: '4', label: '自定数据权限' },
+]
 
 // ---------上面为新的---------------分割-------------------
 
