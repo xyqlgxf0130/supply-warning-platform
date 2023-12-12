@@ -7,7 +7,6 @@ import { refdata } from '@/hooks/refdata';
 import { useRouter, useRoute } from 'vue-router';
 import jsonTool from '@/utils/jsonTool';
 import { message, Modal } from '@/utils/ui';
-import { fa } from 'element-plus/es/locale';
 
 const loading = ref(false);
 const dlgVisible = ref(false);
