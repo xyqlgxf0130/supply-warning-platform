@@ -1010,3 +1010,10 @@ export const auditLevels = [
   { value: '2', label: '复审' },
 ]
 
+export const invoiceFlags = [
+  { value: null, label: '未开票',color: 'gray' },
+  { value: '0', label: '未开票', color: 'gray' },
+  { value: '1', label: '开票中', color: 'blue' },
+  { value: '2', label: '已开票', color: 'green' },
+]
+

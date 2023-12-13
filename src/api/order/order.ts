@@ -1,6 +1,6 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
-import { orderTypes, payTypes, txnStatus,plateType,settFlagList } from "@/api/cfg";
+import { orderTypes, payTypes, txnStatus,plateType,settFlagList,invoiceFlags } from "@/api/cfg";
 import { file } from '../fileApi'
 
 export function orderList<T>(data: object, params: object) {
@@ -91,33 +91,33 @@ export const orderCols = [
 		label: "机构",
 		propName: "orgCode",
 		propCode: "orgName",
-		width: "280px",
+		width: "230px",
 	},
 	{
 		label: '订单类型',
 		propName: 'orderType',
 		options: orderTypes,
-		width: '150px'
+		width: '100px'
 	},
 	{
 		label: '商户',
 		propName: 'merNo',
 		propCode: "merName",
-		width: '400px',
+		width: '300px',
 		copy: true,
 	},
 	{
 		label: '站点',
 		propName: 'shopNo',
 		propCode: "shopName",
-		width: '300px',
+		width: '200px',
 		copy: true,
 	},
 	{
 		label: '支付类型',
 		propName: 'payType',
 		options: payTypes,
-		width: '150px'
+		width: '130px'
 	},
 	{
 		label: '交易金额',
@@ -135,7 +135,13 @@ export const orderCols = [
 		label: '状态',
 		propName: 'status',
 		options: txnStatus,
-		width: '150px'
+		width: '120px'
+	},
+	{
+		label: '开票状态',
+		propName: 'invoiceFlag',
+		options: invoiceFlags,
+		width: '120px'
 	},
 	{
 		label: '车牌号码',
@@ -146,30 +152,30 @@ export const orderCols = [
 		label: '车牌类型',
 		propName: 'carType',
 		options: plateType,
-		width: '150px'
+		width: '130px'
 	},
 	{
 		label: '商户订单号',
 		propName: 'merOrderNo',
-		width: '300px',
+		width: '260px',
 		copy: true,
 	},
 	{
 		label: '平台商户订单号',
 		propName: 'txnOrderNo',
-		width: '300px',
+		width: '260px',
 		copy: true,
 	},
 	{
 		label: '银行订单编号',
 		propName: 'platOrderNo',
-		width: '300px',
+		width: '260px',
 		copy: true,
 	},
 	{
 		label: '交易流水',
 		propName: 'otherOrderNo',
-		width: '300px',
+		width: '260px',
 		copy: true,
 	},
 	{
@@ -197,7 +203,7 @@ export const orderCols = [
 	{
 		label: '原商户订单号',
 		propName: 'srcOrderNo',
-		width: '160px',
+		width: '200px',
 	},
 	{
 		label: '车道编号',
