@@ -5,7 +5,7 @@ import {
   addVipCarTypePrice,
   editVipCarTypePrice,
   delVipCarTypePrice,
-  querySelect
+  querySelect,
 } from "@/api/vip/tPrice";
 import { MPriceFace } from "@/interface/mTicket";
 import { message, Modal } from "@/utils/ui";
@@ -38,6 +38,14 @@ const tableCols = refdata.columnsRef([
 ]);
 
 const fieldData = refdata.itemsRef([
+  {
+    label: "机构",
+    orgSelect: {},
+    propName: "orgCode",
+    placeholder: "请选择机构",
+    span: 24,
+    onSelect: getMerNo,
+  },
   {
     selectProps: {},
     label: "车辆类型",
@@ -74,10 +82,11 @@ const fieldData = refdata.itemsRef([
     rules: [
       {
         required: true,
-        message: '请选择支付商户号',
+        message: "请选择支付商户号",
       },
     ],
-    width:'280px',
+    width: "280px",
+    remoteMethod: queryMch,
   },
 ]);
 const searchFiled = refdata.itemsRef([
@@ -93,14 +102,20 @@ const fieldFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const tableData = ref([] as MPriceFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
+const orgCode = ref('');
 const editForm = ref<null | HTMLFormElement>(null);
 
-async function queryMch() {
+function getMerNo(e: string) {
+  orgCode.value = e;
+  queryMch();
+}
+
+async function queryMch(query?: any) {
   const mchPay = await querySelect(
-    {},
-    { pageSize: 99, page: 1 }
+    { merName: query, orgCode: orgCode.value },
+    { pageSize: 20, page: 1 }
   );
-  fieldFormItems.merNo.options = mchPay.rows.map((item:any) => {
+  fieldFormItems.merNo.options = mchPay.rows.map((item: any) => {
     return {
       label: item.merName,
       value: item.merNo,
@@ -116,6 +131,7 @@ async function getTableData() {
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
+  orgCode.value = ''
 }
 function searchChange(searchParams: object) {
   if (searchParams) {
@@ -189,7 +205,7 @@ function add() {
 }
 //修改
 async function edit(row: MPriceFace) {
-  let { id, carType, typePrice,merNo } = row;
+  let { id, orgCode, carType, typePrice, merNo } = row;
   form.value = {
     operType: false,
     id,
@@ -199,9 +215,10 @@ async function edit(row: MPriceFace) {
   nextTick(() => {
     if (editForm.value) {
       editForm.value.setFormVal({
+        orgCode,
         carType,
         typePrice,
-        merNo
+        merNo,
       });
     }
   });
@@ -221,10 +238,6 @@ function del(row: MPriceFace) {
     onCancel() {},
   });
 }
-
-onMounted(() => {
-  queryMch();
-});
 </script>
 
 <template>
@@ -272,7 +285,12 @@ onMounted(() => {
       @cancel="handleCancel"
       width="500px"
     >
-      <cu-form :form-items="fieldData" ref="editForm" :inline="true" label-width="120px">
+      <cu-form
+        :form-items="fieldData"
+        ref="editForm"
+        :inline="true"
+        label-width="120px"
+      >
       </cu-form>
     </cu-dialog>
   </div>

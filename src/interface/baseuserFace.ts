@@ -23,6 +23,7 @@ export interface queryParamsFace {
 }
 
 export interface userInfoFace {
+    tellerPwd:string
     userId: string
     loginName: string
     mobilePhone: string

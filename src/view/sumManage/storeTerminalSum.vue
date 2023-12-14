@@ -2,7 +2,7 @@
 import { onMounted, ref } from "vue";
 import { queryByPosNo, Download } from "@/api/summery/index"; //接口
 import { PosNoDataFace } from "@/interface/summery";
-import { shopList } from "@/api/merchant/shop";
+import { queryShopList } from "@/api/merchant/shop";
 import { ShopDataFace } from "@/interface/merchant";
 import { refdata } from "@/hooks/refdata";
 import { message, Modal } from "@/utils/ui";
@@ -87,11 +87,8 @@ let search = ref({} as { [key: string]: any });
 const searchItems = jsonTool.arrayToJson(searchFiled.value, "propName");
 
 async function getshopData() {
-  const mchPayOptions = await shopList<ShopDataFace>(
-    {},
-    { page: 1, pageSize: 99 }
-  );
-  searchItems.shopNo.options = mchPayOptions.rows.map((item) => {
+  const shopOptions: any = await queryShopList();
+  searchItems.shopNo.options = shopOptions.map((item: any) => {
     return {
       label: item.shopName,
       value: item.shopNo,

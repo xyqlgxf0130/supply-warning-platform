@@ -23,7 +23,21 @@ export const initUserPwd = <T>(data:object)=>{
     });
 }
 
+export const sendSms = <T>(params:object)=>{
+    return request<T>({
+        url: "/jwt/sendSms",
+        method: 'get',
+        params
+    });
+}
 
+export const checkVerCode = <T>(params:object)=>{
+    return request<T>({
+        url: "/jwt/checkVerCode",
+        method: 'get',
+        params
+    });
+}
 
 export const getAllMenus = () => {
     return request({

@@ -41,6 +41,11 @@ const tableCols = refdata.columnsRef([
     propName: "roleName",
   },
   {
+    label: "数据范围",
+    propName: "dataScope",
+    options: authData,
+  },
+  {
     label: "备注",
     propName: "memo",
   },

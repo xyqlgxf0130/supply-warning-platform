@@ -1,43 +1,73 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { getUserList, addUser, editUser, getRoleByOrg, getUserInfo, resetUserPwd, delUser } from '@/api/base/user';
-import { mchFace, queryParamsFace, userInfoFace } from '@/interface/baseuserFace';
-import { DataFace as roleDataFace } from '@/interface/roleFace';
-import { PaginationFace, FormItemFace } from '@/components/types/uiFace';
-import { message, Modal } from '@/utils/ui';
-import { refdata } from '@/hooks/refdata';
+import { onMounted, ref, nextTick } from "vue";
+import {
+  getUserList,
+  addUser,
+  editUser,
+  getRoleByOrg,
+  getUserInfo,
+  resetUserPwd,
+  delUser,
+  addAuth,
+  editAuth,
+  getAuth,
+} from "@/api/base/user";
+import {
+  mchFace,
+  queryParamsFace,
+  userInfoFace,
+} from "@/interface/baseuserFace";
+import { DataFace as roleDataFace } from "@/interface/roleFace";
+import { PaginationFace, FormItemFace } from "@/components/types/uiFace";
+import { message, Modal } from "@/utils/ui";
+import { refdata } from "@/hooks/refdata";
+import {
+  getCanteenList,
+  getBankList,
+  getShopList,
+} from "@/api/canteenManage/affairCardSum";
+import { canteenListFace } from "@/interface/canteen";
+import { lssuBankDataFace } from "@/interface/merchant";
+import { ShopDataFace } from "@/interface/merchant";
+import { Md5 } from "ts-md5";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
+const canteenKeys = ref([] as string[]);
+const bankKeys = ref([] as string[]);
+const shopKeys = ref([] as string[]);
+const canteenOptions: any = ref([]);
+const bankOptions: any = ref([]);
+const shopOptions: any = ref([]);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: '登录账号',
-    propName: 'loginName',
+    label: "登录账号",
+    propName: "loginName",
     copy: true,
   },
   {
-    label: '机构',
-    propName: 'orgName',
-    propCode: 'orgCode',
-    width: '220px',
+    label: "机构",
+    propName: "orgName",
+    propCode: "orgCode",
+    width: "220px",
   },
 
   {
-    label: '姓名',
-    propName: 'realName',
+    label: "姓名",
+    propName: "realName",
   },
   {
-    label: '启用状态',
-    propName: 'status',
+    label: "启用状态",
+    propName: "status",
     // switchProps:{
     //     change:'statusChg'
     // },
-    slot: 'status',
+    slot: "status",
   },
   {
-    label: '初始密码',
-    propName: 'pciInitPwd',
+    label: "初始密码",
+    propName: "pciInitPwd",
     copy: true,
   },
   // {
@@ -48,48 +78,55 @@ const tableCols = refdata.columnsRef([
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: '机构名称',
-    propName: 'orgCode',
-    placeholder: '请选择机构名称',
+    label: "机构名称",
+    propName: "orgCode",
+    placeholder: "请选择机构名称",
     orgSelect: {},
     rules: [
       {
         required: true,
-        message: '请选择机构名称',
+        message: "请选择机构名称",
       },
     ],
     onChange: changeRoles,
   },
   {
-    label: '登录账号', // 控件显示的文本
-    propName: 'loginName',
-    placeholder: '请输入登录账号', // 默认控件的空值文本
+    label: "登录账号", // 控件显示的文本
+    propName: "loginName",
+    placeholder: "请输入登录账号", // 默认控件的空值文本
     rules: [
       {
         required: true,
-        message: '请输入登录账号',
+        message: "请输入登录账号",
       },
     ],
   },
   {
-    label: '姓名', // 控件显示的文本
-    propName: 'realName',
-    placeholder: '请输入姓名', // 默认控件的空值文本
+    label: "姓名", // 控件显示的文本
+    propName: "realName",
+    placeholder: "请输入姓名", // 默认控件的空值文本
     rules: [
       {
         required: true,
-        message: '请输入姓名',
+        message: "请输入姓名",
       },
     ],
+  },
+  {
+    label: "退款密码",
+    propName: "tellerPwd",
+    placeholder: "请输入退款密码",
+    type: "password",
+    maxlength: 8,
   },
   {
     inputProps: {
-      type: 'textarea',
+      type: "textarea",
       textRows: 3,
     },
-    label: '备注', // 控件显示的文本
-    propName: 'memo',
-    placeholder: '请输入备注', // 默认控件的空值文本
+    label: "备注", // 控件显示的文本
+    propName: "memo",
+    placeholder: "请输入备注", // 默认控件的空值文本
     // rules: [
     //   {
     //     required: true,
@@ -120,43 +157,90 @@ const fieldData = refdata.itemsRef([
   //     ],
   //   },
   {
-    label: '角色', // 控件显示的文本
-    propName: 'roleIds',
+    label: "角色", // 控件显示的文本
+    propName: "roleIds",
     defaultValue: [],
     checkGrpProps: {},
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: '机构',
-    propName: 'orgCode',
+    label: "机构",
+    propName: "orgCode",
     orgSelect: {},
-    placeholder: '请选择机构名称',
+    placeholder: "请选择机构名称",
     span: 12,
   },
   {
     inputProps: {}, // 控件类型
-    label: '', // 控件显示的文本
-    propName: 'loginName',
-    placeholder: '请填写登录账号',
-    width: '200px',
+    label: "", // 控件显示的文本
+    propName: "loginName",
+    placeholder: "请填写登录账号",
+    width: "200px",
   },
 ]);
+const authData = refdata.itemsRef([
+  {
+    autoProps: {},
+    label: "食堂",
+    propName: "canteenNo",
+    placeholder: "请选择食堂",
+    options: canteenOptions,
+    onSelect: canteenSelect,
+  },
+  {
+    autoProps: {},
+    label: "钱包",
+    propName: "bankId",
+    placeholder: "请选择钱包",
+    options: bankOptions,
+    onSelect: bankSelect,
+  },
+  {
+    autoProps: {},
+    label: "门店",
+    propName: "shopNo",
+    placeholder: "请选择门店",
+    options: shopOptions,
+    onSelect: shopSelect,
+  },
+  {
+    divider: {},
+  },
+  {
+    tags: {},
+    label: "食堂",
+    options: canteenKeys,
+    onClose: handleClose,
+  },
+  {
+    tags: {},
+    label: "钱包",
+    options: bankKeys,
+    onClose: handleClose,
+  },
+  {
+    tags: {},
+    label: "门店",
+    options: shopKeys,
+    onClose: handleClose,
+  },
+]);
+
 let userStatus: any = [
-  { value: 0, label: '初始' },
-  { value: 1, label: '启用', active: true },
-  { value: 2, label: '禁用' },
+  { value: 0, label: "初始" },
+  { value: 1, label: "启用", active: true },
+  { value: 2, label: "禁用" },
 ];
 const tableData = ref([] as userInfoFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
+const authForm = ref<null | HTMLFormElement>(null);
 /**
  * 获取数据相关
  * start
  */
-async function getOptions() {}
-
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
@@ -210,19 +294,21 @@ function editFormChange(queryParams: queryParamsFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
-  // params.orgCode = params.orgCode[params.orgCode.length-1]
+  if (params.tellerPwd) {
+    params.tellerPwd = Md5.hashStr(params.tellerPwd);
+  }
   if (form.value.operType) {
-    addUser(params).then(res => {
+    addUser(params).then((res) => {
       dlgVisible.value = false;
-      message.success('新增成功');
+      message.success("新增成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
     });
   } else {
-    editUser(params).then(res => {
+    editUser(params).then((res) => {
       dlgVisible.value = false;
-      message.success('修改成功');
+      message.success("修改成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -249,8 +335,8 @@ function handleCancel() {
  * start
  */
 function add() {
-  fieldData.value.forEach(item => {
-    if (item.propName == 'orgCode' || item.propName == 'loginName') {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "orgCode" || item.propName == "loginName") {
       item.disabled = false;
     }
   });
@@ -261,12 +347,12 @@ function add() {
   dlgVisible.value = true;
 }
 async function edit(row: userInfoFace) {
-  fieldData.value.forEach(item => {
-    if (item.propName == 'orgCode' || item.propName == 'loginName') {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "orgCode" || item.propName == "loginName") {
       item.disabled = true;
     }
   });
-  let { userId, orgCode, loginName, realName, memo } = row;
+  let { userId, orgCode, loginName, realName, memo, tellerPwd } = row;
   changeRoles(orgCode);
   let userinfo = await getUserInfo<userInfoFace>({ userId });
   let roleIds: string[] = [];
@@ -282,16 +368,23 @@ async function edit(row: userInfoFace) {
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ loginName, realName, orgCode, roleIds, memo });
+      editForm.value.setFormVal({
+        loginName,
+        realName,
+        orgCode,
+        roleIds,
+        memo,
+        tellerPwd,
+      });
     }
   });
 }
 function del(row: userInfoFace) {
   Modal.confirm({
-    title: '确定删除用户【' + row.loginName + '】？',
+    title: "确定删除用户【" + row.loginName + "】？",
     onOk() {
       delUser({ userId: row.userId }).then(() => {
-        message.success('删除成功');
+        message.success("删除成功");
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -311,14 +404,14 @@ function statusChg(checked: Boolean, row: userInfoFace) {
   //console.log("========baseuser======statusChg============>",checked )
   editUser(row).then(() => {
     getTableData();
-    message.success('修改成功');
+    message.success("修改成功");
   });
 }
 function statusChange(row: userInfoFace, index: number) {
   let status = row.status == 1 ? 2 : 1;
   row.status = status;
   editUser(row).then(() => {
-    message.success('修改成功');
+    message.success("修改成功");
     setTimeout(() => {
       getTableData();
     }, 1000);
@@ -332,10 +425,10 @@ function statusChange(row: userInfoFace, index: number) {
  * */
 function resetPwd(row: userInfoFace) {
   Modal.confirm({
-    title: '确定重置【' + row.loginName + '】的密码？',
+    title: "确定重置【" + row.loginName + "】的密码？",
     onOk() {
-      resetUserPwd({ userId: row.userId }).then(res => {
-        message.success('重置成功');
+      resetUserPwd({ userId: row.userId }).then((res) => {
+        message.success("重置成功");
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -348,11 +441,11 @@ function resetPwd(row: userInfoFace) {
 //查询机构对应的角色
 async function changeRoles(value: string) {
   let roles = await getRoleByOrg<roleDataFace[]>({ orgCode: value });
-  let roleItem = fieldData.value.find(item => {
-    return item.propName == 'roleIds';
+  let roleItem = fieldData.value.find((item) => {
+    return item.propName == "roleIds";
   });
   if (roleItem) {
-    roleItem.options = roles.map(item => {
+    roleItem.options = roles.map((item) => {
       return { label: item.roleName, value: item.roleId };
     });
   }
@@ -375,18 +468,165 @@ async function changeRoles(value: string) {
 //   }
 // }
 
-onMounted(() => {
-  getOptions();
-});
+const isAdd = ref(true);
+const authId = ref("");
+const isShow = ref(false);
+const memberInfo: any = ref(null);
+async function auth(row: userInfoFace) {
+  isShow.value = true;
+  memberInfo.value = row;
+  await getAllCanteen(row.userId);
+  await getAllBank(row.userId);
+  await getAllShop(row.userId);
+  await getAllList(row.userId);
+}
+
+async function getAllList(val: string) {
+  let data: any = await getAuth(val);
+  if (data == null) {
+    isAdd.value = true;
+    authId.value = "";
+    bankKeys.value = [];
+    canteenKeys.value = [];
+    shopKeys.value = [];
+  } else {
+    isAdd.value = false;
+    authId.value = data.id;
+    if (data.bankId) {
+      bankKeys.value = findObjectsById(bankOptions.value, data.bankId);
+    }
+    if (data.canteenId) {
+      canteenKeys.value = findObjectsById(canteenOptions.value, data.canteenId);
+    }
+    if (data.shopId) {
+      shopKeys.value = findObjectsById(shopOptions.value, data.shopId);
+    }
+  }
+}
+
+function findObjectsById(arr: any, jsonStr: string) {
+  const idArr = jsonStr.split(",");
+  const resultArr: any = [];
+  for (let i = 0; i < arr.length; i++) {
+    if (idArr.includes(arr[i].value)) {
+      resultArr.push(arr[i]);
+    }
+  }
+  return resultArr;
+}
+
+async function getAllCanteen(val: string) {
+  let data: any = await getCanteenList<canteenListFace>({ userId: val });
+  canteenOptions.value = data.map((item: any) => {
+    return {
+      label: item.canteenName,
+      value: item.canteenNo,
+    };
+  });
+}
+
+async function getAllBank(val: string) {
+  let data: any = await getBankList<lssuBankDataFace>({ userId: val });
+  bankOptions.value = data.map((item: any) => {
+    return {
+      label: item.walletName,
+      value: item.bankId,
+    };
+  });
+}
+
+async function getAllShop(val: string) {
+  let data: any = await getShopList<ShopDataFace>({ userId: val });
+  shopOptions.value = data.map((item: any) => {
+    return {
+      label: item.shopName,
+      value: item.shopNo,
+    };
+  });
+}
+
+function canteenSelect(item: any) {
+  // 检查新数组中是否已存在相同的数据
+  const existingItem = canteenKeys.value.find(
+    (newItem: any) => newItem.value === item.value
+  );
+  if (!existingItem) {
+    canteenKeys.value.push(item);
+  }
+}
+function bankSelect(item: any) {
+  // 检查新数组中是否已存在相同的数据
+  const existingItem = bankKeys.value.find(
+    (newItem: any) => newItem.value === item.value
+  );
+  if (!existingItem) {
+    bankKeys.value.push(item);
+  }
+}
+function shopSelect(item: any) {
+  // 检查新数组中是否已存在相同的数据
+  const existingItem = shopKeys.value.find(
+    (newItem: any) => newItem.value === item.value
+  );
+  if (!existingItem) {
+    shopKeys.value.push(item);
+  }
+}
+
+function handleClose(item: any,options:[]) {
+  const index = options.findIndex(
+    (newItem: any) => newItem.value === item.value
+  );
+  if (index !== -1) {
+    options.splice(index, 1);
+  }
+}
+
+function authCancel() {
+  if (authForm.value) {
+    authForm.value.resetForm();
+  }
+  isShow.value = false;
+}
+
+function authOk() {
+  const canteen = canteenKeys.value.map((item: any) => item.value).join(",");
+  const bank = bankKeys.value.map((item: any) => item.value).join(",");
+  const shop = shopKeys.value.map((item: any) => item.value).join(",");
+  let params: any = {
+    userId: memberInfo.value.userId,
+    canteenId: canteen,
+    bankId: bank,
+    shopId: shop,
+  };
+  if (isAdd.value) {
+    addAuth(params).then((res) => {
+      isShow.value = false;
+      message.success("新增成功");
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
+  } else {
+    params.id = authId.value;
+    editAuth(authId.value, params).then((res) => {
+      isShow.value = false;
+      message.success("修改成功");
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
+  }
+}
 
 const buttons = [
   {
-    name: 'baseUser:edit',
-    label: '',
+    name: "baseUser:edit",
+    label: "修改",
     onClick: edit,
-    color: 'blue',
-    shape: 'round',
-    iconName: 'edit',
+    color: "blue",
+    shape: "round",
+    iconName: "edit",
   },
   //   {
   //     name: 'baseUser:reset',
@@ -396,21 +636,28 @@ const buttons = [
   //     iconName: 'setting',
   //   },
   {
-    name: 'baseUser:reset',
-    label: '',
+    name: "baseUser:reset",
+    label: "重置密码",
     onClick: resetPwd,
-    shape: 'round',
-    iconName: 'password',
+    shape: "round",
+    iconName: "password",
   },
   {
-    name: 'baseUser:del',
-    label: '',
+    name: "baseUser:auth",
+    label: "数据权限",
+    onClick: auth,
+    shape: "round",
+    iconName: "memberAuth",
+  },
+  {
+    name: "baseUser:del",
+    label: "删除",
     onClick: del,
-    color: 'red',
-    shape: 'round',
-    iconName: 'del',
+    color: "red",
+    shape: "round",
+    iconName: "del",
     disabled: (scope: any) => {
-      return scope.userId === 'root';
+      return scope.userId === "root";
     },
   },
 ];
@@ -419,19 +666,50 @@ const buttons = [
 <template>
   <div>
     <cu-action :form-items="searchFiled" @search="searchChange">
-      <cu-button name="baseUser:add" type="primary" @click="add"> 新 增 </cu-button>
+      <cu-button name="baseUser:add" type="primary" @click="add">
+        新 增
+      </cu-button>
     </cu-action>
 
-    <cu-table :dataList="tableData" :columns="tableCols" :pagination="pageOptions" :loading="loading" @pagechange="getTableData">
+    <cu-table
+      actionWidth="120px"
+      :dataList="tableData"
+      :columns="tableCols"
+      :pagination="pageOptions"
+      :loading="loading"
+      @pagechange="getTableData"
+    >
       <template #status="{ scope }">
-        <cu-switch :options="userStatus" :value="scope.status" :scope="scope" @change="statusChg" name="baseUser:switch" :disabled="scope.userId === 'root'" />
+        <cu-switch
+          :options="userStatus"
+          :value="scope.status"
+          :scope="scope"
+          @change="statusChg"
+          name="baseUser:switch"
+          :disabled="scope.userId === 'root'"
+        />
       </template>
       <template #action="{ scope }">
-        <button-grp :actions="buttons" :scope="scope" />
+        <cu-popup :actions="buttons" :scope="scope"></cu-popup>
       </template>
     </cu-table>
-    <cu-dialog width="500px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
+    <cu-dialog
+      width="500px"
+      :title="form.operType ? '新增' : '修改'"
+      :visible="dlgVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+    >
       <cu-form :form-items="fieldData" ref="editForm" :span="24"></cu-form>
+    </cu-dialog>
+    <cu-dialog
+      width="500px"
+      title="数据权限"
+      :visible="isShow"
+      @ok="authOk"
+      @cancel="authCancel"
+    >
+      <cu-form :form-items="authData" ref="authForm" :span="24"></cu-form>
     </cu-dialog>
   </div>
 </template>

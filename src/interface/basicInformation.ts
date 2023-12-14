@@ -24,6 +24,8 @@ export interface imgDataFace {
   crtName: string
   updTime: Date
   updName: string
+  titlePath:string
+  actId:string
 }
 
 export interface companyimgDataFace {

@@ -1,11 +1,10 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick,reactive } from 'vue';
+import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { openType, gradeStatus, oilType, orgBuildType } from '@/api/cfg';
 import { getServiceList, addServiceInfo, editServiceInfo, delServiceInfo } from '@/api/basicInformation/serviceInfo';
 import { serviceDataFace } from '@/interface/basicInformation';
 import { message, Modal } from '@/utils/ui';
-import { useTable } from '@/hooks/baseTable'
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -283,43 +282,32 @@ const fieldData = refdata.itemsRef([
 
 const form = refdata.formOper();
 const editForm = ref<null | HTMLFormElement>(null);
-// const tableData = ref([] as serviceDataFace[]);
-// let seach = ref({} as { [key: string]: any });
+const tableData = ref([] as serviceDataFace[]);
+let seach = ref({} as { [key: string]: any });
 
-const tableProps = reactive({
-    api: getServiceList,
-    url:'/xls/queryCw',
-    saveName:'财务报表'
-})
-
-let { methods: tableMethods, props } = useTable<any>(
-    tableProps,
-)
-const { getTableData,searchTable,exportTable } = tableMethods
-
-// async function getTableData() {
-//   loading.value = true;
-//   let { pageSize, current } = pageOptions;
-//   let params = { pageSize, page: current };
-//   let data = await getServiceList<serviceDataFace>(seach.value, params);
-//   tableData.value = data.rows;
-//   pageOptions.total = data.total;
-//   loading.value = false;
-// }
+async function getTableData() {
+  loading.value = true;
+  let { pageSize, current } = pageOptions;
+  let params = { pageSize, page: current };
+  let data = await getServiceList<serviceDataFace>(seach.value, params);
+  tableData.value = data.rows;
+  pageOptions.total = data.total;
+  loading.value = false;
+}
 
 function searchChange(searchParams: serviceDataFace) {
-  // if (searchParams) {
-  //   // 执行查询
-  //   seach.value = searchParams;
-  //   if (!seach.value.orgCode) {
-  //     delete seach.value.orgCode;
-  //   }
-  // } else {
-  //   // 执行了重置，一般默认重新请求整个不带参数的列表
-  //   seach.value = {};
-  // }
-  // pageOptions.current = 1;
-  // getTableData();
+  if (searchParams) {
+    // 执行查询
+    seach.value = searchParams;
+    if (!seach.value.orgCode) {
+      delete seach.value.orgCode;
+    }
+  } else {
+    // 执行了重置，一般默认重新请求整个不带参数的列表
+    seach.value = {};
+  }
+  pageOptions.current = 1;
+  getTableData();
 }
 
 function handleOk(e: HTMLElement) {
@@ -427,16 +415,14 @@ function statusChg(checked: Boolean, row: any) {
     message.success('状态切换成功');
   });
 }
-
 </script>
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchTable" ref="searchForm">
+    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
       <cu-button name="service:add" type="primary" @click="add"> 新 增 </cu-button>
-      <cu-botton @click="exportTable">导出</cu-botton>
     </cu-action>
-    <cu-table :columns="tableCols" actionWidth="120px" :dataList="props.tableData" :pagination="props.pagination" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }">
         <button-grp>
           <cu-button @click="edit(scope)" size="small" shape="round" name="service:edit" iconName="edit" color="blue"> </cu-button>

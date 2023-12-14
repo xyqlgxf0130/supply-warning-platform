@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { ref, onMounted } from "vue";
-import { queryByPayType,Download } from "@/api/summery/index"; //接口
+import { queryByPayType, Download } from "@/api/summery/index"; //接口
 import { PayTypeDataFace } from "@/interface/summery";
-import { shopList } from "@/api/merchant/shop";
+import { queryShopList } from "@/api/merchant/shop";
 import { ShopDataFace } from "@/interface/merchant";
 import { refdata } from "@/hooks/refdata";
 import jsonTool from "@/utils/jsonTool";
@@ -47,18 +47,18 @@ const tableCols = refdata.columnsRef([
   },
 ]);
 const searchFiled = refdata.itemsRef([
-{
+  {
     datePicker: {
       isRange: true,
       showTime: false,
     },
-    label: '交易日期',
-    propName: 'txntimeRange',
+    label: "交易日期",
+    propName: "txntimeRange",
     propNames: {
-      start: 'startTime',
-      end: 'endTime',
+      start: "startTime",
+      end: "endTime",
     },
-    placeholder: '交易日期',
+    placeholder: "交易日期",
   },
   {
     selectProps: {},
@@ -80,11 +80,8 @@ let search = ref({} as { [key: string]: any });
 const searchItems = jsonTool.arrayToJson(searchFiled.value, "propName");
 
 async function getshopData() {
-  const mchPayOptions = await shopList<ShopDataFace>(
-    {},
-    { page: 1, pageSize: 99 }
-  );
-  searchItems.shopNo.options = mchPayOptions.rows.map((item) => {
+  const shopOptions: any = await queryShopList();
+  searchItems.shopNo.options = shopOptions.map((item: any) => {
     return {
       label: item.shopName,
       value: item.shopNo,
@@ -117,17 +114,15 @@ function searchChange(searchParams: PayTypeDataFace) {
   getTableData();
 }
 
-function searchReset(){
-  search.value = {}
+function searchReset() {
+  search.value = {};
 }
 
 // 导出
 function putOut() {
-  Download("/xls/exportPayType", search.value, "支付方式汇总").then(
-    () => {
-      message.success("导出成功");
-    }
-  );
+  Download("/xls/exportPayType", search.value, "支付方式汇总").then(() => {
+    message.success("导出成功");
+  });
 }
 
 onMounted(() => {
@@ -143,7 +138,7 @@ onMounted(() => {
       ref="searchForm"
       @reset="searchReset"
     >
-    <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
+      <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"

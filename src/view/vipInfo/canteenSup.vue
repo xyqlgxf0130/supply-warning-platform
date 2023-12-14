@@ -5,6 +5,9 @@ import {
   khdGoodsTrans,
   queryGoods,
 } from "@/api/basicInformation/sysCanteen";
+
+import { getCanteenList } from "@/api/canteenManage/canteenOrder";
+
 import { refdata } from "@/hooks/refdata";
 import { KhdGoodFace } from "@/interface/canteen";
 import { sysCanteenDataFace } from "@/interface/basicInformation";
@@ -16,27 +19,27 @@ const gatherVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: '食堂',
-    propName: 'canteenName',
-    propCode: 'canteenNo',
-    width: '260px',
+    label: "食堂",
+    propName: "canteenName",
+    propCode: "canteenNo",
+    width: "260px",
   },
   {
-    label: '分类',
-    propName: 'categoryName',
+    label: "分类",
+    propName: "categoryName",
   },
   {
-    label: '商品名称',
-    propName: 'goodsName',
+    label: "商品名称",
+    propName: "goodsName",
   },
   {
-    label: '商品图片',
-    propName: 'goodsImg',
+    label: "商品图片",
+    propName: "goodsImg",
   },
   {
-    label: '商品价格',
-    propName: 'goodsPricce',
-  }
+    label: "商品价格",
+    propName: "goodsPricce",
+  },
 ]);
 const gatherFieldData = refdata.itemsRef([
   {
@@ -113,12 +116,9 @@ function searchChange(searchParams: KhdGoodFace) {
 
 // 获取食堂
 async function getCanteenOptions() {
-  const CanteenOptions = await sysCanteenList<sysCanteenDataFace>(
-    {},
-    { pageSize: 99, page: 1 }
-  );
+  const canteenOptions = await getCanteenList<any>();
   searchFormItems.shopId.options = gatherFormItems.shopId.options =
-    CanteenOptions.rows.map((item) => {
+    canteenOptions.map((item: any) => {
       return {
         label: item.canteenName,
         value: item.canteenNo,

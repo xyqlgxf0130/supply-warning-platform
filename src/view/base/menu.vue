@@ -88,12 +88,6 @@ const fieldData = refdata.itemsRef([
     label: '菜单路径', // 控件显示的文本
     propName: 'vuePath',
     placeholder: '请输入菜单路径', // 默认控件的空值文本
-    rules: [
-      {
-        required: true,
-        message: '请输入菜单路径',
-      },
-    ],
     span: 24,
   },
   {

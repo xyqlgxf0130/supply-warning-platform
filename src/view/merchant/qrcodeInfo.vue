@@ -75,18 +75,21 @@ const searchFiled = refdata.itemsRef([
     orgSelect: {},
     propName: "orgCode",
     placeholder: "请选择机构名称",
+    onSelect: searchMerNo,
   },
   {
     selectProps: {},
     label: "商户号",
     propName: "merNo",
     placeholder: "请填写商户号",
+    remoteMethod: searchMchPayData,
   },
   {
     selectProps: {},
     label: "门店号",
     propName: "shopNo",
     placeholder: "请填写门店号",
+    remoteMethod: searchShopData,
   },
   {
     selectProps: {},
@@ -115,25 +118,28 @@ const fieldData = refdata.itemsRef([
         message: "请选择机构名称",
       },
     ],
+    onSelect: getMerNo,
   },
   {
     selectProps: {},
-    label: "商户编号",
+    label: "商户",
     propName: "merNo",
-    placeholder: "请输入商户编号",
+    placeholder: "请选择商户",
     rules: [
       {
         required: true,
-        message: "请选择商户编号",
+        message: "请选择商户",
       },
     ],
+    remoteMethod: getMchPayData,
   },
   {
     selectProps: {},
-    label: "门店编码",
+    label: "门店",
     propName: "shopNo",
-    placeholder: "请输入门店编码",
+    placeholder: "请选择门店",
     onChange: selectShop,
+    remoteMethod: getShopData,
   },
   {
     selectProps: {},
@@ -196,6 +202,55 @@ const editForm = ref<null | HTMLFormElement>(null);
 const qrVisible = ref(false);
 const qrUrl = ref("");
 const shopN = ref("");
+const orgCode = ref("");
+const searchOrgCode = ref("");
+
+async function getOptionsData(
+  type:string,
+  optionsItem: any,
+  apiFunction: Function,
+  orgCodeValue: string,
+  query?: string,
+) {
+  const options = await apiFunction(
+    { orgCode: orgCodeValue, [type + 'Name']: query },
+    { page: 1, pageSize: 20 }
+  );
+  optionsItem.options = options.rows.map((item: any) => {
+    return {
+      label: item[type + 'Name'],
+      value: item[type + 'No'],
+    };
+  });
+}
+
+function searchMerNo(e: string) {
+  searchOrgCode.value = e;
+  searchMchPayData();
+  searchShopData();
+}
+
+function getMerNo(e: string) {
+  orgCode.value = e;
+  getMchPayData();
+  getShopData();
+}
+
+async function getMchPayData(query?: string) {
+  await getOptionsData('mer',actFormItems.merNo, mchPayList,orgCode.value,query);
+}
+
+async function searchMchPayData(query?: string) {
+  await getOptionsData('mer',actSearchItems.merNo, mchPayList,searchOrgCode.value,query);
+}
+
+async function getShopData(query?: string) {
+  await getOptionsData('shop',actFormItems.shopNo, shopList,orgCode.value,query);
+}
+
+async function searchShopData(query?: string) {
+  await getOptionsData('shop',actSearchItems.shopNo, shopList,searchOrgCode.value,query);
+}
 
 function selectShop(e: any) {
   var elements = actFormItems.shopNo.options.filter(function (item: any) {
@@ -212,6 +267,8 @@ async function getTableData() {
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
+  orgCode.value = "";
+  searchOrgCode.value = ''
 }
 
 function searchChange(searchParams: object) {
@@ -224,53 +281,6 @@ function searchChange(searchParams: object) {
   }
   pageOptions.current = 1;
   getTableData();
-}
-
-/**
- * 获取支付商户数组
- * 参数 orgCode：value
- * @param value
- */
-async function getMchPayData(value?: string, merNo?: string) {
-  const mchPayOptions = await mchPayList<MchPayDataFace>(
-    { orgCode: value },
-    { page: 1, pageSize: 999 }
-  );
-  let mchPayItem = actFormItems.merNo;
-  let mchPaySearchItem = actSearchItems.merNo;
-  mchPayItem.options = mchPaySearchItem.options = mchPayOptions.rows.map(
-    (item) => {
-      return {
-        label: item.merName,
-        value: item.merNo,
-      };
-    }
-  );
-  if (merNo) {
-    mchPayItem.defaultValue = merNo;
-  }
-}
-/**
- * 获取门店信息数组
- * 参数 merNo：value
- * @param value
- */
-async function getShopNoData(value?: string, shopNo?: string) {
-  const shopOptions = await shopList<ShopDataFace>(
-    { merNo: value },
-    { page: 1, pageSize: 99 }
-  );
-  let shopItem = actFormItems.shopNo;
-  let shopSearchItem = actSearchItems.shopNo;
-  shopItem.options = shopSearchItem.options = shopOptions.rows.map((item) => {
-    return {
-      label: item.shopName,
-      value: item.shopNo,
-    };
-  });
-  if (shopNo) {
-    shopItem.defaultValue = shopNo;
-  }
 }
 
 function statusChg(checked: Boolean, row: QrcodeDataFace) {
@@ -377,6 +387,8 @@ async function edit(row: QrcodeDataFace) {
       });
     }
   });
+  getMchPayData(row.merName)
+  getShopData(row.shopName)
 }
 
 //删除操作
@@ -399,11 +411,6 @@ function showQr(row: QrcodeDataFace) {
   qrUrl.value = row.qrcodeUrl;
   qrVisible.value = true;
 }
-
-onMounted(() => {
-  getMchPayData();
-  getShopNoData();
-});
 
 // const buttons = [
 //   //

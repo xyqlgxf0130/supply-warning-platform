@@ -7,7 +7,7 @@ import {
   editMenuFile,
   delMenuFile,
 } from "@/api/basicInformation/sysMenuFile";
-import { sysCanteenList } from "@/api/basicInformation/sysCanteen";
+import { getCanteenList } from "@/api/canteenManage/canteenOrder";
 import {
   MenuFileDataFace,
   sysCanteenDataFace,
@@ -217,14 +217,10 @@ const six = ref("");
 const seven = ref("");
 
 // 获取食堂列表
-async function getCanteenList() {
-  const canteenOptions = await sysCanteenList<sysCanteenDataFace>(
-    {},
-    { pageSize: 99, page: 1 }
-  );
-  // console.log('departOptions', departOptions);
+async function getList() {
+  const canteenOptions = await getCanteenList<any>();
   fieldFormItems.canteenId.options = searchFormItems.canteenId.options =
-    canteenOptions.rows.map((item) => {
+    canteenOptions.map((item: any) => {
       return {
         label: item.canteenName,
         value: item.id,
@@ -277,7 +273,7 @@ const documentUrl = ref("");
 function look(row: MenuFileDataFace) {
   lookVisible.value = true;
   documentUrl.value = row.documentUrl;
-  console.log('documentUrl.value',documentUrl.value);
+  console.log("documentUrl.value", documentUrl.value);
 }
 function add() {
   fieldData.value.forEach((item) => {
@@ -422,7 +418,7 @@ function del(row: MenuFileDataFace) {
 }
 
 onMounted(() => {
-  getCanteenList();
+  getList();
 });
 </script>
 

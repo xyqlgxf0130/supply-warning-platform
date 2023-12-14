@@ -39,8 +39,13 @@
     <el-date-picker v-else-if="formItem.datePicker" v-bind="formItem.datePicker" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" :type="formItem.datePicker.isMonth ? formItem.datePicker.isMonth : formItem.datePicker.isRange ? 'daterange' : 'date'" :value-format="formItem.datePicker.isMonth ? 'YYYY-MM' : 'YYYY-MM-DD'" :rangeSeparator="formItem.rangeSeparator" start-placeholder="开始日期" end-placeholder="结束日期" :placeholder="formItem.datePicker.isRange ? '选择日期' : formItem.placeholder" @change="dateChange" />
     <el-time-picker v-else-if="formItem.timePicker" v-bind="formItem.timePicker" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" :is-range="formItem.timePicker.isRange" value-format="hh:ii:ss" :start-placeholder="formItem.placeholder?.length ? formItem.placeholder[0] : '开始时间'" :end-placeholder="formItem.placeholder?.length ? formItem.placeholder[1] : '结束时间'" :placeholder="formItem.timePicker.isRange ? '选择时间' : formItem.placeholder" @change="formItem.onChange" />
     <el-date-picker v-else-if="formItem.monthPicker" v-bind="formItem.monthPicker" v-model="formVal[formItem.propName]" :size="formItem.size" :disabled="getDisabled" :type="formItem.monthPicker.isRange ? 'monthrange' : 'month'" value-format="YYYY-MM" :rangeSeparator="formItem.rangeSeparator" start-placeholder="开始日期" end-placeholder="结束日期" :placeholder="formItem.monthPicker.isRange ? '选择日期' : formItem.placeholder" @change="formItem.onChange" />
+    <el-autocomplete v-else-if="formItem.autoProps" :options="formItem.options" v-model="formVal[formItem.propName]" :fetch-suggestions="querySearch" clearable value-key="label" :placeholder="formItem.placeholder" @select="formItem.onSelect"/>
     <!-- <el-input v-else-if="formItem.inputAreaProps" v-bind="formItem.inputAreaProps" :style="{ width: props.inline ? formItem.width || '180px' : 'atuo' }" :placeholder="formItem.placeholder" :size="formItem.size" v-model="formVal[formItem.propName]" :disabled="getDisabled" :clearable="formItem.allowClear"/> -->
-    <el-input v-else :maxlength="formItem.maxlength" :minlength="formItem.minlength" v-bind="formItem.inputProps" :style="{ width: props.inline ? formItem.width || '180px' : 'atuo' }" :placeholder="formItem.placeholder" :size="formItem.size" v-model="formVal[formItem.propName]" :disabled="getDisabled" :clearable="formItem.allowClear" @change="formItem.onChange" >
+    <el-divider v-else-if="formItem.divider"/>
+    <el-tag v-else-if="formItem.tags" style="margin: 5px 5px 0 0;" v-for="tag in formItem.options" :key="tag" closable :disable-transitions="false" @close="formItem.onClose(tag,formItem.options)">
+      {{ tag.label }}
+    </el-tag>
+    <el-input v-else :type="formItem.type?formItem.type:'text'" :maxlength="formItem.maxlength" :minlength="formItem.minlength" v-bind="formItem.inputProps" :style="{ width: props.inline ? formItem.width || '180px' : 'atuo' }" :placeholder="formItem.placeholder" :size="formItem.size" v-model="formVal[formItem.propName]" :disabled="getDisabled" :clearable="formItem.allowClear" @change="formItem.onChange" >
     <template #suffix v-if="formItem.pop">
       <el-tooltip
         class="box-item"
@@ -141,6 +146,21 @@ const disabledHours = () => {
   }
   return arrs;
 }
+
+const querySearch = (queryString: string, cb: any) => {
+  const results = queryString
+    ? props.formItem.options.filter(createFilter(queryString))
+    : props.formItem.options;
+  cb(results);
+};
+
+const createFilter = (queryString: string) => {
+  return (restaurant: any) => {
+    return (
+      restaurant.label.toLowerCase().indexOf(queryString.toLowerCase()) === 0
+    );
+  };
+};
 
 /* 限制分 */
 const disabledMinutes = () => {

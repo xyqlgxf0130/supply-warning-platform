@@ -19,6 +19,8 @@ import { shopList } from "@/api/merchant/shop"; //门店接口
 import { MchPayDataFace, ShopDataFace } from "@/interface/merchant";
 import { ChannelList } from "@/api/merchant/channel";
 import { ChannelDataFace } from "@/interface/merchant";
+import { posInfoList } from "@/api/merchant/posInfo";
+import { posInfoDataFace } from "@/interface/merchant";
 
 const select1 = ref("");
 const select2 = ref("");
@@ -164,6 +166,7 @@ const fieldData = refdata.itemsRef([
       },
     ],
     span: 12,
+    onSelect: getOrg,
   },
   {
     selectProps: {},
@@ -209,13 +212,16 @@ const fieldData = refdata.itemsRef([
     propName: "shopNo",
     placeholder: "请选择门店号",
     span: 12,
+    remoteMethod: getShopNoData,
+    onChange: getShopNo,
   },
   {
-    inputProps: {},
+    selectProps: {},
     label: "终端号",
     propName: "posNo",
-    placeholder: "请输入终端号",
+    placeholder: "请选择终端号",
     span: 12,
+    remoteMethod: getPosNoData,
   },
   {
     inputProps: {},
@@ -413,7 +419,15 @@ const mchNoValue = ref("");
 const mchNoList = ref([] as any);
 const isCeked = ref("1");
 const isShow = ref(false);
+const orgCode = ref("");
+const shopNo = ref("");
 const channelList = ref([] as any);
+
+function getOrg(e: string) {
+  orgCode.value = e;
+  getMchPayData();
+  getShopNoData();
+}
 
 const selectedRowKeys = ref([] as string | number[]);
 function onSelectChange(selectedKeys: string | number[]) {
@@ -442,10 +456,10 @@ function getChecked(e: string) {
   mchNoValue.value = "";
 }
 
-async function getMchPayData() {
+async function getMchPayData(query?: string) {
   const mchPayOptions = await mchPayList<MchPayDataFace>(
-    {},
-    { page: 1, pageSize: 999 }
+    { orgCode: orgCode.value, merName: query },
+    { page: 1, pageSize: 20 }
   );
   mchNoList.value = mchPayOptions.rows;
 }
@@ -473,16 +487,35 @@ async function getChannelData() {
  * 参数 merNo：value
  * @param value
  */
-async function getShopNoData() {
+async function getShopNoData(query?: string) {
   const shopOptions = await shopList<ShopDataFace>(
-    {},
-    { page: 1, pageSize: 999 }
+    { orgCode: orgCode.value, shopName: query },
+    { page: 1, pageSize: 20 }
   );
   let shopItem = actFormItems.shopNo;
   shopItem.options = shopOptions.rows.map((item) => {
     return {
       label: item.shopName,
       value: item.shopNo,
+    };
+  });
+}
+
+function getShopNo(e: string) {
+  shopNo.value = e;
+  getPosNoData();
+}
+
+async function getPosNoData(query?: string) {
+  const posOptions = await posInfoList<posInfoDataFace>(
+    { orgCode: orgCode.value, shopNo: shopNo.value, posName: query },
+    { page: 1, pageSize: 20 }
+  );
+  let posItem = actFormItems.posNo;
+  posItem.options = posOptions.rows.map((item) => {
+    return {
+      label: item.posName,
+      value: item.posNo,
     };
   });
 }
@@ -502,6 +535,8 @@ async function getTableData() {
   if (tableDataForm.value) {
     tableDataForm.value.clearSelectKeys();
   }
+  orgCode.value = "";
+  shopNo.value = "";
 }
 
 function searchChange(searchParams: PrintDeviceDataFace) {
@@ -714,8 +749,6 @@ function voiceTest() {
 }
 
 onMounted(() => {
-  getMchPayData();
-  getShopNoData();
   getChannelData();
 });
 </script>
@@ -822,6 +855,9 @@ onMounted(() => {
               placeholder="请选择商户"
               style="margin-left: 12px"
               clearable
+              :remoteMethod="getMchPayData"
+              filterable
+              remote
             >
               <el-option
                 v-for="item in mchNoList"

@@ -153,6 +153,7 @@ interface requestConfig {
   headers?: { [key: string]: string },
   responseType?: ResponseType,
   transFlag?: Boolean
+  loading?:Boolean
   // urlType?: Boolean
 }
 
@@ -162,9 +163,9 @@ export default function request<T>(options: requestConfig): Promise<T> {
     options.headers = { 'Content-Type': 'application/json' }
   }
   // 如果是刷新token或者登录，不需要检查token直接请求。
-  let count = options.url.indexOf('/auth/login') + options.url.indexOf('/auth/refToken') + options.url.indexOf('/baseUser/chOnePwd')
+  let count = options.url.indexOf('/auth/login') + options.url.indexOf('/auth/refToken') + options.url.indexOf('/baseUser/chOnePwd') + options.url.indexOf('/jwt/sendSms') + options.url.indexOf('/jwt/checkVerCode')
   // console.log('==request url=====>', count, options.url ) 
-  if (count > -3) {
+  if (count > -5) {
     return new Promise<T>((resolve, reject) => {
       toServer(options).then((resp) => {
         resolve(resp.data)

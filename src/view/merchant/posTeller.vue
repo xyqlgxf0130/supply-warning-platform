@@ -80,7 +80,7 @@ const fieldData = refdata.itemsRef([
         message: "请选择机构名称",
       },
     ],
-    onChange: getMchPayData,
+    onSelect: getMerNo,
   },
   {
     inputProps: {},
@@ -117,6 +117,7 @@ const fieldData = refdata.itemsRef([
         message: "请选择门店号",
       },
     ],
+    remoteMethod: getShopNoData,
     onChange: getPos,
   },
   {
@@ -130,7 +131,7 @@ const fieldData = refdata.itemsRef([
         message: "请选择pos名称",
       },
     ],
-    onChange: onPosInfo,
+    remoteMethod: getPosNoData,
   },
   {
     inputProps: {},
@@ -146,12 +147,13 @@ const fieldData = refdata.itemsRef([
   },
 ]);
 const searchFiled = refdata.itemsRef([
-  // {
-  //   label: "机构名称",
-  //   orgSelect: {},
-  //   propName: "orgCode",
-  //   placeholder: "请选择机构名称",
-  // },
+  {
+    label: "机构名称",
+    orgSelect: {},
+    propName: "orgCode",
+    placeholder: "请选择机构名称",
+    onSelect: searchMerNo,
+  },
   {
     inputProps: {},
     label: "操作员名称",
@@ -166,9 +168,10 @@ const searchFiled = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: "pos号",
+    label: "pos",
     propName: "posNo",
-    placeholder: "请填写pos号",
+    placeholder: "请选择pos",
+    remoteMethod: searchPosNoData,
   },
 ]);
 const actFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
@@ -177,29 +180,54 @@ const tableData = ref([] as posTellerDataFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
+const orgCode = ref("");
+const searchOrgCode = ref("");
+const shopNo = ref("");
 
-async function getMchPayData(value: string) {
-  const mchPayOptions = await shopList<ShopDataFace>(
-    { orgCode: value },
-    { page: 1, pageSize: 99 }
-  );
-  actFormItems.shopNo.options = mchPayOptions.rows.map((item) => {
-    return {
-      label: item.shopName,
-      value: item.shopNo,
-    };
-  });
+function searchMerNo(e: string) {
+  searchOrgCode.value = e;
+  searchPosNoData();
 }
 
-async function getPos(value: string) {
-  const mchPayOptions = await posInfoList<posInfoDataFace>(
-    { shopNo: value },
-    { page: 1, pageSize: 99 }
+function getMerNo(e: string) {
+  orgCode.value = e;
+  getShopNoData();
+  getPosNoData();
+}
+
+function getPos(e: string){
+  shopNo.value = e
+  getPosNoData()
+}
+
+async function searchPosNoData(query?: string) {
+  await getOptionsData('pos',searchItems.posNo, posInfoList,searchOrgCode.value,query);
+}
+
+async function getShopNoData(query?: string) {
+  await getOptionsData('shop',actFormItems.shopNo, shopList,orgCode.value,query);
+}
+
+async function getPosNoData(query?: string) {
+  await getOptionsData('pos',actFormItems.posNo, posInfoList,orgCode.value,query,shopNo.value);
+}
+
+async function getOptionsData(
+  type:string,
+  optionsItem: any,
+  apiFunction: Function,
+  orgCodeValue: string,
+  query?: string,
+  shopNoValue?: string,
+) {
+  const options = await apiFunction(
+    { orgCode: orgCodeValue, [type + 'Name']: query,shopNo: shopNoValue },
+    { page: 1, pageSize: 20 }
   );
-  actFormItems.posNo.options = mchPayOptions.rows.map((item) => {
+  optionsItem.options = options.rows.map((item: any) => {
     return {
-      label: item.posName,
-      value: item.posNo,
+      label: item[type + 'Name'],
+      value: item[type + 'No'],
     };
   });
 }
@@ -207,24 +235,6 @@ async function getPos(value: string) {
 async function onPosInfo() {
   let posInfo = actFormItems.posNo.options[0];
   form.value.posName = posInfo.label;
-}
-
-/**
- * 获取pos
- * 参数 orgCode：value
- * @param value
- */
-async function getposData() {
-  const mchPayOptions = await posInfoList<posInfoDataFace>(
-    {},
-    { page: 1, pageSize: 99 }
-  );
-  searchItems.posNo.options = mchPayOptions.rows.map((item) => {
-    return {
-      label: item.posName,
-      value: item.posNo,
-    };
-  });
 }
 
 async function getTableData() {
@@ -235,6 +245,8 @@ async function getTableData() {
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
+  searchOrgCode.value = ''
+  orgCode.value = ''
 }
 
 function searchChange(searchParams: object) {
@@ -328,14 +340,14 @@ async function edit(row: posTellerDataFace) {
         item.disabled = true;
         break;
       case "shopNo":
-        getMchPayData(row.orgCode);
+        getShopNoData(row.shopName);
         break;
       case "posNo":
-        getPos(row.shopNo);
+        getPosNoData(row.posName);
         break;
     }
   });
-  let { id, tellerName, tellerNo, posNo, pwd, shopNo } = row;
+  let { id, tellerName, tellerNo, posNo, pwd, shopNo,orgCode } = row;
   form.value = {
     operType: false,
     id,
@@ -345,6 +357,7 @@ async function edit(row: posTellerDataFace) {
   nextTick(() => {
     if (editForm.value) {
       editForm.value.setFormVal({
+        orgCode,
         tellerName,
         tellerNo,
         posNo,
@@ -369,10 +382,6 @@ function del(row: posTellerDataFace) {
     onCancel() {},
   });
 }
-
-onMounted(() => {
-  getposData();
-});
 </script>
 
 <template>

@@ -20,14 +20,40 @@ export function getCardSum<T>(data: object, params: object) {
 // }
 
 // 获取食堂列表
-// export function getCanteenList<T>() {
-//   return request<T>(
-//     {
-//       url: "sysCanteenInfo/all",
-//       method: "GET",
-//     }
-//   )
-// }
+export function getCanteenList<T>(params:object) {
+  return request<T>(
+    {
+      url: "sysCanteenInfo/all",
+      method: "GET",
+      params,
+      loading:false
+    }
+  )
+}
+
+// 获取钱包列表
+export function getBankList<T>(params:object) {
+  return request<T>(
+    {
+      url: "sysIssuBank/all",
+      method: "GET",
+      params,
+      loading:false
+    }
+  )
+}
+
+// 获取门店列表
+export function getShopList<T>(params:object) {
+  return request<T>(
+    {
+      url: "tShop/all",
+      method: "GET",
+      params,
+      loading:false
+    }
+  )
+}
 
 // 获取部门列表
 // export function getDepartList<T>() {

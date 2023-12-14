@@ -1,13 +1,13 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
 
-export function shopList<T>(data:object,params:object) {
+export function shopList<T>(data: object, params: object) {
 	return request<respFace<T>>(
 		{
-			url:"tShop/query",
+			url: "tShop/query",
 			method: "post",
 			data,
-            params,
+			params,
 		}
 	)
 }
@@ -37,6 +37,15 @@ export function delShop(id: string) {
 		{
 			url: "tShop/" + id,
 			method: "DELETE",
+		}
+	)
+}
+
+export function queryShopList() {
+	return request(
+		{
+			url: "tShop/queryShopList",
+			method: "get",
 		}
 	)
 }

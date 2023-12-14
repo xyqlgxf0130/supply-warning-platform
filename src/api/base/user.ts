@@ -74,7 +74,34 @@ export function editUserPwd(data: object) {
 	)
 }
 
+export function addAuth(data: object) {
+	return request(
+		{
+			url: "baseUserData",
+			method: "post",
+			data,
+		}
+	)
+}
 
+export function editAuth(id: string, data: object) {
+	return request(
+		{
+			url: "baseUserData/" + id,
+			method: "PUT",
+			data,
+		}
+	)
+}
+
+export function getAuth(data: string) {
+	return request(
+		{
+			url: "baseUserData/queryByUserId?userId=" + data,
+			method: "get",
+		}
+	)
+}
 
 export function resetUserPwd(params: object) {
 	return request(
@@ -167,10 +194,10 @@ export function getRoleAuth<T>(params: any) {
 	)
 }
 
-export function updateRoleOrg<T>(data:object) {
+export function updateRoleOrg<T>(data: object) {
 	return request<respFace<T>>(
 		{
-			url:"baseRole/updateRoleOrg",
+			url: "baseRole/updateRoleOrg",
 			method: "post",
 			data,
 		}

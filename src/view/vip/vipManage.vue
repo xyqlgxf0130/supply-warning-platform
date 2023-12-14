@@ -161,13 +161,8 @@ const fieldData = refdata.itemsRef([
     label: "所属部门",
     propName: "departNo",
     placeholder: "请选择所属部门",
+    remoteMethod: fieldDepart,
     span: 24,
-    // rules: [
-    //   {
-    //     required: true,
-    //     message: '请选择所属部门',
-    //   },
-    // ],
   },
   {
     inputProps: {},
@@ -186,12 +181,12 @@ const fieldData = refdata.itemsRef([
     inputProps: {},
     label: "手机号",
     propName: "mobilePhone",
-    placeholder: "请选择活动名称",
+    placeholder: "请输入手机号",
     span: 24,
     rules: [
       {
         required: true,
-        message: "请选择活动名称",
+        message: "请输入手机号",
       },
     ],
   },
@@ -216,12 +211,12 @@ const fieldData = refdata.itemsRef([
     propName: "companyType",
     options: companyTypes,
     defaultValue: "1",
-    placeholder: "请选择活动名称",
+    placeholder: "请选择企业会员",
     span: 24,
     rules: [
       {
         required: true,
-        message: "请选择活动名称",
+        message: "请选择企业会员",
       },
     ],
   },
@@ -261,6 +256,7 @@ const searchFiled = refdata.itemsRef([
     label: "所属部门",
     propName: "departNo",
     placeholder: "请选择所属部门",
+    remoteMethod: searchDepart,
     span: 24,
   },
   {
@@ -374,19 +370,36 @@ function searchChange(searchParams: vipInfoFace) {
 }
 
 // 获取会员部门
-async function getDepartList() {
+async function searchDepart(query: any) {
+  if (!query) {
+    return;
+  }
   const departOptions = await vipDepartList<vipDepartFace>(
-    {},
-    { pageSize: 99, page: 1 }
+    { departName: query },
+    { page: 1, pageSize: 20 }
   );
-  // console.log('departOptions', departOptions);
-  fieldFormItems.departNo.options = searchFormItems.departNo.options =
-    departOptions.rows.map((item) => {
-      return {
-        label: item.departName,
-        value: item.departNo,
-      };
-    });
+  searchFormItems.departNo.options = departOptions.rows.map((item) => {
+    return {
+      label: item.departName,
+      value: item.departNo,
+    };
+  });
+}
+
+async function fieldDepart(query: any) {
+  if (!query) {
+    return;
+  }
+  const departOptions = await vipDepartList<vipDepartFace>(
+    { departName: query },
+    { page: 1, pageSize: 20 }
+  );
+  fieldFormItems.departNo.options = departOptions.rows.map((item) => {
+    return {
+      label: item.departName,
+      value: item.departNo,
+    };
+  });
 }
 /**
  * 浮窗提交和取消操作
@@ -570,6 +583,7 @@ function edit(row: vipInfoFace) {
       });
     }
   });
+  fieldDepart(row.departName)
 }
 /**
  * 浮窗提交和取消操作
@@ -639,7 +653,6 @@ function putOut() {
 }
 onMounted(() => {
   changeRoles();
-  getDepartList();
 });
 </script>
 

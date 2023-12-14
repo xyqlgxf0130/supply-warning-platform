@@ -158,13 +158,14 @@ const fieldData = refdata.itemsRef([
     orgSelect: {},
     propName: "orgCode",
     placeholder: "请选择机构名称",
-    onChange: getMchPayData,
+    onSelect: getOrg,
   },
   {
     selectProps: {},
     label: "商户",
     propName: "merNo",
     placeholder: "请选择商户",
+    remoteMethod: getMchPayData,
   },
   {
     inputProps: {},
@@ -414,16 +415,22 @@ const tableData = ref([] as ShopDataFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
+const orgCode = ref("");
+
+function getOrg(e: string) {
+  orgCode.value = e;
+  getMchPayData();
+}
 
 /**
  * 获取支付商户数组
  * 参数 orgCode：value
  * @param value
  */
-async function getMchPayData(value: string) {
+async function getMchPayData(query?: string) {
   const mchPayOptions = await mchPayList<MchPayDataFace>(
-    { orgCode: value },
-    { page: 1, pageSize: 99 }
+    { orgCode: orgCode.value, merName: query },
+    { page: 1, pageSize: 20 }
   );
   let mchPayItem = actFormItems.merNo;
   let merNoLineItem = actFormItems.merNoLine;
@@ -455,6 +462,7 @@ async function getTableData() {
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
+  orgCode.value = ''
 }
 
 function searchChange(searchParams: object) {

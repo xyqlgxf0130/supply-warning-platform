@@ -218,6 +218,7 @@ export interface QrcodeDataFace {
   qrcodeId: string
   shopNo: string
   shopName:string
+  merName:string
   merNo: string
   status: string | number
   crtTime: Date
@@ -304,10 +305,12 @@ export interface posInfoDataFace {
   id: any
   posNo: string
   shopNo: string
+  shopName:string
   channelNo: string
   channelType: string
   posName: string
   orgCode: string
+  orgName:string
   belong: string
   model: string
   serialNo: string

@@ -37,6 +37,7 @@ export interface MCarDataFace {
 }
 
 export interface MPriceFace {
+  orgCode:string
   id?: string
   carType: string
   typePrice: string | number

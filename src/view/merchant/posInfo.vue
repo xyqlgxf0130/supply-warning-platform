@@ -101,7 +101,7 @@ const fieldData = refdata.itemsRef([
         message: "请选择机构名称",
       },
     ],
-    onChange: getMchPayData,
+    onSelect: getOrg,
   },
   {
     inputProps: {},
@@ -129,7 +129,7 @@ const fieldData = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: "门店号",
+    label: "门店",
     propName: "shopNo",
     placeholder: "请选择门店号",
     rules: [
@@ -138,6 +138,7 @@ const fieldData = refdata.itemsRef([
         message: "请选择门店号",
       },
     ],
+    remoteMethod: getShopData,
   },
   {
     inputProps: {},
@@ -183,13 +184,14 @@ const searchFiled = refdata.itemsRef([
     orgSelect: {},
     propName: "orgCode",
     placeholder: "请选择机构名称",
-    onChange: getshopData,
+    onSelect: searchOrg,
   },
   {
     selectProps: {},
-    label: "门店号",
+    label: "门店",
     propName: "shopNo",
-    placeholder: "请选择门店号",
+    placeholder: "请选择门店",
+    remoteMethod: searchShopData,
   },
   {
     inputProps: {},
@@ -224,18 +226,44 @@ const tableData = ref([] as posInfoDataFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
+const orgCode = ref("");
+const searchOrgCode = ref("");
 
-async function getMchPayData(value: string) {
-  const shopOptions = await shopList<ShopDataFace>(
-    { orgCode: value },
-    { page: 1, pageSize: 99 }
+async function getOptionsData(
+  type:string,
+  optionsItem: any,
+  apiFunction: Function,
+  orgCodeValue: string,
+  query?: string,
+) {
+  const options = await apiFunction(
+    { orgCode: orgCodeValue, [type + 'Name']: query },
+    { page: 1, pageSize: 20 }
   );
-  actFormItems.shopNo.options = shopOptions.rows.map((item) => {
+  optionsItem.options = options.rows.map((item: any) => {
     return {
-      label: item.shopName,
-      value: item.shopNo,
+      label: item[type + 'Name'],
+      value: item[type + 'No'],
     };
   });
+}
+
+function searchOrg(e: string) {
+  searchOrgCode.value = e;
+  searchShopData();
+}
+
+function getOrg(e: string) {
+  orgCode.value = e;
+  getShopData();
+}
+
+async function getShopData(query?: string) {
+  await getOptionsData('shop',actFormItems.shopNo, shopList,orgCode.value,query);
+}
+
+async function searchShopData(query?: string) {
+  await getOptionsData('shop',searchItems.shopNo, shopList,searchOrgCode.value,query);
 }
 
 /**
@@ -243,19 +271,6 @@ async function getMchPayData(value: string) {
  * 参数 orgCode：value
  * @param value
  */
-async function getshopData(value: string) {
-  const mchPayOptions = await shopList<ShopDataFace>(
-    { orgCode: value },
-    { page: 1, pageSize: 99 }
-  );
-  searchItems.shopNo.options = mchPayOptions.rows.map((item) => {
-    return {
-      label: item.shopName,
-      value: item.shopNo,
-    };
-  });
-}
-
 async function getlandData() {
   const mchPayOptions = await stationLandList<LandDataFace>(
     {},
@@ -277,6 +292,8 @@ async function getTableData() {
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
+  orgCode.value = "";
+  searchOrgCode.value = ''
 }
 function searchChange(searchParams: object) {
   if (searchParams) {
@@ -366,7 +383,7 @@ async function edit(row: posInfoDataFace) {
         item.disabled = true;
         break;
       case "shopNo":
-        getMchPayData(row.orgCode);
+        getShopData(row.shopName);
         break;
     }
   });
