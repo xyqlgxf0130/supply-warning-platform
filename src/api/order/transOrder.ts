@@ -7,7 +7,7 @@ export function transOrderList<T>(data:object,params:object) {
 			url:"transOrder/query",
 			method: "post",
 			data,
-      		params,
+      params,
 		}
 	)
 }

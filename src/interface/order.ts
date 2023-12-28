@@ -152,3 +152,21 @@ export interface OrderJoggleFace {
     statusStr:string
     checkFlag?:string
 }
+
+export interface OrderPreFace {
+    id: string
+    orgCode: string
+    userId: string
+    userName: string
+    amount: number
+    fee: number
+    crtTime: Date
+    crtName: string
+    merOrderNoPay: string
+    payType: string
+    status: string
+    merOrderNoRefund: string
+    refundStatus: string
+    refundAmt: number
+}
+
