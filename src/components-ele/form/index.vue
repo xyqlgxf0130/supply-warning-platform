@@ -25,7 +25,7 @@
         </el-col>
         <el-col v-else v-for="item in formItems" :span="item.span || props.span">
           <template v-if="item.dividerProps">
-            <cu-divider :visible="item.visible">{{ item.label }}</cu-divider>
+            <cu-divider :formItem="item" :formVal="form">{{ item.label }}</cu-divider>
           </template>
           <el-form-item v-else-if="item.slot">
             <slot :name="item.slot"></slot>

@@ -992,9 +992,8 @@ function handleCancel() {
  */
 
 // 新增
-function add(actId: string) {
+function add() {
   fieldData.value.forEach(item => {
-    // item.visible = true;
     if (item.propName == 'actId') {
       item.disabled = false;
     }
@@ -1114,6 +1113,9 @@ function edit(row: DetailDataFace) {
 
 onMounted(() => {
   getOptions();
+  if(route.query.isAdd && route.query.isAdd == '1'){
+    add()
+  }
   // getTableData();
 });
 </script>

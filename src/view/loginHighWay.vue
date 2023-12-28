@@ -7,7 +7,7 @@ import {
   onUnmounted,
   UnwrapRef,
   nextTick,
-  unref
+  unref,
 } from "vue";
 import { useUserStore } from "@/store/user";
 import { useRouter, useRoute } from "vue-router";
@@ -29,8 +29,8 @@ interface formstate {
   verCode: string;
   weChatCode: string;
 }
-const buttonRef = ref()
-const popoverRef = ref()
+const buttonRef = ref();
+const popoverRef = ref();
 const weChatDialog = ref<boolean>(false);
 const formRef = ref<FormInstance>();
 const store = useUserStore();
@@ -250,9 +250,14 @@ const timestamp = new Date().getTime();
 const { hostname } = window.location;
 const WeChatSign = Md5.hashStr(hostname + "wxf0055aa41c30ef70" + timestamp);
 const weChatQrCode = () => {
+  if (!form.loginName && !form.inputpassword) {
+    ElMessage.error("请先输入账号密码");
+    return false;
+  }
   // weChatDialog.value = true;
-  unref(popoverRef).popperRef?.delayHide?.()
+  unref(popoverRef).popperRef?.delayHide?.();
   nextTick(() => {
+    //@ts-ignore
     window.WxLogin({
       id: "loginCode",
       appid: "wxf0055aa41c30ef70",
@@ -270,7 +275,11 @@ const weChatQrCode = () => {
 };
 
 onUpdated(() => {
-  const { state, code } = route.query;
+  const { state, code, loginName, inputpassword } = route.query;
+  if (code && loginName && inputpassword) {
+    form.loginName = loginName as string
+    form.inputpassword = inputpassword as string
+  }
 });
 </script>
 
@@ -368,7 +377,11 @@ onUpdated(() => {
                 </el-button>
                 <div class="other-box1" style="margin-top: 30px">
                   <div class="other-title">第三方登录</div>
-                  <el-button class="wechat" @click="weChatQrCode" ref="buttonRef"></el-button>
+                  <el-button
+                    class="wechat"
+                    @click="weChatQrCode"
+                    ref="buttonRef"
+                  ></el-button>
                 </div>
               </div>
             </el-form-item>

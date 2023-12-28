@@ -15,7 +15,7 @@ export interface MktActInfoFace {
   actTypeName: string
   auditMemo: string
   auditName: string
-  auditStatus:string
+  auditStatus: string
   auditTime: Date
   crtName: string
   crtTime: Date
@@ -23,7 +23,7 @@ export interface MktActInfoFace {
   updTime: Date
   cycleFlag: string
   dayLimitCnt: number
-  start: Date 
+  start: Date
   exp: Date
   expNum: number
   hdHelpState: string
@@ -43,7 +43,7 @@ export interface MktActInfoFace {
   sumType: string
   sumNum: number
   useNum: number
-  userPoints: number
+  usePoint: number
   vehicleType: string
   salePrice: number
   type: string
@@ -138,6 +138,21 @@ export interface DetailDataFace {
   maxPoint: string
 }
 
+export interface ReduceFace {
+  id?: string
+  actId: string
+  probability: string | number
+  minReduAmt: string | number
+  maxReduAmt: string | number
+  crtName: string
+  crtTime: string
+  cycleCnt: number
+  cycleIcon: string
+  maxCnt: number
+  updName: string
+  updTime: string
+}
+
 export interface ActInfoFace {
   mktActCycleList: []
   mktActDetailList: []
@@ -152,7 +167,7 @@ export interface calcTypeFace {
 
 
 export interface InfoFace {
-  startAmt: string | number | null
+  startAmt?: string | number | null
   point?: string | number | null
   initPoint?: string | number | null
   stepPoint?: string | number | null

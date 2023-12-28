@@ -438,7 +438,7 @@ async function getMchPayData(query?: string) {
     mchPayItem.options = merNoLineItem.options = mchPayOptions.rows.map(
       (item) => {
         return {
-          label: item.merName,
+          label: item.merName + `[${item.merNo}]`,
           value: item.merNo,
         };
       }

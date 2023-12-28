@@ -45,6 +45,47 @@ export function delMktAct(id: string) {
   )
 }
 
+// 立减信息
+export function getReduceInfo<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "mktRandomRedu/query",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
+export function addReduce<T>(data: object) {
+  return request<T>(
+    {
+      url: "mktRandomRedu",
+      method: "post",
+      data,
+    }
+  )
+}
+
+export function editReduce(data: object,id?: string) {
+  return request(
+    {
+      url: `mktRandomRedu/${id}`,
+      method: "PUT",
+      data,
+    }
+  )
+}
+
+export function delReduce(id?: string) {
+  return request(
+    {
+      url: `mktRandomRedu/${id}`,
+      method: "DELETE",
+    }
+  )
+}
+
 // 获取单条活动详细信息
 export function getActInfo<T>(data: object) {
   return request<T>(
@@ -61,6 +102,16 @@ export function auditActInfo<T>(data: object) {
   return request<T>(
     {
       url: `mktActInfo/auditMktActInfo`,
+      method: "post",
+      data,
+    }
+  )
+}
+
+export function mktActDown<T>(data: object) {
+  return request<T>(
+    {
+      url: `mktActInfo/mktActDown`,
       method: "post",
       data,
     }
@@ -158,6 +209,15 @@ export function editMktActCycle(id: string, data: object) {
       url: `MktActCycle/${id}`,
       method: "PUT",
       data,
+    }
+  )
+}
+
+export function delActCycle(id: string) {
+  return request(
+    {
+      url: `MktActCycle/${id}`,
+      method: "DELETE",
     }
   )
 }

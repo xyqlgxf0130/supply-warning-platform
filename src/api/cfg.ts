@@ -873,7 +873,7 @@ export const sumTypes = [
 //martekType营销模式
 export const martekTypes = [
   { value: 'other', label: '第三方', color: 'blue' },
-  { value: 'self', label: '自身', color: 'green' }
+  { value: 'self', label: '自营', color: 'green' }
 ]
 // 
 export const otherType = [
@@ -889,12 +889,17 @@ export const vehicleTypes = [
 
 //权益类型
 export const rightsTypes = [
+  { value: 'none', label: '谢谢惠顾', color: 'gray' },
   { value: 'discount', label: '打折', color: 'red' },
-  { value: 'score', label: '积分', color: 'cyan' },
+  { value: 'point', label: '积分', color: 'blue' },
+  { value: 'pointSign', label: '签到积分', color: 'blue' },
+  { value: 'gift', label: '礼品券', color: 'orange' },
   { value: 'coupon', label: '赠券', color: 'green' },
+  { value: 'preCoupon', label: '预赠券', color: 'green' },
+  { value: 'preGift', label: '预礼品券', color: 'green' },
+  { value: 'check', label: '核销', color: 'red' },
   { value: 'reduce', label: '立减', color: 'pink' },
   // { value: 'stored', label: '储值', color: 'blue' },
-  // { value: 'gift', label: '礼品券', color: 'orange' },
   // { value: 'coupon', label: '折扣券', color: 'purple' }
 ]
 
@@ -903,7 +908,7 @@ export const rightsTypes = [
 export const calcTypes = [
   { value: 'fixValue', label: '固定值', color: 'purple' },
   { value: 'fixPoint', label: '固定积分', color: 'blue' },
-  { value: 'stepPoint', label: '阶梯积', color: 'orange' },
+  { value: 'stepPoint', label: '阶梯积分', color: 'orange' },
   { value: 'discount', label: '打折', color: 'red' },
   { value: 'randomReduce', label: '随机立减', color: 'green' },
   // { value: 'stairAmt', label: '优惠券金额-订单金额换算', color: 'pink' },
@@ -915,7 +920,7 @@ export const hdCycleFlags = [
 ]
 
 //是否消耗积分
-export const userPoints = [
+export const usePoint = [
   { value: '0', label: '否', color: 'blue' },
   { value: '1', label: '是', color: 'red' },
 ]

@@ -1,7 +1,7 @@
 <template>
   <el-descriptions border v-bind="props" :style="{ 'max-width': props.maxWidth }" :title="title">
     <template v-for="(item, index) in descItems" :key="index">
-      <el-descriptions-item v-bind="item" :width="columnWidth" :span="item.span || 1" v-if="item.propName">
+      <el-descriptions-item v-bind="item" :width="columnWidth" :span="item.span || 1"  v-if="item.visible">
         <template #label>
           <div class="cell-item">
             <svg-icon style="margin-right: 6px" v-if="item.iconName" :name="item.iconName" />
@@ -104,10 +104,21 @@ const descItems = computed(() => {
     // if(!item.visible){
     //   props.items.splice(index)
     // }
+    item.visible = dynamicShow(item)
   });
   // console.log('props.items-2',props.items)
   return props.items;
 });
+
+function dynamicShow(item:any){
+  let { visible } =item;
+    if (visible === undefined) return true;
+      else if (typeof visible === 'function') {
+      return visible(props.value);
+    }
+    return visible;
+}
+
 // const labelStyle=computed(()=>{
 //     return {width:props.labelWidth}
 // })

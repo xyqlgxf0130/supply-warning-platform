@@ -1,21 +1,22 @@
 <script lang="ts" setup>
   import { onMounted, ref, nextTick } from 'vue';
-  import { showFlags, actTypes, useSubFlagType, useMultiFlagType, merFlags, sumTypes, actStatus, vehicleTypes, martekTypes, hdCycleFlags, otherType, userPoints, subFlag, multiFlag, auditStatusFlags } from '@/api/cfg';
+  import { showFlags, actTypes, useSubFlagType, useMultiFlagType, merFlags, sumTypes, actStatus, vehicleTypes, martekTypes, hdCycleFlags, otherType, usePoint, subFlag, multiFlag, auditStatusFlags } from '@/api/cfg';
   import { refdata } from '@/hooks/refdata';
   import datetool from '@/utils/dateTool';
   import jsonTool from '@/utils/jsonTool';
   import { mchPayList } from '@/api/merchant/mchPay'; //商户号接口
   import { useRouter, useRoute } from 'vue-router';
   // import { getMchGroupList } from '@/api/merchant/mchGroup'; //商户组接口
-  import { getMktActInfo, addMktAct, editMktAct, getMartekType, mktActType, uploadImage, getActInfo, auditActInfo } from '@/api/mktAct/mktAct'; //接口
+  import { getMktActInfo, addMktAct, editMktAct, getMartekType, mktActType, uploadImage, getActInfo, auditActInfo,mktActDown } from '@/api/mktAct/mktAct'; //接口
   import { MktActInfoFace, MartekType, MktActTypeFace, ActInfoFace } from '@/interface/mktAct';
   import { MchPayDataFace } from '@/interface/merchant';
   import { message, Modal } from '@/utils/ui';
+import richEditor from '@/components/editorTiny.vue';
+import cuSteps from './components/index.vue'
+import auditDetail from './components/auditDetail.vue'
 
   const loading = ref(false);
   const dlgVisible = ref(false);
-  const detailVisible = ref(false)
-  const auditVisible = ref(false)
   const pageOptions = refdata.pageOptions();
   const tableCols = refdata.columnsRef([
     {
@@ -35,11 +36,11 @@
       propName: 'actName',
       width: '200px',
     },
-    {
-      label: '活动别称',
-      propName: 'actShowName',
-      width: '200px',
-    },
+    // {
+    //   label: '活动别称',
+    //   propName: 'actShowName',
+    //   width: '200px',
+    // },
     {
       label: '活动展示',
       propName: 'showFlag',
@@ -92,33 +93,33 @@
       options: merFlags,
       width: '110px',
     },
-    {
-      label: '数量类型',
-      propName: 'sumType',
-      options: sumTypes,
-      width: '100px',
-    },
-    {
-      label: '活动总数',
-      propName: 'sumNum',
-      precision: 2,
-      width: '120px',
-    },
-    {
-      label: '已用数量',
-      propName: 'useNum',
-      width: '150px',
-    },
+    // {
+    //   label: '数量类型',
+    //   propName: 'sumType',
+    //   options: sumTypes,
+    //   width: '100px',
+    // },
+    // {
+    //   label: '活动总数',
+    //   propName: 'sumNum',
+    //   precision: 2,
+    //   width: '120px',
+    // },
+    // {
+    //   label: '已用数量',
+    //   propName: 'useNum',
+    //   width: '150px',
+    // },
     {
       label: '活动状态',
       propName: 'status',
       options: actStatus,
       width: '100px',
     },
-    {
-      label: '预测配置id',
-      propName: 'promiseId',
-    },
+    // {
+    //   label: '预测配置id',
+    //   propName: 'promiseId',
+    // },
     {
       label: '营销模式',
       propName: 'martekType',
@@ -146,15 +147,15 @@
       propName: 'cycleFlag',
       options: hdCycleFlags,
     },
-    {
-      label: '日控制次数',
-      propName: 'dayLimitCnt',
-    },
-    {
-      label: '活动是否消耗积分',
-      propName: 'userPoints',
-      options: userPoints,
-    },
+    // {
+    //   label: '日控制次数',
+    //   propName: 'dayLimitCnt',
+    // },
+    // {
+    //   label: '活动是否消耗积分',
+    //   propName: 'usePoint',
+    //   options: usePoint,
+    // },
 
     {
       label: '活动说明',
@@ -336,19 +337,19 @@
       span: 8,
       onChange: showOtherName,
     },
-    {
-      inputProps: {},
-      label: '活动别称',
-      propName: 'actShowName',
-      placeholder: '请填写活动别称',
-      rules: [
-        {
-          required: true,
-          message: '请填写活动别称',
-        },
-      ],
-      span: 8,
-    },
+    // {
+    //   inputProps: {},
+    //   label: '活动别称',
+    //   propName: 'actShowName',
+    //   placeholder: '请填写活动别称',
+    //   rules: [
+    //     {
+    //       required: true,
+    //       message: '请填写活动别称',
+    //     },
+    //   ],
+    //   span: 8,
+    // },
     {
       selectProps: {},
       label: '活动范围',
@@ -439,36 +440,36 @@
       //   },
       // ],
     },
-    {
-      selectProps: {},
-      label: '数量类型',
-      propName: 'sumType',
-      options: sumTypes,
-      placeholder: '请选择数量类型',
-      span: 8,
-      rules: [
-        {
-          required: true,
-          message: '请选择数量类型',
-        },
-      ],
-      onChange: showSumNum,
-    },
-    {
-      numberProps: {
-        min: 0,
-      },
-      label: '活动总数',
-      propName: 'sumNum',
-      placeholder: '活动总数',
-      span: 8,
-      rules: [
-        {
-          required: true,
-          message: '活动总数',
-        },
-      ],
-    },
+    // {
+    //   selectProps: {},
+    //   label: '数量类型',
+    //   propName: 'sumType',
+    //   options: sumTypes,
+    //   placeholder: '请选择数量类型',
+    //   span: 8,
+    //   rules: [
+    //     {
+    //       required: true,
+    //       message: '请选择数量类型',
+    //     },
+    //   ],
+    //   onChange: showSumNum,
+    // },
+    // {
+    //   numberProps: {
+    //     min: 0,
+    //   },
+    //   label: '活动总数',
+    //   propName: 'sumNum',
+    //   placeholder: '活动总数',
+    //   span: 8,
+    //   rules: [
+    //     {
+    //       required: true,
+    //       message: '活动总数',
+    //     },
+    //   ],
+    // },
     {
       selectProps: {},
       label: '活动状态',
@@ -521,20 +522,9 @@
       span: 8, 
     },
     {
-      inputProps: {
-        type:'textarea'
-      },
-      label: '活动说明',
-      propName: 'memo',
-      placeholder: '请填写活动说明',
-      span: 24,
-      rules: [
-        {
-          required: true,
-          message: "请填写活动说明",
-        },
-      ],
-    },
+    propName: 'memo',
+    slot: 'actMemo',
+  },
     {
       dividerProps: {},
       label: '第三方营销信息',
@@ -622,7 +612,7 @@
         min: 0,
       },
       label: '消耗积分',
-      propName: 'userPoints',
+      propName: 'usePoint',
       defaultValue: 0,
       span: 16,
       visible: false,
@@ -638,9 +628,9 @@
       numberProps: {
         min: 0,
       },
-      label: '活动次数',
+      label: '助力人数',
       propName: 'invNum',
-      placeholder: '活动次数',
+      placeholder: '助力人数',
       span: 8,
       visible: false,
     },
@@ -648,9 +638,9 @@
       numberProps: {
         min: 0,
       },
-      label: '活动数量',
+      label: '助力时效(h)',
       propName: 'expNum',
-      placeholder: '活动数量',
+      placeholder: '助力时效(h)',
       span: 16,
       visible: false,
     },
@@ -678,7 +668,7 @@
   { label: "活动说明", propName: "memo", span: 2},
   { label: "使用次数", propName: "useNum" },
   { label: "日控制次数", propName: "dayLimitCnt" },
-  { label: "消耗积分", propName: "userPoints" },
+  { label: "消耗积分", propName: "usePoint" },
   { label: "活动次数", propName: "invNum" },
   { label: "活动数量", propName: "expNum" },
   { label: "售价", propName: "salePrice" },
@@ -693,12 +683,12 @@
   const tableData = ref([] as MktActInfoFace[]);
   let search = ref({} as { [key: string]: any });
   const editForm = ref < null | HTMLFormElement > (null);
-  const auditForm = ref < null | HTMLFormElement > (null);
   const form = refdata.formOper();
   // const form = ref({} as MktActInfoFormFace);
   const route = useRoute();
   const router = useRouter();
   const auditMemo = ref('')
+  const rtext = ref('')
   // let actId = route.query.actId;
   // const actPic = ref('');
   // const actSharePic = ref('');
@@ -760,7 +750,6 @@
             };
           });
         }
-        // martekTypeShow(value, "desc", actDescItems)
       }else if(type ==="table"){
         let ActTypetableItem = actTableItems.actType;
         if (ActTypetableItem) {
@@ -882,31 +871,31 @@
   }
 
     /* 改变营销活动类型 actType:
-   *   活动类型 - 转盘(turntable) 则显示 日控制次数 dayLimitCnt + 消耗积分userPoints 否则不显示
+   *   活动类型 - 转盘(turntable) 则显示 日控制次数 dayLimitCnt + 消耗积分usePoint 否则不显示
    *   活动类型 - 邀请助力(invitation) 则显示 活动次数 invNum + 活动数量expNum 否则不显示
    */
   function changeActType(value: string){
     let turntableItem = actFormItems.turntableDivider
     let invitationItem = actFormItems.invitationDivider
     let dayLimitCntItem = actFormItems.dayLimitCnt
-    let userPointsItem = actFormItems.userPoints
+    let usePointItem = actFormItems.usePoint
     let invNumItem = actFormItems.invNum;
     let expNumItem = actFormItems.expNum;
     // 转盘(turntable)
     if(value === 'turntable'){
       dayLimitCntItem.visible = true
-      userPointsItem.visible = true     
+      usePointItem.visible = true     
       turntableItem.visible = true
       nextTick(() => {
         dayLimitCntItem.rules = [{ required: true, message: '请填写日控制次数' }];
-        userPointsItem.rules = [{ required: true, message: '请填写消耗积分' }];
+        usePointItem.rules = [{ required: true, message: '请填写消耗积分' }];
       });
     }else{
       dayLimitCntItem.visible = false
-      userPointsItem.visible = false  
+      usePointItem.visible = false  
       turntableItem.visible = false
       dayLimitCntItem.rules = [];
-      userPointsItem.rules = [];
+      usePointItem.rules = [];
     }
     // 邀请助力(invitation)
     if (value === 'invitation') {
@@ -1026,7 +1015,7 @@
     if(params.titleImg){
       params.titleImg = JSON.parse(params.titleImg).toString()
     }
-    // console.log("params", params)
+    params.memo = rtext.value;
     if (form.value.operType) {
       params.useNum = 0
       addMktAct(params).then((res: any) => {
@@ -1034,13 +1023,12 @@
         dlgVisible.value = false;
         setTimeout(() => {
           getTableData();
-          // router.push({
-          //   path: '/mkt-act-detail',
-          //   query: {
-          //     actId: res,
-          //     visible: 1,
-          //   },
-          // });
+          router.push({
+            path: '/mktActDetail',
+            query: {
+              isAdd: '1',
+            },
+          });
         }, 1000);
       });
     } else {
@@ -1073,7 +1061,7 @@
       editForm.value.resetForm();
     }
     dlgVisible.value = false;
-    
+    rtext.value = '';
   }
 
 
@@ -1104,9 +1092,10 @@
         item.disabled = true;
       }
     });
-    let { actId, orgCode, acqOrgCode, actImg, actName, actParam, actShowName, actType, martekType, memo, merFlag, merId, multiFlag, priority, showFlag, status, subFlag, sumNum, sumType, useNum,  start, exp, dayLimitCnt, userPoints} = row;
+    let { actId, orgCode, acqOrgCode, actImg, actName, actParam, actShowName, actType, martekType, memo, merFlag, merId, multiFlag, priority, showFlag, status, subFlag, sumNum, sumType, useNum,  start, exp} = row;
     console.log('actType', actType)
     form.value.operType = false;
+    rtext.value = row.memo;
     dlgVisible.value = true;
     // 营销模式 相关显示
     let salePrice = 0
@@ -1153,7 +1142,8 @@
           })
         }else if(actType == "turntable"){
           editForm.value.setFormVal({
-            dayLimitCnt, userPoints
+            dayLimitCnt:parseInt(actParamInfo.dayLimitCnt),
+            usePoint:parseInt(actParamInfo.usePoint)
           })
         }     
         editForm.value.setFormVal({
@@ -1186,97 +1176,145 @@
   /**
    * 查看单条活动详细信息
    */
-  let mktActCycleList = ref([])
-  let mktActDetailList = ref([])
+  const isShow = ref(false)
+  const actInfo = ref({} as any)
 
-  const mktActInfo = ref({} as MktActInfoFace);
   let actId = ref('')
   async function look(row: MktActInfoFace) {
+    isShow.value = true
+    actInfo.value = row
     actId.value = row.actId
-    let { status } = row
-    if(status === "S"){
-      // 无需审核
-      detailVisible.value = true;
-    }else{
-      // 需要审核
-      auditVisible.value = true;
-    }  
-    // 获取详细信息
-    let actInfo = await getActInfo<ActInfoFace>({actId:actId.value})
-    mktActCycleList.value = actInfo.mktActCycleList
-    mktActDetailList.value = actInfo.mktActDetailList
-    // 活动信息 -start
-    mktActInfo.value = actInfo.mktActInfo
-    auditMemo.value = mktActInfo.value.auditMemo
-    let actType = mktActInfo.value.actType
-    let martekType = mktActInfo.value.martekType
-    // 活动类型显示
-    changeMartekType(martekType, actType, "desc")
-    let actParamInfo = JSON.parse(mktActInfo.value.actParam);
-    if(martekType === "other"){
-      mktActInfo.value.salePrice = parseInt(actParamInfo.salePrice)
-      mktActInfo.value.type = actParamInfo.type
-      mktActInfo.value.appId = actParamInfo.appId
-      mktActInfo.value.turnUrl = actParamInfo.turnUrl
-      mktActInfo.value.titleImg = JSON.stringify(actParamInfo.titleImg.split(','))
-      // console.log('titleImg', titleImg)
-    }
-    if(actType == "invitation"){ 
-      mktActInfo.value.invNum = parseInt(actParamInfo.invNum);
-      mktActInfo.value.expNum = parseInt(actParamInfo.expNum);
-    }
   }
 
-
   function auditHandleOk(){
-    let params = {
+    if(actInfo.value.status != 'O' && actInfo.value.status != 'E'){
+      detailHandleCancel()
+    }else{
+      let params = {
       actId: actId.value,
       auditStatus: "S",
       auditMemo: auditMemo.value
     }
-    // console.log('params', params)
     auditActInfo(params).then(res=>{
-      auditVisible.value = false;
+      isShow.value = false;
       message.success('审核成功');
       setTimeout(() => {
           getTableData();
       }, 1000);
-      console.log(res)
     })
+    }
   }
 
   function auditHandleNo(){
     let params = {
       actId: actId.value,
-      auditStatus: "F",
+      auditStatus: "E",
       auditMemo: auditMemo.value
     }
-    console.log('params', params)
     auditActInfo(params).then(res=>{
-      auditVisible.value = false;
+      isShow.value = false;
       message.success('审核成功');
       setTimeout(() => {
           getTableData();
       }, 1000);
-      console.log(res)
     })
   }
 
+  function downFLow(scope:any){
+    Modal.confirm({
+    title: "确定下架？",
+    onOk() {
+      let params = {
+        actId: scope.actId,
+        auditStatus: "F",
+     }
+     mktActDown(params).then(() => {
+        message.success("下架成功");
+        setTimeout(() => {
+          getTableData();
+        }, 1000);
+      });
+    },
+    onCancel() {},
+  });
+  }
+
   function detailHandleCancel(){
-    detailVisible.value = false;
-    auditVisible.value = false;
+    actInfo.value = {}
+    isShow.value = false
+  }
+
+  const isShowFlow = ref(false)
+  // 初始-1，新增1，修改0
+  const isAddFlow = ref(-1)
+  const isActive = ref(-1)
+  const act_id = ref('')
+  function addFLow(){
+    act_id.value = ''
+    isShowFlow.value = true;
+    isAddFlow.value = 1
+    isActive.value = 0
+  }
+  function editFLow(row: MktActInfoFace){
+    act_id.value = row.actId
+    isShowFlow.value = true;
+    isAddFlow.value = 0
+    isActive.value = 0
+  }
+
+  function closeFlow(){
+    isShowFlow.value = false
+    isAddFlow.value = -1
+    isActive.value = -1
+    act_id.value = ''
+    getTableData()
   }
 
   onMounted(() => {
     // getActTypeList()
     changeMartekType("","","table")
   })
+
+  const buttons = [
+  {
+    name: "mktActInfo:edit",
+    label: "修改活动",
+    onClick: edit,
+    iconName: "edit",
+    visible: (scope: any) => {
+      return scope.status != 'S' && scope.status != 'F';
+    },
+  },
+  {
+    name: "mktActInfo:look",
+    label: "查看详情",
+    onClick: look,
+    iconName: "eye",
+  },
+  {
+    name: "mktActInfo:down",
+    label: "下架活动",
+    onClick: downFLow,
+    iconName: "down",
+    visible: (scope: any) => {
+      return scope.status == 'S';
+    },
+  },
+  {
+    name: "mktActInfo:editFlow",
+    label: "编辑流程",
+    onClick: editFLow,
+    iconName: "editFlow",
+  },
+];
+
 </script>
 
 <template>
   <div>
     <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
       <cu-button name="mktActInfo:add" type="primary" @click="add"> 新 增 </cu-button>
+      <cu-button name="mktActInfo:addFlow" type="primary" @click="addFLow"> 新增流程 </cu-button>
     </cu-action>
     <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions"
       :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
@@ -1284,35 +1322,28 @@
         <cu-tag :options="actTableItems.actType.options" :value="scope.actType"></cu-tag>
       </template>
       <template #action="{ scope }">
-        <button-grp>
-          <cu-button @click="edit(scope)" size="small" shape="round" name="mktActInfo:edit" iconName="edit"
-            color="blue"> </cu-button>
-          <cu-button @click="look(scope)" size="small" shape="round" name="mktActInfo:look" iconName="eye"
-            color="green"> </cu-button>
-        </button-grp>
+        <cu-popup :actions="buttons" :scope="scope"></cu-popup>
       </template>
     </cu-table>
-    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel"
+    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" :okText="form.operType ? '下一步' : '确定'" @ok="handleOk" @cancel="handleCancel"
       width="1000px">
       <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="150px" btnHidden>
+        <template #actMemo>
+          <div style="display: flex;align-items: flex-start;">
+            <p style="color: #f56c6c;margin-top: 0px;margin-left: -74px;">*</p><div style="width: 86px;">活动说明</div><rich-Editor v-model="rtext" v-if="dlgVisible" :height="800"></rich-Editor> 
+          </div>
+        </template>
       </cu-form>
     </cu-dialog>
-    <cu-dialog title="活动详情" :visible="auditVisible" @ok="auditHandleOk" @cancel="detailHandleCancel" @slotFun="auditHandleNo"
-      width="1030px" okText="审核通过" slotFunText="审核不通过" :ifShowCancel="false" :center="true">
-      <cu-descriptions :value="mktActInfo" :items="descCols" title="活动信息" :column="3"/>
-      <!-- <cu-descriptions width="1000" :value="mktActInfo" :items="descCols" title="活动详情" /> -->
-      <!-- <cu-descriptions width="1000" :value="mktActInfo" :items="descCols" title="活动周期" /> -->
-      <div class="audit-box">
-        <div class="audit-label">审核备注</div><el-input v-model="auditMemo" placeholder="请填写审核备注" clearable />
-      </div>    
+    <!-- 新增流程 -->
+    <cu-dialog :title="isAddFlow == 0 ? '修改' : '新增'" :visible="isShowFlow" width="1000px" cancelText="" okText="" @cancel="closeFlow">
+      <cu-steps :act_id="act_id" :isAddFlow="isAddFlow" :isActive="isActive" @close="closeFlow"></cu-steps>
     </cu-dialog>
-    <cu-dialog title="活动详情" :visible="detailVisible" @ok="detailHandleCancel"  @cancel="detailHandleCancel"
-      width="1030px" :center="true"  >
-      <cu-descriptions :value="mktActInfo" :items="descCols" title="活动信息" :column="3"/>
-      <!-- <cu-descriptions width="1000" :value="mktActInfo" :items="descCols" title="活动详情" /> -->
-      <!-- <cu-descriptions width="1000" :value="mktActInfo" :items="descCols" title="活动周期" /> -->
+    <cu-dialog title="活动详情" :visible="isShow" width="1030px" :center="true" :okText="actInfo.status == 'O' || actInfo.status == 'E' ? '审核通过':'确定'" 
+    cancelText="" :slotFunText="actInfo.status == 'O' || actInfo.status == 'E' ? '审核不通过':''" @ok="auditHandleOk" @cancel="detailHandleCancel" @slotFun="auditHandleNo">
+      <audit-detail :actInfo="actInfo"></audit-detail>
       <div class="audit-box">
-        <div class="audit-label">审核备注</div><el-input v-model="auditMemo" placeholder="请填写审核备注" clearable disabled />
+        <div class="audit-label">审核备注</div><el-input v-model="auditMemo" placeholder="请填写审核备注" clearable :disabled="actInfo.status == 'S' || actInfo.status == 'F'" />
       </div>    
     </cu-dialog>
   </div>
