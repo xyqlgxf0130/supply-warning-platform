@@ -205,7 +205,8 @@ function editFormChange(queryParams: OrderPreFace) {
 }
 
 function showQr(row: OrderPreFace) {
-  qrUrl.value = `https://fqqtest.woyeepay.com/spay/#/merOrderNo=${row.id}`;
+  console.log('row', row)
+  qrUrl.value = row.qrCode;
   // https://fqqtest.woyeepay.com/spay/#/merOrderNo=id
   qrVisible.value = true;
 }
@@ -221,8 +222,8 @@ function showQr(row: OrderPreFace) {
     <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }">
         <button-grp>
-          <cu-button @click="showQr(scope)" size="small" shape="round" name="orderPre:qrcode" iconName="qrcode"></cu-button>
-          <cu-button @click="edit(scope)" size="small" shape="round" name="orderPre:edit" iconName="edit" color="blue" v-if="scope.status !== 'S'"></cu-button>
+          <cu-button @click="showQr(scope)" size="small" shape="round" name="orderPre:qrcode" iconName="qrcode" v-if="scope.status == 'T'"></cu-button>
+          <cu-button @click="edit(scope)" size="small" shape="round" name="orderPre:edit" iconName="edit" color="blue" v-if="scope.status == 'T'"></cu-button>
         </button-grp>
       </template>
     </cu-table>

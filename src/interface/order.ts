@@ -160,6 +160,7 @@ export interface OrderPreFace {
     userName: string
     amount: number
     fee: number
+    qrCode: string
     crtTime: Date
     crtName: string
     merOrderNoPay: string
