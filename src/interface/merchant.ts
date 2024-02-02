@@ -298,6 +298,13 @@ export interface ShopDataFace {
   provinceCity: number[] | string[] | any[]
   channelNo: string
   merNoLine: string
+  plazaCode:string
+  plazaName:string
+  salesclerkId:string
+  storeCode:string
+  storeName:string
+  lat:Number | string
+  lng:Number | string
 }
 
 

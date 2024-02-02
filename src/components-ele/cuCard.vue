@@ -5,8 +5,7 @@
         <div class="lineItemTop">{{ item.label }}</div>
         <!-- <div class="lineItemBotton">{{dataList?dataList[item.propName]:""}}</div> -->
         <div class="lineItemBotton">{{ item.precision ? fmtAmt(dataList[item.propName], item.precision) :
-        dataList[item.propName] ||
-        ""}}</div>
+        dataList[item.propName]}}</div>
       </div>
     </template>
     <slot></slot>

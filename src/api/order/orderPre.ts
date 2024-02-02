@@ -31,5 +31,25 @@ export function editPre<T>(data: object) {
 	)
 }
 
+export function refundPre<T>(data: object) {
+	return request<respFace<T>>(
+		{
+			url: "orderPre/refund",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function refundAudit<T>(data: object) {
+	return request<respFace<T>>(
+		{
+			url: "orderPre/refundAudit",
+			method: "post",
+			data,
+		}
+	)
+}
+
 
 

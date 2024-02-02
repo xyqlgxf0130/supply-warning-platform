@@ -97,6 +97,8 @@ export interface respFace<Data> {
     showCol?: string
     map: Data[]
     other: {}
+    paged?:any
+    tOrderSettVos?:any
 }
 
 // 省市

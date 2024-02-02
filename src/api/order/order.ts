@@ -79,6 +79,19 @@ export function statisticss<T>(data: object) {
         }
     )
 }
+// 会员订单
+export function orderMixQuery<T>(data: object, params: object) {
+	return request<respFace<T>>(
+		{
+			url: "tOrderMix/query",
+			method: "post",
+			data,
+			params,
+		}
+	)
+}
+
+
 
 // 导出
 export function Download(url: string, params: any, saveFile: string) {

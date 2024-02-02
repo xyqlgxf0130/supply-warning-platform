@@ -612,6 +612,12 @@ export const specsTypes = [
   { value: '1', label: '有效', active: true },
 ]
 
+//规格
+export const receiverFlags = [
+  { value: '2', label: '邮寄' },
+  { value: '1', label: '派送' },
+]
+
 //商城订单状态
 export const goodOrdersOpts = [
   { value: 0, label: '待付款', color: 'blue' },
@@ -680,9 +686,9 @@ export const sceneTypes = [
 ]
 //订单类型
 export const orderTypes = [
-  { value: '02', label: '支付', color: 'blue' },
-  { value: '03', label: '退款', color: 'red' },
-  { value: '01', label: '预定', color: 'green' },
+  { value: '02', label: '支付订单', color: 'blue' },
+  { value: '03', label: '退款订单', color: 'red' },
+  { value: '01', label: '预订单', color: 'green' },
 ]
 
 //门店状态
@@ -702,6 +708,9 @@ export const payTypes = [
   { value: '99', label: '现金', color: 'orange' },
   { value: '0', label: '未知', color: 'gray' },
   { value: '25', label: '未知', color: 'gray' },
+  { value: '10001', label: '活动类交易', color: 'blue' },
+  { value: '10002', label: '券类交易', color: 'blue' },
+  { value: '10003', label: '卡类交易', color: 'blue' },
 ]
 //代缴类型
 export const replacePays = [

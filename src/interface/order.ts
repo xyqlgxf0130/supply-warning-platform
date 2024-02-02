@@ -169,5 +169,31 @@ export interface OrderPreFace {
     merOrderNoRefund: string
     refundStatus: string
     refundAmt: number
+    orderType:string
+}
+
+// 表格数据
+export interface OrderMixFace {
+    id:string
+    orderType:string
+    orgCode:string
+    merOrderNo:string
+    shopNo:string
+    posNo:string
+    posTeller:string
+    txnAmt:string|number
+    txnTime:string
+    reqTime:string
+    vipNo:string
+    status:string
+    updTime:string
+    memo:string
+    qrId:string
+    orderCode:string
+    orderApp:string
+    channelClientCode:string
+    businessApp:string
+    srcMerOrderNo:string
+    deliverCode:string
 }
 

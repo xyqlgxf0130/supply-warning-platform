@@ -95,3 +95,14 @@ export interface TransSumDataFace {
     gwSaleAmt: string | number
     accSum: string | number
 }
+
+export interface SettTransDataFace {
+    transDate: string
+    posTeller: string
+    txnAmtSum: string | number
+    txnCntsum: string | number
+    aliPatAmt: string | number
+    wxPatAmt: string | number
+    ysfPatAmt: string | number
+    sbPatAmt: string | number
+}

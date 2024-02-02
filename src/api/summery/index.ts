@@ -79,6 +79,17 @@ export function queryByPosTeller<T>(data: object, params: object) {
   )
 }
 
+export function settTransDate<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "statisticsOrder/settTransDate",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
 export function queryByShopAndPosAndStation<T>(data: object, params: object) {
   return request<respFace<T>>(
     {

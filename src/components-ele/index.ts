@@ -17,6 +17,7 @@ import cuImage from './cuImage.vue'
 import descriptions from "./descriptions.vue"
 import orgSelect from './orgSelect.vue'
 import merSelect from './merSelect.vue'
+import iconPopup from './iconPopup.vue'
 import cuCard from "./cuCard.vue"
 import cuCardList from "./cuCardList.vue"
 
@@ -36,7 +37,8 @@ const components:object[]= [
   orgSelect,merSelect,
   descriptions,
   cuCard,
-  cuCardList
+  cuCardList,
+  iconPopup
 ]
 
 

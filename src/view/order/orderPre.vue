@@ -2,17 +2,20 @@
 import { onMounted, ref, nextTick } from 'vue';
 import { refdata } from '@/hooks/refdata';
 import { orderTypes, payTypes, txnStatus } from '@/api/cfg';
-import { orderPreList, addPre, editPre } from '@/api/order/orderPre'
+import { orderPreList, addPre, editPre,refundPre,refundAudit } from '@/api/order/orderPre'
 import { OrderPreFace } from '@/interface/order';
 import { message, Modal } from '@/utils/ui';
 import datetool from '@/utils/dateTool';
 import jsonTool from '@/utils/jsonTool';
+import { useRouter } from 'vue-router';
 const txnSearchDate = datetool.dayRange(-7);
 
 const loading = ref(false);
+const isShow = ref(false);
 const dlgVisible = ref(false);
 const qrVisible = ref(false)
 const qrUrl = ref("");
+const router = useRouter();
 const pageOptions = refdata.pageOptions();
 const searchFiled = refdata.itemsRef([
   {
@@ -26,6 +29,20 @@ const searchFiled = refdata.itemsRef([
     label: '用户名',
     propName: 'userName',
     placeholder: '请选择用户名',
+  },
+  {
+    selectProps: {},
+    label: '订单类型',
+    propName: "orderType",
+    options: orderTypes,
+    placeholder: "请选择订单类型",
+  },
+  {
+    selectProps: {},
+    label: '支付状态',
+    propName: "status",
+    options: txnStatus,
+    placeholder: "请选择支付状态",
   },
 ]);
 const tableCols = refdata.columnsRef([
@@ -42,6 +59,11 @@ const tableCols = refdata.columnsRef([
 		width: "230px",
 	},
   {
+    label: '订单类型',
+    propName: 'orderType',
+    options: orderTypes,
+  },
+  {
     label: '金额',
     propName: 'amount',
   },
@@ -49,38 +71,21 @@ const tableCols = refdata.columnsRef([
     label: '手续费',
     propName: 'fee',
   },
-
-  {
-    label: '支付订单号',
-    propName: 'merOrderNoPay',
-    width: '150px',
-    copy: true
-  },
   {
     label: '支付方式',
     propName: 'payType',
     options: payTypes,
   },
   {
+    label: '支付订单号',
+    propName: 'merOrderNoPay',
+    width: '200px',
+    copy: true
+  },
+  {
     label: '支付状态',
     propName: 'status',
     options: txnStatus,
-  },
-  {
-    label: '退款单号',
-    propName: 'merOrderNoRefund',
-    width: '150px',
-    copy: true
-  },
-  {
-    label: '退款状态',
-    propName: 'refundStatus',
-    options: txnStatus,
-    copy: true
-  },
-  {
-    label: '退款金额',
-    propName: 'refundAmt',
   },
   {
     label: '创建人',
@@ -111,11 +116,39 @@ const fieldData = refdata.itemsRef([
     span: 12,
   },
 ]);
-
+const refundData = refdata.itemsRef([
+  {
+    numberProps: {
+      min:0,
+      step: 0.01,
+      precision:2
+    },
+    label: '金额',
+    propName: 'amount',
+    placeholder: '请输入金额',
+    rules: [
+      {
+        required: true,
+        message: '请输入金额',
+      },
+    ],
+    span: 12,
+  },
+]);
+const auditData = refdata.itemsRef([
+{
+    inputProps: {},
+    label: "退款备注",
+    propName: "memo",
+    placeholder: "请输入退款备注",
+  },
+]);
 
 const tableData = ref([] as OrderPreFace[]);
 let search = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
+const refundForm = ref<null | HTMLFormElement>(null);
+const auditForm = ref<null | HTMLFormElement>(null);
 const form = refdata.formOper();
 
 async function getTableData() {
@@ -205,11 +238,147 @@ function editFormChange(queryParams: OrderPreFace) {
 }
 
 function showQr(row: OrderPreFace) {
-  console.log('row', row)
   qrUrl.value = row.qrCode;
   // https://fqqtest.woyeepay.com/spay/#/merOrderNo=id
   qrVisible.value = true;
 }
+
+function refund(row: OrderPreFace){
+  let { id, amount } = row;
+  isShow.value = true;
+  nextTick(() => {
+    if (refundForm.value) {
+      refundForm.value.setFormVal({ id, amount });
+    }
+  });
+}
+
+function refundOk(e: HTMLElement) {
+  //启动from表单里的提交editFormChange回调处理方法
+  if (refundForm.value) {
+    refundForm.value.submitForm(refundFormChange);
+  }
+}
+function refundCancel() {
+  if (refundForm.value) {
+    refundForm.value.resetForm();
+  }
+  isShow.value = false;
+}
+
+function refundFormChange(queryParams: OrderPreFace) {
+  if (!queryParams) {
+    return;
+  }
+  let params = Object.assign(queryParams);
+  refundPre(params).then((res) => {
+    isShow.value = false;
+    message.success('退款申请成功');
+    setTimeout(() => {
+      getTableData();
+    }, 1000);
+  });
+}
+
+const isAudit = ref(false)
+const AuditForm = ref({});
+function examine(row: OrderPreFace){
+  let { id } = row;
+  isAudit.value = true;
+  nextTick(() => {
+    if (auditForm.value) {
+      auditForm.value.setFormVal({ id });
+    }
+  });
+}
+
+function auditOk(e: HTMLElement) {
+  AuditForm.value = {
+    auditStatus: 'S',
+  };
+  if (auditForm.value) {
+    auditForm.value.submitForm(auditFormChange);
+  }
+}
+function auditCancel() {
+  AuditForm.value = {
+    auditStatus: 'E',
+  };
+  if (auditForm.value) {
+    auditForm.value.submitForm(auditFormChange);
+  }
+}
+function auditFormChange(queryParams: OrderPreFace) {
+  if (!queryParams) {
+    return;
+  }
+  let params = Object.assign(queryParams,AuditForm.value);
+  refundAudit(params).then((res) => {
+    isAudit.value = false;
+    message.success('操作成功');
+    setTimeout(() => {
+      getTableData();
+    }, 1000);
+  });
+}
+
+function detail(row: OrderPreFace){
+  router.push({
+    path: '/orders',
+    query: {
+      merOrderNoPay: row.merOrderNoPay,
+    },
+  });
+}
+
+const buttons = [
+  {
+    name: "orderPre:qrcode",
+    label: "二维码",
+    onClick: showQr,
+    iconName: "qrcode",
+    visible: (scope: OrderPreFace) => {
+      return scope.status == 'T' && scope.orderType == '02';
+    },
+  },
+  {
+    name: "orderPre:detail",
+    label: "支付明细",
+    onClick: detail,
+    iconName: "detail",
+    visible: (scope: OrderPreFace) => {
+      return scope.status == 'S';
+    },
+  },
+  {
+    name: "orderPre:refund",
+    label: "退款申请",
+    onClick: refund,
+    iconName: "refund",
+    visible: (scope: OrderPreFace) => {
+      return scope.status == 'S' && scope.orderType == '02';
+    },
+  },
+  {
+    name: "orderPre:examine",
+    label: "退款审核",
+    onClick: examine,
+    iconName: "examine",
+    visible: (scope: OrderPreFace) => {
+      return scope.status == 'T' && scope.orderType == '03';
+    },
+  },
+  {
+    name: "orderPre:edit",
+    label: "修改金额",
+    onClick: edit,
+    iconName: "edit",
+    visible: (scope: OrderPreFace) => {
+      return scope.status == 'T' && scope.orderType == '02';
+    },
+  },
+];
+
 </script>
 
 <template>
@@ -221,10 +390,7 @@ function showQr(row: OrderPreFace) {
     </cu-action>
     <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
       <template #action="{ scope }">
-        <button-grp>
-          <cu-button @click="showQr(scope)" size="small" shape="round" name="orderPre:qrcode" iconName="qrcode" v-if="scope.status == 'T'"></cu-button>
-          <cu-button @click="edit(scope)" size="small" shape="round" name="orderPre:edit" iconName="edit" color="blue" v-if="scope.status == 'T'"></cu-button>
-        </button-grp>
+        <cu-popup :actions="buttons" :scope="scope"></cu-popup>
       </template>
     </cu-table>
     <cu-dialog
@@ -235,6 +401,26 @@ function showQr(row: OrderPreFace) {
       @cancel="handleCancel"
     >
       <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
+    </cu-dialog>
+    <cu-dialog
+      width="600px"
+      title="退款申请"
+      :visible="isShow"
+      @ok="refundOk"
+      @cancel="refundCancel"
+    >
+      <cu-form :form-items="refundData" ref="refundForm" :span="24"> </cu-form>
+    </cu-dialog>
+    <cu-dialog
+      width="600px"
+      title="退款"
+      :visible="isAudit"
+      okText="审核通过"
+      cancelText="审核不通过"
+      @ok.once="auditOk"
+      @cancel.once="auditCancel"
+    >
+      <cu-form :form-items="auditData" ref="auditForm" :span="24"> </cu-form>
     </cu-dialog>
         <cu-dialog
       title="二维码图片"

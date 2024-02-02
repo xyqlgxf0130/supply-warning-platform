@@ -6,7 +6,7 @@ import {
   reactive,
   createVNode,
   defineComponent,
-} from 'vue';
+} from "vue";
 import {
   getmenuTree,
   addmenu,
@@ -17,24 +17,24 @@ import {
   addElement,
   editElement,
   delElement,
-} from '@/api/base/menu';
-import { DataFace, queryParamsFace, ElementFace } from '@/interface/menuFace';
-import { DataFace as moduleDataFace } from '@/interface/moduleFace';
-import { OptionFace, FormItemFace } from '@/components/types/uiFace';
-import { message, Modal } from '@/utils/ui';
-import { refdata } from '@/hooks/refdata';
-import jsonTool from '@/utils/jsonTool';
-import eleManage from './menuElement.vue';
+} from "@/api/base/menu";
+import { DataFace, queryParamsFace, ElementFace } from "@/interface/menuFace";
+import { DataFace as moduleDataFace } from "@/interface/moduleFace";
+import { OptionFace, FormItemFace } from "@/components/types/uiFace";
+import { message, Modal } from "@/utils/ui";
+import { refdata } from "@/hooks/refdata";
+import jsonTool from "@/utils/jsonTool";
+import eleManage from "./menuElement.vue";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: '菜单',
-    propName: 'title',
-    minWidth: '320px',
-    propCode: 'code',
+    label: "菜单",
+    propName: "title",
+    minWidth: "320px",
+    propCode: "code",
   },
   // {
   //     label: '编码',
@@ -61,73 +61,62 @@ const tableCols = refdata.columnsRef([
 
 const fieldData = refdata.itemsRef([
   {
-    label: '编码', // 控件显示的文本
-    propName: 'code',
-    placeholder: '请输入路径编码', // 默认控件的空值文本
+    label: "编码", // 控件显示的文本
+    propName: "code",
+    placeholder: "请输入路径编码", // 默认控件的空值文本
     rules: [
       {
         required: true,
-        message: '请输入路径编码',
+        message: "请输入路径编码",
       },
     ],
     span: 24,
   },
   {
-    label: '菜单名称', // 控件显示的文本
-    propName: 'title',
-    placeholder: '请输入功能名称', // 默认控件的空值文本
+    label: "菜单名称", // 控件显示的文本
+    propName: "title",
+    placeholder: "请输入功能名称", // 默认控件的空值文本
     rules: [
       {
         required: true,
-        message: '请输入功能名称',
+        message: "请输入功能名称",
       },
     ],
     span: 24,
   },
   {
-    label: '菜单路径', // 控件显示的文本
-    propName: 'vuePath',
-    placeholder: '请输入菜单路径', // 默认控件的空值文本
+    label: "菜单路径", // 控件显示的文本
+    propName: "vuePath",
+    placeholder: "请输入菜单路径", // 默认控件的空值文本
     span: 24,
   },
   {
-    label: '图标名称', // 控件显示的文本
-    propName: 'icon',
-    placeholder: '请输入图标名称', // 默认控件的空值文本
-    defaultValue: '',
+    iconPopup: {},
+    label: "图标",
+    propName: "icon",
+    placeholder: "请选择图标",
+    defaultValue: "",
     span: 24,
-    // rules: [
-    //     {
-    //         required: true,
-    //         message: '请输入图标名称'
-    //     }
-    // ]
   },
-  // {
-  //     label: '排序', // 控件显示的文本
-  //     propName: 'sort',
-  //     placeholder: '请输入排序', // 默认控件的空值文本
-  //     //defaultValue: 99
-  // },
 ]);
-const editFormFields = jsonTool.arrayToJson(fieldData.value, 'propName');
+const editFormFields = jsonTool.arrayToJson(fieldData.value, "propName");
 const tableData = ref([] as DataFace[]);
 const form = refdata.formOper();
 let moduleOptions: OptionFace[] = []; //ref([] as OptionFace[])
 let tableKey = ref<number>(0);
 
 let search = reactive({
-  moduleId: '',
+  moduleId: "",
 } as { [key: string]: any });
 
 const searchFiled = refdata.itemsRef([
   {
-    label: '模块', // 控件显示的文本
-    propName: 'moduleId',
-    placeholder: '选择模块',
+    label: "模块", // 控件显示的文本
+    propName: "moduleId",
+    placeholder: "选择模块",
     options: moduleOptions,
     selectProps: {},
-    width: 'auto',
+    width: "auto",
     onChange: getTableData,
   },
 ]);
@@ -184,7 +173,7 @@ function editFormChange(queryParams: queryParamsFace) {
   if (form.value.operType) {
     addmenu(params).then((res) => {
       dlgVisible.value = false;
-      message.success('新增成功');
+      message.success("新增成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -192,7 +181,7 @@ function editFormChange(queryParams: queryParamsFace) {
   } else {
     editmenu(params).then((res) => {
       dlgVisible.value = false;
-      message.success('修改成功');
+      message.success("修改成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -232,7 +221,7 @@ function add(row: DataFace) {
   dlgVisible.value = true;
 }
 function edit(row: DataFace) {
-  let { id, code, title, icon,vuePath } = row;
+  let { id, code, title, icon, vuePath } = row;
   form.value = {
     operType: false,
     id,
@@ -247,16 +236,16 @@ function edit(row: DataFace) {
   nextTick(() => {
     if (editForm.value) {
       editFormFields.code.disabled = true;
-      editForm.value.setFormVal({ title, code, icon,vuePath });
+      editForm.value.setFormVal({ title, code, icon, vuePath });
     }
   });
 }
 function del(row: DataFace) {
   Modal.confirm({
-    title: '确定删除菜单【' + row.title + '】？',
+    title: "确定删除菜单【" + row.title + "】？",
     onOk: () => {
       delmenu({ id: row.id }).then(() => {
-        message.success('删除成功');
+        message.success("删除成功");
         setTimeout(() => {
           getTableData();
         }, 1000);

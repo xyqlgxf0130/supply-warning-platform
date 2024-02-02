@@ -24,12 +24,15 @@ import { message, Modal } from "@/utils/ui";
 import refundForm from "./refund.vue";
 import datetool from "@/utils/dateTool";
 import jsonTool from "@/utils/jsonTool";
+import { useRoute } from "vue-router";
+
 const txnSearchDate = datetool.dayRange(-7);
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const invoiceVisible = ref(false);
 const picVisible = ref(false);
+const route = useRoute();
 const pageOptions = refdata.pageOptions();
 const searchFiled = refdata.itemsRef([
   {
@@ -85,6 +88,12 @@ const searchFiled = refdata.itemsRef([
     label: "商户订单",
     propName: "merOrderNo",
     placeholder: "请填写商户订单",
+  },
+  {
+    inputProps: {},
+    label: "交易流水号",
+    propName: "transOrderId",
+    placeholder: "请填写交易流水号",
   },
   {
     inputProps: {},
@@ -221,6 +230,7 @@ const searchItems = jsonTool.arrayToJson(searchFiled.value, "propName");
 const actFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const invoiceFormItem = jsonTool.arrayToJson(invoiceData.value, "propName");
 const editForm = ref<null | HTMLFormElement>(null);
+const searchForm = ref<null | HTMLFormElement>(null);
 const invoiceForm = ref<null | HTMLFormElement>(null);
 const form = refdata.formOper();
 
@@ -542,6 +552,29 @@ function putOut() {
 }
 
 onMounted(() => {
+  let merOrderNoPay = route.query.merOrderNoPay;
+  let merOrderNo = route.query.merOrderNo;
+  if (merOrderNoPay) {
+    nextTick(() => {
+      if (searchForm.value) {
+        searchForm.value.setFormVal({
+          merOrderNo: merOrderNoPay,
+        });
+      }
+    });
+  }
+  if (merOrderNo) {
+    nextTick(() => {
+      if (searchForm.value) {
+        searchForm.value.setFormVal({
+          transOrderId: merOrderNo,
+          txntimeRange: [],
+          startTime: "",
+          endTime: "",
+        });
+      }
+    });
+  }
   searchShop();
 });
 </script>
