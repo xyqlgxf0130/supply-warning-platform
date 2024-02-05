@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from "vue";
+import { onMounted, ref, nextTick, onUpdated } from "vue";
 import {
   getUserList,
   addUser,
@@ -11,6 +11,8 @@ import {
   addAuth,
   editAuth,
   getAuth,
+  getWechatCode,
+  bindWechat,
 } from "@/api/base/user";
 import {
   mchFace,
@@ -30,8 +32,10 @@ import { canteenListFace } from "@/interface/canteen";
 import { lssuBankDataFace } from "@/interface/merchant";
 import { ShopDataFace } from "@/interface/merchant";
 import { Md5 } from "ts-md5";
+import { useRoute } from "vue-router";
 
 const loading = ref(false);
+const route = useRoute();
 const dlgVisible = ref(false);
 const canteenKeys = ref([] as string[]);
 const bankKeys = ref([] as string[]);
@@ -39,6 +43,7 @@ const shopKeys = ref([] as string[]);
 const canteenOptions: any = ref([]);
 const bankOptions: any = ref([]);
 const shopOptions: any = ref([]);
+const isFlag = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
@@ -573,7 +578,7 @@ function shopSelect(item: any) {
   }
 }
 
-function handleClose(item: any,options:[]) {
+function handleClose(item: any, options: []) {
   const index = options.findIndex(
     (newItem: any) => newItem.value === item.value
   );
@@ -619,6 +624,43 @@ function authOk() {
   }
 }
 
+async function wxAuth(row: userInfoFace) {
+  const result = await getWechatCode(row.userId);
+  nextTick(() => {
+    isFlag.value = true;
+    //@ts-ignore
+    window.WxLogin({
+      id: "wxAuthCode",
+      appid: result,
+      scope: "snsapi_login",
+      redirect_uri: encodeURIComponent(
+        "https://meilin.cinlet.cn/estate-admin/#/login?appId=" +
+          result +
+          "&userId=" +
+          row.userId
+      ),
+      href: "data:text/css;base64,LmltcG93ZXJCb3ggLnRpdGxlIHsKIGRpc3BsYXk6IG5vbmU7Cn0KLmltcG93ZXJCb3ggLnN0YXR1cy5zdGF0dXNfYnJvd3NlciB7CiBkaXNwbGF5OiBub25lOwp9Ci5pbXBvd2VyQm94IC5xcmNvZGUgewogYm9yZGVyOiBub25lOwogd2lkdGg6IDIwMHB4OwogaGVpZ2h0OiAyMDBweDsKIG1hcmdpbi10b3A6IDBweDsKfQoKLmltcG93ZXJCb3ggLmluZm97CiBkaXNwbGF5OiBub25lCn0=",
+    });
+  });
+}
+
+onUpdated(() => {
+  const { code, appId, userId } = route.query;
+  if (code && appId && userId) {
+    let params = {
+      userId: userId,
+      appId: appId,
+      authCode: code,
+    };
+    bindWechat(params).then(() => {
+      message.success("绑定成功");
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    });
+  }
+});
+
 const buttons = [
   {
     name: "baseUser:edit",
@@ -628,13 +670,6 @@ const buttons = [
     shape: "round",
     iconName: "edit",
   },
-  //   {
-  //     name: 'baseUser:reset',
-  //     label: '',
-  //     onClick: setPower,
-  //     shape: 'round',
-  //     iconName: 'setting',
-  //   },
   {
     name: "baseUser:reset",
     label: "重置密码",
@@ -648,6 +683,13 @@ const buttons = [
     onClick: auth,
     shape: "round",
     iconName: "memberAuth",
+  },
+  {
+    name: "baseUser:wxAuth",
+    label: "微信授权",
+    onClick: wxAuth,
+    shape: "round",
+    iconName: "wxAuth",
   },
   {
     name: "baseUser:del",
@@ -711,5 +753,6 @@ const buttons = [
     >
       <cu-form :form-items="authData" ref="authForm" :span="24"></cu-form>
     </cu-dialog>
+    <div class="weChat-qrCode" id="wxAuthCode" v-show="isFlag"></div>
   </div>
 </template>

@@ -277,8 +277,8 @@ const weChatQrCode = () => {
 onUpdated(() => {
   const { state, code, loginName, inputpassword } = route.query;
   if (code && loginName && inputpassword) {
-    form.loginName = loginName as string
-    form.inputpassword = inputpassword as string
+    form.loginName = loginName as string;
+    form.inputpassword = inputpassword as string;
   }
 });
 </script>

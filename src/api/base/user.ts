@@ -103,6 +103,25 @@ export function getAuth(data: string) {
 	)
 }
 
+export function getWechatCode(data: string) {
+	return request(
+		{
+			url: "baseUser/wechatCode?userId=" + data,
+			method: "get",
+		}
+	)
+}
+
+export function bindWechat(data: object) {
+	return request(
+		{
+			url: "baseUser/bindWechat",
+			method: "post",
+			data,
+		}
+	)
+}
+
 export function resetUserPwd(params: object) {
 	return request(
 		{
