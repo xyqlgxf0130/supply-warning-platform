@@ -97,7 +97,7 @@ export const usePermissionStore = defineStore({
         accessedRouters.forEach(route => {
           router.addRoute(route)
         })
-        console.log('router', router);
+        // console.log('router', router);
 
         this.asyncRouters = accessedRouters
         this.setModuleIndex(index)

@@ -107,8 +107,8 @@ export default defineConfig({
 			"/api": {
 				// target: 'http://192.168.100.143:18070/', //范本地
 				// target: 'http://192.168.100.122:18070/', //ang本地
-				target: 'http://10.34.103.173:18070/', //小勇本地
-				// target: 'https://tplus.njgljt.com.cn/', //生产
+				// target: 'http://10.34.103.173:18070/', //小勇本地
+				target: 'https://tplus.njgljt.com.cn/', //生产
 				// target: 'https://fqqtest.woyeepay.com/', 
 				// target: 'http://192.168.100.232:18070/', //yuan本地
 				// target: 'http://192.168.100.162:18070/',//邓永成本地

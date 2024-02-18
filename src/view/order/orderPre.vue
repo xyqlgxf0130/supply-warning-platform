@@ -1,19 +1,26 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { orderTypes, payTypes, txnStatus } from '@/api/cfg';
-import { orderPreList, addPre, editPre,refundPre,refundAudit } from '@/api/order/orderPre'
-import { OrderPreFace } from '@/interface/order';
-import { message, Modal } from '@/utils/ui';
-import datetool from '@/utils/dateTool';
-import jsonTool from '@/utils/jsonTool';
-import { useRouter } from 'vue-router';
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { orderTypes, payTypes, txnStatus } from "@/api/cfg";
+import {
+  orderPreList,
+  addPre,
+  editPre,
+  refundPre,
+  refundAudit,
+  Download,
+} from "@/api/order/orderPre";
+import { OrderPreFace } from "@/interface/order";
+import { message, Modal } from "@/utils/ui";
+import datetool from "@/utils/dateTool";
+import jsonTool from "@/utils/jsonTool";
+import { useRouter } from "vue-router";
 const txnSearchDate = datetool.dayRange(-7);
 
 const loading = ref(false);
 const isShow = ref(false);
 const dlgVisible = ref(false);
-const qrVisible = ref(false)
+const qrVisible = ref(false);
 const qrUrl = ref("");
 const router = useRouter();
 const pageOptions = refdata.pageOptions();
@@ -26,20 +33,20 @@ const searchFiled = refdata.itemsRef([
   },
   {
     inputProps: {},
-    label: '用户名',
-    propName: 'userName',
-    placeholder: '请选择用户名',
+    label: "用户名",
+    propName: "userName",
+    placeholder: "请选择用户名",
   },
   {
     selectProps: {},
-    label: '订单类型',
+    label: "订单类型",
     propName: "orderType",
     options: orderTypes,
     placeholder: "请选择订单类型",
   },
   {
     selectProps: {},
-    label: '支付状态',
+    label: "支付状态",
     propName: "status",
     options: txnStatus,
     placeholder: "请选择支付状态",
@@ -47,70 +54,74 @@ const searchFiled = refdata.itemsRef([
 ]);
 const tableCols = refdata.columnsRef([
   {
-		label: "机构",
-		propName: "orgCode",
-		propCode: "orgName",
-		width: "230px",
-	},
+    label: "机构",
+    propName: "orgCode",
+    propCode: "orgName",
+    width: "230px",
+  },
   {
-		label: "用户",
-		propName: "userId",
-		propCode: "userName",
-		width: "230px",
-	},
+    label: "用户",
+    propName: "userId",
+    propCode: "userName",
+    width: "300px",
+  },
   {
-    label: '订单类型',
-    propName: 'orderType',
+    label: "订单类型",
+    propName: "orderType",
     options: orderTypes,
+    width: "100px",
   },
   {
-    label: '金额',
-    propName: 'amount',
+    label: "金额",
+    propName: "amount",
+    width: '120px'
   },
   {
-    label: '手续费',
-    propName: 'fee',
+    label: "手续费",
+    propName: "fee",
   },
   {
-    label: '支付方式',
-    propName: 'payType',
+    label: "支付方式",
+    propName: "payType",
     options: payTypes,
   },
   {
-    label: '支付订单号',
-    propName: 'merOrderNoPay',
-    width: '200px',
-    copy: true
+    label: "支付订单号",
+    propName: "merOrderNoPay",
+    width: "200px",
+    copy: true,
   },
   {
-    label: '支付状态',
-    propName: 'status',
+    label: "支付状态",
+    propName: "status",
     options: txnStatus,
+    width: "90px",
   },
   {
-    label: '创建人',
-    propName: 'crtName',
+    label: "创建人",
+    propName: "crtName",
+    width: '130px'
   },
   {
-    label: '创建时间',
-    propName: 'crtTime',
-    width: '180px',
+    label: "创建时间",
+    propName: "crtTime",
+    width: "180px",
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
     numberProps: {
-      min:0,
+      min: 0,
       step: 0.01,
-      precision:2
+      precision: 2,
     },
-    label: '金额',
-    propName: 'amount',
-    placeholder: '请输入金额',
+    label: "金额",
+    propName: "amount",
+    placeholder: "请输入金额",
     rules: [
       {
         required: true,
-        message: '请输入金额',
+        message: "请输入金额",
       },
     ],
     span: 12,
@@ -119,24 +130,24 @@ const fieldData = refdata.itemsRef([
 const refundData = refdata.itemsRef([
   {
     numberProps: {
-      min:0,
+      min: 0,
       step: 0.01,
-      precision:2
+      precision: 2,
     },
-    label: '金额',
-    propName: 'amount',
-    placeholder: '请输入金额',
+    label: "金额",
+    propName: "amount",
+    placeholder: "请输入金额",
     rules: [
       {
         required: true,
-        message: '请输入金额',
+        message: "请输入金额",
       },
     ],
     span: 12,
   },
 ]);
 const auditData = refdata.itemsRef([
-{
+  {
     inputProps: {},
     label: "退款备注",
     propName: "memo",
@@ -176,7 +187,7 @@ function searchChange(searchParams: OrderPreFace) {
   getTableData();
 }
 
-function add(){
+function add() {
   if (editForm.value) {
     editForm.value.resetForm();
   }
@@ -208,8 +219,9 @@ function handleCancel() {
     editForm.value.resetForm();
   }
   dlgVisible.value = false;
-  qrVisible.value = false
+  qrVisible.value = false;
   qrUrl.value = "";
+  isAudit.value = false
 }
 
 function editFormChange(queryParams: OrderPreFace) {
@@ -221,7 +233,7 @@ function editFormChange(queryParams: OrderPreFace) {
     // delete params.id;
     addPre(params).then((res) => {
       dlgVisible.value = false;
-      message.success('新增成功');
+      message.success("新增成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -229,7 +241,7 @@ function editFormChange(queryParams: OrderPreFace) {
   } else {
     editPre(params).then((res) => {
       dlgVisible.value = false;
-      message.success('修改成功');
+      message.success("修改成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -243,7 +255,7 @@ function showQr(row: OrderPreFace) {
   qrVisible.value = true;
 }
 
-function refund(row: OrderPreFace){
+function refund(row: OrderPreFace) {
   let { id, amount } = row;
   isShow.value = true;
   nextTick(() => {
@@ -273,16 +285,16 @@ function refundFormChange(queryParams: OrderPreFace) {
   let params = Object.assign(queryParams);
   refundPre(params).then((res) => {
     isShow.value = false;
-    message.success('退款申请成功');
+    message.success("退款申请成功");
     setTimeout(() => {
       getTableData();
     }, 1000);
   });
 }
 
-const isAudit = ref(false)
+const isAudit = ref(false);
 const AuditForm = ref({});
-function examine(row: OrderPreFace){
+function examine(row: OrderPreFace) {
   let { id } = row;
   isAudit.value = true;
   nextTick(() => {
@@ -291,43 +303,55 @@ function examine(row: OrderPreFace){
     }
   });
 }
-
+// 退款审核通过
 function auditOk(e: HTMLElement) {
   AuditForm.value = {
-    auditStatus: 'S',
+    auditStatus: "S",
   };
   if (auditForm.value) {
     auditForm.value.submitForm(auditFormChange);
   }
 }
+
+// 退款审核不通过
 function auditCancel() {
   AuditForm.value = {
-    auditStatus: 'E',
+    auditStatus: "E",
   };
   if (auditForm.value) {
     auditForm.value.submitForm(auditFormChange);
   }
 }
+
+// 审核通过/不通过提交
 function auditFormChange(queryParams: OrderPreFace) {
   if (!queryParams) {
     return;
   }
-  let params = Object.assign(queryParams,AuditForm.value);
+  let params = Object.assign(queryParams, AuditForm.value);
+  // console.log('shenhe-params', params)
   refundAudit(params).then((res) => {
     isAudit.value = false;
-    message.success('操作成功');
+    message.success("操作成功");
     setTimeout(() => {
       getTableData();
     }, 1000);
   });
 }
 
-function detail(row: OrderPreFace){
+function detail(row: OrderPreFace) {
   router.push({
-    path: '/orders',
+    path: "/orders",
     query: {
       merOrderNoPay: row.merOrderNoPay,
     },
+  });
+}
+
+// 导出
+function putOut() {
+  Download("/xls/queryOrderPreXls", search.value, "预下单").then(() => {
+    message.success("导出成功");
   });
 }
 
@@ -338,7 +362,7 @@ const buttons = [
     onClick: showQr,
     iconName: "qrcode",
     visible: (scope: OrderPreFace) => {
-      return scope.status == 'T' && scope.orderType == '02';
+      return scope.status == "T" && scope.orderType == "02";
     },
   },
   {
@@ -347,7 +371,7 @@ const buttons = [
     onClick: detail,
     iconName: "detail",
     visible: (scope: OrderPreFace) => {
-      return scope.status == 'S';
+      return scope.status == "S";
     },
   },
   {
@@ -356,7 +380,7 @@ const buttons = [
     onClick: refund,
     iconName: "refund",
     visible: (scope: OrderPreFace) => {
-      return scope.status == 'S' && scope.orderType == '02';
+      return scope.status == "S" && scope.orderType == "02";
     },
   },
   {
@@ -365,7 +389,7 @@ const buttons = [
     onClick: examine,
     iconName: "examine",
     visible: (scope: OrderPreFace) => {
-      return scope.status == 'T' && scope.orderType == '03';
+      return scope.status == "T" && scope.orderType == "03";
     },
   },
   {
@@ -374,21 +398,34 @@ const buttons = [
     onClick: edit,
     iconName: "edit",
     visible: (scope: OrderPreFace) => {
-      return scope.status == 'T' && scope.orderType == '02';
+      return scope.status == "T" && scope.orderType == "02";
     },
   },
 ];
-
 </script>
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm" :showCount="15">
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+      :showCount="15"
+    >
       <cu-button name="orderPre:add" type="primary" @click="add">
         收款金额
       </cu-button>
+      <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>
-    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+    <cu-table
+      :columns="tableCols"
+      actionWidth="120px"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="getTableData"
+    >
       <template #action="{ scope }">
         <cu-popup :actions="buttons" :scope="scope"></cu-popup>
       </template>
@@ -413,16 +450,18 @@ const buttons = [
     </cu-dialog>
     <cu-dialog
       width="600px"
-      title="退款"
+      title="退款审核"
       :visible="isAudit"
       okText="审核通过"
-      cancelText="审核不通过"
-      @ok.once="auditOk"
-      @cancel.once="auditCancel"
+      slotFunText="审核不通过"
+      cancelText=""
+      @ok="auditOk"
+      @cancel="handleCancel"
+      @slotFun="auditCancel"
     >
       <cu-form :form-items="auditData" ref="auditForm" :span="24"> </cu-form>
     </cu-dialog>
-        <cu-dialog
+    <cu-dialog
       title="二维码图片"
       :visible="qrVisible"
       @cancel="handleCancel"

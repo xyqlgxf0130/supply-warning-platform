@@ -99,6 +99,8 @@ export interface respFace<Data> {
     other: {}
     paged?:any
     tOrderSettVos?:any
+    pageList?:any
+    orderPreVo:any
 }
 
 // 省市

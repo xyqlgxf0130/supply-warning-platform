@@ -71,6 +71,17 @@ export interface TellerShiftNoDataFace {
     txnCnt: string | number
 }
 
+export interface OrderPreDataFace {
+    settDate: string
+    userId: string
+    userName: string
+    realName: string
+    settAmtSum: string | number
+    txnAmtSum: string | number
+    feeSum: string | number
+    txnCntSum: string | number
+}
+
 export interface BaseDataFace {
     transDate: string
     shopNo: string

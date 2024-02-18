@@ -112,6 +112,28 @@ export function queryTransSum<T>(data: object, params: object) {
   )
 }
 
+export function querySumSett<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "/orderPre/querySumSett",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
+// 获取用户列表
+export function getOrgUsers(data: object) {
+	return request(
+		{
+			url: "baseUser/selectUserByOrg",
+			method: "POST",
+			data,
+		}
+	)
+}
+
 // 导出
 export function Download(url: string, params: any, saveFile: string) {
   return file.export(url, params, saveFile)
