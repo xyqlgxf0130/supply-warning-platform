@@ -62,7 +62,7 @@ const searchFiled = refdata.itemsRef([
     orgSelect: {},
     propName: "orgCode",
     placeholder: "请选择机构",
-    onSelect: getUserList
+    onSelect: getUserList,
   },
   {
     selectProps: {},
@@ -70,12 +70,6 @@ const searchFiled = refdata.itemsRef([
     propName: "userName",
     placeholder: "请选择用户姓名",
   },
-  // {
-  //   inputProps: {},
-  //   label: "用户姓名",
-  //   propName: "userName",
-  //   placeholder: "请填写用户姓名",
-  // },
 ]);
 const payTypeCols = refdata.columnsRef([
   {
@@ -132,11 +126,11 @@ function searchReset() {
 
 // 获取用户列表
 async function getUserList(value: string) {
-  console.log('value', value)
-  const userOptions:any = await getOrgUsers({orgCode:value})
+  console.log("value", value);
+  const userOptions: any = await getOrgUsers({ orgCode: value });
   searchItems.userName.options = userOptions.map((item: any) => {
     return {
-      label: item.realName,
+      label: item.loginName + " - " + item.realName,
       value: item.loginName,
     };
   });

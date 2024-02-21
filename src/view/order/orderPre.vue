@@ -9,6 +9,7 @@ import {
   refundPre,
   refundAudit,
   Download,
+  getOrgUsers,
 } from "@/api/order/orderPre";
 import { OrderPreFace } from "@/interface/order";
 import { message, Modal } from "@/utils/ui";
@@ -30,12 +31,13 @@ const searchFiled = refdata.itemsRef([
     orgSelect: {},
     propName: "orgCode",
     placeholder: "请选择机构",
+    onSelect: getUserList,
   },
   {
-    inputProps: {},
-    label: "用户名",
+    selectProps: {},
+    label: "用户姓名",
     propName: "userName",
-    placeholder: "请选择用户名",
+    placeholder: "请选择用户姓名",
   },
   {
     selectProps: {},
@@ -74,7 +76,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "金额",
     propName: "amount",
-    width: '120px'
+    width: "120px",
   },
   {
     label: "手续费",
@@ -100,7 +102,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "创建人",
     propName: "crtName",
-    width: '130px'
+    width: "130px",
   },
   {
     label: "创建时间",
@@ -160,7 +162,19 @@ let search = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
 const refundForm = ref<null | HTMLFormElement>(null);
 const auditForm = ref<null | HTMLFormElement>(null);
+const searchItems = jsonTool.arrayToJson(searchFiled.value, "propName");
 const form = refdata.formOper();
+
+// 获取用户列表
+async function getUserList(value: string) {
+  const userOptions: any = await getOrgUsers({ orgCode: value });
+  searchItems.userName.options = userOptions.map((item: any) => {
+    return {
+      label: item.loginName + " - " + item.realName,
+      value: item.loginName,
+    };
+  });
+}
 
 async function getTableData() {
   loading.value = true;
@@ -221,7 +235,7 @@ function handleCancel() {
   dlgVisible.value = false;
   qrVisible.value = false;
   qrUrl.value = "";
-  isAudit.value = false
+  isAudit.value = false;
 }
 
 function editFormChange(queryParams: OrderPreFace) {

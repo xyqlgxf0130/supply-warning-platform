@@ -52,6 +52,16 @@ export function refundAudit<T>(data: object) {
 	)
 }
 
+export function getOrgUsers(data: object) {
+	return request(
+		{
+			url: "baseUser/selectUserByOrg",
+			method: "POST",
+			data,
+		}
+	)
+}
+
 // 导出
 export function Download(url: string, params: any, saveFile: string) {
 	return file.export(url, params, saveFile)
