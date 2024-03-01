@@ -53,6 +53,20 @@ const searchFiled = refdata.itemsRef([
     options: txnStatus,
     placeholder: "请选择支付状态",
   },
+  {
+    datePicker: {
+      isRange: true,
+      showTime: false,
+    },
+    label: "交易时间",
+    propName: "reqTime",
+    propNames: {
+      start: "startTime",
+      end: "endTime",
+    },
+    defaultValue: txnSearchDate,
+    placeholder: "交易时间",
+  },
 ]);
 const tableCols = refdata.columnsRef([
   {
@@ -63,8 +77,8 @@ const tableCols = refdata.columnsRef([
   },
   {
     label: "用户",
-    propName: "userId",
-    propCode: "userName",
+    propName: "userName",
+    propCode: "realName",
     width: "300px",
   },
   {

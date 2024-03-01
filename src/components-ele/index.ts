@@ -20,10 +20,11 @@ import merSelect from './merSelect.vue'
 import iconPopup from './iconPopup.vue'
 import cuCard from "./cuCard.vue"
 import cuCardList from "./cuCardList.vue"
+import carNumber from "./carNumber.vue"
 
 // import { message } from 'ant-design-vue'
 const components:object[]= [   
-  svgIcon, numberFmt,
+  svgIcon, numberFmt,carNumber,
   qrImg,
   cuTable,
   cuForm, cuAction,

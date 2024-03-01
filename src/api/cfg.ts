@@ -91,6 +91,7 @@ export const statusList = [
   { value: '4', label: '待推送' },
   { value: '5', label: '待审核' },
   { value: '6', label: '审核不通过' },
+  { value: '7', label: '作废' },
 ]
 
 export const invoiceCheckFlag = [

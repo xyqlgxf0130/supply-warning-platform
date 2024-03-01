@@ -91,9 +91,9 @@ const searchFiled = refdata.itemsRef([
   },
   {
     inputProps: {},
-    label: "交易流水号",
+    label: "业务交易流水",
     propName: "transOrderId",
-    placeholder: "请填写交易流水号",
+    placeholder: "请填写业务交易流水",
   },
   {
     inputProps: {},

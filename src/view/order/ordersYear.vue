@@ -1,12 +1,12 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { orderTypes, payTypes, txnStatus } from '@/api/cfg';
-import { orderList, getMerOrder, orderCols } from '@/api/order/order';
-import { orderFace, OrderLookupFace } from '@/interface/order';
-import { message, Modal } from '@/utils/ui';
-import refundForm from './refund.vue';
-import datetool from '@/utils/dateTool';
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { orderTypes, payTypes, txnStatus } from "@/api/cfg";
+import { orderList, getMerOrder, orderCols } from "@/api/order/order";
+import { orderFace, OrderLookupFace } from "@/interface/order";
+import { message, Modal } from "@/utils/ui";
+import refundForm from "./refund.vue";
+import datetool from "@/utils/dateTool";
 const txnSearchDate = datetool.dayRange(-7);
 
 const loading = ref(false);
@@ -14,99 +14,117 @@ const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const searchFiled = refdata.itemsRef([
   {
-    label: '基础筛选',
+    label: "基础筛选",
     titleProps: {},
-    propName: 'title',
+    propName: "title",
   },
   {
-    label: '机构',
+    label: "机构",
     orgSelect: {},
-    propName: 'orgCode',
-    placeholder: '请选择机构',
+    propName: "orgCode",
+    placeholder: "请选择机构",
   },
   {
     datePicker: {
       isRange: true,
       showTime: true,
     },
-    label: '交易时间',
-    propName: 'txntimeRange',
+    label: "交易时间",
+    propName: "txntimeRange",
     propNames: {
-      start: 'startTime',
-      end: 'endTime',
+      start: "startTime",
+      end: "endTime",
     },
     defaultValue: txnSearchDate,
-    placeholder: '交易时间',
+    placeholder: "交易时间",
   },
   {
     inputProps: {},
-    label: '商户编号',
-    propName: 'merNo',
-    placeholder: '请填写商户编号',
-  },
-  {
-    inputProps: {},
-    label: '站点编号',
-    propName: 'shopNo',
-    placeholder: '请填写站点编号',
-  },
-  {
-    inputProps: {},
-    label: '车牌号',
-    propName: 'carPlate',
-    placeholder: '请填写车牌号',
-  },
-  {
-    label: '订单筛选',
-    titleProps: {},
-    propName: 'title',
-  },
-  {
-    inputProps: {},
-    label: '商户订单',
-    propName: 'merOrderNo',
-    placeholder: '请填写商户订单',
-  },
-  {
-    inputProps: {},
-    label: '平台商户订单',
-    propName: 'txnOrderNo',
-    placeholder: '请填写平台商户订单',
+    label: "商户编号",
+    propName: "merNo",
+    placeholder: "请填写完整商户编号",
   },
   {
     selectProps: {},
-    propName: 'orderType',
+    label: "站点编号",
+    propName: "shopNo",
+    placeholder: "请选择",
+  },
+  {
+    inputProps: {},
+    label: "车牌号",
+    propName: "carPlate",
+    placeholder: "请填写车牌号",
+  },
+  {
+    label: "订单筛选",
+    titleProps: {},
+    propName: "title",
+  },
+  {
+    inputProps: {},
+    label: "商户订单",
+    propName: "merOrderNo",
+    placeholder: "请填写商户订单",
+  },
+  {
+    inputProps: {},
+    label: "业务交易流水",
+    propName: "transOrderId",
+    placeholder: "请填写业务交易流水",
+  },
+  {
+    inputProps: {},
+    label: "平台商户订单",
+    propName: "txnOrderNo",
+    placeholder: "请填写平台商户订单",
+  },
+  {
+    selectProps: {},
+    propName: "orderType",
     options: orderTypes,
-    placeholder: '请选择订单类型',
+    placeholder: "请选择订单类型",
   },
   {
     selectProps: {},
-    propName: 'payType',
+    propName: "payType",
     options: payTypes,
-    placeholder: '请选择支付类型',
+    placeholder: "请选择支付类型",
   },
   {
     selectProps: {},
-    propName: 'status',
+    propName: "status",
     options: txnStatus,
-    placeholder: '请选择支付状态',
+    placeholder: "请选择支付状态",
   },
   {
     inputProps: {},
-    label: '银行订单',
-    propName: 'platOrderNo',
-    placeholder: '请填写平银行订单',
+    label: "银行订单",
+    propName: "platOrderNo",
+    placeholder: "请填写平银行订单",
   },
   {
-    label: '会员筛选',
+    inputProps: {},
+    label: "交易流水",
+    propName: "otherOrderNo",
+    placeholder: "请填写交易流水",
+  },
+  {
+    inputProps: {},
+    label: "操作员号",
+    propName: "posTeller",
+    placeholder: "请填写操作员号",
+  },
+  {
+    label: "会员筛选",
     titleProps: {},
-    propName: 'title',
+    propName: "title",
   },
   {
     inputProps: {},
-    label: '会员号',
-    propName: 'vipNo',
-    placeholder: '请填写会员号',
+    label: "会员号",
+    propName: "vipNo",
+    placeholder: "请填写会员号",
   },
   // {
   //   inputProps: {},
@@ -131,7 +149,7 @@ async function getTableData() {
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
   tableData.value = [];
-  seach.value.tableType = 3
+  seach.value.tableType = 3;
   let data = await orderList<orderFace>(seach.value, params);
   tableCols.value = refdata.filterCols(orderCols, data.showCol);
   tableData.value = data.rows;
@@ -161,7 +179,7 @@ async function handleLookup(row: orderFace) {
     orgCode,
   };
   let dataList = await getMerOrder(data);
-  message.success('查询成功');
+  message.success("查询成功");
   getTableData();
 }
 
@@ -177,32 +195,32 @@ async function handleRefundApp(row: orderFace) {
 const buttons = [
   //
   {
-    name: 'ordersYear:apply',
-    label: '退款申请',
+    name: "ordersYear:apply",
+    label: "退款申请",
     onClick: handleRefundApp,
-    iconName: 'refund',
+    iconName: "refund",
     visible: (scope: orderFace) => {
-      return scope.status == 'S' && scope.orderType !== '03';
+      return scope.status == "S" && scope.orderType !== "03";
     },
   },
   {
-    name: 'ordersYear:refund',
-    label: '退  款',
+    name: "ordersYear:refund",
+    label: "退  款",
     onClick: handleRefund,
-    color: 'orange',
-    iconName: 'refund',
+    color: "orange",
+    iconName: "refund",
     visible: (scope: orderFace) => {
-      return scope.status == 'S' && scope.orderType !== '03';
+      return scope.status == "S" && scope.orderType !== "03";
     },
   },
   {
-    name: 'ordersYear:query',
-    label: '查  询',
+    name: "ordersYear:query",
+    label: "查  询",
     onClick: handleLookup,
-    color: 'blue',
-    iconName: 'search',
+    color: "blue",
+    iconName: "search",
     visible: (scope: orderFace) => {
-      return scope.status == 'T' || scope.status == 'N' ? true : false;
+      return scope.status == "T" || scope.status == "N" ? true : false;
     },
   },
 ];
@@ -210,12 +228,25 @@ const buttons = [
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm" :showCount="15">
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+      :showCount="15"
+    >
       <!-- <cu-button name="notice:add" type="primary" @click="add">
         新 增
       </cu-button> -->
     </cu-action>
-    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+    <cu-table
+      :columns="tableCols"
+      actionWidth="120px"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="getTableData"
+    >
       <template #action="{ scope }">
         <cu-popup :actions="buttons" :scope="scope"></cu-popup>
       </template>

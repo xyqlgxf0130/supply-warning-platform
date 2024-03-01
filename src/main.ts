@@ -12,7 +12,6 @@ import 'virtual:svg-icons-register'
 import print from 'vue3-print-nb'
 
 const app = createApp(App);
-//app.config.globalProperties
 app.use(router)
     .use(ElementPlus)
     .use(CuComponents)

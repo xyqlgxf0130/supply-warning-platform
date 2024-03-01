@@ -277,6 +277,9 @@
       :clearable="formItem.allowClear"
       @change="formItem.onChange"
     >
+      <template #prepend v-if="formItem.prepend">{{
+        formItem.prependTitle
+      }}</template>
       <template #suffix v-if="formItem.pop">
         <el-tooltip class="box-item" effect="dark" placement="right">
           <template #content>
