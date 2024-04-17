@@ -213,6 +213,7 @@ export interface PrintDeviceDataFace {
 // 二维码信息查询
 export interface QrcodeDataFace {
   id: string
+  posNo:string
   orgCode: string
   orgName: string
   qrcodeId: string

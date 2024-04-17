@@ -62,6 +62,16 @@ export function getOrgUsers(data: object) {
 	)
 }
 
+export function queryOrderPre(data: object) {
+	return request(
+		{
+			url: "orderPre/queryOrderPre",
+			method: "POST",
+			data,
+		}
+	)
+}
+
 // 导出
 export function Download(url: string, params: any, saveFile: string) {
 	return file.export(url, params, saveFile)

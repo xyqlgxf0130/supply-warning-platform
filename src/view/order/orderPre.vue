@@ -10,6 +10,7 @@ import {
   refundAudit,
   Download,
   getOrgUsers,
+  queryOrderPre,
 } from "@/api/order/orderPre";
 import { OrderPreFace } from "@/interface/order";
 import { message, Modal } from "@/utils/ui";
@@ -383,7 +384,30 @@ function putOut() {
   });
 }
 
+// 查询操作
+function searchAct(row: OrderPreFace) {
+  let params = {
+    id: row.id,
+    orgCode: row.orgCode,
+  };
+  queryOrderPre(params).then((res) => {
+    message.success("查询成功");
+    setTimeout(() => {
+      getTableData();
+    }, 1000);
+  });
+}
+
 const buttons = [
+  {
+    name: "orderPre:search",
+    label: "查询",
+    onClick: searchAct,
+    iconName: "search",
+    visible: (scope: OrderPreFace) => {
+      return scope.status == "T";
+    },
+  },
   {
     name: "orderPre:qrcode",
     label: "二维码",
