@@ -153,11 +153,11 @@ export function addSysArg(data: object) {
 	)
 }
 
-export function editSysArg(name: string,data: object) {
+export function editSysArg(data: object) {
 	return request(
 		{
-			url: "sysArg/" + name,
-			method: "put",
+			url: "sysArg/edit",
+			method: "post",
 			data,
 		}
 	)

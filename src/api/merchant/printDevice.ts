@@ -13,6 +13,17 @@ export function printDeviceList<T>(data:object,params:object) {
 	)
 }
 
+export function printLogList<T>(data:object,params:object) {
+	return request<respFace<T>>(
+		{
+			url:"printLog/query",
+			method: "post",
+			data,
+      		params,
+		}
+	)
+}
+
 export function addPrintDevice(data: object) {
 	return request(
 		{

@@ -55,6 +55,18 @@ export function getShopList<T>(params:object) {
   )
 }
 
+// 获取微信权限
+export function getWxElem<T>(params:object) {
+  return request<T>(
+    {
+      url: "wxFuncElem/all",
+      method: "GET",
+      params,
+      loading:false
+    }
+  )
+}
+
 // 获取部门列表
 // export function getDepartList<T>() {
 //   return request<T>(

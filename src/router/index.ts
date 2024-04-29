@@ -2,7 +2,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import layout from '@/components/layout/index.vue'
 
 const VERSION = import.meta.env.VITE_APP_BASE_VERSION
-export const sysName = VERSION == '1' ? "公路集团管理后台" : "商管平台"
+export const sysName = "沃付通管理后台"
 export const moduleIds = ['acqManage', 'vipInfo', 'adminSys']
 /***
  * showItem: true,   not show subMenu, will only show children MenuItem

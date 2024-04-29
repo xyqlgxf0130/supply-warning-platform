@@ -27,6 +27,7 @@ import {
   getCanteenList,
   getBankList,
   getShopList,
+  getWxElem,
 } from "@/api/canteenManage/affairCardSum";
 import { canteenListFace } from "@/interface/canteen";
 import { lssuBankDataFace } from "@/interface/merchant";
@@ -40,9 +41,11 @@ const dlgVisible = ref(false);
 const canteenKeys = ref([] as string[]);
 const bankKeys = ref([] as string[]);
 const shopKeys = ref([] as string[]);
+const wxElemKeys = ref([] as string[]);
 const canteenOptions: any = ref([]);
 const bankOptions: any = ref([]);
 const shopOptions: any = ref([]);
+const wxElemOptions: any = ref([]);
 const isFlag = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
@@ -139,28 +142,6 @@ const fieldData = refdata.itemsRef([
     //   },
     // ],
   },
-  //   {
-  //     label: '部门编号', // 控件显示的文本
-  //     propName: 'departNo',
-  //     placeholder: '请输入部门编号', // 默认控件的空值文本
-  //     rules: [
-  //       {
-  //         required: true,
-  //         message: '请输入部门编号',
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     label: '食堂列表', // 控件显示的文本
-  //     propName: 'canteenList',
-  //     placeholder: '请输入食堂编号', // 默认控件的空值文本
-  //     rules: [
-  //       {
-  //         required: true,
-  //         message: '请输入食堂编号',
-  //       },
-  //     ],
-  //   },
   {
     label: "角色", // 控件显示的文本
     propName: "roleIds",
@@ -210,6 +191,14 @@ const authData = refdata.itemsRef([
     onSelect: shopSelect,
   },
   {
+    autoProps: {},
+    label: "微信权限",
+    propName: "wxElem",
+    placeholder: "请选择微信权限",
+    options: wxElemOptions,
+    onSelect: wxElemSelect,
+  },
+  {
     divider: {},
   },
   {
@@ -228,6 +217,12 @@ const authData = refdata.itemsRef([
     tags: {},
     label: "门店",
     options: shopKeys,
+    onClose: handleClose,
+  },
+  {
+    tags: {},
+    label: "微信权限",
+    options: wxElemKeys,
     onClose: handleClose,
   },
 ]);
@@ -255,16 +250,6 @@ async function getTableData() {
   pageOptions.total = data.total;
   loading.value = false;
 }
-
-// async function userInput() {
-//   loading.value = true;
-//   let { pageSize, current } = pageOptions;
-//   let params = { pageSize, page: current };
-//   let data = await userInput<userInfoFace>(seach.value, params);
-// //   tableData.value = data.rows;
-// //   pageOptions.total = data.total;
-//   loading.value = false;
-// }
 
 function handleSearch(pagination: PaginationFace) {
   let { pageSize, current } = pagination;
@@ -456,23 +441,6 @@ async function changeRoles(value: string) {
   }
 }
 
-// 对用户进行食堂的权限赋值
-// async function setPower(row: userInfoFace) {
-//   // await userCanteen();
-// }
-//后端保存用户输入的：银行id，部门编号，食堂列表
-// async function changeUserInfo(value: string) {
-//   let inputs = await userInput<authFromFace[]>({ orgCode: value });
-//   let inputItem = fieldData.value.find(item => {
-//     return item.propName == 'bankId';
-//   });
-//   if (inputItem) {
-//     inputItem.options = inputs.map(item => {
-//       return { label: item.bankId, value: item.bankId };
-//     });
-//   }
-// }
-
 const isAdd = ref(true);
 const authId = ref("");
 const isShow = ref(false);
@@ -483,6 +451,7 @@ async function auth(row: userInfoFace) {
   await getAllCanteen(row.userId);
   await getAllBank(row.userId);
   await getAllShop(row.userId);
+  await getAllWxElem(row.userId);
   await getAllList(row.userId);
 }
 
@@ -505,6 +474,9 @@ async function getAllList(val: string) {
     }
     if (data.shopId) {
       shopKeys.value = findObjectsById(shopOptions.value, data.shopId);
+    }
+    if (data.wxElem) {
+      wxElemKeys.value = findObjectsById(wxElemOptions.value, data.wxElem);
     }
   }
 }
@@ -550,6 +522,16 @@ async function getAllShop(val: string) {
   });
 }
 
+async function getAllWxElem(val: string) {
+  let data: any = await getWxElem({ userId: val });
+  wxElemOptions.value = data.map((item: any) => {
+    return {
+      label: item.name,
+      value: item.code,
+    };
+  });
+}
+
 function canteenSelect(item: any) {
   // 检查新数组中是否已存在相同的数据
   const existingItem = canteenKeys.value.find(
@@ -577,6 +559,15 @@ function shopSelect(item: any) {
     shopKeys.value.push(item);
   }
 }
+function wxElemSelect(item: any) {
+  // 检查新数组中是否已存在相同的数据
+  const existingItem = wxElemKeys.value.find(
+    (newItem: any) => newItem.value === item.value
+  );
+  if (!existingItem) {
+    wxElemKeys.value.push(item);
+  }
+}
 
 function handleClose(item: any, options: []) {
   const index = options.findIndex(
@@ -598,11 +589,13 @@ function authOk() {
   const canteen = canteenKeys.value.map((item: any) => item.value).join(",");
   const bank = bankKeys.value.map((item: any) => item.value).join(",");
   const shop = shopKeys.value.map((item: any) => item.value).join(",");
+  const wxElem = wxElemKeys.value.map((item: any) => item.value).join(",");
   let params: any = {
     userId: memberInfo.value.userId,
     canteenId: canteen,
     bankId: bank,
     shopId: shop,
+    wxElem: wxElem,
   };
   if (isAdd.value) {
     addAuth(params).then((res) => {

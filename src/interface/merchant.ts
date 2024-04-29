@@ -210,6 +210,32 @@ export interface PrintDeviceDataFace {
   isChecked: string
 }
 
+// 语音播报日志
+export interface PrintDeviceLogDataFace {
+    id: string,
+    deviceId: string,
+    orgCode: string,
+    content: string,
+    payOrRefund:string,
+    mchName: string,
+    storeName: string,
+    tradeTime: string,
+    tradeNo: string,
+    mchOrderNo: string,
+    oriTradeNo: string,
+    tradeType: string,
+    tradeStatus: string,
+    memo: string,
+    tradeAmount: string,
+    payAmount: string,
+    oriTradeAmount: string,
+    crtTime: string,
+    status: string,
+    printText:string,
+    orgName: string
+}
+
+
 // 二维码信息查询
 export interface QrcodeDataFace {
   id: string

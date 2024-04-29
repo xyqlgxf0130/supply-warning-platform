@@ -652,6 +652,27 @@ export const authData = [
   { value: '4', label: '自定数据权限' },
 ]
 
+export const payOrRefunds = [
+  { value: 'P', label: '收款' },
+  { value: 'R', label: '退款' },
+]
+
+export const logStatus = [
+  { value: '0000', label: '成功', color: 'green'  },
+  { value: '0001', label: '未知错误', color: 'red'  },
+  { value: '0002', label: 'SN不存在', color: 'red'  },
+  { value: '0003', label: 'SN已经被其他用户ID绑走', color: 'red'  },
+  { value: '0004', label: 'SN已经被同一用户ID绑走', color: 'red'  },
+  { value: '0005', label: 'SN未被任何用户ID绑定', color: 'red'  },
+  { value: '0006', label: '参数不齐', color: 'red'  },
+  { value: '0007', label: '请求数据格式错误', color: 'red'  },
+  { value: '0008', label: '此token无此SN操作权限', color: 'red'  },
+  { value: '0009', label: '无效的token', color: 'red'  },
+  { value: '0010', label: '此业务权限未开通', color: 'red'  },
+  { value: '0011', label: '设备已离线', color: 'red'  },
+  { value: '0017', label: '重复的请求', color: 'red'  },
+]
+
 // ---------上面为新的---------------分割-------------------
 
 

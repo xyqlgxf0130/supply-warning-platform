@@ -75,20 +75,19 @@ const fieldData = refdata.itemsRef([
 ]);
 
 const searchFiled = refdata.itemsRef([
-{
-    label: '机构',
+  {
+    label: "机构",
     orgSelect: {},
-    propName: 'orgCode',
-    placeholder: '请选择机构',
+    propName: "orgCode",
+    placeholder: "请选择机构",
   },
   {
     inputProps: {},
-    label: '参数名称',
-    propName: 'name',
-    placeholder: '请输入参数名称',
+    label: "参数名称",
+    propName: "name",
+    placeholder: "请输入参数名称",
   },
 ]);
-
 
 const tableData = ref([] as ArgFace[]);
 const form = refdata.formOper();
@@ -149,7 +148,7 @@ function editFormChange(queryParams: ArgFace) {
       }, 1000);
     });
   } else {
-    editSysArg(params.name, params).then((res) => {
+    editSysArg(params).then((res) => {
       dlgVisible.value = false;
       message.success("修改成功");
       setTimeout(() => {
