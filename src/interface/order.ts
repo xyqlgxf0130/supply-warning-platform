@@ -124,7 +124,7 @@ export interface OrderRefundHandleFace {
 export interface OrderAuditFace {
     merOrderNo: number | string
     orgCode: string
-    statue:string
+    statue: string
 }
 
 export interface OrderJoggleFace {
@@ -144,13 +144,13 @@ export interface OrderJoggleFace {
     invoiceId: string
     status: string
     ecardId: string
-    enTime:string
-    exTime:string
-    carType:string
-    carPlate:string
-    img:string
-    statusStr:string
-    checkFlag?:string
+    enTime: string
+    exTime: string
+    carType: string
+    carPlate: string
+    img: string
+    statusStr: string
+    checkFlag?: string
 }
 
 export interface OrderPreFace {
@@ -169,31 +169,50 @@ export interface OrderPreFace {
     merOrderNoRefund: string
     refundStatus: string
     refundAmt: number
-    orderType:string
+    orderType: string
 }
 
 // 表格数据
 export interface OrderMixFace {
-    id:string
-    orderType:string
-    orgCode:string
-    merOrderNo:string
-    shopNo:string
-    posNo:string
-    posTeller:string
-    txnAmt:string|number
-    txnTime:string
-    reqTime:string
-    vipNo:string
-    status:string
-    updTime:string
-    memo:string
-    qrId:string
-    orderCode:string
-    orderApp:string
-    channelClientCode:string
-    businessApp:string
-    srcMerOrderNo:string
-    deliverCode:string
+    id: string
+    orderType: string
+    orgCode: string
+    merOrderNo: string
+    shopNo: string
+    posNo: string
+    posTeller: string
+    txnAmt: string | number
+    txnTime: string
+    reqTime: string
+    vipNo: string
+    status: string
+    updTime: string
+    memo: string
+    qrId: string
+    orderCode: string
+    orderApp: string
+    channelClientCode: string
+    businessApp: string
+    srcMerOrderNo: string
+    deliverCode: string
 }
 
+export interface OrderPartyFace {
+    id: string,
+    vipNo: string,
+    vipName: string,
+    mobilePhone: string,
+    departNo: string,
+    departName: string,
+    payAmt: string | number,
+    payDate: string,
+    status: string,
+    remark: string,
+    crtTime: string,
+    updTime: string,
+    crtName: string,
+    updName: string,
+    merOrderNoPay: string,
+    payType: string,
+    payStatus: string,
+}

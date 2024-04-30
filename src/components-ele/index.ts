@@ -17,14 +17,15 @@ import cuImage from './cuImage.vue'
 import descriptions from "./descriptions.vue"
 import orgSelect from './orgSelect.vue'
 import merSelect from './merSelect.vue'
+import departmentSelect from './department.vue'
 import iconPopup from './iconPopup.vue'
 import cuCard from "./cuCard.vue"
 import cuCardList from "./cuCardList.vue"
 import carNumber from "./carNumber.vue"
 
 // import { message } from 'ant-design-vue'
-const components:object[]= [   
-  svgIcon, numberFmt,carNumber,
+const components: object[] = [
+  svgIcon, numberFmt, carNumber, departmentSelect,
   qrImg,
   cuTable,
   cuForm, cuAction,
@@ -34,8 +35,8 @@ const components:object[]= [
   cuSwitch,
   divider,
   cuDialog,
-  upload,cuImage,
-  orgSelect,merSelect,
+  upload, cuImage,
+  orgSelect, merSelect,
   descriptions,
   cuCard,
   cuCardList,
@@ -44,14 +45,14 @@ const components:object[]= [
 
 
 const EleComponents = {
-  　// install 方法 接收参数app
-    async install(app:any) {
-      await components.forEach((comp:any) => {
-        // console.log('=======comp=============>',comp )
-        app.component(comp.name, comp)
-      })
-    },
-  }
+  // install 方法 接收参数app
+  async install(app: any) {
+    await components.forEach((comp: any) => {
+      // console.log('=======comp=============>',comp )
+      app.component(comp.name, comp)
+    })
+  },
+}
 
 export default EleComponents
 

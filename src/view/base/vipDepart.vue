@@ -4,6 +4,7 @@ import { refdata } from "@/hooks/refdata";
 import { whetherTypes } from "@/api/cfg";
 import {
   vipDepartList,
+  departTreeList,
   addVipDepart,
   editVipDepart,
   delVipDepart,
@@ -14,55 +15,60 @@ import { vipDepartFace } from "@/interface/baseuserFace";
 import jsonTool from "@/utils/jsonTool";
 import { downloadTemp } from "@/api/export/xls";
 import { message, Modal } from "@/utils/ui";
+import { sysBankList } from "@/api/basicInformation/sysBank";
+import { sysBankDataFace } from "@/interface/basicInformation";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
-  {
-    label: "机构",
-    propName: "orgCode",
-    propCode: "orgName",
-    width: "300px",
-  },
+  // {
+  //   label: "机构",
+  //   propName: "orgCode",
+  //   propCode: "orgName",
+  //   width: "300px",
+  // },
   {
     label: "部门名称/编号",
     propName: "departName",
     propCode: "departNo",
-    width: "300px",
+  },
+  {
+    label: "钱包编码",
+    propName: "bankId",
   },
   {
     label: "享受企业折扣",
     propName: "departDis",
     options: whetherTypes,
-    width: "200px",
   },
-  {
-    label: "创建人",
-    propName: "crtName",
-    width: "100px",
-  },
-  {
-    label: "创建时间",
-    propName: "crtTime",
-  },
-  {
-    label: "更新人",
-    propName: "updName",
-    width: "100px",
-  },
-  {
-    label: "更新时间",
-    propName: "updTime",
-  },
+  // {
+  //   label: "创建人",
+  //   propName: "crtName",
+  //   width: "100px",
+  // },
+  // {
+  //   label: "创建时间",
+  //   propName: "crtTime",
+  // },
+  // {
+  //   label: "更新人",
+  //   propName: "updName",
+  //   width: "100px",
+  // },
+  // {
+  //   label: "更新时间",
+  //   propName: "updTime",
+  // },
 ]);
 const searchFiled = refdata.itemsRef([
-  {
-    label: "机构",
-    orgSelect: {},
-    propName: "orgCode",
-    placeholder: "机构",
-  },
+  // {
+  //   label: "机构",
+  //   orgSelect: {},
+  //   propName: "orgName",
+  //   propCode: "orgCode",
+  //   placeholder: "机构",
+  // },
   {
     inputProps: {},
     label: "部门名称",
@@ -75,13 +81,13 @@ const searchFiled = refdata.itemsRef([
     propName: "departNo",
     placeholder: "部门编号",
   },
-  {
-    selectProps: {},
-    label: "享受企业折扣",
-    propName: "departDis",
-    options: whetherTypes,
-    placeholder: "享受企业折扣",
-  },
+  // {
+  //   selectProps: {},
+  //   label: "享受企业折扣",
+  //   propName: "departDis",
+  //   options: whetherTypes,
+  //   placeholder: "享受企业折扣",
+  // },
 ]);
 const fieldData = refdata.itemsRef([
   {
@@ -96,19 +102,6 @@ const fieldData = refdata.itemsRef([
       },
     ],
     span: 24,
-  },
-  {
-    selectProps: {},
-    label: "父级部门",
-    propName: "parentId",
-    placeholder: "请选择父级部门",
-    span: 24,
-    // rules: [
-    //   {
-    //     required: true,
-    //     message: '请选择所属部门',
-    //   },
-    // ],
   },
   {
     inputProps: {},
@@ -137,7 +130,6 @@ const fieldData = refdata.itemsRef([
     ],
     span: 24,
   },
-
   {
     radioBtn: {},
     label: "享受企业折扣",
@@ -152,6 +144,12 @@ const fieldData = refdata.itemsRef([
     ],
     span: 24,
   },
+  {
+    selectProps: {},
+    label: "钱包编码",
+    propName: "bankId",
+    placeholder: "请选择钱包编码",
+  },
 ]);
 
 const fieldFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
@@ -162,11 +160,8 @@ const editForm = ref<null | HTMLFormElement>(null);
 
 async function getTableData() {
   loading.value = true;
-  let { pageSize, current } = pageOptions;
-  let params = { pageSize, page: current };
-  let data = await vipDepartList<vipDepartFace>(search.value, params);
-  tableData.value = data.rows;
-  pageOptions.total = data.total;
+  let data: any = await departTreeList<vipDepartFace>(search.value);
+  tableData.value = data;
   loading.value = false;
 }
 
@@ -185,19 +180,7 @@ function searchChange(searchParams: vipDepartFace) {
   getTableData();
 }
 
-// 获取父级部门
-async function getParentDepart() {
-  const departOptions = await vipDepartParent<vipDepartFace[]>();
-  // console.log('departOptions', departOptions);
-  fieldFormItems.parentId.options = departOptions.map((item) => {
-    return {
-      label: item.departName,
-      value: item.id,
-    };
-  });
-}
-
-function add() {
+function add(row: vipDepartFace) {
   fieldData.value.forEach((item) => {
     if (item.propName == "orgCode") {
       item.disabled = false;
@@ -208,6 +191,14 @@ function add() {
   }
   form.value.operType = true;
   dlgVisible.value = true;
+  nextTick(() => {
+    if (editForm.value) {
+      editForm.value.setFormVal({
+        parentId: row.departNo,
+        parentPath: row.path,
+      });
+    }
+  });
 }
 
 function edit(row: vipDepartFace) {
@@ -216,7 +207,8 @@ function edit(row: vipDepartFace) {
       item.disabled = true;
     }
   });
-  let { id, orgCode, departName, departNo, departDis, parentId } = row;
+  let { id, orgCode, departName, departNo, departDis, bankId, parentId, path } =
+    row;
   form.value = {
     operType: false,
     id,
@@ -229,7 +221,9 @@ function edit(row: vipDepartFace) {
         departName,
         departNo,
         departDis,
+        bankId,
         parentId,
+        path,
       });
     }
   });
@@ -253,10 +247,8 @@ function editFormChange(queryParams: vipDepartFace) {
     return;
   }
   let params = Object.assign(queryParams, form.value);
-  // params.departDis = '1';
-  // console.log('params', params);
-  // return false;
   if (form.value.operType) {
+    params.path = params.parentPath + "/" + params.departNo;
     delete params.id;
     addVipDepart(params).then((res) => {
       dlgVisible.value = false;
@@ -266,6 +258,8 @@ function editFormChange(queryParams: vipDepartFace) {
       }, 1000);
     });
   } else {
+    let lastIndex = params.path.lastIndexOf("/");
+    params.path = params.path.substring(0, lastIndex + 1) + params.departNo;
     editVipDepart(params.id, params).then((res) => {
       dlgVisible.value = false;
       message.success("修改成功");
@@ -278,7 +272,6 @@ function editFormChange(queryParams: vipDepartFace) {
 
 //删除操作
 function del(row: vipDepartFace) {
-  // console.log('row', row);
   Modal.confirm({
     title: "确定删除操作？",
     onOk() {
@@ -310,8 +303,24 @@ function preVipDepart(uploadInfo: any) {
   });
 }
 
+async function getBank() {
+  const bank = await sysBankList<sysBankDataFace>(
+    {},
+    {
+      page: 1,
+      pageSize: 99,
+    }
+  );
+  fieldFormItems.bankId.options = bank.rows.map((item) => {
+    return {
+      label: item.name,
+      value: item.id,
+    };
+  });
+}
+
 onMounted(() => {
-  getParentDepart();
+  getBank();
 });
 </script>
 
@@ -322,13 +331,13 @@ onMounted(() => {
       @search="searchChange"
       ref="searchForm"
     >
-      <cu-button name="vipDepart:add" type="primary" @click="add">
+      <!-- <cu-button name="vipDepart:add" type="primary" @click="add">
         新 增
-      </cu-button>
+      </cu-button> -->
       <cu-button name="vipDepart:download" @click="downTmpXls">
         下载模板
       </cu-button>
-      <el-upload
+      <!-- <el-upload
         class="upload-demo"
         action=""
         :http-request="preVipDepart"
@@ -338,28 +347,36 @@ onMounted(() => {
         <cu-button size="small" type="primary" name="vipDepart:import"
           >批量新增</cu-button
         >
-      </el-upload>
-
-      <!-- <cu-button name="vipDepart:import" @click="preVipDepart"> +批量导入 </cu-button> -->
+      </el-upload> -->
     </cu-action>
     <cu-table
+      rowKey="departNo"
       :columns="tableCols"
-      actionWidth="150px"
       :dataList="tableData"
-      :defaultExpandAll="true"
-      :pagination="pageOptions"
       :loading="loading"
-      @pagechange="getTableData"
+      :pagination="null"
+      :show-number="false"
+      actionWidth="150px"
+      :default-expand-all="true"
+      keepHeight="226px"
     >
       <template #action="{ scope }">
         <button-grp>
+          <cu-button
+            name="vipDepart:add"
+            @click="add(scope)"
+            iconName="add"
+            size="small"
+            shape="round"
+            color="blue"
+          >
+          </cu-button>
           <cu-button
             @click="edit(scope)"
             size="small"
             shape="round"
             name="vipDepart:edit"
             iconName="edit"
-            color="blue"
           >
           </cu-button>
           <cu-button

@@ -658,20 +658,23 @@ export const payOrRefunds = [
 ]
 
 export const logStatus = [
-  { value: '0000', label: '成功', color: 'green'  },
-  { value: '0001', label: '未知错误', color: 'red'  },
-  { value: '0002', label: 'SN不存在', color: 'red'  },
-  { value: '0003', label: 'SN已经被其他用户ID绑走', color: 'red'  },
-  { value: '0004', label: 'SN已经被同一用户ID绑走', color: 'red'  },
-  { value: '0005', label: 'SN未被任何用户ID绑定', color: 'red'  },
-  { value: '0006', label: '参数不齐', color: 'red'  },
-  { value: '0007', label: '请求数据格式错误', color: 'red'  },
-  { value: '0008', label: '此token无此SN操作权限', color: 'red'  },
-  { value: '0009', label: '无效的token', color: 'red'  },
-  { value: '0010', label: '此业务权限未开通', color: 'red'  },
-  { value: '0011', label: '设备已离线', color: 'red'  },
-  { value: '0017', label: '重复的请求', color: 'red'  },
+  { value: '0000', label: '成功', color: 'green' },
+  { value: '0001', label: '未知错误', color: 'red' },
+  { value: '0002', label: 'SN不存在', color: 'red' },
+  { value: '0003', label: 'SN已经被其他用户ID绑走', color: 'red' },
+  { value: '0004', label: 'SN已经被同一用户ID绑走', color: 'red' },
+  { value: '0005', label: 'SN未被任何用户ID绑定', color: 'red' },
+  { value: '0006', label: '参数不齐', color: 'red' },
+  { value: '0007', label: '请求数据格式错误', color: 'red' },
+  { value: '0008', label: '此token无此SN操作权限', color: 'red' },
+  { value: '0009', label: '无效的token', color: 'red' },
+  { value: '0010', label: '此业务权限未开通', color: 'red' },
+  { value: '0011', label: '设备已离线', color: 'red' },
+  { value: '0017', label: '重复的请求', color: 'red' },
 ]
+
+
+
 
 // ---------上面为新的---------------分割-------------------
 
@@ -802,8 +805,8 @@ export const idType = [
 
 //是与否 通用
 export const whetherTypes = [
-  { value: "1", label: '是', color: 'red' },
-  { value: "2", label: '否', color: 'blue' },
+  { value: "1", label: '是', color: 'blue' },
+  { value: "2", label: '否', color: 'red' },
 ]
 
 
@@ -843,7 +846,7 @@ export const actTypeStatus = [
 // 审核状态
 export const auditStatusFlags = [
   { value: 'O', label: '通过', color: 'green' },
-  { value: 'S', label: '不通过', color: 'red'},
+  { value: 'S', label: '不通过', color: 'red' },
 ]
 
 //showFlag动展示
@@ -1047,7 +1050,7 @@ export const auditLevels = [
 ]
 
 export const invoiceFlags = [
-  { value: null, label: '未开票',color: 'gray' },
+  { value: null, label: '未开票', color: 'gray' },
   { value: '0', label: '未开票', color: 'gray' },
   { value: '1', label: '开票中', color: 'blue' },
   { value: '2', label: '已开票', color: 'green' },

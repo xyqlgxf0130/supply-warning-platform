@@ -23,9 +23,9 @@ export interface vipInfoFace {
     departDis: string
     departName: string
     vipLevel: string
-    menuInfo:any
-    auditType:any
-    auditLevel:any
+    menuInfo: any
+    auditType: any
+    auditLevel: any
 }
 
 // 表格数据
@@ -186,7 +186,7 @@ export interface answerQuestionFace {
     endTime: Date
     memo: string
     cycleTime: string
-    answerDuration:string
+    answerDuration: string
 }
 
 export interface partyQuestionCycleFace {
@@ -235,4 +235,20 @@ export interface OneClickRescueFace {
     crtTime: Date
     updName: string
     updTime: Date
+}
+
+export interface PartyFeeDataFace {
+    id: string,
+    vipNo: string,
+    vipName: string,
+    mobilePhone: string,
+    departNo: string,
+    departName: string,
+    payAmt: string | number
+    status: string,
+    remark: string,
+    crtTime: string,
+    updTime: string,
+    crtName: string,
+    updName: string,
 }

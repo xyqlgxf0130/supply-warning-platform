@@ -42,6 +42,7 @@ const canteenKeys = ref([] as string[]);
 const bankKeys = ref([] as string[]);
 const shopKeys = ref([] as string[]);
 const wxElemKeys = ref([] as string[]);
+const departId = ref("");
 const canteenOptions: any = ref([]);
 const bankOptions: any = ref([]);
 const shopOptions: any = ref([]);
@@ -197,6 +198,13 @@ const authData = refdata.itemsRef([
     placeholder: "请选择微信权限",
     options: wxElemOptions,
     onSelect: wxElemSelect,
+  },
+  {
+    label: "党支部",
+    departmentSelect: {},
+    propName: "departId",
+    placeholder: "请选择党支部",
+    onSelect: departmentSelect,
   },
   {
     divider: {},
@@ -463,6 +471,13 @@ async function getAllList(val: string) {
     bankKeys.value = [];
     canteenKeys.value = [];
     shopKeys.value = [];
+    nextTick(() => {
+      if (authForm.value) {
+        authForm.value.setFormVal({
+          departId: "",
+        });
+      }
+    });
   } else {
     isAdd.value = false;
     authId.value = data.id;
@@ -478,6 +493,13 @@ async function getAllList(val: string) {
     if (data.wxElem) {
       wxElemKeys.value = findObjectsById(wxElemOptions.value, data.wxElem);
     }
+    nextTick(() => {
+      if (authForm.value) {
+        authForm.value.setFormVal({
+          departId: data.departId,
+        });
+      }
+    });
   }
 }
 
@@ -569,6 +591,10 @@ function wxElemSelect(item: any) {
   }
 }
 
+function departmentSelect(item: any) {
+  departId.value = item;
+}
+
 function handleClose(item: any, options: []) {
   const index = options.findIndex(
     (newItem: any) => newItem.value === item.value
@@ -596,6 +622,7 @@ function authOk() {
     bankId: bank,
     shopId: shop,
     wxElem: wxElem,
+    departId: departId.value,
   };
   if (isAdd.value) {
     addAuth(params).then((res) => {

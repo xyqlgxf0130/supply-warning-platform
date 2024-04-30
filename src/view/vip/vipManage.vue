@@ -21,13 +21,11 @@ import {
   vipDownload,
   ToParty,
   queryMenu,
-  editVipUser
+  editVipUser,
 } from "@/api/vip/vipManage";
 import { vipInfoFace } from "@/interface/vip";
 import { message, Modal } from "@/utils/ui";
 import { downloadTemp } from "@/api/export/xls";
-import { vipDepartList } from "@/api/base/vipDepart";
-import { vipDepartFace } from "@/interface/baseuserFace";
 import jsonTool from "@/utils/jsonTool";
 
 const loading = ref(false);
@@ -55,7 +53,7 @@ const tableCols = refdata.columnsRef([
     width: "200px",
   },
   {
-    label: "所属部门",
+    label: "党支部",
     propName: "departName",
     width: "180px",
   },
@@ -157,11 +155,16 @@ const fieldData = refdata.itemsRef([
     // onSelect: getDepartList,
   },
   {
-    selectProps: {},
-    label: "所属部门",
+    label: "党支部",
     propName: "departNo",
-    placeholder: "请选择所属部门",
-    remoteMethod: fieldDepart,
+    placeholder: "请选择党支部",
+    departmentSelect: {},
+    rules: [
+      {
+        required: true,
+        message: "请选择党支部",
+      },
+    ],
     span: 24,
   },
   {
@@ -252,12 +255,10 @@ const searchFiled = refdata.itemsRef([
     // onSelect: getDepartList,
   },
   {
-    selectProps: {},
-    label: "所属部门",
+    label: "党支部",
+    departmentSelect: {},
     propName: "departNo",
-    placeholder: "请选择所属部门",
-    remoteMethod: searchDepart,
-    span: 24,
+    placeholder: "请选择党支部",
   },
   {
     inputProps: {},
@@ -328,7 +329,6 @@ const searchFiled = refdata.itemsRef([
 const fieldFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
 const tableData = ref([] as vipInfoFace[]);
-// const form = ref({} as vipInfoFace);
 const form = refdata.formOper();
 let search = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
@@ -369,38 +369,6 @@ function searchChange(searchParams: vipInfoFace) {
   getTableData();
 }
 
-// 获取会员部门
-async function searchDepart(query: any) {
-  if (!query) {
-    return;
-  }
-  const departOptions = await vipDepartList<vipDepartFace>(
-    { departName: query },
-    { page: 1, pageSize: 20 }
-  );
-  searchFormItems.departNo.options = departOptions.rows.map((item) => {
-    return {
-      label: item.departName,
-      value: item.departNo,
-    };
-  });
-}
-
-async function fieldDepart(query: any) {
-  if (!query) {
-    return;
-  }
-  const departOptions = await vipDepartList<vipDepartFace>(
-    { departName: query },
-    { page: 1, pageSize: 20 }
-  );
-  fieldFormItems.departNo.options = departOptions.rows.map((item) => {
-    return {
-      label: item.departName,
-      value: item.departNo,
-    };
-  });
-}
 /**
  * 浮窗提交和取消操作
  * start
@@ -409,10 +377,10 @@ function onFormListChange(queryParams: vipInfoFace) {
   if (!queryParams) {
     return;
   }
-  if(queryParams.menuInfo){
+  if (queryParams.menuInfo) {
     queryParams.menuInfo = queryParams.menuInfo.join(",");
-  }else{
-    queryParams.menuInfo = null
+  } else {
+    queryParams.menuInfo = null;
   }
   let params = Object.assign(queryParams, form.value);
 
@@ -510,10 +478,10 @@ function editUser(row: vipInfoFace) {
   form.value.operType = false;
   form.value.isUser = "1";
   dlgVisible.value = true;
-  if(menuInfo){
-    menuInfo = menuInfo.split(",")
-  }else{
-    menuInfo = []
+  if (menuInfo) {
+    menuInfo = menuInfo.split(",");
+  } else {
+    menuInfo = [];
   }
   nextTick(() => {
     if (editForm.value) {
@@ -564,8 +532,8 @@ function edit(row: vipInfoFace) {
   form.value.operType = false;
   form.value.isUser = "2";
   dlgVisible.value = true;
-  if(menuInfo){
-    menuInfo = menuInfo.split(",")
+  if (menuInfo) {
+    menuInfo = menuInfo.split(",");
   }
   nextTick(() => {
     if (editForm.value) {
@@ -583,7 +551,6 @@ function edit(row: vipInfoFace) {
       });
     }
   });
-  fieldDepart(row.departName)
 }
 /**
  * 浮窗提交和取消操作

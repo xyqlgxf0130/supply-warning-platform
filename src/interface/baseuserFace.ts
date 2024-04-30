@@ -23,7 +23,7 @@ export interface queryParamsFace {
 }
 
 export interface userInfoFace {
-    tellerPwd:string
+    tellerPwd: string
     userId: string
     loginName: string
     mobilePhone: string
@@ -36,7 +36,8 @@ export interface userInfoFace {
     modules: modulesFace[]
     funcElems: any[]
     memo: string
-    routerList:string[]
+    routerList: string[]
+    departId: string
 }
 
 export interface modulesFace {
@@ -57,6 +58,8 @@ export interface vipDepartFace {
     crtTime: Date
     updName: string
     updTime: Date
+    path: string
+    bankId: string
 }
 
 export interface ArgFace {
@@ -64,5 +67,5 @@ export interface ArgFace {
     value: string
     orgCode: string
     memo: string
-    description:string
+    description: string
 }

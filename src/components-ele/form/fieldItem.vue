@@ -95,6 +95,14 @@
       @change="formItem.onChange"
       @select="formItem.onChange"
     />
+    <department-select
+      v-else-if="formItem.departmentSelect"
+      v-bind="formItem"
+      v-model="formVal[formItem.propName]"
+      :clearable="formItem.allowClear"
+      @change="formItem.onChange"
+      @select="formItem.onChange"
+    />
     <mer-select
       v-else-if="formItem.merSelect"
       v-bind="formItem"
