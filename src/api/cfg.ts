@@ -339,6 +339,11 @@ export const statusJoinType = [
   { value: '2', label: '过期', color: 'red' },
 ]
 
+export const isAutos = [
+  { value: '1', label: '生成', color: 'green' },
+  { value: '2', label: '不生成', color: 'red' },
+]
+
 //交易类型
 export const txnTypes = [
   { value: '31', label: '银行卡', color: 'cyan' },
@@ -673,7 +678,10 @@ export const logStatus = [
   { value: '0017', label: '重复的请求', color: 'red' },
 ]
 
-
+export const custFlags = [
+  { value: '1', label: '订单号查询', color: 'blue' },
+  { value: '2', label: '客户查询', color: 'green' },
+]
 
 
 // ---------上面为新的---------------分割-------------------

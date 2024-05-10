@@ -7,6 +7,8 @@ import {
   addOrderParty,
   editOrderParty,
   delOrderParty,
+  addBatchOrder,
+  feetypeList,
 } from "@/api/order/partyFeeOrder";
 import { OrderPartyFace } from "@/interface/order";
 import { payTypes, txnStatus } from "@/api/cfg";
@@ -23,6 +25,7 @@ const loading = ref(false);
 const route = useRoute();
 const pageOptions = refdata.pageOptions();
 const dlgVisible = ref(false);
+const isShow = ref(false);
 const tableCols = refdata.columnsRef([
   {
     label: "党支部",
@@ -35,11 +38,6 @@ const tableCols = refdata.columnsRef([
     propName: "vipName",
     propCode: "vipNo",
     width: "250px",
-  },
-  {
-    label: "手机号",
-    propName: "mobilePhone",
-    width: "160px",
   },
   {
     label: "手机号",
@@ -60,6 +58,12 @@ const tableCols = refdata.columnsRef([
     label: "状态",
     propName: "status",
     options: txnStatus,
+    width: "120px",
+  },
+  {
+    tagProps: {},
+    label: "缴费类型",
+    propName: "feeTypeName",
     width: "120px",
   },
   {
@@ -96,6 +100,20 @@ const tableCols = refdata.columnsRef([
 ]);
 const fieldData = refdata.itemsRef([
   {
+    label: "机构",
+    orgSelect: {},
+    propName: "orgCode",
+    placeholder: "请选择机构名称",
+    rules: [
+      {
+        required: true,
+        message: "请选择机构名称",
+      },
+    ],
+    span: 12,
+    onSelect: getFeeTypeForm,
+  },
+  {
     label: "支部名称",
     propName: "departNo",
     placeholder: "请选择支部名称",
@@ -122,6 +140,19 @@ const fieldData = refdata.itemsRef([
     ],
     remoteMethod: getFormVipData,
     onChange: getVip,
+    span: 12,
+  },
+  {
+    selectProps: {},
+    label: "缴费类型",
+    propName: "feeTypeId",
+    placeholder: "请选择缴费类型",
+    rules: [
+      {
+        required: true,
+        message: "请选择缴费类型",
+      },
+    ],
     span: 12,
   },
   {
@@ -183,7 +214,67 @@ const fieldData = refdata.itemsRef([
     span: 24,
   },
 ]);
+
+const batchData = refdata.itemsRef([
+  {
+    label: "机构",
+    orgSelect: {},
+    propName: "orgCode",
+    placeholder: "请选择机构名称",
+    rules: [
+      {
+        required: true,
+        message: "请选择机构名称",
+      },
+    ],
+    span: 12,
+    onSelect: getFeeTypeBatch,
+  },
+  {
+    label: "支部名称",
+    propName: "departNo",
+    placeholder: "请选择支部名称",
+    departmentSelect: {},
+    rules: [
+      {
+        required: true,
+        message: "请选择支部名称",
+      },
+    ],
+    span: 12,
+  },
+  {
+    selectProps: {},
+    label: "缴费类型",
+    propName: "feeTypeId",
+    placeholder: "请选择缴费类型",
+    rules: [
+      {
+        required: true,
+        message: "请选择缴费类型",
+      },
+    ],
+    span: 12,
+  },
+  {
+    monthPicker: {
+      isRange: false,
+    },
+    label: "收费月份",
+    propName: "payDate",
+    placeholder: "收费月份",
+    span: 12,
+  },
+]);
+
 const searchFiled = refdata.itemsRef([
+  {
+    label: "机构",
+    orgSelect: {},
+    propName: "orgCode",
+    placeholder: "请选择机构",
+    onSelect: getFeeTypeList,
+  },
   {
     label: "党支部",
     departmentSelect: {},
@@ -224,12 +315,18 @@ const searchFiled = refdata.itemsRef([
     options: payTypes,
     placeholder: "请选择支付方式",
   },
+  // {
+  //   selectProps: {},
+  //   label: "支付状态",
+  //   propName: "payStatus",
+  //   options: txnStatus,
+  //   placeholder: "请选择支付状态",
+  // },
   {
     selectProps: {},
-    label: "支付状态",
-    propName: "payStatus",
-    options: txnStatus,
-    placeholder: "请选择支付状态",
+    label: "缴费类型",
+    propName: "feeTypeId",
+    placeholder: "请选择缴费类型",
   },
   {
     monthPicker: {
@@ -244,12 +341,54 @@ const searchFiled = refdata.itemsRef([
 
 const form = refdata.formOper();
 const editForm = ref<null | HTMLFormElement>(null);
+const batchForm = ref<null | HTMLFormElement>(null);
 const tableData = ref([] as OrderPartyFace[]);
 let search = ref({} as { [key: string]: any });
 const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
 const fieldFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
+const batchItems = jsonTool.arrayToJson(batchData.value, "propName");
 const departNoForm = ref("");
 const departNoSearch = ref("");
+
+// 获取缴费类型
+async function getFeeTypeList(value: string) {
+  const feetypeOptions: any = await feetypeList(
+    { orgCode: value },
+    { page: 1, pageSize: 99 }
+  );
+  searchFormItems.feeTypeId.options = feetypeOptions.rows.map((item: any) => {
+    return {
+      label: item.feeTypeName,
+      value: item.id,
+    };
+  });
+}
+
+async function getFeeTypeForm(value: string) {
+  const feetypeOptions: any = await feetypeList(
+    { orgCode: value },
+    { page: 1, pageSize: 99 }
+  );
+  fieldFormItems.feeTypeId.options = feetypeOptions.rows.map((item: any) => {
+    return {
+      label: item.feeTypeName,
+      value: item.id,
+    };
+  });
+}
+
+async function getFeeTypeBatch(value: string) {
+  const feetypeOptions: any = await feetypeList(
+    { orgCode: value },
+    { page: 1, pageSize: 99 }
+  );
+  batchItems.feeTypeId.options = feetypeOptions.rows.map((item: any) => {
+    return {
+      label: item.feeTypeName,
+      value: item.id,
+    };
+  });
+}
 
 function selectDepForm(val: string) {
   departNoForm.value = val;
@@ -337,6 +476,12 @@ function add() {
   form.value.operType = true;
   dlgVisible.value = true;
 }
+function addBatch() {
+  if (batchForm.value) {
+    batchForm.value.resetForm();
+  }
+  isShow.value = true;
+}
 // 修改显示
 function edit(row: OrderPartyFace) {
   // fieldData.value.forEach((item) => {
@@ -397,6 +542,33 @@ function handleCancel() {
     editForm.value.resetForm();
   }
   dlgVisible.value = false;
+}
+
+function handleOkBatch(e: HTMLElement) {
+  //启动from表单里的提交editFormChange回调处理方法
+  if (batchForm.value) {
+    batchForm.value.submitForm(batchFormChange);
+  }
+}
+function handleCancelBatch() {
+  if (batchForm.value) {
+    batchForm.value.resetForm();
+  }
+  isShow.value = false;
+}
+
+function batchFormChange(queryParams: OrderPartyFace) {
+  if (!queryParams) {
+    return;
+  }
+  let params = Object.assign(queryParams, form.value);
+  addBatchOrder(params).then((res) => {
+    isShow.value = false;
+    message.success("新增成功");
+    setTimeout(() => {
+      getTableData();
+    }, 1000);
+  });
 }
 
 function downTmpXls() {
@@ -507,12 +679,15 @@ onMounted(() => {
         action=""
         :http-request="preQuestion"
         :show-file-list="false"
-        style="margin-right: 10px; float: left"
+        style="float: left"
       >
         <cu-button size="small" type="primary" name="partyFeeOrder:import"
           >批量新增</cu-button
         >
       </el-upload>
+      <cu-button name="partyFeeOrder:addBatch" type="primary" @click="addBatch">
+        党支部订单
+      </cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"
@@ -554,6 +729,16 @@ onMounted(() => {
       @cancel="handleCancel"
     >
       <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
+    </cu-dialog>
+
+    <cu-dialog
+      width="700px"
+      title="新增"
+      :visible="isShow"
+      @ok="handleOkBatch"
+      @cancel="handleCancelBatch"
+    >
+      <cu-form :form-items="batchData" ref="batchForm" :span="24"> </cu-form>
     </cu-dialog>
   </div>
 </template>

@@ -9,7 +9,7 @@ import {
   delPartyFee,
 } from "@/api/vip/partyFeeManage";
 import { PartyFeeDataFace } from "@/interface/vip";
-import { vipstatus } from "@/api/cfg";
+import { vipstatus, isAutos } from "@/api/cfg";
 import { message, Modal } from "@/utils/ui";
 import { downloadTemp } from "@/api/export/xls";
 import jsonTool from "@/utils/jsonTool";
@@ -49,6 +49,12 @@ const tableCols = refdata.columnsRef([
     propName: "status",
     options: vipstatus,
     width: "120px",
+  },
+  {
+    label: "是否自动生成订单",
+    propName: "isAuto",
+    options: isAutos,
+    width: "180px",
   },
   {
     label: "备注",
@@ -135,7 +141,20 @@ const fieldData = refdata.itemsRef([
     ],
     span: 12,
   },
-
+  {
+    selectProps: {},
+    label: "是否自动生成订单",
+    propName: "isAuto",
+    options: isAutos,
+    placeholder: "请选择是否自动生成订单",
+    rules: [
+      {
+        required: true,
+        message: "请选择是否自动生成订单",
+      },
+    ],
+    span: 12,
+  },
   {
     inputProps: {},
     label: "备注",
@@ -291,6 +310,7 @@ function edit(row: PartyFeeDataFace) {
     updTime,
     crtName,
     updName,
+    isAuto,
   } = row;
   getFormVipData(vipName);
   form.value.operType = false;
@@ -311,6 +331,7 @@ function edit(row: PartyFeeDataFace) {
         updTime,
         crtName,
         updName,
+        isAuto,
       });
     }
   });

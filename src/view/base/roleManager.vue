@@ -7,7 +7,7 @@ import {
   getRoleAuth,
   setRoleAuth,
   delRole,
-  updateRoleOrg
+  updateRoleOrg,
 } from "@/api/base/user";
 import { getModuleList } from "@/api/base/menu";
 import { DataFace, queryParamsFace, authFromFace } from "@/interface/roleFace";
@@ -39,6 +39,11 @@ const tableCols = refdata.columnsRef([
   {
     label: "角色名称",
     propName: "roleName",
+  },
+  {
+    label: "角色Id",
+    propName: "roleId",
+    copy: true,
   },
   {
     label: "数据范围",

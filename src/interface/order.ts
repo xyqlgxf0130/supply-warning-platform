@@ -216,3 +216,37 @@ export interface OrderPartyFace {
     payType: string,
     payStatus: string,
 }
+
+export interface DepartPayFace {
+    id?: string,
+    orgCode: string,
+    orgName: string,
+    departNo: string,
+    departName: string,
+    crtTime: string,
+    crtName: string,
+    updTime: string,
+    updName: string,
+}
+
+export interface BaishiOrderFace {
+    id: string,
+    billNo: string,
+    amount: string,
+    merchantNo: string,
+    customerName: string,
+    position: string,
+    cTdm: string,
+    crtTime: string,
+    crtName: string,
+    updTime: string,
+    updName: string,
+    payAmt: string,
+    custFlag: string,
+    orgCode: string,
+    orgName: string,
+    merOrderNo: string,
+    refNo: string,
+    flowId: string,
+    returnCode: string,
+}

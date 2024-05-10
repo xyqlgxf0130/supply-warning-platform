@@ -130,13 +130,13 @@ async function getOptions() {
 }
 
 function onChange(code: string, node: any) {
-  console.log("change==>", code, node);
+  // console.log("change==>", code, node);
   nextTick(() => {
     emits("change", code, node);
   });
 }
 function onSelect(code: string, node: any) {
-  console.log("onSelect==>", code, node);
+  // console.log("onSelect==>", code, node);
   nextTick(() => {
     emits("select", code, node);
   });

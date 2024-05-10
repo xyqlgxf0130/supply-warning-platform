@@ -23,6 +23,16 @@ export function addOrderParty(data: object) {
   )
 }
 
+export function addBatchOrder(data: object) {
+  return request(
+    {
+      url: "orderParty/addBatch",
+      method: "post",
+      data,
+    }
+  )
+}
+
 export function editOrderParty(data: object) {
   return request(
     {
@@ -38,6 +48,17 @@ export function delOrderParty(id: string) {
     {
       url: "orderParty/" + id,
       method: "DELETE",
+    }
+  )
+}
+
+export function feetypeList<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "feeType/query",
+      method: "post",
+      data,
+      params,
     }
   )
 }

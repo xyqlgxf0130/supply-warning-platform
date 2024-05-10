@@ -1,5 +1,6 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
+import { file } from '../fileApi'
 
 //用户开始
 export function getUserList<T>(data: object, params: object) {
@@ -223,4 +224,13 @@ export function updateRoleOrg<T>(data: object) {
 	)
 }
 //角色结束
+
+// 批量导入/新增
+export function upload(data: FormData, params?: any, url = '/baseUser/batchAddUser') {
+	return file.upload(data, params, url)
+}
+
+export function uploadExit(data: FormData, params?: any, url = '/baseUser/batchChOnePwd') {
+	return file.upload(data, params, url)
+}
 

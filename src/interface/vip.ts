@@ -251,4 +251,5 @@ export interface PartyFeeDataFace {
     updTime: string,
     crtName: string,
     updName: string,
+    isAuto: string | number
 }

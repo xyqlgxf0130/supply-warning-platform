@@ -13,6 +13,8 @@ import {
   getAuth,
   getWechatCode,
   bindWechat,
+  upload,
+  uploadExit,
 } from "@/api/base/user";
 import {
   mchFace,
@@ -29,6 +31,7 @@ import {
   getShopList,
   getWxElem,
 } from "@/api/canteenManage/affairCardSum";
+import { downloadTemp } from "@/api/export/xls";
 import { canteenListFace } from "@/interface/canteen";
 import { lssuBankDataFace } from "@/interface/merchant";
 import { ShopDataFace } from "@/interface/merchant";
@@ -681,6 +684,40 @@ onUpdated(() => {
   }
 });
 
+function downTmpXls() {
+  downloadTemp("baseUserImport.xlsx", "用户批量导入模版");
+}
+
+function downTmpXlsOnce() {
+  downloadTemp("UserCheckPwdImport.xlsx", "初次密码批量导入模版");
+}
+
+function batchAdd(uploadInfo: any) {
+  const file = uploadInfo.file;
+  const formData = new FormData();
+  formData.append("file", file); // uploadFileNames
+  let params = {};
+  upload(formData, params).then((res) => {
+    message.success("上传成功");
+    setTimeout(() => {
+      getTableData();
+    }, 1000);
+  });
+}
+
+function batchEditOnce(uploadInfo: any) {
+  const file = uploadInfo.file;
+  const formData = new FormData();
+  formData.append("file", file); // uploadFileNames
+  let params = {};
+  uploadExit(formData, params).then((res) => {
+    message.success("上传成功");
+    setTimeout(() => {
+      getTableData();
+    }, 1000);
+  });
+}
+
 const buttons = [
   {
     name: "baseUser:edit",
@@ -731,6 +768,34 @@ const buttons = [
       <cu-button name="baseUser:add" type="primary" @click="add">
         新 增
       </cu-button>
+      <cu-button name="baseUser:download" @click="downTmpXls">
+        下载模板
+      </cu-button>
+      <el-upload
+        class="upload-demo"
+        action=""
+        :http-request="batchAdd"
+        :show-file-list="false"
+        style="float: left"
+      >
+        <cu-button size="small" type="primary" name="baseUser:import"
+          >批量新增</cu-button
+        >
+      </el-upload>
+      <cu-button name="baseUser:downloadOnce" @click="downTmpXlsOnce">
+        初次密码模板
+      </cu-button>
+      <el-upload
+        class="upload-demo"
+        action=""
+        :http-request="batchEditOnce"
+        :show-file-list="false"
+        style="float: left"
+      >
+        <cu-button size="small" type="primary" name="baseUser:importEditOnce"
+          >批量修改初次密码</cu-button
+        >
+      </el-upload>
     </cu-action>
 
     <cu-table

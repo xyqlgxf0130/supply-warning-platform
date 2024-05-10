@@ -2,44 +2,73 @@
   <div>
     <!-- 'border-radius': '6px 6px',  -->
     <el-card style="padding: -20px 0" v-show="formItems && formItems.length">
-      <cu-form :form-items="renderDataSource" :inline="inline" ref="sFormRef"></cu-form>
+      <cu-form
+        :form-items="renderDataSource"
+        :inline="inline"
+        ref="sFormRef"
+      ></cu-form>
       <!-- <slot></slot> -->
     </el-card>
-    <div :style="{ display: 'flex', 'flex-flow': flexFlow, 'align-items': props.align, 'justify-content': props.justify, 'background-color': props.background, margin: '8px 80px 0 8px' }">
+    <div
+      :style="{
+        display: 'flex',
+        'flex-flow': flexFlow,
+        'align-items': props.align,
+        'justify-content': props.justify,
+        'background-color': props.background,
+        margin: '8px 80px 0 8px',
+      }"
+    >
       <button-grp style="margin-left: 10px">
         <slot></slot>
         <template v-if="showCollapsedText">
-          <cu-button :iconName="collapsed ? 'arrowUp' : 'arrowDown'" @click="togglecollapsed">
+          <cu-button
+            :iconName="collapsed ? 'arrowUp' : 'arrowDown'"
+            @click="togglecollapsed"
+          >
             <!-- <svg-icon :name="" style="margin-right: 10px"></svg-icon> -->
-            <el-tooltip :content="collapsed ? '点击收起部分查询条件' : '点击展开所有查询条件'" placement="bottom">
-              <span>{{ collapsed ? '收起' : '搜索更多' }}</span>
+            <el-tooltip
+              :content="
+                collapsed ? '点击收起部分查询条件' : '点击展开所有查询条件'
+              "
+              placement="bottom"
+            >
+              <span>{{ collapsed ? "收起" : "搜索更多" }}</span>
             </el-tooltip>
           </cu-button>
         </template></button-grp
       >
       <slot name="search">
         <button-grp v-show="formItems && formItems.length">
-          <cu-button plain iconName="search" type="primary" @click="handleSearch">{{ props.searchLabel }}</cu-button>
-          <cu-button plain v-if="resetLabel" @click="handleReset">{{ props.resetLabel }}</cu-button>
+          <cu-button
+            plain
+            iconName="search"
+            type="primary"
+            @click="handleSearch"
+            >{{ props.searchLabel }}</cu-button
+          >
+          <cu-button plain v-if="resetLabel" @click="handleReset">{{
+            props.resetLabel
+          }}</cu-button>
         </button-grp>
       </slot>
     </div>
   </div>
 </template>
 <script lang="ts">
-import { computed, defineComponent, ref, PropType } from 'vue';
+import { computed, defineComponent, ref, PropType } from "vue";
 
 export default defineComponent({
-  name: 'cuAction',
+  name: "cuAction",
 });
 </script>
 
 <script lang="ts" setup>
-import { usePermissionStore } from '@/store/permission';
-import { BtnFace } from '@/components/types/uiFace';
-import { FormItemFace } from '@/components/types/uiFace';
-import { onMounted } from 'vue';
-import jsonTool from '@/utils/jsonTool';
+import { usePermissionStore } from "@/store/permission";
+import { BtnFace } from "@/components/types/uiFace";
+import { FormItemFace } from "@/components/types/uiFace";
+import { onMounted } from "vue";
+import jsonTool from "@/utils/jsonTool";
 
 const props = defineProps({
   formItems: {
@@ -59,11 +88,11 @@ const props = defineProps({
   // },
   searchLabel: {
     type: String,
-    default: '查 询',
+    default: "查 询",
   },
   resetLabel: {
     type: String,
-    default: '重 置',
+    default: "重 置",
   },
   // onOk:{
   //   type:Function,
@@ -83,15 +112,15 @@ const props = defineProps({
   // },
   align: {
     type: String,
-    default: 'center', //'center' 'flex-start','stretch'
+    default: "center", //'center' 'flex-start','stretch'
   },
   justify: {
     type: String,
-    default: 'space-between', //'flex-start','stretch''space-between','flex-end'
+    default: "space-between", //'flex-start','stretch''space-between','flex-end'
   },
   size: {
     type: String,
-    default: 'small',
+    default: "small",
   },
   background: {
     type: String,
@@ -101,7 +130,7 @@ const props = defineProps({
   },
   placement: {
     type: String,
-    default: 'left',
+    default: "left",
   },
   /** 是否显示 */
   visible: {
@@ -120,8 +149,8 @@ const props = defineProps({
     type: Object,
     default: () => {
       return {
-        name: 'name',
-        label: 'label',
+        name: "name",
+        label: "label",
       };
     },
   },
@@ -156,9 +185,12 @@ const renderDataSource = computed(() => {
   let showFormItems = ref([] as FormItemFace[]);
   showFormItems.value = props.formItems.map((item: any) => {
     // if (item.type === 'title') titleNum++;
-    if (item.type !== 'datetimeRange') item.placeholder = item.placeholder === undefined ? item.label : item.placeholder;
+    if (item.type !== "datetimeRange")
+      item.placeholder =
+        item.placeholder === undefined ? item.label : item.placeholder;
     item.allowClear = item.allowClear === undefined ? true : item.allowClear;
-    if (item.type === 'text') item.width = item.width === undefined ? '160px' : item.width;
+    if (item.type === "text")
+      item.width = item.width === undefined ? "160px" : item.width;
     return { ...SearchGlobalOptions.value, ...item };
   });
   if (showCollapsedText) {
@@ -173,18 +205,18 @@ const renderDataSource = computed(() => {
 });
 
 const store = usePermissionStore();
-function authBtn(code: string = '') {
+function authBtn(code: string = "") {
   //console.log("===>", code,store.buttons)
   if (store.buttons[code]) {
     return true;
   }
   return true;
 }
-const flexFlow = ref('row');
+const flexFlow = ref("row");
 const btnWidth = computed(() => {
   if (props.width) return props.width;
-  if (flexFlow.value === 'row') return 'auto';
-  return '92%';
+  if (flexFlow.value === "row") return "auto";
+  return "92%";
 });
 // const isVisible = computed(()=>(item:BtnFace)=>{
 //     let { visible } =item
@@ -212,16 +244,16 @@ props.actionList.forEach((item: any) => {
   btnOptions.set(item[props.fieldNames.name], item);
   //console.log("=======tagOptions===========>", item)
 });
-const emits = defineEmits(['search', 'reset']);
+const emits = defineEmits(["search", "reset"]);
 function handleSearch() {
   sFormRef.value?.submitForm((params: any) => {
     let queryParams = jsonTool.deleteNull(params);
-    emits('search', queryParams);
+    emits("search", queryParams);
   });
 }
 function handleReset() {
   sFormRef.value?.resetForm();
-  emits('reset');
+  emits("reset");
 }
 function setFormVal(val: any) {
   sFormRef.value?.setFormVal(val);
