@@ -180,6 +180,7 @@ export interface MchPayDataFace {
   channelCode: string
   transCode: string
   orgName: string
+  posNo: string
 }
 
 // 语音播报设备查询
@@ -212,40 +213,40 @@ export interface PrintDeviceDataFace {
 
 // 语音播报日志
 export interface PrintDeviceLogDataFace {
-    id: string,
-    deviceId: string,
-    orgCode: string,
-    content: string,
-    payOrRefund:string,
-    mchName: string,
-    storeName: string,
-    tradeTime: string,
-    tradeNo: string,
-    mchOrderNo: string,
-    oriTradeNo: string,
-    tradeType: string,
-    tradeStatus: string,
-    memo: string,
-    tradeAmount: string,
-    payAmount: string,
-    oriTradeAmount: string,
-    crtTime: string,
-    status: string,
-    printText:string,
-    orgName: string
+  id: string,
+  deviceId: string,
+  orgCode: string,
+  content: string,
+  payOrRefund: string,
+  mchName: string,
+  storeName: string,
+  tradeTime: string,
+  tradeNo: string,
+  mchOrderNo: string,
+  oriTradeNo: string,
+  tradeType: string,
+  tradeStatus: string,
+  memo: string,
+  tradeAmount: string,
+  payAmount: string,
+  oriTradeAmount: string,
+  crtTime: string,
+  status: string,
+  printText: string,
+  orgName: string
 }
 
 
 // 二维码信息查询
 export interface QrcodeDataFace {
   id: string
-  posNo:string
+  posNo: string
   orgCode: string
   orgName: string
   qrcodeId: string
   shopNo: string
-  shopName:string
-  merName:string
+  shopName: string
+  merName: string
   merNo: string
   status: string | number
   crtTime: Date
@@ -325,13 +326,14 @@ export interface ShopDataFace {
   provinceCity: number[] | string[] | any[]
   channelNo: string
   merNoLine: string
-  plazaCode:string
-  plazaName:string
-  salesclerkId:string
-  storeCode:string
-  storeName:string
-  lat:Number | string
-  lng:Number | string
+  plazaCode: string
+  plazaName: string
+  salesclerkId: string
+  storeCode: string
+  storeName: string
+  lat: Number | string
+  lng: Number | string
+  merPosNo: string
 }
 
 
@@ -339,12 +341,12 @@ export interface posInfoDataFace {
   id: any
   posNo: string
   shopNo: string
-  shopName:string
+  shopName: string
   channelNo: string
   channelType: string
   posName: string
   orgCode: string
-  orgName:string
+  orgName: string
   belong: string
   model: string
   serialNo: string
@@ -423,5 +425,21 @@ export interface ChannelDataFace {
   crtTime: Date
   crtName: string
   updTime: Date
+  updName: string
+}
+
+export interface BaishiCheckDataFace {
+  id: string
+  orgCode: string
+  orgName: string
+  beginTimeString: string
+  endTimeString: string
+  beginTime: string
+  endTime: string
+  txnAmt: string
+  useAmt: string
+  crtTime: string
+  crtName: string
+  updTime: string
   updName: string
 }

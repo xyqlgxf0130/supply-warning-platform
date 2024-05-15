@@ -24,8 +24,9 @@ export interface imgDataFace {
   crtName: string
   updTime: Date
   updName: string
-  titlePath:string
-  actId:string
+  titlePath: string
+  actId: string
+  titleName: string
 }
 
 export interface companyimgDataFace {
@@ -169,7 +170,7 @@ export interface sysMenuDataFace {
   crtTime: Date
   updName: string
   updTime: Date
-  isDisplay:string
+  isDisplay: string
 }
 
 //菜单文件管理

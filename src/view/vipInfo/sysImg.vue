@@ -30,6 +30,11 @@ const tableCols = refdata.columnsRef([
     width: "220px",
   },
   {
+    label: "标题",
+    propName: "titleName",
+    width: "200px",
+  },
+  {
     label: "轮播抬头",
     propName: "imageTitle",
     width: "160px",
@@ -167,6 +172,12 @@ const fieldData = refdata.itemsRef([
     span: 12,
   },
   {
+    label: "标题",
+    propName: "titleName",
+    placeholder: "请输入标题",
+    span: 24,
+  },
+  {
     uploadProps: {
       uploadMethod: uploadImage,
       params: { index: "1" },
@@ -297,6 +308,7 @@ function edit(row: imgDataFace) {
     imageContent,
     titlePath,
     actId,
+    titleName,
   } = row;
   form.value = {
     operType: false,
@@ -315,6 +327,7 @@ function edit(row: imgDataFace) {
         imageContent,
         titlePath,
         actId,
+        titleName,
       });
     }
   });
@@ -413,7 +426,6 @@ function getActInfo(e: any) {
       </template>
     </cu-table>
     <cu-dialog
-      width="700px"
       :title="form.operType ? '新增' : '修改'"
       :visible="dlgVisible"
       @ok="handleOk"

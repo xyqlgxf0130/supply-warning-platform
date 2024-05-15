@@ -34,6 +34,11 @@ const tableCols = refdata.columnsRef([
     width: "150px",
   },
   {
+    label: "招商默认终端编号",
+    propName: "merPosNo",
+    width: "150px",
+  },
+  {
     label: "门店",
     propName: "shopName",
     propCode: "shopNo",
@@ -192,6 +197,12 @@ const fieldData = refdata.itemsRef([
     propName: "merNoLine",
     placeholder: "请输入线上支付商户号",
     remoteMethod: getLinePayData,
+  },
+  {
+    inputProps: {},
+    label: "招商默认终端编号",
+    propName: "merPosNo",
+    placeholder: "请输入招商默认终端编号",
   },
   {
     inputProps: {},
@@ -490,6 +501,7 @@ async function edit(row: ShopDataFace) {
     storeName,
     lat,
     lng,
+    merPosNo,
   } = row;
   form.value = {
     operType: false,
@@ -540,6 +552,7 @@ async function edit(row: ShopDataFace) {
         storeName,
         lat,
         lng,
+        merPosNo,
       });
     }
   });
@@ -622,7 +635,7 @@ onMounted(() => {
       @ok="handleOk"
       @cancel="handleCancel"
     >
-      <cu-form :form-items="fieldData" ref="editForm" label-width="120px">
+      <cu-form :form-items="fieldData" ref="editForm" label-width="140px">
       </cu-form>
     </cu-dialog>
   </div>
