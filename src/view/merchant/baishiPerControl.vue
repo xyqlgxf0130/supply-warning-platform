@@ -83,6 +83,7 @@ const fieldData = refdata.itemsRef([
         message: "请输入已使用金额",
       },
     ],
+    defaultValue: 0,
     span: 12,
   },
   {
@@ -155,7 +156,7 @@ function searchChange(searchParams: BaishiCheckDataFace) {
 
 function add() {
   fieldData.value.forEach((item) => {
-    if (item.propName == "orgCode") {
+    if (item.propName == "orgCode" || item.propName == "useAmt") {
       item.disabled = false;
     }
   });
@@ -168,7 +169,7 @@ function add() {
 
 function edit(row: BaishiCheckDataFace) {
   fieldData.value.forEach((item) => {
-    if (item.propName == "orgCode") {
+    if (item.propName == "orgCode" || item.propName == "useAmt") {
       item.disabled = true;
     }
   });

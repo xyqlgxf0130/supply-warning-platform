@@ -178,14 +178,8 @@ async function getTableData() {
   let params = { pageSize, page: current };
   let data = await getRoleList<DataFace>(search.value, params);
   tableData.value = data.rows;
+  pageOptions.total = data.total;
   loading.value = false;
-}
-
-function handleSearch(pagination: PaginationFace) {
-  let { pageSize, current } = pagination;
-  pageOptions.pageSize = pageSize;
-  pageOptions.current = current;
-  getTableData();
 }
 
 /**
@@ -490,7 +484,7 @@ const buttons = [
       :pagination="pageOptions"
       :loading="loading"
       :defaultExpandAll="true"
-      @pagechange="handleSearch"
+      @pagechange="getTableData"
     >
       <template #orgCode="{ scope }">
         <span>{{ `${scope.orgCode} / ${scope.orgName}` }}</span>
