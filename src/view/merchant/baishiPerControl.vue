@@ -222,6 +222,8 @@ function editFormChange(queryParams: BaishiCheckDataFace) {
       }, 1000);
     });
   } else {
+    params.beginTimeString = params.timeRange[0];
+    params.endTimeString = params.timeRange[1];
     editBaishiCheck(params).then((res) => {
       dlgVisible.value = false;
       message.success("修改成功");

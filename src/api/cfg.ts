@@ -618,6 +618,17 @@ export const specsTypes = [
   { value: '1', label: '有效', active: true },
 ]
 
+//标签
+export const labelStatuss = [
+  { value: '1', label: '有效', active: true, color: 'green' },
+  { value: '2', label: '禁用', color: 'red' },
+]
+
+export const pathTypes = [
+  { value: '1', label: 'H5', color: 'blue' },
+  { value: '2', label: '小程序', color: 'green' },
+]
+
 //规格
 export const receiverFlags = [
   { value: '2', label: '邮寄' },
@@ -681,6 +692,11 @@ export const logStatus = [
 export const custFlags = [
   { value: '1', label: '订单号查询', color: 'blue' },
   { value: '2', label: '客户查询', color: 'green' },
+]
+
+export const isFollowUps = [
+  { value: '1', label: '否', color: 'red' },
+  { value: '2', label: '是', color: 'green' },
 ]
 
 

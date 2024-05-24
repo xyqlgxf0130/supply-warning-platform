@@ -4,9 +4,11 @@ import { baishiList } from "@/api/order/baishi";
 import { BaishiOrderFace } from "@/interface/order";
 import { custFlags } from "@/api/cfg";
 import { refdata } from "@/hooks/refdata";
+import datetool from "@/utils/dateTool";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
+const txnSearchDate = datetool.dayRange(0);
 
 const tableCols = refdata.columnsRef([
   {
@@ -105,6 +107,7 @@ const searchFiled = refdata.itemsRef([
       start: "startTime",
       end: "endTime",
     },
+    defaultValue: txnSearchDate,
     placeholder: "时间",
   },
 ]);
