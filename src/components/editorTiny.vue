@@ -64,7 +64,7 @@ import "tinymce/plugins/toc"; //目录生成器
 import "tinymce/plugins/visualblocks"; //显示元素范围
 import "tinymce/plugins/visualchars"; //显示不可见字符
 import "tinymce/plugins/wordcount"; //字数统计
-import "tinymce/plugins/indent2em"; //首行缩进
+// import "tinymce/plugins/indent2em"; //首行缩进
 
 import { reactive, watch, ref, onMounted } from "vue";
 

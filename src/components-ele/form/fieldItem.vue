@@ -167,9 +167,6 @@
         formItem.datePicker?.isRange ? '选择时间' : formItem.placeholder
       "
       @change="dateChange"
-      :disabled-date="formItem.disabledDate ? disabledDate1 : disabledDate2"
-      :disabled-hours="disabledHours"
-      :disabled-minutes="disabledMinutes"
     />
     <el-date-picker
       v-else-if="formItem.datePicker?.showTime"

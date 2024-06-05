@@ -1,6 +1,6 @@
 import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
-import { orderTypes, payTypes, txnStatus,plateType,settFlagList,invoiceFlags } from "@/api/cfg";
+import { orderTypes, payTypes, txnStatus, plateType, settFlagList, invoiceFlags } from "@/api/cfg";
 import { file } from '../fileApi'
 
 export function orderList<T>(data: object, params: object) {
@@ -27,57 +27,57 @@ export function OrderHisList<T>(data: object, params: object) {
 
 //通过merOrderNo查询
 export function getMerOrder<T>(data: object) {
-    return request<respFace<T>>(
-        {
-            url: "tOrder/queryOrder",
-            method: "post",
-            data,
-        }
-    )
+	return request<respFace<T>>(
+		{
+			url: "tOrder/queryOrder",
+			method: "post",
+			data,
+		}
+	)
 }
 
 //退款
 export function refund<T>(data: object) {
-    return request<respFace<T>>(
-        {
-            url: "tOrder/refund",
-            method: "post",
-            data,
-        }
-    )
+	return request<respFace<T>>(
+		{
+			url: "tOrder/refund",
+			method: "post",
+			data,
+		}
+	)
 }
 
 //退款申请
 export function refundApply<T>(data: object) {
-    return request<respFace<T>>(
-        {
-            url: "tOrder/orderRefund",
-            method: "post",
-            data,
-        }
-    )
+	return request<respFace<T>>(
+		{
+			url: "tOrder/orderRefund",
+			method: "post",
+			data,
+		}
+	)
 }
 
 //订单审核
 export function auditOrder<T>(data: object) {
-    return request<respFace<T>>(
-        {
-            url: "tOrder/audit",
-            method: "post",
-            data
-        }
-    )
+	return request<respFace<T>>(
+		{
+			url: "tOrder/audit",
+			method: "post",
+			data
+		}
+	)
 }
 
 //汇总
 export function statisticss<T>(data: object) {
-    return request<respFace<T>>(
-        {
-            url: "statisticsOrder/statistics",
-            method: "post",
-            data
-        }
-    )
+	return request<respFace<T>>(
+		{
+			url: "statisticsOrder/statistics",
+			method: "post",
+			data
+		}
+	)
 }
 // 会员订单
 export function orderMixQuery<T>(data: object, params: object) {
@@ -96,7 +96,7 @@ export function orderMixQuery<T>(data: object, params: object) {
 // 导出
 export function Download(url: string, params: any, saveFile: string) {
 	return file.export(url, params, saveFile)
-  }
+}
 
 //order全字段==========>
 export const orderCols = [

@@ -14,27 +14,27 @@ const isProduction = process.env.NODE_ENV === 'production'
 function getNetworkIp() {
 	let needHost = '';
 	try {
-	  const network = os.networkInterfaces();
-	  for (const dev in network) {
-		const iface = network[dev];
-		if (iface) { // 添加这个条件检查，确保iface有被定义
-		  for (let i = 0; i < iface.length; i++) {
-			const alias = iface[i];
-			if (
-			  alias.family === 'IPv4' &&
-			  alias.address !== '127.0.0.1' &&
-			  !alias.internal
-			) {
-			  needHost = alias.address;
+		const network = os.networkInterfaces();
+		for (const dev in network) {
+			const iface = network[dev];
+			if (iface) { // 添加这个条件检查，确保iface有被定义
+				for (let i = 0; i < iface.length; i++) {
+					const alias = iface[i];
+					if (
+						alias.family === 'IPv4' &&
+						alias.address !== '127.0.0.1' &&
+						!alias.internal
+					) {
+						needHost = alias.address;
+					}
+				}
 			}
-		  }
 		}
-	  }
 	} catch (e) {
-	  needHost = 'localhost';
+		needHost = 'localhost';
 	}
 	return needHost;
-  }
+}
 
 export default defineConfig({
 	base: "./",
@@ -85,8 +85,8 @@ export default defineConfig({
 	//   },
 	// },
 	build: {
-		// outDir: "tplus-manager",  //交通+
-		outDir: "vip-manager",//印象汇
+		outDir: "tplus-manager",  //交通+
+		// outDir: "vip-manager",//印象汇
 		rollupOptions: {
 			output: {
 				//解决打包时Some chunks are larger警告
@@ -105,9 +105,11 @@ export default defineConfig({
 		hmr: true,
 		proxy: {
 			"/api": {
-				// target: 'http://10.34.103.173:18070/', //小勇本地
-				// target: 'https://tplus.njgljt.com.cn/', //生产
-				target: 'https://fqqtest.woyeepay.com/', 
+				target: 'http://10.34.103.173:18070/', //小勇本地
+				// target: 'http://10.34.209.255:18070/', //小勇本地
+				// target: 'https://fqqtest.woyeepay.com/',
+				// target: 'https://tplus.woyeepay.com/',
+
 				rewrite: path => path.replace(/^\/api/, ''), // 重写传过来的path路径，比如 `/api/index/1?id=10&name=zs`（注意:path路径最前面有斜杠（/），因此，正则匹配的时候不要忘了是斜杠（/）开头的；选项的 key 也是斜杠（/）开头的）
 				changeOrigin: true,
 				secure: false,

@@ -481,6 +481,16 @@ const buttons = [
     },
   },
   {
+    name: "order:openRetry",
+    label: "开票重试",
+    onClick: handleOpenRetry,
+    color: "red",
+    iconName: "invoice1",
+    visible: (scope: orderFace) => {
+      return scope.invoiceFlag == "3" ? true : false;
+    },
+  },
+  {
     name: "order:invoiceLook",
     label: "票据预览",
     onClick: handleInvoiceLook,

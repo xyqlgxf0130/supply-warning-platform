@@ -1078,5 +1078,6 @@ export const invoiceFlags = [
   { value: '0', label: '未开票', color: 'gray' },
   { value: '1', label: '开票中', color: 'blue' },
   { value: '2', label: '已开票', color: 'green' },
+  { value: '3', label: '待重开', color: 'red' },
 ]
 
