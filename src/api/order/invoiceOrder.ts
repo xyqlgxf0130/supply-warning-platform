@@ -87,3 +87,14 @@ export function doJoggleData<T>(data: object) {
 		}
 	)
 }
+
+export function queryInvoiceTrans<T>(data: object, params: object) {
+	return request<respFace<T>>(
+		{
+			url: "invoice/queryInvoiceTrans",
+			method: "post",
+			data,
+			params,
+		}
+	)
+}

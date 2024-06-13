@@ -88,3 +88,57 @@ export function invoiceQuery<T>(data: object) {
   )
 }
 
+// 红冲申请
+export function redSave<T>(data: object) {
+  return request<T>(
+    {
+      url: "invoice/redSave",
+      method: "post",
+      data,
+    }
+  )
+}
+
+// 红冲申请查询
+export function redSaveQuery<T>(data: object) {
+  return request<T>(
+    {
+      url: "invoice/redSaveQuery",
+      method: "post",
+      data,
+    }
+  )
+}
+
+// 红冲确认
+export function redConfirm<T>(data: object) {
+  return request<T>(
+    {
+      url: "invoice/redConfirm",
+      method: "post",
+      data,
+    }
+  )
+}
+
+// 红冲取消
+export function redCancel<T>(data: object) {
+  return request<T>(
+    {
+      url: "invoice/redCancel",
+      method: "post",
+      data,
+    }
+  )
+}
+
+// 红冲
+export function red<T>(data: object) {
+  return request<T>(
+    {
+      url: "invoice/red",
+      method: "post",
+      data,
+    }
+  )
+}

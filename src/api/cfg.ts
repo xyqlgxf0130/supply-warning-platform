@@ -1084,3 +1084,22 @@ export const invoiceFlags = [
   { value: '6', label: '红冲完成待重开', color: 'red' },
 ]
 
+export const troubletransTypes = [
+  { value: 'open', label: '开票', color: 'blue' },
+  { value: 'red', label: '红冲', color: 'red' },
+  { value: 'redfast', label: '红冲开票', color: 'red' },
+]
+
+export const billStatuss = [
+  { value: '01', label: '无需确认', color: 'blue' },
+  { value: '02', label: '销方录入待购方确认', color: 'orange' },
+  { value: '03', label: '购方录入待销方确认', color: 'orange' },
+  { value: '04', label: '购销双方已确认', color: 'green' },
+  { value: '05', label: '作废（销方录入购方否认）', color: 'red' },
+  { value: '06', label: '作废（购方录入销方否认）', color: 'red' },
+  { value: '07', label: '作废（超72小时未确认）', color: 'red' },
+  { value: '08', label: '作废（发起方已撤销）', color: 'red' },
+  { value: '09', label: '作废（确认后撤销）', color: 'red' },
+  { value: '15', label: '申请中', color: 'blue' },
+  { value: '16', label: '申请失败', color: 'red' },
+]

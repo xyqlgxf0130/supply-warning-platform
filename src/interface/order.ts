@@ -153,6 +153,32 @@ export interface OrderJoggleFace {
     checkFlag?: string
 }
 
+export interface troubleInvoiceFace {
+    billNo: string
+    billStatus: string
+    billUuid: string
+    companyName: string
+    companyNo: string
+    crtName: string
+    crtTime: string
+    headId: string
+    id: string
+    invoiceCode: string
+    invoiceFlag: string
+    invoiceId: string
+    invoiceImg: string
+    invoiceNo: string
+    invoiceUrl: string
+    merOrderNo: string
+    mobilePhone: string
+    orgCode: string
+    transId: string
+    transType: string
+    txnAmt: number
+    updName: string
+    updTime: string
+}
+
 export interface OrderPreFace {
     id: string
     orgCode: string
