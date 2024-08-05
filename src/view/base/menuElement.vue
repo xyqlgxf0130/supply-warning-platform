@@ -1,18 +1,29 @@
 <script lang="ts">
-import { emit } from 'process';
-import { computed, defineComponent, PropType } from 'vue';
+import { emit } from "process";
+import { computed, defineComponent, PropType } from "vue";
 export default defineComponent({
-  name: 'eleManage',
+  name: "eleManage",
 });
 </script>
 <script lang="ts" setup>
-import { onMounted, ref, nextTick, reactive, createVNode } from 'vue';
-import { getElementList, addElement, editElement, delElement } from '@/api/base/menu';
-import { DataFace, queryParamsFace, ElementFace, formElementFace, ElementDataFace } from '@/interface/menuFace';
+import { onMounted, ref, nextTick, reactive, createVNode } from "vue";
+import {
+  getElementList,
+  addElement,
+  editElement,
+  delElement,
+} from "@/api/base/menu";
+import {
+  DataFace,
+  queryParamsFace,
+  ElementFace,
+  formElementFace,
+  ElementDataFace,
+} from "@/interface/menuFace";
 //import { DataFace as moduleDataFace } from '@/interface/moduleFace'
 //import {   FormItemFace, ColumnsType } from "@/components/types/uiFace"
-import { refdata } from '@/hooks/refdata';
-import { message, Modal } from '@/utils/ui';
+import { refdata } from "@/hooks/refdata";
+import { message, Modal } from "@/utils/ui";
 
 const loading = ref(false);
 const props = defineProps({
@@ -45,10 +56,10 @@ const eltableCols = refdata.columnsRef([
   //   width:'150px'
   // },
   {
-    label: '功能按钮',
-    propName: 'name',
-    width: '250px',
-    propCode: 'code',
+    label: "功能按钮",
+    propName: "name",
+    width: "250px",
+    propCode: "code",
   },
   // {
   //   label: '类型',
@@ -70,48 +81,48 @@ const eltableCols = refdata.columnsRef([
 
 const elFiled = refdata.itemsRef<ElementFace>([
   {
-    label: '资源编码', // 控件显示的文本
-    propName: 'code',
-    placeholder: '请输入资源编码', // 默认控件的空值文本
+    label: "资源编码", // 控件显示的文本
+    propName: "code",
+    placeholder: "请输入资源编码", // 默认控件的空值文本
     rules: [
       {
         required: true,
-        message: '请输入资源编码',
+        message: "请输入资源编码",
       },
     ],
   },
   {
-    label: '资源名称', // 控件显示的文本
-    propName: 'name',
-    placeholder: '请输入资源名称', // 默认控件的空值文本
+    label: "资源名称", // 控件显示的文本
+    propName: "name",
+    placeholder: "请输入资源名称", // 默认控件的空值文本
     rules: [
       {
         required: true,
-        message: '请输入资源名称',
+        message: "请输入资源名称",
       },
     ],
   },
   {
-    label: '资源类型', // 控件显示的文本
-    propName: 'type',
-    placeholder: '请输入资源类型', // 默认控件的空值文本
-    defaultValue: 'button',
+    label: "资源类型", // 控件显示的文本
+    propName: "type",
+    placeholder: "请输入资源类型", // 默认控件的空值文本
+    defaultValue: "button",
     rules: [
       {
         required: true,
-        message: '请输入资源类型',
+        message: "请输入资源类型",
       },
     ],
   },
   {
-    label: '请求类型', // 控件显示的文本
-    propName: 'method',
-    placeholder: '请输入资源请求类型', // 默认控件的空值文本
-    defaultValue: 'post',
+    label: "请求类型", // 控件显示的文本
+    propName: "method",
+    placeholder: "请输入资源请求类型", // 默认控件的空值文本
+    defaultValue: "post",
     rules: [
       {
         required: true,
-        message: '请输入资源请求类型',
+        message: "请输入资源请求类型",
       },
     ],
   },
@@ -129,9 +140,9 @@ const elFiled = refdata.itemsRef<ElementFace>([
   // },
 
   {
-    label: '描述', // 控件显示的文本
-    propName: 'memo',
-    placeholder: '请输入资源描述', // 默认控件的空值文本
+    label: "描述", // 控件显示的文本
+    propName: "memo",
+    placeholder: "请输入资源描述", // 默认控件的空值文本
   },
 ]); //ref([] as formItemFace[])
 
@@ -183,7 +194,7 @@ const selectedRowKeys = ref([] as Key[]);
 function onSelectChange(selectedKeys: Key[]) {
   //console.log('element... changed: ', selectedKeys);
   //selectedRowKeys.value = selectedKeys;
-  emits('check', selectedKeys);
+  emits("check", selectedKeys);
 }
 function setCheckedKeys(selectedKeys: Key[]) {
   //console.log('element... setCheckedKeys: ', selectedKeys);
@@ -191,7 +202,7 @@ function setCheckedKeys(selectedKeys: Key[]) {
   eleTable.value.setSelectedKeys(selectedRowKeys.value);
 }
 
-const emits = defineEmits(['change', 'check']);
+const emits = defineEmits(["change", "check"]);
 function editFormChange(queryParams: queryParamsFace) {
   if (!queryParams) {
     return;
@@ -199,15 +210,15 @@ function editFormChange(queryParams: queryParamsFace) {
   let params = Object.assign(queryParams, form.value);
   // console.log("params", params)
   if (form.value.operType) {
-    addElement(params).then(res => {
+    addElement(params).then((res) => {
       editShow.value = false;
-      message.success('新增成功');
+      message.success("新增成功");
       search(params.menuId);
     });
   } else {
-    editElement(params).then(res => {
+    editElement(params).then((res) => {
       editShow.value = false;
-      message.success('修改成功');
+      message.success("修改成功");
       search(params.menuId);
       // setTimeout(() => {
       //   emits("change", params.menuId)
@@ -217,12 +228,14 @@ function editFormChange(queryParams: queryParamsFace) {
 }
 //删除
 function delElements(row: ElementFace) {
-  console.log('row-del', row);
   Modal.confirm({
-    title: '确定删除操作？',
+    title: "确定删除操作？",
+    ext: {
+      showConfirmButton: "element:deleteElement",
+    },
     onOk() {
       delElement({ id: row.id }).then(() => {
-        message.success('删除成功');
+        message.success("删除成功");
         search(row.menuId);
       });
     },
@@ -265,20 +278,57 @@ defineExpose({
     <!--  -->
     <div class="inner-toolbar">
       <div class="toolbar-btns">
-        <cu-button type="primary" @click="addElements" v-if="props.isEditable" size="small" :disabled="isSubMenu">新增功能 </cu-button>
+        <cu-button
+          type="primary"
+          @click="addElements"
+          v-if="props.isEditable"
+          size="small"
+          :disabled="isSubMenu"
+          >新增功能
+        </cu-button>
         <cu-tag>《{{ menu.title }}》</cu-tag>
       </div>
     </div>
     <!--  -->
-    <cu-table :columns="eltableCols" :dataList="elementData" :loading="loading" :pagination="null" :show-number="false" actionWidth="auto" :showCheckbox="!props.isEditable" @selectChange="onSelectChange" ref="eleTable">
+    <cu-table
+      :columns="eltableCols"
+      :dataList="elementData"
+      :loading="loading"
+      :pagination="null"
+      :show-number="false"
+      actionWidth="auto"
+      :showCheckbox="!props.isEditable"
+      @selectChange="onSelectChange"
+      ref="eleTable"
+    >
       <template #action="{ scope }" v-if="props.isEditable">
         <button-grp>
-          <cu-button @click="editElements(scope)" iconName="edit" shape="round" size="small"> </cu-button>
-          <cu-button @click="delElements(scope)" iconName="del" shape="round" color="orange" size="small" v-if="scope.code !== 'adminSys'"> </cu-button>
+          <cu-button
+            @click="editElements(scope)"
+            iconName="edit"
+            shape="round"
+            size="small"
+          >
+          </cu-button>
+          <cu-button
+            @click="delElements(scope)"
+            iconName="del"
+            shape="round"
+            color="orange"
+            size="small"
+            v-if="scope.code !== 'adminSys'"
+          >
+          </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="editShow" @ok="handleOk" @cancel="handleCancel">
+    <cu-dialog
+      :title="form.operType ? '新增' : '修改'"
+      :visible="editShow"
+      @ok="handleOk"
+      @cancel="handleCancel"
+      :okName="form.operType ? 'element:addElement' : 'element:updateElement'"
+    >
       <cu-form :form-items="elFiled" ref="eleditForm"></cu-form>
     </cu-dialog>
   </div>

@@ -384,11 +384,8 @@ const invoiceImg = ref("");
 const invoiceUrl = ref("");
 function handleInvoiceLook(row: orderFace) {
   picVisible.value = true;
-  // let {invoiceImg, invoiceUrl} = row
   invoiceImg.value = row.invoiceImg;
   invoiceUrl.value = row.invoiceUrl;
-  // console.log('invoiceImg.value',invoiceImg.value)
-  // console.log('invoiceUrl.value',invoiceUrl.value)
 }
 
 // 下载
@@ -429,7 +426,7 @@ const buttons = [
     },
   },
   {
-    name: "order:query",
+    name: "tOrder:queryOrder",
     label: "查  询",
     onClick: handleLookup,
     color: "blue",
@@ -453,7 +450,7 @@ const buttons = [
     },
   },
   {
-    name: "order:invoice",
+    name: "invoice:query",
     label: "开票查询",
     onClick: handleInvoiceQuery,
     color: "blue",
@@ -467,7 +464,7 @@ const buttons = [
     },
   },
   {
-    name: "order:openRetry",
+    name: "invoice:openRetry",
     label: "开票重试",
     onClick: handleOpenRetry,
     color: "green",
@@ -481,7 +478,7 @@ const buttons = [
     },
   },
   {
-    name: "order:openRetry",
+    name: "invoice:openRetry",
     label: "开票重试",
     onClick: handleOpenRetry,
     color: "red",
@@ -596,9 +593,14 @@ onMounted(() => {
       @search="searchChange"
       ref="searchForm"
       :showCount="15"
+      name="tOrder:query"
     >
-      <cu-button type="primary" @click="statistics"> 汇总 </cu-button>
-      <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
+      <cu-button type="primary" @click="statistics" name="order:huizong">
+        汇总
+      </cu-button>
+      <cu-button size="small" type="primary" @click="putOut" name="order:daochu"
+        >导出</cu-button
+      >
     </cu-action>
     <cu-table
       :columns="tableCols"
@@ -619,6 +621,7 @@ onMounted(() => {
       :visible="dlgVisible"
       @ok="handleOk"
       @cancel="handleCancel"
+      okName="statisticsOrder:statistics"
       width="500px"
     >
       <cu-form
@@ -634,6 +637,7 @@ onMounted(() => {
       :visible="invoiceVisible"
       @ok="handleInvoiceOk"
       @cancel="handleCancel"
+      okName="invoice:open"
       width="500px"
     >
       <cu-form

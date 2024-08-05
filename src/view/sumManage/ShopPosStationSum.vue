@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref, onMounted } from "vue";
-import { queryByShopAndPosAndStation,Download } from "@/api/summery/index"; //接口
+import { queryByShopAndPosAndStation, Download } from "@/api/summery/index"; //接口
 import { BaseDataFace } from "@/interface/summery";
 import { queryShopList } from "@/api/merchant/shop";
 import { ShopDataFace } from "@/interface/merchant";
@@ -8,11 +8,10 @@ import { refdata } from "@/hooks/refdata";
 import jsonTool from "@/utils/jsonTool";
 import { message, Modal } from "@/utils/ui";
 
-
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
-{
+  {
     label: "交易日期",
     propName: "transDate",
   },
@@ -20,7 +19,7 @@ const tableCols = refdata.columnsRef([
     label: "站点",
     propName: "shopNo",
     propCode: "shopName",
-    width:'200px',
+    width: "200px",
   },
   {
     label: "pos",
@@ -40,7 +39,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "交易金额",
     propName: "txnAmt",
-    width:'200px',
+    width: "200px",
     precision: 2,
   },
   {
@@ -58,18 +57,18 @@ const tableCols = refdata.columnsRef([
   },
 ]);
 const searchFiled = refdata.itemsRef([
-{
+  {
     datePicker: {
       isRange: true,
       showTime: false,
     },
-    label: '交易日期',
-    propName: 'txntimeRange',
+    label: "交易日期",
+    propName: "txntimeRange",
     propNames: {
-      start: 'startTime',
-      end: 'endTime',
+      start: "startTime",
+      end: "endTime",
     },
-    placeholder: '交易日期',
+    placeholder: "交易日期",
   },
   {
     selectProps: {},
@@ -115,7 +114,10 @@ async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await queryByShopAndPosAndStation<BaseDataFace>(search.value, params);
+  let data = await queryByShopAndPosAndStation<BaseDataFace>(
+    search.value,
+    params
+  );
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
@@ -136,8 +138,8 @@ function searchChange(searchParams: BaseDataFace) {
   getTableData();
 }
 
-function searchReset(){
-  search.value = {}
+function searchReset() {
+  search.value = {};
 }
 
 onMounted(() => {
@@ -146,11 +148,13 @@ onMounted(() => {
 
 // 导出
 function putOut() {
-  Download("/xls/orderSumByShopAndPosAndStation", search.value, "站点终端操作员班次汇总").then(
-    () => {
-      message.success("导出成功");
-    }
-  );
+  Download(
+    "/xls/orderSumByShopAndPosAndStation",
+    search.value,
+    "站点终端操作员班次汇总"
+  ).then(() => {
+    message.success("导出成功");
+  });
 }
 </script>
 
@@ -161,8 +165,9 @@ function putOut() {
       @search="searchChange"
       ref="searchForm"
       @reset="searchReset"
+      name="statisticsOrder:queryByShopAndPosAndStation"
     >
-    <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
+      <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"

@@ -1,13 +1,18 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
+import { onMounted, ref, nextTick } from "vue";
 // 下面这条要删除
-import { getPartnerList, addPartner, editPartner, delPartner } from '@/api/base/partner';
-import { DataFace, queryParamsFace } from '@/interface/partnerFace';
-import { PaginationFace, FormItemFace } from '@/components/types/uiFace';
-import { message, Modal } from '@/utils/ui';
-import { statusSwitch } from '@/api/cfg';
-import jsonTool from '@/utils/jsonTool';
-import { refdata } from '@/hooks/refdata';
+import {
+  getPartnerList,
+  addPartner,
+  editPartner,
+  delPartner,
+} from "@/api/base/partner";
+import { DataFace, queryParamsFace } from "@/interface/partnerFace";
+import { PaginationFace, FormItemFace } from "@/components/types/uiFace";
+import { message, Modal } from "@/utils/ui";
+import { statusSwitch } from "@/api/cfg";
+import jsonTool from "@/utils/jsonTool";
+import { refdata } from "@/hooks/refdata";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -15,55 +20,55 @@ const pageOptions = refdata.pageOptions();
 
 const tableCols = refdata.columnsRef([
   {
-    label: '机构',
-    propName: 'orgName',
-    propCode: 'orgCode',
-    width: '200px',
+    label: "机构",
+    propName: "orgName",
+    propCode: "orgCode",
+    width: "200px",
   },
   {
-    label: '编号',
-    propName: 'partnerCode',
-    width: '100px',
+    label: "编号",
+    propName: "partnerCode",
+    width: "100px",
   },
   {
-    label: '名称',
-    propName: 'partnerName',
-    width: '150px',
+    label: "名称",
+    propName: "partnerName",
+    width: "150px",
   },
   {
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     switchProps: {
-      name: 'shop:status',
+      name: "partner:status",
       onChange: statusChg,
     },
     options: statusSwitch,
-    width: '100px',
+    width: "100px",
   },
   {
-    label: '密钥',
-    propName: 'partnerKey',
-    width: '130px',
+    label: "密钥",
+    propName: "partnerKey",
+    width: "130px",
   },
   {
-    label: '过期时间',
-    propName: 'expDate',
-    width: '150px',
+    label: "过期时间",
+    propName: "expDate",
+    width: "150px",
   },
   {
-    label: '备注',
-    propName: 'memo',
-    width: '150px',
+    label: "备注",
+    propName: "memo",
+    width: "150px",
   },
   {
-    label: '更新时间',
-    propName: 'updTime',
-    width: '180px',
+    label: "更新时间",
+    propName: "updTime",
+    width: "180px",
   },
   {
-    label: '更新人',
-    propName: 'updName',
-    width: '100px',
+    label: "更新人",
+    propName: "updName",
+    width: "100px",
   },
   // {
   //     label: '操作',
@@ -75,72 +80,72 @@ const tableCols = refdata.columnsRef([
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: '机构名称',
-    propName: 'orgCode',
-    placeholder: '请选择机构名称',
+    label: "机构名称",
+    propName: "orgCode",
+    placeholder: "请选择机构名称",
     orgSelect: {},
     rules: [
       {
         required: true,
-        message: '请选择机构名称',
+        message: "请选择机构名称",
       },
     ],
     span: 24,
   },
   {
-    label: '合作方编号', // 控件显示的文本
-    propName: 'partnerCode',
-    placeholder: '请输入合作方编号', // 默认控件的空值文本
+    label: "合作方编号", // 控件显示的文本
+    propName: "partnerCode",
+    placeholder: "请输入合作方编号", // 默认控件的空值文本
     rules: [
       {
         required: true,
-        message: '请输入合作方编号',
+        message: "请输入合作方编号",
       },
     ],
     span: 24,
   },
   {
-    label: '合作方名称', // 控件显示的文本
-    propName: 'partnerName',
-    placeholder: '请输入合作方名称', // 默认控件的空值文本
+    label: "合作方名称", // 控件显示的文本
+    propName: "partnerName",
+    placeholder: "请输入合作方名称", // 默认控件的空值文本
     rules: [
       {
         required: true,
-        message: '请输入合作方名称',
+        message: "请输入合作方名称",
       },
     ],
     span: 24,
   },
   {
-    label: '备注', // 控件显示的文本
-    propName: 'memo',
-    placeholder: '请输入备注', // 默认控件的空值文本
+    label: "备注", // 控件显示的文本
+    propName: "memo",
+    placeholder: "请输入备注", // 默认控件的空值文本
     span: 24,
   },
   {
     // 控件类型
-    label: '过期时间', // 控件显示的文本
-    propName: 'expDate',
-    placeholder: '请选择过期时间', // 默认控件的空值文本
+    label: "过期时间", // 控件显示的文本
+    propName: "expDate",
+    placeholder: "请选择过期时间", // 默认控件的空值文本
     datePicker: {
       showTime: false,
     },
     rules: [
       {
         required: true,
-        message: '请选择过期时间',
+        message: "请选择过期时间",
       },
     ],
     span: 24,
   },
   {
-    label: '合作方密钥', // 控件显示的文本
-    propName: 'partnerKey',
-    placeholder: '请输入合作方密钥', // 默认控件的空值文本
+    label: "合作方密钥", // 控件显示的文本
+    propName: "partnerKey",
+    placeholder: "请输入合作方密钥", // 默认控件的空值文本
     rules: [
       {
         required: true,
-        message: '请输入合作方密钥',
+        message: "请输入合作方密钥",
       },
     ],
     span: 24,
@@ -158,31 +163,31 @@ const fieldData = refdata.itemsRef([
   //     ],
   // },
 ]);
-const formFieds = jsonTool.arrayToJson(fieldData.value, 'propName');
+const formFieds = jsonTool.arrayToJson(fieldData.value, "propName");
 const searchFiled = refdata.itemsRef([
   {
-    label: '',
-    propName: 'orgCode',
-    placeholder: '请选择机构名称',
+    label: "",
+    propName: "orgCode",
+    placeholder: "请选择机构名称",
     orgSelect: {},
   },
   {
-    label: '',
-    propName: 'partnerCode',
-    placeholder: '请填写合作方编号',
+    label: "",
+    propName: "partnerCode",
+    placeholder: "请填写合作方编号",
     inputProps: {},
   },
   {
-    label: '', // 控件显示的文本
-    propName: 'partnerName',
-    placeholder: '请填写合作方名称',
+    label: "", // 控件显示的文本
+    propName: "partnerName",
+    placeholder: "请填写合作方名称",
     inputProps: {},
   },
   {
-    label: '', // 控件显示的文本
-    propName: 'status',
+    label: "", // 控件显示的文本
+    propName: "status",
     options: statusSwitch,
-    placeholder: '请选择状态',
+    placeholder: "请选择状态",
     selectProps: {},
   },
 ]);
@@ -221,7 +226,7 @@ function searchChange(searchParams: object) {
     // 执行查询
     seach.value = searchParams;
     for (var key in seach.value) {
-      if (seach.value[key] === '') {
+      if (seach.value[key] === "") {
         delete seach.value[key];
       }
     }
@@ -248,17 +253,17 @@ function editFormChange(queryParams: queryParamsFace) {
   //params.expDate = params.expDate.format("YYYY-MM-DD")
   if (form.value.operType) {
     delete params.id;
-    addPartner(params).then(res => {
+    addPartner(params).then((res) => {
       dlgVisible.value = false;
-      message.success('新增成功');
+      message.success("新增成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
     });
   } else {
-    editPartner(params).then(res => {
+    editPartner(params).then((res) => {
       dlgVisible.value = false;
-      message.success('修改成功');
+      message.success("修改成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -289,7 +294,7 @@ function add() {
   formFieds.partnerKey.disabled = false;
   formFieds.orgCode.disabled = false;
   form.value.operType = true;
-  form.value.status = '1';
+  form.value.status = "1";
   // nextTick(() => {
   //     if (editForm.value) {
   //         editForm.value.setFormVal({ status: '1' })
@@ -299,7 +304,16 @@ function add() {
 }
 //修改
 async function edit(row: DataFace) {
-  let { id, orgCode, partnerCode, partnerName, memo, partnerKey, expDate, status } = row;
+  let {
+    id,
+    orgCode,
+    partnerCode,
+    partnerName,
+    memo,
+    partnerKey,
+    expDate,
+    status,
+  } = row;
   //expDate = dayjs(expDate, 'YYYY:MM:DD');
   form.value = {
     operType: false,
@@ -311,7 +325,15 @@ async function edit(row: DataFace) {
   formFieds.orgCode.disabled = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ orgCode, partnerCode, partnerName, memo, partnerKey, expDate, status });
+      editForm.value.setFormVal({
+        orgCode,
+        partnerCode,
+        partnerName,
+        memo,
+        partnerKey,
+        expDate,
+        status,
+      });
     }
   });
 }
@@ -319,16 +341,16 @@ function statusChg(checked: Boolean, row: any) {
   row.status = checked ? 2 : 3;
   editPartner(row).then(() => {
     getTableData();
-    message.success('状态切换成功');
+    message.success("状态切换成功");
   });
 }
 //删除操作
 function del(row: DataFace) {
   Modal.confirm({
-    title: '确定删除【' + row.partnerName + '】？',
+    title: "确定删除【" + row.partnerName + "】？",
     onOk() {
       delPartner(row.id).then(() => {
-        message.success('删除成功');
+        message.success("删除成功");
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -342,25 +364,40 @@ onMounted(() => {});
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange">
-      <cu-button type="primary" name="partner:add" @click="add"> 新 增 </cu-button>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="partner:query"
+    >
+      <cu-button type="primary" name="partner:add" @click="add">
+        新 增
+      </cu-button>
     </cu-action>
-    <!-- <action-bar>
-            <button-grp> 
-                <cu-button @click="add" icon="plus"  plain type="primary">新 增</cu-button>                
-            </button-grp>
-            <button-grp>
-                <cu-button  iconName="search" type="primary" plain @click="search">查 询</cu-button>
-                <cu-button  @click="searchReset" plain>重 置</cu-button>
-            </button-grp>
-        </action-bar> -->
-    <cu-table :columns="tableCols" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="handleSearch" :scroll="{ x: 1500 }">
+    <cu-table
+      :columns="tableCols"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="handleSearch"
+      :scroll="{ x: 1500 }"
+    >
       <template #action="{ scope }">
-        <cu-button @click="edit(scope)" shape="round" size="small" iconName="edit"></cu-button>
-        <!-- <cu-button @click="del(scope)" shape="round" size="small" iconName="del"></cu-button> -->
+        <cu-button
+          @click="edit(scope)"
+          shape="round"
+          size="small"
+          iconName="edit"
+        ></cu-button>
       </template>
     </cu-table>
-    <cu-dialog :title="form.operType ? '新增' : '修改'" width="600px" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
+    <cu-dialog
+      :title="form.operType ? '新增' : '修改'"
+      width="600px"
+      :visible="dlgVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+    >
       <cu-form :form-items="fieldData" ref="editForm"></cu-form>
     </cu-dialog>
   </div>

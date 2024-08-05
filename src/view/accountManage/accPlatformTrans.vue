@@ -108,7 +108,10 @@ async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await accPlatformTransList<accPlatformTransFace>(search.value, params);
+  let data = await accPlatformTransList<accPlatformTransFace>(
+    search.value,
+    params
+  );
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
@@ -151,7 +154,12 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange"> </cu-action>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="accPlatformTrans:query"
+    >
+    </cu-action>
 
     <cu-table
       :columns="tableCols"

@@ -1,71 +1,76 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { openType, gradeStatus, oilType, orgBuildType } from '@/api/cfg';
-import { getServiceList, addServiceInfo, editServiceInfo, delServiceInfo } from '@/api/basicInformation/serviceInfo';
-import { serviceDataFace } from '@/interface/basicInformation';
-import { message, Modal } from '@/utils/ui';
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { openType, gradeStatus, oilType, orgBuildType } from "@/api/cfg";
+import {
+  getServiceList,
+  addServiceInfo,
+  editServiceInfo,
+  delServiceInfo,
+} from "@/api/basicInformation/serviceInfo";
+import { serviceDataFace } from "@/interface/basicInformation";
+import { message, Modal } from "@/utils/ui";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: '机构',
-    propName: 'orgCode',
-    propCode: 'orgName',
-    width: '200px',
+    label: "机构",
+    propName: "orgCode",
+    propCode: "orgName",
+    width: "200px",
   },
   {
-    label: '服务区',
-    propName: 'serviceNo',
-    propCode: 'serviceName',
-    width: '220px',
+    label: "服务区",
+    propName: "serviceNo",
+    propCode: "serviceName",
+    width: "220px",
   },
   {
-    label: '电话号码',
-    propName: 'mobilePhone',
-    width: '230px',
+    label: "电话号码",
+    propName: "mobilePhone",
+    width: "230px",
     copy: true,
   },
   {
-    label: '服务区地址',
-    propName: 'orgAddr',
-    width: '300px',
+    label: "服务区地址",
+    propName: "orgAddr",
+    width: "300px",
     copy: true,
   },
   {
-    label: '油品类型',
-    propName: 'oilType',
+    label: "油品类型",
+    propName: "oilType",
     options: oilType,
-    width: '180px',
+    width: "180px",
   },
   {
-    label: '站点建筑',
-    propName: 'orgJson',
+    label: "站点建筑",
+    propName: "orgJson",
     options: orgBuildType,
-    width: '260px',
+    width: "260px",
   },
   {
-    label: '经度',
-    propName: 'longitude',
-    width: '120px',
+    label: "经度",
+    propName: "longitude",
+    width: "120px",
   },
   {
-    label: '纬度',
-    propName: 'latitude',
-    width: '120px',
+    label: "纬度",
+    propName: "latitude",
+    width: "120px",
   },
   {
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     options: openType,
     switchProps: {
-      name: 'service:switch',
+      name: "service:switch",
       onChange: statusChg,
-      title: (scope: any) => (scope.status == '1' ? '停用' : '启用'),
+      title: (scope: any) => (scope.status == "1" ? "停用" : "启用"),
     },
-    width: '100px',
+    width: "100px",
   },
   // {
   //   label: '服务区照片地址',
@@ -83,64 +88,64 @@ const tableCols = refdata.columnsRef([
   //   width: '120px',
   // },
   {
-    label: '操作员编号',
-    propName: 'operNo',
-    width: '120px',
+    label: "操作员编号",
+    propName: "operNo",
+    width: "120px",
   },
   {
-    label: '更新人',
-    propName: 'updName',
-    width: '100px',
+    label: "更新人",
+    propName: "updName",
+    width: "100px",
   },
   {
-    label: '更新时间',
-    propName: 'updTime',
-    width: '180px',
+    label: "更新时间",
+    propName: "updTime",
+    width: "180px",
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: '机构',
+    label: "机构",
     orgSelect: {},
-    propName: 'orgCode',
-    placeholder: '请选择机构',
+    propName: "orgCode",
+    placeholder: "请选择机构",
     replaceFields: {
-      children: 'children',
-      label: 'orgName',
-      key: 'id',
-      value: 'orgCode',
+      children: "children",
+      label: "orgName",
+      key: "id",
+      value: "orgCode",
     },
   },
   {
-    label: '服务区编号',
-    propName: 'serviceNo',
-    placeholder: '请输入服务区编号',
+    label: "服务区编号",
+    propName: "serviceNo",
+    placeholder: "请输入服务区编号",
     span: 12,
   },
   {
-    label: '服务区名称',
-    propName: 'serviceName',
-    placeholder: '请输入服务区名称',
+    label: "服务区名称",
+    propName: "serviceName",
+    placeholder: "请输入服务区名称",
     span: 12,
   },
   {
     inputProps: {},
-    label: '联系电话',
-    propName: 'mobilePhone',
-    placeholder: '请填写联系电话',
+    label: "联系电话",
+    propName: "mobilePhone",
+    placeholder: "请填写联系电话",
   },
   {
     inputProps: {},
-    label: '服务区地址',
-    propName: 'orgAddr',
-    placeholder: '请填写服务区地址',
+    label: "服务区地址",
+    propName: "orgAddr",
+    placeholder: "请填写服务区地址",
   },
   {
     selectProps: {},
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     options: openType,
-    placeholder: '请选择状态',
+    placeholder: "请选择状态",
   },
   // {
   //   inputProps: {},
@@ -152,76 +157,76 @@ const searchFiled = refdata.itemsRef([
 
 const fieldData = refdata.itemsRef([
   {
-    label: '机构名称',
-    propName: 'orgCode',
-    placeholder: '请选择机构名称',
+    label: "机构名称",
+    propName: "orgCode",
+    placeholder: "请选择机构名称",
     orgSelect: {},
     rules: [
       {
         required: true,
-        message: '请选择机构名称',
+        message: "请选择机构名称",
       },
     ],
     span: 12,
   },
   {
     radioBtn: {},
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     options: openType,
-    placeholder: '请选择状态',
+    placeholder: "请选择状态",
     rules: [
       {
         required: true,
-        message: '请选择状态',
+        message: "请选择状态",
       },
     ],
-    defaultValue: '1',
+    defaultValue: "1",
     span: 12,
   },
   {
-    label: '服务区编号',
-    propName: 'serviceNo',
-    placeholder: '请输入服务区编号',
+    label: "服务区编号",
+    propName: "serviceNo",
+    placeholder: "请输入服务区编号",
     rules: [
       {
         required: true,
-        message: '请输入服务区编号',
-      },
-    ],
-    span: 12,
-  },
-  {
-    label: '服务区名称',
-    propName: 'serviceName',
-    placeholder: '请输入服务区名称',
-    rules: [
-      {
-        required: true,
-        message: '请输入服务区名称',
+        message: "请输入服务区编号",
       },
     ],
     span: 12,
   },
   {
-    label: '服务区地址',
-    propName: 'orgAddr',
-    placeholder: '请输入服务区地址',
+    label: "服务区名称",
+    propName: "serviceName",
+    placeholder: "请输入服务区名称",
     rules: [
       {
         required: true,
-        message: '请输入服务区地址',
+        message: "请输入服务区名称",
+      },
+    ],
+    span: 12,
+  },
+  {
+    label: "服务区地址",
+    propName: "orgAddr",
+    placeholder: "请输入服务区地址",
+    rules: [
+      {
+        required: true,
+        message: "请输入服务区地址",
       },
     ],
   },
   {
-    label: '联系电话',
-    propName: 'mobilePhone',
-    placeholder: '请输入联系电话',
+    label: "联系电话",
+    propName: "mobilePhone",
+    placeholder: "请输入联系电话",
     rules: [
       {
         required: true,
-        message: '请输入联系电话',
+        message: "请输入联系电话",
       },
     ],
   },
@@ -241,42 +246,42 @@ const fieldData = refdata.itemsRef([
   //   span: 12,
   // },
   {
-    label: '经度',
-    propName: 'longitude',
-    placeholder: '请输入经度',
+    label: "经度",
+    propName: "longitude",
+    placeholder: "请输入经度",
     rules: [
       {
         required: true,
-        message: '请输入经度',
+        message: "请输入经度",
       },
     ],
     span: 12,
   },
   {
-    label: '纬度',
-    propName: 'latitude',
-    placeholder: '请输入纬度',
+    label: "纬度",
+    propName: "latitude",
+    placeholder: "请输入纬度",
     rules: [
       {
         required: true,
-        message: '请输入纬度',
+        message: "请输入纬度",
       },
     ],
     span: 12,
   },
   {
     checkGrpProps: {},
-    label: '油品类型',
-    propName: 'oilType',
+    label: "油品类型",
+    propName: "oilType",
     options: oilType,
-    placeholder: '请选择油品类型',
+    placeholder: "请选择油品类型",
   },
   {
     checkGrpProps: {},
-    label: '站点建筑',
-    propName: 'orgJson',
+    label: "站点建筑",
+    propName: "orgJson",
     options: orgBuildType,
-    placeholder: '请选择站点建筑',
+    placeholder: "请选择站点建筑",
   },
 ]);
 
@@ -332,17 +337,17 @@ function editFormChange(queryParams: serviceDataFace) {
   params.orgJson = JSON.stringify(params.orgJson);
   if (form.value.operType) {
     delete params.id;
-    addServiceInfo(params).then(res => {
+    addServiceInfo(params).then((res) => {
       dlgVisible.value = false;
-      message.success('新增成功');
+      message.success("新增成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
     });
   } else {
-    editServiceInfo(params.id, params).then(res => {
+    editServiceInfo(params.id, params).then((res) => {
       dlgVisible.value = false;
-      message.success('修改成功');
+      message.success("修改成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -351,8 +356,8 @@ function editFormChange(queryParams: serviceDataFace) {
 }
 
 function add() {
-  fieldData.value.forEach(item => {
-    if (item.propName == 'orgCode') {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "orgCode") {
       item.disabled = false;
     }
   });
@@ -364,12 +369,24 @@ function add() {
 }
 
 function edit(row: serviceDataFace) {
-  fieldData.value.forEach(item => {
-    if (item.propName == 'orgCode') {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "orgCode") {
       item.disabled = true;
     }
   });
-  let { id, orgCode, status, serviceNo, serviceName, orgAddr, longitude, latitude, mobilePhone, oilType, orgJson } = row;
+  let {
+    id,
+    orgCode,
+    status,
+    serviceNo,
+    serviceName,
+    orgAddr,
+    longitude,
+    latitude,
+    mobilePhone,
+    oilType,
+    orgJson,
+  } = row;
   if (oilType && oilType.length > 0) {
     oilType = JSON.parse(oilType);
   } else {
@@ -387,7 +404,18 @@ function edit(row: serviceDataFace) {
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ orgCode, status, serviceNo, serviceName, orgAddr, longitude, latitude, mobilePhone, oilType, orgJson });
+      editForm.value.setFormVal({
+        orgCode,
+        status,
+        serviceNo,
+        serviceName,
+        orgAddr,
+        longitude,
+        latitude,
+        mobilePhone,
+        oilType,
+        orgJson,
+      });
     }
   });
 }
@@ -395,10 +423,10 @@ function edit(row: serviceDataFace) {
 //删除操作
 function del(row: serviceDataFace) {
   Modal.confirm({
-    title: '确定删除操作？',
+    title: "确定删除操作？",
     onOk() {
       delServiceInfo(row.id).then(() => {
-        message.success('删除成功');
+        message.success("删除成功");
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -409,28 +437,66 @@ function del(row: serviceDataFace) {
 }
 
 function statusChg(checked: Boolean, row: any) {
-  row.status = checked ? '1' : '2';
+  row.status = checked ? "1" : "2";
   editServiceInfo(row.id, row).then(() => {
     getTableData();
-    message.success('状态切换成功');
+    message.success("状态切换成功");
   });
 }
 </script>
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-      <cu-button name="service:add" type="primary" @click="add"> 新 增 </cu-button>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+      name="sysServiceInfo:query"
+    >
+      <cu-button name="service:add" type="primary" @click="add">
+        新 增
+      </cu-button>
     </cu-action>
-    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+    <cu-table
+      :columns="tableCols"
+      actionWidth="120px"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="getTableData"
+    >
       <template #action="{ scope }">
         <button-grp>
-          <cu-button @click="edit(scope)" size="small" shape="round" name="service:edit" iconName="edit" color="blue"> </cu-button>
-          <cu-button @click="del(scope)" size="small" shape="round" name="service:del" iconName="del" color="red"> </cu-button>
+          <cu-button
+            @click="edit(scope)"
+            size="small"
+            shape="round"
+            name="service:edit"
+            iconName="edit"
+            color="blue"
+          >
+          </cu-button>
+          <cu-button
+            @click="del(scope)"
+            size="small"
+            shape="round"
+            name="service:del"
+            iconName="del"
+            color="red"
+          >
+          </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog width="700px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
+    <cu-dialog
+      width="700px"
+      :title="form.operType ? '新增' : '修改'"
+      :visible="dlgVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+      :okName="form.operType ? 'sysServiceInfo:add' : 'sysServiceInfo:update'"
+    >
       <cu-form :form-items="fieldData" ref="editForm" :span="24"></cu-form>
     </cu-dialog>
   </div>

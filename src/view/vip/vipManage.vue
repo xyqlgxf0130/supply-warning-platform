@@ -53,7 +53,7 @@ const tableCols = refdata.columnsRef([
     width: "200px",
   },
   {
-    label: "党支部",
+    label: "部门",
     propName: "departName",
     width: "180px",
   },
@@ -139,12 +139,6 @@ const fieldData = refdata.itemsRef([
     orgSelect: {},
     propName: "orgCode",
     placeholder: "请选择开卡机构号",
-    rules: [
-      {
-        required: true,
-        message: "请选择开卡机构号",
-      },
-    ],
     replaceFields: {
       children: "children",
       label: "orgName",
@@ -152,19 +146,41 @@ const fieldData = refdata.itemsRef([
       value: "orgCode",
     },
     span: 24,
-    // onSelect: getDepartList,
+  },
+  {
+    label: "部门",
+    propName: "departNo",
+    placeholder: "请选择部门",
+    departmentSelect: {},
+    rules: () => {
+      if (form.value.isUser == "2") {
+        return [
+          {
+            required: true,
+            message: "请选择部门",
+          },
+        ];
+      }
+    },
+    span: 24,
   },
   {
     label: "党支部",
-    propName: "departNo",
+    propName: "partyDepartNo",
     placeholder: "请选择党支部",
-    departmentSelect: {},
-    rules: [
-      {
-        required: true,
-        message: "请选择党支部",
-      },
-    ],
+    departmentSelect: {
+      departFlag: "2",
+    },
+    rules: () => {
+      if (form.value.isUser == "2") {
+        return [
+          {
+            required: true,
+            message: "请选择党支部",
+          },
+        ];
+      }
+    },
     span: 24,
   },
   {
@@ -173,12 +189,16 @@ const fieldData = refdata.itemsRef([
     propName: "vipName",
     placeholder: "请填写会员名称",
     span: 24,
-    rules: [
-      {
-        required: true,
-        message: "请填写会员名称",
-      },
-    ],
+    rules: () => {
+      if (form.value.isUser == "1") {
+        return [
+          {
+            required: true,
+            message: "请填写会员名称",
+          },
+        ];
+      }
+    },
   },
   {
     inputProps: {},
@@ -186,12 +206,6 @@ const fieldData = refdata.itemsRef([
     propName: "mobilePhone",
     placeholder: "请输入手机号",
     span: 24,
-    rules: [
-      {
-        required: true,
-        message: "请输入手机号",
-      },
-    ],
   },
   {
     selectProps: {},
@@ -201,12 +215,16 @@ const fieldData = refdata.itemsRef([
     options: vipLevels,
     defaultValue: "1",
     span: 24,
-    rules: [
-      {
-        required: true,
-        message: "请选择会员等级",
-      },
-    ],
+    rules: () => {
+      if (form.value.isUser == "1") {
+        return [
+          {
+            required: true,
+            message: "请选择会员等级",
+          },
+        ];
+      }
+    },
   },
   {
     selectProps: {},
@@ -240,7 +258,7 @@ const fieldData = refdata.itemsRef([
     span: 24,
   },
   {
-    label: "权限", // 控件显示的文本
+    label: "权限",
     propName: "menuInfo",
     defaultValue: [],
     checkGrpProps: {},
@@ -255,11 +273,19 @@ const searchFiled = refdata.itemsRef([
     // onSelect: getDepartList,
   },
   {
-    label: "党支部",
+    label: "部门",
     departmentSelect: {},
     propName: "departNo",
-    placeholder: "请选择党支部",
+    placeholder: "请选择部门",
   },
+  // {
+  //   label: "党支部",
+  //   departmentSelect: {
+  //     departFlag: "2",
+  //   },
+  //   propName: "partyDepartNo",
+  //   placeholder: "请选择党支部",
+  // },
   {
     inputProps: {},
     label: "会员编号",
@@ -432,6 +458,7 @@ function add() {
     if (
       item.propName == "orgCode" ||
       item.propName == "departNo" ||
+      item.propName == "partyDepartNo" ||
       item.propName == "vipName" ||
       item.propName == "mobilePhone" ||
       item.propName == "vipLevel" ||
@@ -456,6 +483,7 @@ function editUser(row: vipInfoFace) {
     if (
       item.propName == "orgCode" ||
       item.propName == "departNo" ||
+      item.propName == "partyDepartNo" ||
       item.propName == "mobilePhone"
     ) {
       item.disabled = true;
@@ -474,6 +502,7 @@ function editUser(row: vipInfoFace) {
     menuInfo,
     auditType,
     auditLevel,
+    partyDepartNo,
   } = row;
   form.value.operType = false;
   form.value.isUser = "1";
@@ -496,6 +525,7 @@ function editUser(row: vipInfoFace) {
         menuInfo,
         auditType,
         auditLevel,
+        partyDepartNo,
       });
     }
   });
@@ -528,6 +558,7 @@ function edit(row: vipInfoFace) {
     menuInfo,
     auditType,
     auditLevel,
+    partyDepartNo,
   } = row;
   form.value.operType = false;
   form.value.isUser = "2";
@@ -548,6 +579,7 @@ function edit(row: vipInfoFace) {
         menuInfo,
         auditType,
         auditLevel,
+        partyDepartNo,
       });
     }
   });
@@ -592,7 +624,7 @@ function turnParty() {
 }
 
 function downTmpXls() {
-  downloadTemp("vipInfoImport.xlsx", "会员信息批量导入模版");
+  downloadTemp("vipInfoImport", "会员信息批量导入模版");
 }
 
 function preVipDepart(uploadInfo: any) {
@@ -630,14 +662,15 @@ onMounted(() => {
       @search="searchChange"
       ref="searchForm"
       :showCount="15"
+      name="vipInfo:query"
     >
       <cu-button name="vipManage:add" type="primary" @click="add">
         + 新增
       </cu-button>
-      <cu-button name="vipManage:check" @click="turnWeCom">
+      <cu-button name="vipInfo:convertToCompanyVip" @click="turnWeCom">
         企业会员
       </cu-button>
-      <cu-button name="vipManage:party" @click="turnParty">
+      <cu-button name="vipInfo:convertToParty" @click="turnParty">
         转为党员
       </cu-button>
       <cu-button
@@ -657,7 +690,7 @@ onMounted(() => {
         :show-file-list="false"
         style="margin-right: 10px; float: left"
       >
-        <cu-button size="small" type="primary" name="vipManage:import"
+        <cu-button size="small" type="primary" name="vipInfo:batch"
           >批量新增</cu-button
         >
       </el-upload>
@@ -702,6 +735,7 @@ onMounted(() => {
       :visible="dlgVisible"
       @ok="handleOk"
       @cancel="handleCancel"
+      :okName="form.operType ? 'vipInfo:addVip' : 'vipInfo:editVip'"
       width="600px"
     >
       <cu-form

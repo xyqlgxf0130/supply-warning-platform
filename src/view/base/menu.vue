@@ -243,6 +243,9 @@ function edit(row: DataFace) {
 function del(row: DataFace) {
   Modal.confirm({
     title: "确定删除菜单【" + row.title + "】？",
+    ext: {
+      showConfirmButton: "baseMenu:deleteMenu",
+    },
     onOk: () => {
       delmenu({ id: row.id }).then(() => {
         message.success("删除成功");
@@ -331,6 +334,7 @@ onMounted(async () => {
         @ok="handleOk"
         @cancel="handleCancel"
         width="500px"
+        :okName="form.operType ? 'baseMenu:addMenu' : 'baseMenu:updateMenu'"
       >
         <cu-form :form-items="fieldData" ref="editForm"> </cu-form>
       </cu-dialog>

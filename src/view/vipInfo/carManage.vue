@@ -236,14 +236,16 @@ const fieldData = refdata.itemsRef([
     span: 12,
     visible: (scope: any) => {
       if (!form.value.operType) {
-        return scope.status == "0" || scope.status == "2" || scope.status == "3"
+        return (
+          scope.status == "0" || scope.status == "2" || scope.status == "3"
+        );
         // if (scope.status == "0" || scope.status == "2" || scope.status == "3") {
         //   return true;
         // }else{
         //   return false
         // }
-      }else{
-        return false
+      } else {
+        return false;
       }
     },
   },
@@ -253,14 +255,16 @@ const fieldData = refdata.itemsRef([
     span: 12,
     visible: (scope: any) => {
       if (!form.value.operType) {
-        return scope.status == "0" || scope.status == "2" || scope.status == "3"
+        return (
+          scope.status == "0" || scope.status == "2" || scope.status == "3"
+        );
         // if (scope.status == "0" || scope.status == "2" || scope.status == "3") {
         //   return true;
         // }else{
         //   return false
         // }
-      }else{
-        return false
+      } else {
+        return false;
       }
     },
   },
@@ -586,6 +590,9 @@ function del(row: MCarDataFace) {
 function unBind(row: MCarDataFace) {
   Modal.confirm({
     title: "是否解绑车辆？",
+    ext: {
+      showConfirmButton: "VipMonthCar:editVipCarStatus",
+    },
     onOk() {
       editVipCarStatus({ id: row.id }).then(() => {
         message.success("解绑成功");
@@ -649,7 +656,11 @@ function shenheFormChange(queryParams: MCarDataFace) {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange">
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="VipMonthCar:select"
+    >
       <cu-button name="carManage:add" type="primary" @click="add">
         新 增
       </cu-button>
@@ -723,6 +734,9 @@ function shenheFormChange(queryParams: MCarDataFace) {
       :visible="dlgVisible"
       @ok="handleOk"
       @cancel="handleCancel"
+      :okName="
+        form.operType ? 'VipMonthCar:addVipCar' : 'VipMonthCar:editVipCar'
+      "
     >
       <cu-form
         :form-items="fieldData"
@@ -743,6 +757,8 @@ function shenheFormChange(queryParams: MCarDataFace) {
       cancelText=""
       okText="审核通过"
       slotFunText="审核不通过"
+      okName="VipMonthCar:audit"
+      slotName="VipMonthCar:audit"
     >
       <cu-form
         :form-items="fieldData"

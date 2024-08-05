@@ -572,7 +572,7 @@ function batchFormChange(queryParams: OrderPartyFace) {
 }
 
 function downTmpXls() {
-  downloadTemp("OrderParty.xlsx", "党费订单批量导入模版");
+  downloadTemp("OrderParty", "党费订单批量导入模版");
 }
 
 function preQuestion(uploadInfo: any) {
@@ -667,6 +667,7 @@ onMounted(() => {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="orderParty:query"
     >
       <cu-button name="partyFeeOrder:add" type="primary" @click="add">
         新 增
@@ -681,7 +682,7 @@ onMounted(() => {
         :show-file-list="false"
         style="float: left"
       >
-        <cu-button size="small" type="primary" name="partyFeeOrder:import"
+        <cu-button size="small" type="primary" name="orderParty:batch"
           >批量新增</cu-button
         >
       </el-upload>
@@ -725,6 +726,7 @@ onMounted(() => {
       width="700px"
       :title="form.operType ? '新增' : '修改'"
       :visible="dlgVisible"
+      :okName="form.operType ? 'orderParty:add' : ''"
       @ok="handleOk"
       @cancel="handleCancel"
     >
@@ -735,6 +737,7 @@ onMounted(() => {
       width="700px"
       title="新增"
       :visible="isShow"
+      okName="orderParty:addBatch"
       @ok="handleOkBatch"
       @cancel="handleCancelBatch"
     >

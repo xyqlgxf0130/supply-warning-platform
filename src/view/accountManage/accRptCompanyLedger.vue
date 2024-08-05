@@ -71,7 +71,10 @@ async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await accRptCompanyLedgerList<accRptCompanyLedgerFace>(search.value, params);
+  let data = await accRptCompanyLedgerList<accRptCompanyLedgerFace>(
+    search.value,
+    params
+  );
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
@@ -89,14 +92,18 @@ function searchChange(searchParams: object) {
   getTableData();
 }
 
-onMounted(() => {
-});
+onMounted(() => {});
 </script>
 
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange"> </cu-action>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="accRptCompanyLedger:query"
+    >
+    </cu-action>
 
     <cu-table
       :columns="tableCols"

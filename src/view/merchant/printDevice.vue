@@ -401,6 +401,7 @@ const uploadData = refdata.itemsRef([
       fileType: "xls",
       listType: "xls",
       query: {},
+      name: "tPrintDevice:batchDeviceInfo",
     },
     disabled: choosed,
     span: 12,
@@ -693,7 +694,7 @@ function changeType() {
 }
 
 function downTmpXls() {
-  downloadTemp("deviceInfo.xlsx", "设备批量导入模版");
+  downloadTemp("deviceInfo", "设备批量导入模版");
 }
 
 const isShowUpd = ref(false);
@@ -736,6 +737,9 @@ function voiceTest() {
   }
   Modal.confirm({
     title: "确定测试？",
+    ext: {
+      showConfirmButton: "tPrintDevice:pushData",
+    },
     onOk() {
       testPushData({ deviceIds: selectedRowKeys.value }).then(() => {
         message.success("测试成功");
@@ -759,6 +763,7 @@ onMounted(() => {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="tPrintDevice:query"
     >
       <cu-button name="printDevice:add" type="primary" @click="add">
         新 增
@@ -838,6 +843,7 @@ onMounted(() => {
       :visible="dlgVisible"
       @ok="handleOk"
       @cancel="handleCancel"
+      :okName="form.operType ? 'tPrintDevice:add' : 'tPrintDevice:edit'"
     >
       <cu-form
         :form-items="fieldData"

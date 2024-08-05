@@ -15,7 +15,7 @@ import { Md5 } from "ts-md5";
 import jsSha256 from "js-sha256";
 import type { FormInstance, FormRules } from "element-plus";
 import { expertPwd } from "@/utils/ui/RegExp";
-import { initUserPwd, sendSms, checkVerCode } from "@/api/base";
+import { initUserPwd, sendSms, checkVerCode, captchaImage } from "@/api/base";
 import { sysName } from "@/router/index";
 import { message, Modal } from "@/utils/ui";
 import { ElLoading, ElMessage, ElMessageBox } from "element-plus";
@@ -62,16 +62,6 @@ let validPwd = async (rule: object, value: string) => {
     return Promise.resolve();
   }
 };
-let validateValidCode = async (rule: object, value: string) => {
-  if (value !== chkCode.value) {
-    if (isFirstValidation) {
-      makeCode(4);
-      isFirstValidation = false; // 将标志位设为false
-    }
-    return Promise.reject("验证码错误！");
-  }
-  return Promise.resolve();
-};
 
 const rules = reactive({
   inputpassword: [
@@ -80,7 +70,7 @@ const rules = reactive({
   loginName: [{ required: true, trigger: "blur", message: "请输入登录账号" }],
   vcode: [
     { required: true, trigger: "blur", message: "请输入验证码" },
-    { required: true, trigger: "blur", validator: validateValidCode },
+    { required: true, trigger: "blur" },
   ],
   verCode: [{ required: true, trigger: "blur", message: "请输入短信验证码" }],
 });
@@ -98,13 +88,6 @@ async function wxChat(formEl: FormInstance | undefined) {
       ElMessage.error("请扫描二维码");
       return false;
     } else if (valid) {
-      // let params = {
-      //   loginName: form.loginName,
-      //   verCode: form.verCode,
-      // };
-      // checkVerCode(params).then((res) => {
-      //   editFormChange(formEl);
-      // });
     }
   });
 }
@@ -135,6 +118,8 @@ async function editFormChange(formEl: FormInstance | undefined) {
         .loginAction({
           password: password,
           loginName: values.loginName,
+          captchaCode: form.vcode,
+          captchaId: captchaId.value,
         })
         .then(() => {
           setTimeout(() => {
@@ -144,8 +129,9 @@ async function editFormChange(formEl: FormInstance | undefined) {
         .catch((err) => {
           if (err.code == "21001") {
             initform.loginName = form.loginName;
-            // console.log("=====init pwd=====>", initPwdShow)
             initPwdShow.value = true;
+          } else if (err.code == "-1") {
+            makeCode();
           }
         });
     }
@@ -153,10 +139,6 @@ async function editFormChange(formEl: FormInstance | undefined) {
 }
 
 function handleOk() {
-  // if(initform.newPassword !== initform.newPassword1){
-  //     message.warning("新密码两次输入不一致！")
-  //     return
-  // }
   initFormRef.value.validate().then(() => {
     let params = JSON.parse(JSON.stringify(initform));
     params.oldPassword = passwdEnc(params.oldPassword, params.loginName);
@@ -182,22 +164,30 @@ function passwdEnc(pwd: string, loginName: string) {
   return pwdEnc;
 }
 
-const identifyCodes = "1234567890";
 let chkCode = ref("");
-function randomNum(min: number, max: number) {
-  return Math.floor(Math.random() * (max - min) + min);
-}
+let captchaId = ref("");
 
-function makeCode(len: number) {
-  let identifyCode = "";
-  for (let i = 0; i < len; i++) {
-    identifyCode += identifyCodes[randomNum(0, identifyCodes.length)];
-  }
-  chkCode.value = identifyCode;
-  console.log("chkCode.value====>", chkCode.value);
-  return identifyCode;
+function makeCode() {
+  captchaImage({}).then((res: any) => {
+    captchaId.value = res.captchaId;
+    convertBase64ToImage(res.img);
+  });
 }
-makeCode(4);
+makeCode();
+
+function convertBase64ToImage(val: any) {
+  const img = new Image();
+  img.src = "data:image/png;base64," + val;
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    const context: any = canvas.getContext("2d");
+    canvas.width = img.width;
+    canvas.height = img.height;
+    context.drawImage(img, 0, 0);
+    const imageURL = canvas.toDataURL("image/png");
+    chkCode.value = imageURL;
+  };
+}
 
 const isSmsSend = ref(false);
 const sendBtnText = ref("获取验证码");
@@ -285,8 +275,6 @@ onUpdated(() => {
 
 <template>
   <div class="login-body">
-    <!-- <div class="bg-1"></div>
-    <div class="bg-2"></div> -->
     <el-row class="content">
       <el-col :span="12" class="content-lt">
         <div class="lt-bg"></div>
@@ -325,7 +313,12 @@ onUpdated(() => {
                     @keyup.enter="editFormChange(formRef)"
                   />
                 </div>
-                <code-image :code="chkCode" @click="makeCode(4)"></code-image>
+                <img
+                  :src="chkCode"
+                  alt=""
+                  style="width: 136px; height: 40px; margin-left: 10px"
+                  @click="makeCode()"
+                />
               </div>
             </el-form-item>
             <el-form-item prop="verCode" v-else-if="BASE_SMSCODE == '2'">

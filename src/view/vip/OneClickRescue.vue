@@ -378,14 +378,15 @@ onUnmounted(() => {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="rescueWorkOrder:query"
     >
-      <cu-button
+      <!-- <cu-button
         size="small"
         type="primary"
         @click="add"
         name="oneClickRescue:add"
         >新增</cu-button
-      >
+      > -->
       <cu-button size="small" type="success" @click="handleRefresh"
         >重新刷新</cu-button
       >
@@ -422,7 +423,7 @@ onUnmounted(() => {
                 @click="statusChg(scope)"
                 size="small"
                 shape="round"
-                name="oneClickRescue:switch"
+                name="rescueWorkOrder:update"
                 iconName="edit"
                 color="blue"
                 label="处理"

@@ -253,6 +253,7 @@ onMounted(() => {
       ref="searchForm"
       @search="searchChange"
       :isMount="false"
+      name="shopOrderSum:queryCardSum"
     >
       <cu-button
         size="small"

@@ -426,11 +426,18 @@ function getStation() {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="sysStationInfo:query"
     >
       <cu-button name="station:add" type="primary" @click="add">
         新 增
       </cu-button>
-      <cu-button type="primary" @click="getStation"> 获取站点信息 </cu-button>
+      <cu-button
+        type="primary"
+        @click="getStation"
+        name="sysStationInfo:station"
+      >
+        获取站点信息
+      </cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"
@@ -470,6 +477,7 @@ function getStation() {
       :visible="dlgVisible"
       @ok="handleOk"
       @cancel="handleCancel"
+      :okName="form.operType ? 'sysStationInfo:add' : 'sysStationInfo:update'"
     >
       <cu-form :form-items="fieldData" ref="editForm" :span="24"></cu-form>
     </cu-dialog>

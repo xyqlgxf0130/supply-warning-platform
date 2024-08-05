@@ -443,6 +443,7 @@ function orderDetail(row: MchPayDataFace) {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="tMchPay:query"
     >
       <cu-button name="mchPay:add" type="primary" @click="add">
         新 增

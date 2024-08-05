@@ -8,6 +8,9 @@ import {
   stationLogData,
 } from "./dashHooks/eCharts";
 import { refdata } from "@/hooks/refdata";
+import { Md5 } from "ts-md5";
+import { jsonp } from "vue-jsonp";
+import { ips, geocoder } from "@/api/base/index";
 
 const ModRadioList = ref([
   { label: "7天", value: "7" },
@@ -59,9 +62,34 @@ const stationData = ref([] as any);
 async function getStationInfo() {
   const data: any = await shopMap({});
   stationData.value = data;
-  initMap();
+
+  // const mapScript = document.createElement("script");
+
+  // let sig = Md5.hashStr(
+  //   "/ws/location/v1/ip?key=YCZBZ-UANR7-ORHXT-HWLOA-ZU3W5-HUF3MPuStvhGqDVHfISsctyQBn5MSqL3hxvGI"
+  // );
+  // sig = encodeURI(sig);
+
+  // ips({ key: "YCZBZ-UANR7-ORHXT-HWLOA-ZU3W5-HUF3M", sig: sig }).then(
+  //   (res: any) => {
+  //     if (res.status == "0") {
+  //       initMap(res.result.location.lat, res.result.location.lng);
+  //     }
+  //   }
+  // );
+
+  // mapScript.type = "text/javascript";
+  // mapScript.src = `https://map.qq.com/api/gljs?key=YCZBZ-UANR7-ORHXT-HWLOA-ZU3W5-HUF3M&sig=${sig}`;
+  // // "https://map.qq.com/api/gljs?key=YCZBZ-UANR7-ORHXT-HWLOA-ZU3W5-HUF3M&sig=" +
+  // // sig;
+  // console.log("mapScript", mapScript);
+
+  // document.body.appendChild(mapScript);
+  // mapScript.onload = () => {
+  //   //初始化地图
+  //   initMap();
+  // };
 }
-const TMap = (window as any).TMap;
 
 var map: any;
 var newArray: any;
@@ -208,71 +236,87 @@ var newArray: any;
 // };
 
 // 初始化地图
-const initMap = () => {
-  let center = new TMap.LatLng("32.16", "118.879153");
-  let map = new TMap.Map(document.getElementById("amp-container"), {
-    center: center, //设置地图中心点坐标
-    zoom: 10, //设置地图缩放级别
-    viewMode: "2D",
-  });
+const initMap = (lat: string, lng: string) => {
+  let sig = Md5.hashStr(
+    `/ws/geocoder/v1?key=YCZBZ-UANR7-ORHXT-HWLOA-ZU3W5-HUF3M&location=${
+      lat + "," + lng
+    }PuStvhGqDVHfISsctyQBn5MSqL3hxvGI`
+  );
+  sig = encodeURI(sig);
 
-  //地图地点数据
-  const markerArr = stationData.value.map((item: any) => {
-    return {
-      position: new TMap.LatLng(item.lat, item.lng),
-      shopName: item.shopName,
-      maddress: item.maddress,
-    };
-  });
+  geocoder({
+    key: "YCZBZ-UANR7-ORHXT-HWLOA-ZU3W5-HUF3M",
+    sig: sig,
+    location: lat + "," + lng,
+  }).then((res) => {
+    const TMap = (window as any).TMap;
+    let center = new TMap.LatLng(lat, lng);
+    let map = new TMap.Map(document.getElementById("amp-container"), {
+      center: center, //设置地图中心点坐标
+      zoom: 14, //设置地图缩放级别
+      viewMode: "2D",
+    });
 
-  const paths = [...markerArr]
-    .sort((a, b) =>  b.position.floor - a.position.floor)
-    .map((item) => item.position);
-
-  //创建点聚合对象
-  const markerCluster = new TMap.MarkerCluster({
-    id: "cluster", //图层id
-    map: map, //设置点聚合显示在哪个map对象中（创建map的段落省略）
-    enableDefaultStyle: true, //使用默认样式
-    minimumClusterSize: 2, //最小聚合点数：2个
-    geometries: markerArr,
-    zoomOnClick: false, //点击聚合数字放大展开
-    gridSize: 60, //聚合算法的可聚合距离，即距离小于该值的点会聚合至一起，默认为60，以像素为单位
-    averageCenter: false, //每个聚和簇的中心是否应该是聚类中所有标记的平均值
-    maxZoom: 8, //采用聚合策略的最大缩放级别，若地图缩放级别大于该值，则不进行聚合，标点将全部被展开
-  });
-
-  var polylineLayer = new TMap.MultiPolyline({
-    map: map, //绘制到目标地图
-    //折线数据定义
-    geometries: [
-      {
-        paths: paths,
-      },
-    ],
-  });
-
-  //初始化infoWindow
-  var infoWindow = new TMap.InfoWindow({
-    map: map,
-    position: center,
-    zIndex: 10, //信息窗的z-index值
-    offset: { x: -3, y: -35 },
-  });
-  infoWindow.close(); //初始关闭信息窗关闭
-  //监听标注点击事件
-  markerCluster.on("click", function (evt: any) {
-    console.log("evt", evt.cluster.geometries[0]);
-    let str =
-      '<div style="text-align:left"><div class="title"><span style="font-weight:700">站名：</span>' +
-      evt.cluster.geometries[0].shopName +
-      '</div><div class="title"><span style="font-weight:700">地址：</span>' +
-      evt.cluster.geometries[0].maddress +
-      "</div>";
-    //设置infoWindow
-    infoWindow.open(); //打开信息窗
-    infoWindow.setPosition(evt.cluster.center); //设置信息窗位置
-    infoWindow.setContent(str); //设置信息窗内容
+    // //地图地点数据
+    // const markerArr = stationData.value.map((item: any) => {
+    //   return {
+    //     position: new TMap.LatLng(item.lat, item.lng),
+    //     shopName: item.shopName,
+    //     maddress: item.maddress,
+    //   };
+    // });
+    // const paths = [...markerArr]
+    //   .sort((a, b) => b.position.floor - a.position.floor)
+    //   .map((item) => item.position);
+    //创建点聚合对象
+    const markerCluster = new TMap.MarkerCluster({
+      id: "cluster", //图层id
+      map: map, //设置点聚合显示在哪个map对象中（创建map的段落省略）
+      enableDefaultStyle: true, //使用默认样式
+      minimumClusterSize: 2, //最小聚合点数：2个
+      geometries: [
+        {
+          id: "1",
+          position: new TMap.LatLng(lat, lng),
+        },
+      ],
+      // geometries: markerArr,
+      zoomOnClick: false, //点击聚合数字放大展开
+      gridSize: 60, //聚合算法的可聚合距离，即距离小于该值的点会聚合至一起，默认为60，以像素为单位
+      averageCenter: false, //每个聚和簇的中心是否应该是聚类中所有标记的平均值
+      maxZoom: 8, //采用聚合策略的最大缩放级别，若地图缩放级别大于该值，则不进行聚合，标点将全部被展开
+    });
+    // var polylineLayer = new TMap.MultiPolyline({
+    //   map: map, //绘制到目标地图
+    //   //折线数据定义
+    //   geometries: [
+    //     {
+    //       paths: paths,
+    //     },
+    //   ],
+    // });
+    // //初始化infoWindow
+    // var infoWindow = new TMap.InfoWindow({
+    //   map: map,
+    //   position: center,
+    //   zIndex: 10, //信息窗的z-index值
+    //   offset: { x: -3, y: -35 },
+    // });
+    // infoWindow.close(); //初始关闭信息窗关闭
+    // //监听标注点击事件
+    // markerCluster.on("click", function (evt: any) {
+    //   console.log("evt", evt.cluster.geometries[0]);
+    //   let str =
+    //     '<div style="text-align:left"><div class="title"><span style="font-weight:700">站名：</span>' +
+    //     evt.cluster.geometries[0].shopName +
+    //     '</div><div class="title"><span style="font-weight:700">地址：</span>' +
+    //     evt.cluster.geometries[0].maddress +
+    //     "</div>";
+    //   //设置infoWindow
+    //   infoWindow.open(); //打开信息窗
+    //   infoWindow.setPosition(evt.cluster.center); //设置信息窗位置
+    //   infoWindow.setContent(str); //设置信息窗内容
+    // });
   });
 };
 

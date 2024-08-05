@@ -111,7 +111,10 @@ async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await accPlatformMchInfoList<accPlatformMchInfoFace>(search.value, params);
+  let data = await accPlatformMchInfoList<accPlatformMchInfoFace>(
+    search.value,
+    params
+  );
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
@@ -129,14 +132,18 @@ function searchChange(searchParams: object) {
   getTableData();
 }
 
-onMounted(() => {
-});
+onMounted(() => {});
 </script>
 
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange"> </cu-action>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="accPlatformMchInfo:query"
+    >
+    </cu-action>
 
     <cu-table
       :columns="tableCols"

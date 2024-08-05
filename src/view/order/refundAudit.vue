@@ -205,7 +205,7 @@ async function auditFun() {
   message.success("操作成功");
   dlgVisible.value = false;
   isFlag.value = "";
-  getTableData()
+  getTableData();
 }
 
 function handleCancel() {
@@ -274,6 +274,8 @@ function handleCancel() {
       cancelText=""
       okText="审核通过"
       slotFunText="审核不通过"
+      okName="tOrder:audit"
+      slotName="tOrder:audit"
     >
       <cu-descriptions width="380px" :value="refundInfo" :items="descCols" />
     </cu-dialog>

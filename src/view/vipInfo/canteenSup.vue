@@ -187,6 +187,7 @@ onMounted(() => {
       @search="searchChange"
       :isMount="true"
       @reset="searchReset"
+      name="shopOrderSum:queryGoods"
     >
       <cu-button type="primary" @click="gather" name="canteenOrder:gather">
         同步商品
@@ -206,6 +207,7 @@ onMounted(() => {
       :visible="gatherVisible"
       @ok="gatherHandleOk"
       @cancel="handleCancel"
+      okName="shopOrderSum:khdGoodsTrans"
     >
       <cu-form :form-items="gatherFieldData" ref="gatherForm" :span="24">
       </cu-form>

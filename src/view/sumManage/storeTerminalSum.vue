@@ -127,11 +127,9 @@ function searchReset() {
 
 // 导出
 function putOut() {
-  Download("/xls/exportPosNo", search.value, "站点终端汇总").then(
-    () => {
-      message.success("导出成功");
-    }
-  );
+  Download("/xls/exportPosNo", search.value, "站点终端汇总").then(() => {
+    message.success("导出成功");
+  });
 }
 
 onMounted(() => {
@@ -146,6 +144,7 @@ onMounted(() => {
       @search="searchChange"
       ref="searchForm"
       @reset="searchReset"
+      name="statisticsOrder:queryByPosNo"
     >
       <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>

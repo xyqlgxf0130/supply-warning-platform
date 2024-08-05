@@ -145,7 +145,12 @@ function searchChange(searchParams: BaishiOrderFace) {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange"> </cu-action>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="baishi:query"
+    >
+    </cu-action>
     <cu-table
       :columns="tableCols"
       :dataList="tableData"

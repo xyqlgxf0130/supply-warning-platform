@@ -1,16 +1,16 @@
 <script lang="ts" setup>
-import { onMounted, ref } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { accHisTransList } from '@/api/accountManage/accountManage'; //接口
-import { accHisTransFace } from '@/interface/accountManage';
-import { userWalletInfoList } from '@/api/merchant/userWallet'; //钱包
-import { userWalletInfoDataFace } from '@/interface/merchant';
-import { sysTransList } from '@/api/merchant/transType'; //交易类型
-import { transDataFace } from '@/interface/merchant';
-import { accProperty, transStatus } from '@/api/cfg';
-import jsonTool from '@/utils/jsonTool';
-import datetool from '@/utils/dateTool';
-import { useRouter } from 'vue-router';
+import { onMounted, ref } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { accHisTransList } from "@/api/accountManage/accountManage"; //接口
+import { accHisTransFace } from "@/interface/accountManage";
+import { userWalletInfoList } from "@/api/merchant/userWallet"; //钱包
+import { userWalletInfoDataFace } from "@/interface/merchant";
+import { sysTransList } from "@/api/merchant/transType"; //交易类型
+import { transDataFace } from "@/interface/merchant";
+import { accProperty, transStatus } from "@/api/cfg";
+import jsonTool from "@/utils/jsonTool";
+import datetool from "@/utils/dateTool";
+import { useRouter } from "vue-router";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -18,20 +18,20 @@ const txnSearchDate = datetool.dayRange(-1);
 const router = useRouter();
 const tableCols = refdata.columnsRef([
   {
-    label: '机构',
-    propName: 'orgCode',
-    propCode: 'orgName',
-    width: '200px',
+    label: "机构",
+    propName: "orgCode",
+    propCode: "orgName",
+    width: "200px",
   },
   {
-    label: '交易时间',
-    propName: 'updTime',
-    width: '180px',
+    label: "交易时间",
+    propName: "updTime",
+    width: "180px",
   },
   {
-    label: '订单号',
-    propName: 'orderNo',
-    width: '200px',
+    label: "订单号",
+    propName: "orderNo",
+    width: "200px",
   },
   // {
   //   label: "单据号",
@@ -39,13 +39,13 @@ const tableCols = refdata.columnsRef([
   //   width:'200px'
   // },
   {
-    label: '交易类型',
-    propName: 'txnType',
+    label: "交易类型",
+    propName: "txnType",
   },
   {
-    label: '会员号',
-    propName: 'vipNo',
-    width: '180px',
+    label: "会员号",
+    propName: "vipNo",
+    width: "180px",
   },
   // {
   //   label: "车辆类型",
@@ -53,22 +53,22 @@ const tableCols = refdata.columnsRef([
   //   options: carProperty,
   // },
   {
-    label: '交易金额',
-    propName: 'txnAmt',
+    label: "交易金额",
+    propName: "txnAmt",
     precision: 2,
-    width: '100px',
+    width: "100px",
   },
   {
-    label: '实付金额',
-    propName: 'payAmt',
+    label: "实付金额",
+    propName: "payAmt",
     precision: 2,
-    width: '120px',
+    width: "120px",
   },
   {
-    label: '返利金额',
-    propName: 'disctAmt',
+    label: "返利金额",
+    propName: "disctAmt",
     precision: 2,
-    width: '100px',
+    width: "100px",
   },
   // {
   //   label: "账单金额",
@@ -89,38 +89,38 @@ const tableCols = refdata.columnsRef([
   //   width:'120px'
   // },
   {
-    label: '余额',
-    propName: 'balAmt',
+    label: "余额",
+    propName: "balAmt",
     precision: 2,
-    width: '100px',
+    width: "100px",
   },
   {
-    label: '订单状态',
-    propName: 'status',
+    label: "订单状态",
+    propName: "status",
     options: transStatus,
   },
   {
-    label: '钱包编号',
-    propName: 'walletId',
-    width: '200px',
+    label: "钱包编号",
+    propName: "walletId",
+    width: "200px",
   },
   {
-    label: '银行编号',
-    propName: 'bankId',
+    label: "银行编号",
+    propName: "bankId",
   },
   {
-    label: '商户信息',
-    propName: 'mch',
-    width: '180px',
+    label: "商户信息",
+    propName: "mch",
+    width: "180px",
   },
   {
-    label: '原消费单号',
-    propName: 'srcId',
-    width: '200px',
+    label: "原消费单号",
+    propName: "srcId",
+    width: "200px",
   },
   {
-    label: '已处理金额',
-    propName: 'checkedAmt',
+    label: "已处理金额",
+    propName: "checkedAmt",
     precision: 2,
   },
   // {
@@ -128,17 +128,17 @@ const tableCols = refdata.columnsRef([
   //   propName: "category",
   // },
   {
-    label: '清算日期',
-    propName: 'clearDate',
+    label: "清算日期",
+    propName: "clearDate",
   },
   {
-    label: '手续费',
-    propName: 'fee',
+    label: "手续费",
+    propName: "fee",
     precision: 2,
   },
   {
-    label: '结算日期',
-    propName: 'settleDate',
+    label: "结算日期",
+    propName: "settleDate",
   },
   // {
   //   label: "平台订单号",
@@ -164,75 +164,75 @@ const searchFiled = refdata.itemsRef([
       isRange: true,
       showTime: true,
     },
-    label: '请求时间',
-    propName: 'txntimeRange',
+    label: "请求时间",
+    propName: "txntimeRange",
     propNames: {
-      start: 'startTime',
-      end: 'endTime',
+      start: "startTime",
+      end: "endTime",
     },
     defaultValue: txnSearchDate,
-    placeholder: '请求时间',
+    placeholder: "请求时间",
   },
   {
-    label: '机构',
+    label: "机构",
     orgSelect: {},
-    propName: 'orgCode',
-    placeholder: '请选择发放机构',
+    propName: "orgCode",
+    placeholder: "请选择发放机构",
   },
   {
     inputProps: {},
-    label: '单据号',
-    propName: 'transOrderId',
-    placeholder: '请填写单据号',
+    label: "单据号",
+    propName: "transOrderId",
+    placeholder: "请填写单据号",
   },
   {
     inputProps: {},
-    label: '订单号',
-    propName: 'orderNo',
-    placeholder: '请填写订单号',
+    label: "订单号",
+    propName: "orderNo",
+    placeholder: "请填写订单号",
   },
   {
     inputProps: {},
-    label: '钱包编号',
-    propName: 'walletId',
-    placeholder: '请填写钱包编号',
+    label: "钱包编号",
+    propName: "walletId",
+    placeholder: "请填写钱包编号",
   },
   {
     selectProps: {},
-    label: '交易类型',
-    propName: 'txnType',
-    placeholder: '请选择交易类型',
+    label: "交易类型",
+    propName: "txnType",
+    placeholder: "请选择交易类型",
   },
   {
     inputProps: {},
-    label: '银行编码',
-    propName: 'bankId',
-    placeholder: '请填写银行编码',
+    label: "银行编码",
+    propName: "bankId",
+    placeholder: "请填写银行编码",
   },
   {
     inputProps: {},
-    label: '会员号',
-    propName: 'vipNo',
-    placeholder: '请填写会员号',
+    label: "会员号",
+    propName: "vipNo",
+    placeholder: "请填写会员号",
   },
   {
     inputProps: {},
-    label: '退款原消费单号',
-    propName: 'srcId',
-    placeholder: '请填写退款原消费单号',
+    label: "退款原消费单号",
+    propName: "srcId",
+    placeholder: "请填写退款原消费单号",
   },
   {
     selectProps: {},
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     options: transStatus,
-    placeholder: '请选择状态',
+    placeholder: "请选择状态",
   },
 ]);
 const tableData = ref([] as accHisTransFace[]);
 let search = ref({} as { [key: string]: any });
-const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
-const tableColsItems = jsonTool.arrayToJson(tableCols.value, 'propName');
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
+const tableColsItems = jsonTool.arrayToJson(tableCols.value, "propName");
 
 /**
  * 获取数据相关
@@ -300,7 +300,7 @@ async function getTransType() {
 // 跳转钱包交易
 function toAccHisAcc(row: accHisTransFace) {
   router.push({
-    path: '/acc-his-acc',
+    path: "/acc-his-acc",
     query: {
       transId: row.orderNo,
     },
@@ -310,7 +310,7 @@ function toAccHisAcc(row: accHisTransFace) {
 // 跳转钱包交易
 function toAccHisAccLock(row: accHisTransFace) {
   router.push({
-    path: '/acc-his-accLock',
+    path: "/acc-his-accLock",
     query: {
       transId: row.orderNo,
     },
@@ -325,7 +325,12 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange"> </cu-action>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="accHisTrans:query"
+    >
+    </cu-action>
 
     <cu-table
       :columns="tableCols"

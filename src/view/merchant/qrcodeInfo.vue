@@ -449,30 +449,6 @@ function showQr(row: QrcodeDataFace) {
   qrUrl.value = row.qrcodeUrl;
   qrVisible.value = true;
 }
-
-// const buttons = [
-//   //
-//   {
-//     label: "二维码",
-//     name: "qrcodeInfo:qrcode",
-//     onClick: showQr,
-//     iconName: "qrcode",
-//   },
-//   {
-//     label: "修 改",
-//     name: "qrcodeInfo:edit",
-//     onClick: edit,
-//     color: "blue",
-//     iconName: "edit",
-//   },
-//   {
-//     label: "删 除",
-//     name: "qrcodeInfo:del",
-//     onClick: del,
-//     color: "red",
-//     iconName: "del",
-//   },
-// ];
 </script>
 
 
@@ -483,6 +459,7 @@ function showQr(row: QrcodeDataFace) {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="tQrcode:query"
     >
       <cu-button name="qrcodeInfo:add" type="primary" @click="add">
         新 增
@@ -497,9 +474,6 @@ function showQr(row: QrcodeDataFace) {
       :defaultExpandAll="true"
       @pagechange="getTableData"
     >
-      <!-- <template #action="{ scope }">
-        <cu-popup :actions="buttons" :scope="scope"></cu-popup>
-      </template> -->
       <template #action="{ scope }">
         <button-grp>
           <cu-button
@@ -535,6 +509,7 @@ function showQr(row: QrcodeDataFace) {
       width="500px"
       :title="form.operType ? '新增' : '修改'"
       :visible="dlgVisible"
+      :okName="form.operType ? 'tQrcode:add' : ''"
       @ok="handleOk"
       @cancel="handleCancel"
     >

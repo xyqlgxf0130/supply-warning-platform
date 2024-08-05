@@ -257,6 +257,7 @@ function del(row: BaishiCheckDataFace) {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="baishiCheck:query"
     >
       <cu-button name="baishiCheck:add" type="primary" @click="add">
         新 增

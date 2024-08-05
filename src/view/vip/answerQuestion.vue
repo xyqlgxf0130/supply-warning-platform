@@ -1,10 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
-import {
-  answerQuestionList,
-  answerDownload,
-} from "@/api/vip/answerQuestion";
+import { answerQuestionList, answerDownload } from "@/api/vip/answerQuestion";
 import { answerQuestionFace } from "@/interface/vip";
 import { isPartys } from "@/api/cfg";
 import { message } from "@/utils/ui";
@@ -25,7 +22,7 @@ const tableCols = refdata.columnsRef([
     label: "会员",
     propName: "vipNo",
     propCode: "vipName",
-    width: '250px',
+    width: "250px",
   },
   {
     label: "手机号",
@@ -132,6 +129,7 @@ function putOut() {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="partyQuestionAnswer:query"
     >
       <cu-button
         size="small"

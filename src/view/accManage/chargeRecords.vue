@@ -148,13 +148,12 @@ function searchChange(searchParams: ChargeRecordFace) {
 // 获取部门
 async function getDepartOptions() {
   const departOptions = await getDepartList<departListFace[]>();
-  searchFormItems.departNo.options =
-    departOptions.map((item) => {
-      return {
-        label: item.departName,
-        value: item.id,
-      };
-    });
+  searchFormItems.departNo.options = departOptions.map((item) => {
+    return {
+      label: item.departName,
+      value: item.id,
+    };
+  });
 }
 
 async function getBank() {
@@ -197,6 +196,7 @@ onMounted(() => {
       ref="searchForm"
       @search="searchChange"
       :isMount="false"
+      name="vipInfo:queryChargeRecords"
     >
       <cu-button
         size="small"

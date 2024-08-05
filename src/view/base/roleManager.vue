@@ -254,6 +254,9 @@ function edit(row: DataFace) {
 function del(row: DataFace) {
   Modal.confirm({
     title: "确定删除角色【" + row.roleName + "】？",
+    ext: {
+      showConfirmButton: "baseRole:deleteRole",
+    },
     onOk: () => {
       delRole({ roleId: row.roleId }).then(() => {
         message.success("删除成功");
@@ -433,7 +436,6 @@ function editDataChange(queryParams: queryParamsFace) {
  * end
  * */
 onMounted(() => {
-  getTableData();
   getOptions();
   getOrg();
 });
@@ -447,7 +449,7 @@ const buttons = [
     iconName: "edit",
   },
   {
-    name: "role:auth",
+    name: "baseRole:getCheckedMenuList",
     onClick: showAuth,
     shape: "round",
     label: "权限",
@@ -473,7 +475,11 @@ const buttons = [
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange">
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="baseRole:query"
+    >
       <cu-button name="role:add" type="primary" @click="add"> 新 增 </cu-button>
     </cu-action>
 
@@ -499,6 +505,7 @@ const buttons = [
       width="500px"
       @ok="handleOk"
       @cancel="handleCancel"
+      :okName="form.operType ? 'baseRole:addRole' : 'baseRole:updateRole'"
     >
       <cu-form :form-items="fieldData" ref="editForm"></cu-form>
     </cu-dialog>
@@ -507,16 +514,13 @@ const buttons = [
       :title="authTitle"
       :visible="authVisible"
       @ok="setAuthOk"
+      okName="baseRole:updateRoleFunc"
       @cancel="
         () => {
           authVisible = false;
         }
       "
     >
-      <!-- <el-tabs @change="getmenuOptions" v-model:activeKey="tabsModule">
-            <el-tab-pane  key="x1" tab="功能权限" ></el-tab-pane>
-            <el-tab-pane  key="x2" tab="数据范围" ></el-tab-pane>
-        </el-tabs> @change="changemenu" -->
       <role-auth :roleMenu="authFrom.menu" ref="authRef"></role-auth>
     </cu-dialog>
 
@@ -525,6 +529,7 @@ const buttons = [
       :visible="isShow"
       width="500px"
       @ok="handleDataOk"
+      okName="baseRole:updateRoleOrg"
       @cancel="handleDataCancel"
     >
       <cu-form :form-items="fieldDataAuth" ref="dataForm"></cu-form>

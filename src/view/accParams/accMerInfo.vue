@@ -524,7 +524,11 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange">
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="accMerInfo:query"
+    >
       <cu-button name="accMerInfo:add" type="primary" @click="add">
         新 增
       </cu-button>

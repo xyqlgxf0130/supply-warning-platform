@@ -149,6 +149,7 @@ function handleCancel() {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="financingUser:query"
     >
     </cu-action>
     <cu-table
@@ -178,6 +179,7 @@ function handleCancel() {
     <cu-dialog
       title="回访"
       :visible="dlgVisible"
+      okName="financingUser:followUp"
       @ok="handleOk"
       @cancel="handleCancel"
     >

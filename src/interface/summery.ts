@@ -117,3 +117,12 @@ export interface SettTransDataFace {
     ysfPatAmt: string | number
     sbPatAmt: string | number
 }
+
+export interface TroubleInvocieDataFace {
+    orgcode: string
+    orgName: string
+    txnDate: string
+    transType: string
+    txnAmtSum: string | number
+    txnCnt: string | number
+}

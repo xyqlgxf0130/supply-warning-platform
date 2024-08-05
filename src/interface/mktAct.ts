@@ -50,6 +50,7 @@ export interface MktActInfoFace {
   appId: string
   turnUrl: string
   titleImg: string
+  otherActId: string
 }
 
 export interface MartekType {
@@ -232,5 +233,56 @@ export interface MktActTypeFace {
   updName: string
   updTime: Date
 }
+
+export interface ThirdInfoFace {
+  id?: string
+  actId: string
+  actType: string
+  actName: string
+  startTime: string
+  endTime: string
+  status: string
+  actLimitType: string
+  actMark: string
+  actMarkStart: string
+  actCnt: number
+  useCnt: number
+  remainCnt: number
+  crtTime: string
+  crtName: string
+  updTime: string
+  updName: string
+  chnlId: string
+}
+
+export interface CouponInfoFace {
+  couponNo: string
+  couponName: string
+  orgCode: string
+  vipNo: string
+  actId: string
+  actSubId: string
+  couponType: string
+  faceAmt: number
+  startTime: string
+  expTime: string
+  useCondition: string
+  useSubFlag: string
+  useMultiFlag: string
+  usePriority: string
+  payAmt: number
+  merOrderNo: string
+  status: string
+  crtTime: string
+  crtName: string
+  updTime: string
+  updName: string
+  acqOrgCode: string
+  ckOrderNo: string
+  couponCnt: string
+  useCnt: string
+  otherCouponNo: string
+}
+
 
 

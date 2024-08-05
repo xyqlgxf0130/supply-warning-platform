@@ -26,9 +26,13 @@
       </div>
     </template>
     <div v-if="props.listType == 'xls'">
-      <el-button text icon="plus" :disabled="disabled">{{
-        props.placeholder
-      }}</el-button>
+      <el-button
+        text
+        icon="plus"
+        :disabled="disabled"
+        v-show="authBtn(props.name)"
+        >{{ props.placeholder }}</el-button
+      >
     </div>
     <div v-if="props.listType == 'picture-card'">
       <el-icon><Plus /></el-icon>
@@ -100,9 +104,13 @@ export default defineComponent({
 
 <script lang="ts" setup>
 import type { UploadProps, UploadUserFile } from "element-plus";
+import { usePermissionStore } from "@/store/permission";
 import { file } from "@/api/fileApi";
 const props = defineProps({
   value: {
+    type: String as any,
+  },
+  name: {
     type: String as any,
   },
   /** 大小限制 */
@@ -166,6 +174,16 @@ const props = defineProps({
   },
 });
 
+const store = usePermissionStore();
+function authBtn(name: string) {
+  //console.log("===>", name ,store.buttons[name])
+  if (!name) return true;
+  if (store.buttons[name]) {
+    return true;
+  }
+  return false;
+}
+
 const hideUploadBtn = computed(() => {
   return uploadValue.value.length >= props.maxCount;
 });
@@ -226,7 +244,6 @@ const getListType = computed(() => {
 });
 
 const beforeUpload = (file: any) => {
-  console.log("beforeUpload===>", file);
   let fileType = props.fileType;
   let isFileType = true;
   if (props.fileType.indexOf("image") > -1)
@@ -285,7 +302,7 @@ function handleUpload(uploadInfo: any) {
               if (img.status == "success") {
                 images.push(img.url as string);
               }
-            }  
+            }
             images.push(res0.detail);
             // console.log('images:', images.toString())
             emits("update:value", JSON.stringify(images));

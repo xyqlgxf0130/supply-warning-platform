@@ -26,6 +26,7 @@ export interface vipInfoFace {
     menuInfo: any
     auditType: any
     auditLevel: any
+    partyDepartNo: string
 }
 
 // 表格数据

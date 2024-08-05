@@ -362,6 +362,7 @@ onMounted(() => {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="trans:query"
     >
       <cu-button type="primary" @click="putOut"> 导 出 </cu-button>
     </cu-action>

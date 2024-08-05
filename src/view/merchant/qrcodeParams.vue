@@ -257,6 +257,7 @@ function del(row: QrcodeParamsDataFace) {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="tBrowserHeader:query"
     >
       <cu-button name="qrcodeParams:add" type="primary" @click="add">
         新 增

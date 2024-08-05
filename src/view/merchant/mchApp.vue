@@ -1,112 +1,117 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { appTypeStr } from '@/api/cfg';
-import { mchAppList, addMchApp, editMchApp, delMchApp } from '@/api/merchant/mchApp';
-import { mchAppDataFace } from '@/interface/merchant';
-import { message, Modal } from '@/utils/ui';
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { appTypeStr } from "@/api/cfg";
+import {
+  mchAppList,
+  addMchApp,
+  editMchApp,
+  delMchApp,
+} from "@/api/merchant/mchApp";
+import { mchAppDataFace } from "@/interface/merchant";
+import { message, Modal } from "@/utils/ui";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: '机构',
-    propName: 'orgCode',
-    propCode: 'orgName',
-    width: '200px',
+    label: "机构",
+    propName: "orgCode",
+    propCode: "orgName",
+    width: "200px",
   },
   {
-    label: 'APP类型',
-    propName: 'appType',
+    label: "APP类型",
+    propName: "appType",
     options: appTypeStr,
-    width: '100px',
+    width: "100px",
   },
   {
-    label: '支付参数',
-    propName: 'appParam',
+    label: "支付参数",
+    propName: "appParam",
     overflow: true,
   },
   {
-    label: '备注',
-    propName: 'memo',
+    label: "备注",
+    propName: "memo",
   },
   {
-    label: '更新时间',
-    propName: 'updTime',
+    label: "更新时间",
+    propName: "updTime",
   },
   {
-    label: '更新人',
-    propName: 'updName',
+    label: "更新人",
+    propName: "updName",
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: '机构',
+    label: "机构",
     orgSelect: {},
-    propName: 'orgCode',
-    placeholder: '请选择机构',
+    propName: "orgCode",
+    placeholder: "请选择机构",
   },
   {
     selectProps: {},
-    label: 'appId类型',
-    propName: 'appType',
+    label: "appId类型",
+    propName: "appType",
     options: appTypeStr,
-    placeholder: '请选择appId类型',
+    placeholder: "请选择appId类型",
   },
   {
     inputProps: {},
-    label: '支付参数',
-    propName: 'appParam',
-    placeholder: '请填写支付参数',
+    label: "支付参数",
+    propName: "appParam",
+    placeholder: "请填写支付参数",
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: '机构名称',
+    label: "机构名称",
     orgSelect: {},
-    propName: 'orgCode',
-    placeholder: '请选择机构名称',
+    propName: "orgCode",
+    placeholder: "请选择机构名称",
     rules: [
       {
         required: true,
-        message: '请选择机构名称',
+        message: "请选择机构名称",
       },
     ],
     span: 24,
   },
   {
-    label: 'APP类型',
+    label: "APP类型",
     selectProps: {},
-    propName: 'appType',
-    placeholder: '请选择APP类型',
+    propName: "appType",
+    placeholder: "请选择APP类型",
     options: appTypeStr,
     rules: [
       {
         required: true,
-        message: '请输入APP类型',
+        message: "请输入APP类型",
       },
     ],
     span: 24,
   },
   {
-    type: 'textarea',
-    label: '支付参数',
-    propName: 'appParam',
-    placeholder: '请输入支付参数',
+    type: "textarea",
+    label: "支付参数",
+    propName: "appParam",
+    placeholder: "请输入支付参数",
     rules: [
       {
         required: true,
-        message: '请输入支付参数',
+        message: "请输入支付参数",
       },
     ],
     span: 24,
   },
   {
-    type: 'textarea',
-    label: '备注',
-    propName: 'memo',
-    placeholder: '请输入备注',
+    type: "textarea",
+    label: "备注",
+    propName: "memo",
+    placeholder: "请输入备注",
   },
 ]);
 
@@ -141,8 +146,8 @@ function searchChange(searchParams: mchAppDataFace) {
 }
 
 function edit(row: mchAppDataFace) {
-  fieldData.value.forEach(item => {
-    if (item.propName == 'orgCode') {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "orgCode") {
       item.disabled = true;
     }
   });
@@ -165,8 +170,8 @@ function edit(row: mchAppDataFace) {
 }
 
 function add() {
-  fieldData.value.forEach(item => {
-    if (item.propName == 'orgCode') {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "orgCode") {
       item.disabled = false;
     }
   });
@@ -197,17 +202,17 @@ function editFormChange(queryParams: mchAppDataFace) {
   let params = Object.assign(queryParams, form.value);
   if (form.value.operType) {
     delete params.id;
-    addMchApp(params).then(res => {
+    addMchApp(params).then((res) => {
       dlgVisible.value = false;
-      message.success('新增成功');
+      message.success("新增成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
     });
   } else {
-    editMchApp(params.id, params).then(res => {
+    editMchApp(params.id, params).then((res) => {
       dlgVisible.value = false;
-      message.success('修改成功');
+      message.success("修改成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -218,10 +223,10 @@ function editFormChange(queryParams: mchAppDataFace) {
 //删除操作
 function del(row: mchAppDataFace) {
   Modal.confirm({
-    title: '确定删除操作？',
+    title: "确定删除操作？",
     onOk() {
       delMchApp(row.id).then(() => {
-        message.success('删除成功');
+        message.success("删除成功");
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -234,19 +239,62 @@ function del(row: mchAppDataFace) {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-      <cu-button name="mchApp:add" type="primary" @click="add"> 新 增 </cu-button>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+      name="tMchApp:query"
+    >
+      <cu-button name="mchApp:add" type="primary" @click="add">
+        新 增
+      </cu-button>
     </cu-action>
-    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+    <cu-table
+      :columns="tableCols"
+      actionWidth="120px"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="getTableData"
+    >
       <template #action="{ scope }">
         <button-grp>
-          <cu-button @click="edit(scope)" size="small" shape="round" name="mchApp:edit" iconName="edit" color="blue"> </cu-button>
-          <cu-button @click="del(scope)" size="small" shape="round" name="mchApp:del" iconName="del" color="red"> </cu-button>
+          <cu-button
+            @click="edit(scope)"
+            size="small"
+            shape="round"
+            name="mchApp:edit"
+            iconName="edit"
+            color="blue"
+          >
+          </cu-button>
+          <cu-button
+            @click="del(scope)"
+            size="small"
+            shape="round"
+            name="mchApp:del"
+            iconName="del"
+            color="red"
+          >
+          </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog width="500px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
-      <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="120px"> </cu-form>
+    <cu-dialog
+      width="500px"
+      :title="form.operType ? '新增' : '修改'"
+      :visible="dlgVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+    >
+      <cu-form
+        :form-items="fieldData"
+        ref="editForm"
+        :span="24"
+        labelWidth="120px"
+      >
+      </cu-form>
     </cu-dialog>
   </div>
 </template>

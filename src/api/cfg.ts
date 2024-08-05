@@ -124,15 +124,16 @@ export const couponsType = [
 //券状态
 export const couponsStatus = [
   { value: "O", label: '初始', color: '' },
-  { value: "R", label: '准备完成', color: '' },
+  { value: "R", label: '准备完成', color: 'green' },
   { value: "T", label: '交易中', color: '' },
-  { value: "S", label: '成功', color: '' },
-  { value: "N", label: '未知', color: '' },
-  { value: "U", label: '未知', color: '' },
-  { value: "E", label: '失败', color: '' },
-  { value: "C", label: '订单关闭', color: '' },
-  { value: "CK", label: '已核销', color: '' },
-  { value: "P", label: '退款中', color: '' },
+  { value: "S", label: '成功', color: 'green' },
+  { value: "N", label: '未知', color: 'gray' },
+  { value: "U", label: '未知', color: 'gray' },
+  { value: "E", label: '失败', color: 'red' },
+  { value: "C", label: '订单关闭', color: 'gray' },
+  { value: "CK", label: '已核销', color: 'green' },
+  { value: "P", label: '退款中', color: 'orange' },
+  { value: "F", label: '被禁止', color: 'red' },
 ]
 
 //券的适用状态
@@ -699,6 +700,17 @@ export const isFollowUps = [
   { value: '2', label: '是', color: 'green' },
 ]
 
+export const otherActTypes = [
+  { value: '01', label: '精准营销', color: 'blue' },
+  { value: '02', label: '优惠券', color: 'green' },
+  { value: '03', label: '立减', color: 'red' },
+]
+
+export const otherStatus = [
+  { value: 'O', label: '初始', color: 'blue' },
+  { value: 'S', label: '启用', color: 'green' },
+  { value: 'F', label: '禁用', color: 'red' },
+]
 
 // ---------上面为新的---------------分割-------------------
 
@@ -831,6 +843,11 @@ export const idType = [
 export const whetherTypes = [
   { value: "1", label: '是', color: 'blue' },
   { value: "2", label: '否', color: 'red' },
+]
+
+export const departFlags = [
+  { value: "1", label: '部门', color: 'blue' },
+  { value: "2", label: '党支部', color: 'red' },
 ]
 
 

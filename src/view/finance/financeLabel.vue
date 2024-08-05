@@ -203,6 +203,7 @@ function del(row: LabelFace) {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="financingLabel:query"
     >
       <cu-button name="financeLabel:add" type="primary" @click="add">
         新 增

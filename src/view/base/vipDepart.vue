@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from "vue";
 import { refdata } from "@/hooks/refdata";
-import { whetherTypes } from "@/api/cfg";
+import { whetherTypes, departFlags } from "@/api/cfg";
 import {
   vipDepartList,
   departTreeList,
@@ -104,6 +104,20 @@ const fieldData = refdata.itemsRef([
     span: 24,
   },
   {
+    selectProps: {},
+    label: "部门类型",
+    propName: "departFlag",
+    options: departFlags,
+    placeholder: "请选择部门类型",
+    rules: [
+      {
+        required: true,
+        message: "请选择部门类型",
+      },
+    ],
+    span: 24,
+  },
+  {
     inputProps: {},
     label: "部门编号",
     propName: "departNo",
@@ -196,6 +210,7 @@ function add(row: vipDepartFace) {
       editForm.value.setFormVal({
         parentId: row.departNo,
         parentPath: row.path,
+        parentNo: row.id,
       });
     }
   });
@@ -207,8 +222,18 @@ function edit(row: vipDepartFace) {
       item.disabled = true;
     }
   });
-  let { id, orgCode, departName, departNo, departDis, bankId, parentId, path } =
-    row;
+  let {
+    id,
+    orgCode,
+    departName,
+    departNo,
+    departDis,
+    bankId,
+    parentId,
+    path,
+    parentNo,
+    departFlag,
+  } = row;
   form.value = {
     operType: false,
     id,
@@ -224,6 +249,8 @@ function edit(row: vipDepartFace) {
         bankId,
         parentId,
         path,
+        parentNo,
+        departFlag,
       });
     }
   });
@@ -287,7 +314,7 @@ function del(row: vipDepartFace) {
 }
 
 function downTmpXls() {
-  downloadTemp("vipDepartImport.xlsx", "部门批量导入模版");
+  downloadTemp("vipDepartImport", "部门批量导入模版");
 }
 
 function preVipDepart(uploadInfo: any) {

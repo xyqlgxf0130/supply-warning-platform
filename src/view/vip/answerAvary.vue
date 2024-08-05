@@ -2,8 +2,8 @@
 import { ref, onMounted, reactive } from "vue";
 import { refdata } from "@/hooks/refdata";
 import { answerAvary, cycleList } from "@/api/vip/answerQuestion";
-import { vipDepartList } from '@/api/base/vipDepart';
-import { vipDepartFace } from '@/interface/baseuserFace';
+import { vipDepartList } from "@/api/base/vipDepart";
+import { vipDepartFace } from "@/interface/baseuserFace";
 import { answerQuestionFace } from "@/interface/vip";
 import { message, Modal } from "@/utils/ui";
 import datetool from "@/utils/dateTool";
@@ -76,30 +76,30 @@ const searchFiled = refdata.itemsRef([
 ]);
 const sumCols = refdata.columnsRef([
   {
-    label: '总人数',
-    propName: 'sumAmt',
+    label: "总人数",
+    propName: "sumAmt",
   },
 ]);
 
 const tableData = ref([] as answerQuestionFace[]);
 let search = ref({} as { [key: string]: any });
 const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
-const other:any = reactive({})
+const other: any = reactive({});
 async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
   let data = await cycleList<answerQuestionFace>(search.value, params);
   tableData.value = data.rows;
-  other.sumAmt = data.showCol
+  other.sumAmt = data.showCol;
   pageOptions.total = data.total;
   loading.value = false;
 }
 
 // 获取部门
 async function getDepartOptions() {
-  let params = { pageSize:99, page: 1 };
-  const departOptions = await vipDepartList<vipDepartFace>({},params);
+  let params = { pageSize: 99, page: 1 };
+  const departOptions = await vipDepartList<vipDepartFace>({}, params);
   searchFormItems.departNo.options = departOptions.rows.map((item) => {
     return {
       label: item.departName,
@@ -141,6 +141,7 @@ onMounted(() => {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="partyQuestionAnswer:queryDetial"
     >
       <cu-button
         size="small"

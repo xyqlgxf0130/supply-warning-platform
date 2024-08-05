@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref, onMounted } from "vue";
-import { countByPosTeller,Download } from "@/api/summery/index"; //接口
+import { countByPosTeller, Download } from "@/api/summery/index"; //接口
 import { PosTellerDataFace } from "@/interface/summery";
 import { queryShopList } from "@/api/merchant/shop";
 import { ShopDataFace } from "@/interface/merchant";
@@ -47,18 +47,18 @@ const tableCols = refdata.columnsRef([
   },
 ]);
 const searchFiled = refdata.itemsRef([
-{
+  {
     datePicker: {
       isRange: true,
       showTime: false,
     },
-    label: '交易日期',
-    propName: 'txntimeRange',
+    label: "交易日期",
+    propName: "txntimeRange",
     propNames: {
-      start: 'startTime',
-      end: 'endTime',
+      start: "startTime",
+      end: "endTime",
     },
-    placeholder: '交易日期',
+    placeholder: "交易日期",
   },
   {
     selectProps: {},
@@ -113,8 +113,8 @@ function searchChange(searchParams: PosTellerDataFace) {
   getTableData();
 }
 
-function searchReset(){
-  search.value = {}
+function searchReset() {
+  search.value = {};
 }
 
 onMounted(() => {
@@ -123,11 +123,9 @@ onMounted(() => {
 
 // 导出
 function putOut() {
-  Download("/xls/exportByPosTeller", search.value, "操作员汇总").then(
-    () => {
-      message.success("导出成功");
-    }
-  );
+  Download("/xls/exportByPosTeller", search.value, "操作员汇总").then(() => {
+    message.success("导出成功");
+  });
 }
 </script>
 
@@ -138,8 +136,9 @@ function putOut() {
       @search="searchChange"
       ref="searchForm"
       @reset="searchReset"
+      name="statisticsOrder:countByPosTeller"
     >
-    <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
+      <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"

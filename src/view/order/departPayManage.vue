@@ -203,7 +203,11 @@ function del(row: DepartPayFace) {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange">
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="vipDepartyPay:query"
+    >
       <cu-button name="departPay:add" type="primary" @click="add">
         新增
       </cu-button>

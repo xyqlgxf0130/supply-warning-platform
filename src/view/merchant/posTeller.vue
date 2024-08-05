@@ -195,39 +195,58 @@ function getMerNo(e: string) {
   getPosNoData();
 }
 
-function getPos(e: string){
-  shopNo.value = e
-  getPosNoData()
+function getPos(e: string) {
+  shopNo.value = e;
+  getPosNoData();
 }
 
 async function searchPosNoData(query?: string) {
-  await getOptionsData('pos',searchItems.posNo, posInfoList,searchOrgCode.value,query);
+  await getOptionsData(
+    "pos",
+    searchItems.posNo,
+    posInfoList,
+    searchOrgCode.value,
+    query
+  );
 }
 
 async function getShopNoData(query?: string) {
-  await getOptionsData('shop',actFormItems.shopNo, shopList,orgCode.value,query);
+  await getOptionsData(
+    "shop",
+    actFormItems.shopNo,
+    shopList,
+    orgCode.value,
+    query
+  );
 }
 
 async function getPosNoData(query?: string) {
-  await getOptionsData('pos',actFormItems.posNo, posInfoList,orgCode.value,query,shopNo.value);
+  await getOptionsData(
+    "pos",
+    actFormItems.posNo,
+    posInfoList,
+    orgCode.value,
+    query,
+    shopNo.value
+  );
 }
 
 async function getOptionsData(
-  type:string,
+  type: string,
   optionsItem: any,
   apiFunction: Function,
   orgCodeValue: string,
   query?: string,
-  shopNoValue?: string,
+  shopNoValue?: string
 ) {
   const options = await apiFunction(
-    { orgCode: orgCodeValue, [type + 'Name']: query,shopNo: shopNoValue },
+    { orgCode: orgCodeValue, [type + "Name"]: query, shopNo: shopNoValue },
     { page: 1, pageSize: 20 }
   );
   optionsItem.options = options.rows.map((item: any) => {
     return {
-      label: item[type + 'Name'],
-      value: item[type + 'No'],
+      label: item[type + "Name"],
+      value: item[type + "No"],
     };
   });
 }
@@ -245,8 +264,8 @@ async function getTableData() {
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
-  searchOrgCode.value = ''
-  orgCode.value = ''
+  searchOrgCode.value = "";
+  orgCode.value = "";
 }
 
 function searchChange(searchParams: object) {
@@ -347,7 +366,7 @@ async function edit(row: posTellerDataFace) {
         break;
     }
   });
-  let { id, tellerName, tellerNo, posNo, pwd, shopNo,orgCode } = row;
+  let { id, tellerName, tellerNo, posNo, pwd, shopNo, orgCode } = row;
   form.value = {
     operType: false,
     id,
@@ -386,7 +405,11 @@ function del(row: posTellerDataFace) {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange">
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="tPosTeller:query"
+    >
       <cu-button name="posTeller:add" type="primary" icon="plus" @click="add"
         >新增</cu-button
       >

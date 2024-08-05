@@ -114,6 +114,7 @@ function searchChange(searchParams: ConsulteLogFace) {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="financingUserLog:query"
     >
     </cu-action>
     <cu-table

@@ -1,69 +1,69 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { carProperty, vipStatus, moneyTypes } from '@/api/cfg';
-import { userWalletInfoList, walletDownload } from '@/api/merchant/userWallet';
-import { userWalletInfoDataFace } from '@/interface/merchant';
-import { useRouter } from 'vue-router';
-import { message, Modal } from '@/utils/ui';
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { carProperty, vipStatus, moneyTypes } from "@/api/cfg";
+import { userWalletInfoList, walletDownload } from "@/api/merchant/userWallet";
+import { userWalletInfoDataFace } from "@/interface/merchant";
+import { useRouter } from "vue-router";
+import { message, Modal } from "@/utils/ui";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const router = useRouter();
 const tableCols = refdata.columnsRef([
   {
-    label: '机构',
-    propName: 'orgCode',
-    propCode: 'orgName',
-    width: '280px',
+    label: "机构",
+    propName: "orgCode",
+    propCode: "orgName",
+    width: "280px",
   },
   {
-    label: '钱包名称',
-    propName: 'name',
-    width: '110px',
+    label: "钱包名称",
+    propName: "name",
+    width: "110px",
   },
   {
-    label: '钱包类型',
-    propName: 'type',
+    label: "钱包类型",
+    propName: "type",
     options: moneyTypes,
-    width: '110px',
+    width: "110px",
   },
   {
-    label: '用户编号',
-    propName: 'vipNo',
-    propCode:'realName',
-    width: '280px',
+    label: "用户编号",
+    propName: "vipNo",
+    propCode: "realName",
+    width: "280px",
   },
   {
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     options: vipStatus,
-    width: '80px',
+    width: "80px",
   },
   {
-    label: '钱包编号',
-    propName: 'id',
-    width: '180px',
+    label: "钱包编号",
+    propName: "id",
+    width: "180px",
   },
   {
-    label: '银行编号',
-    propName: 'bankId',
-    width: '120px',
+    label: "银行编号",
+    propName: "bankId",
+    width: "120px",
   },
   {
-    label: '累计充值',
-    propName: 'chargeAmt',
+    label: "累计充值",
+    propName: "chargeAmt",
     precision: 2,
   },
   {
-    label: '累计消费',
-    propName: 'saleAmt',
+    label: "累计消费",
+    propName: "saleAmt",
     precision: 2,
   },
   {
-    label: '手机号',
-    propName: 'phone',
-    width: '200px',
+    label: "手机号",
+    propName: "phone",
+    width: "200px",
   },
   // {
   //   label: "营销活动编号",
@@ -133,28 +133,28 @@ const tableCols = refdata.columnsRef([
   //   propName: "timeNum",
   // },
   {
-    label: '更新人',
-    propName: 'updName',
-    width: '180px',
+    label: "更新人",
+    propName: "updName",
+    width: "180px",
   },
   {
-    label: '更新时间',
-    propName: 'updTime',
-    width: '180px',
+    label: "更新时间",
+    propName: "updTime",
+    width: "180px",
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: '机构',
+    label: "机构",
     orgSelect: {},
-    propName: 'issuId',
-    placeholder: '请选择机构',
+    propName: "issuId",
+    placeholder: "请选择机构",
   },
   {
     inputProps: {},
-    label: '钱包名称',
-    propName: 'name',
-    placeholder: '请填写钱包名称',
+    label: "钱包名称",
+    propName: "name",
+    placeholder: "请填写钱包名称",
   },
   // {
   //   inputProps: {},
@@ -164,22 +164,22 @@ const searchFiled = refdata.itemsRef([
   // },
   {
     inputProps: {},
-    label: '用户编号',
-    propName: 'vipNo',
-    placeholder: '请填写用户编号',
+    label: "用户编号",
+    propName: "vipNo",
+    placeholder: "请填写用户编号",
   },
   {
     selectProps: {},
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     options: vipStatus,
-    placeholder: '请选择状态',
+    placeholder: "请选择状态",
   },
   {
     inputProps: {},
-    label: '手机号',
-    propName: 'phone',
-    placeholder: '请填写手机号',
+    label: "手机号",
+    propName: "phone",
+    placeholder: "请填写手机号",
   },
   // {
   //   inputProps: {},
@@ -196,7 +196,10 @@ async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await userWalletInfoList<userWalletInfoDataFace>(search.value, params);
+  let data = await userWalletInfoList<userWalletInfoDataFace>(
+    search.value,
+    params
+  );
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
@@ -220,7 +223,7 @@ function searchChange(searchParams: userWalletInfoDataFace) {
 // 跳转钱包交易
 function toTrans(row: userWalletInfoDataFace) {
   router.push({
-    path: '/trans',
+    path: "/trans",
     query: {
       walletId: row.id,
     },
@@ -228,7 +231,7 @@ function toTrans(row: userWalletInfoDataFace) {
 }
 function toAcc(row: userWalletInfoDataFace) {
   router.push({
-    path: '/user-account',
+    path: "/userAccount",
     query: {
       walletId: row.id,
     },
@@ -236,23 +239,54 @@ function toAcc(row: userWalletInfoDataFace) {
 }
 
 function putOut() {
-  let exportPage = 'xls/exportAccUserWalletInfo';
-  walletDownload(exportPage, search.value, '用户钱包汇总').then(() => {
-    message.success('导出成功');
+  let exportPage = "xls/exportAccUserWalletInfo";
+  walletDownload(exportPage, search.value, "用户钱包汇总").then(() => {
+    message.success("导出成功");
   });
 }
 </script>
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-      <cu-button type="primary" @click="putOut" name="acc:export"> 导 出 </cu-button>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+      name="userWalletInfo:query"
+    >
+      <cu-button type="primary" @click="putOut" name="acc:export">
+        导 出
+      </cu-button>
     </cu-action>
-    <cu-table :columns="tableCols" actionWidth="180px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+    <cu-table
+      :columns="tableCols"
+      actionWidth="180px"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="getTableData"
+    >
       <template #action="{ scope }" v-if="true">
         <button-grp style="display: flex; justify-content: center">
-          <cu-button @click="toAcc(scope)" color="#3366FF" shape="round" size="small" icon-name="acc:payAmt" label="账户" />
-          <cu-button @click="toTrans(scope)" color="#3366FF" shape="round" size="small" icon-name="eye" name="acc:order" label="交易"> </cu-button>
+          <cu-button
+            @click="toAcc(scope)"
+            color="#3366FF"
+            shape="round"
+            size="small"
+            icon-name="acc:payAmt"
+            label="账户"
+          />
+          <cu-button
+            @click="toTrans(scope)"
+            color="#3366FF"
+            shape="round"
+            size="small"
+            icon-name="eye"
+            name="acc:order"
+            label="交易"
+          >
+          </cu-button>
         </button-grp>
       </template>
     </cu-table>

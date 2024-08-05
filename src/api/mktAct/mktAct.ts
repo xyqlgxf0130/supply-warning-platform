@@ -23,6 +23,16 @@ export function addMktAct<T>(data: object) {
   )
 }
 
+export function actPre<T>(data: object) {
+  return request<T>(
+    {
+      url: "mktActInfo/actPre",
+      method: "post",
+      data,
+    }
+  )
+}
+
 export function editMktAct(id: string, data: object) {
   return request(
     {
@@ -67,7 +77,7 @@ export function addReduce<T>(data: object) {
   )
 }
 
-export function editReduce(data: object,id?: string) {
+export function editReduce(data: object, id?: string) {
   return request(
     {
       url: `mktRandomRedu/${id}`,
@@ -263,6 +273,114 @@ export function delActType(id: string) {
   )
 }
 
+
+// 第三方活动
+export function getOtherInfo<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "mktOtheractCycle/query",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
+export function addOther<T>(data: object) {
+  return request<T>(
+    {
+      url: "mktOtheractCycle",
+      method: "post",
+      data,
+    }
+  )
+}
+
+export function editOther(data: object, id?: string) {
+  return request(
+    {
+      url: `mktOtheractCycle/${id}`,
+      method: "PUT",
+      data,
+    }
+  )
+}
+
+export function delOther(id?: string) {
+  return request(
+    {
+      url: `mktOtheractCycle/${id}`,
+      method: "DELETE",
+    }
+  )
+}
+
+export function otherActNum<T>(data: object) {
+  return request<T>(
+    {
+      url: "mktOtheractCycle/otherActNum",
+      method: "post",
+      data,
+    }
+  )
+}
+
+// 优惠券
+export function otherCouponInfo<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "vipCouponPre/query",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
+export function delCoupon<T>(data: object) {
+  return request<T>(
+    {
+      url: "vipCouponPre/deleteCoupon",
+      method: "post",
+      data,
+    }
+  )
+}
+
+export function downloadCoupon<T>(data: object) {
+  return request<T>(
+    {
+      url: "vipCouponPre/downloadCoupon",
+      method: "post",
+      data,
+    }
+  )
+}
+
+export function getUnionCoupon<T>(data: object) {
+  return request<T>(
+    {
+      url: "vipCouponPre/getUnionCoupon",
+      method: "post",
+      data,
+    }
+  )
+}
+
 export function uploadImage(data: FormData, params: any, url = '/file/uploadImage') {
+  return file.upload(data, params, url)
+}
+
+export function downloadTemp(fileName: any, saveName: string) {
+  file.download('/xls/downloadTemp?fileName=' + fileName, saveName)
+}
+
+// 导出
+export function couponDownload(url: string, params: any, saveFile: string) {
+  return file.export(url, params, saveFile)
+}
+
+// 批量导入/新增
+export function upload(data: FormData, params?: any, url = '/vipCouponPre/batch') {
   return file.upload(data, params, url)
 }

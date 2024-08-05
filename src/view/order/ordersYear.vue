@@ -214,7 +214,7 @@ const buttons = [
     },
   },
   {
-    name: "ordersYear:query",
+    name: "tOrder:queryOrder",
     label: "查  询",
     onClick: handleLookup,
     color: "blue",

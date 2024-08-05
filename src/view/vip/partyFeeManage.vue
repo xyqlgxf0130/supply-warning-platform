@@ -76,7 +76,9 @@ const fieldData = refdata.itemsRef([
     label: "支部名称",
     propName: "departNo",
     placeholder: "请选择支部名称",
-    departmentSelect: {},
+    departmentSelect: {
+      departFlag: "2",
+    },
     rules: [
       {
         required: true,
@@ -166,7 +168,9 @@ const fieldData = refdata.itemsRef([
 const searchFiled = refdata.itemsRef([
   {
     label: "党支部",
-    departmentSelect: {},
+    departmentSelect: {
+      departFlag: "2",
+    },
     propName: "departNo",
     placeholder: "请选择党支部",
     onChange: selectDepSearch,
@@ -351,7 +355,7 @@ function handleCancel() {
 }
 
 function downTmpXls() {
-  downloadTemp("vipPartyFee.xlsx", "党费批量导入模版");
+  downloadTemp("vipPartyFee", "党费批量导入模版");
 }
 
 function preQuestion(uploadInfo: any) {
@@ -386,7 +390,7 @@ function del(row: PartyFeeDataFace) {
 async function getFormVipData(query?: string) {
   if (query) {
     const vipList: any = await vipInfoList<vipInfoFace>(
-      { departNo: departNoForm.value, vipName: query },
+      { partyDepartNo: departNoForm.value, vipName: query },
       { page: 1, pageSize: 20 }
     );
     fieldFormItems.vipNo.options = vipList.rows.map((item: any) => {
@@ -430,6 +434,7 @@ function bill(row: PartyFeeDataFace) {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="partyFee:query"
     >
       <cu-button name="partyFee:add" type="primary" @click="add">
         新 增
@@ -444,7 +449,7 @@ function bill(row: PartyFeeDataFace) {
         :show-file-list="false"
         style="margin-right: 10px; float: left"
       >
-        <cu-button size="small" type="primary" name="partyFee:import"
+        <cu-button size="small" type="primary" name="partyFee:batch"
           >批量新增</cu-button
         >
       </el-upload>

@@ -209,6 +209,7 @@ let print = reactive({
       @search="searchChange"
       ref="searchForm"
       @reset="searchReset"
+      name="statisticsOrder:settTransDate"
     >
       <cu-button v-print="print" type="primary">打印</cu-button>
       <cu-button size="small" type="primary" @click="putOut">导出</cu-button>

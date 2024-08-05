@@ -3,7 +3,7 @@ import { onMounted, ref } from "vue";
 import { refdata } from "@/hooks/refdata";
 import { accRptMchSettleList } from "@/api/accountManage/accountManage"; //接口
 import { accRptMchSettleFace } from "@/interface/accountManage";
-import { settleStatus } from "@/api/cfg"
+import { settleStatus } from "@/api/cfg";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -43,7 +43,7 @@ const tableCols = refdata.columnsRef([
   {
     label: "结算状态",
     propName: "settleStatus",
-    options:settleStatus
+    options: settleStatus,
   },
   {
     label: "更新人",
@@ -99,7 +99,10 @@ async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await accRptMchSettleList<accRptMchSettleFace>(search.value, params);
+  let data = await accRptMchSettleList<accRptMchSettleFace>(
+    search.value,
+    params
+  );
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
@@ -117,14 +120,18 @@ function searchChange(searchParams: object) {
   getTableData();
 }
 
-onMounted(() => {
-});
+onMounted(() => {});
 </script>
 
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange"> </cu-action>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="accRptMchSettle:query"
+    >
+    </cu-action>
 
     <cu-table
       :columns="tableCols"

@@ -400,7 +400,7 @@ function searchAct(row: OrderPreFace) {
 
 const buttons = [
   {
-    name: "orderPre:search",
+    name: "orderPre:queryOrderPre",
     label: "查询",
     onClick: searchAct,
     iconName: "search",
@@ -427,7 +427,7 @@ const buttons = [
     },
   },
   {
-    name: "orderPre:refund",
+    name: "orderP:refund",
     label: "退款申请",
     onClick: refund,
     iconName: "refund",
@@ -463,6 +463,7 @@ const buttons = [
       @search="searchChange"
       ref="searchForm"
       :showCount="15"
+      name="orderPre:query"
     >
       <cu-button name="orderPre:add" type="primary" @click="add">
         收款金额
@@ -486,6 +487,7 @@ const buttons = [
       width="600px"
       :title="form.operType ? '收款金额' : '修改'"
       :visible="dlgVisible"
+      :okName="form.operType ? 'orderPre:addPre' : 'orderPre:editPre'"
       @ok="handleOk"
       @cancel="handleCancel"
     >
@@ -495,6 +497,7 @@ const buttons = [
       width="600px"
       title="退款申请"
       :visible="isShow"
+      okName="orderPre:refund"
       @ok="refundOk"
       @cancel="refundCancel"
     >
@@ -510,6 +513,8 @@ const buttons = [
       @ok="auditOk"
       @cancel="handleCancel"
       @slotFun="auditCancel"
+      okName="orderPre:refundAudit"
+      slotName="orderPre:refundAudit"
     >
       <cu-form :form-items="auditData" ref="auditForm" :span="24"> </cu-form>
     </cu-dialog>

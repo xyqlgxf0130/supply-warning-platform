@@ -236,7 +236,11 @@ function del(row: FeeTypeDataFace) {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange">
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="feeType:query"
+    >
       <cu-button name="feeType:add" type="primary" icon="plus" @click="add"
         >新增</cu-button
       >

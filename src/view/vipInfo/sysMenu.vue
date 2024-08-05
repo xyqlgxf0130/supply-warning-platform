@@ -1,256 +1,261 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { openType, whetherTypes, menuTypes,displayList } from '@/api/cfg';
-import { sysMenuList, addSysMenu, editSysMenu, delSysMenu } from '@/api/basicInformation/sysMenu';
-import { sysMenuDataFace } from '@/interface/basicInformation';
-import { uploadImage } from '@/api/basicInformation/img';
-import jsonTool from '@/utils/jsonTool';
-import { message, Modal } from '@/utils/ui';
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { openType, whetherTypes, menuTypes, displayList } from "@/api/cfg";
+import {
+  sysMenuList,
+  addSysMenu,
+  editSysMenu,
+  delSysMenu,
+} from "@/api/basicInformation/sysMenu";
+import { sysMenuDataFace } from "@/interface/basicInformation";
+import { uploadImage } from "@/api/basicInformation/img";
+import jsonTool from "@/utils/jsonTool";
+import { message, Modal } from "@/utils/ui";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: '机构',
-    propName: 'orgCode',
-    propCode: 'orgName',
-    width: '200px',
+    label: "机构",
+    propName: "orgCode",
+    propCode: "orgName",
+    width: "200px",
   },
   {
-    label: '菜单名称',
-    propName: 'menuName',
+    label: "菜单名称",
+    propName: "menuName",
   },
   {
-    label: '菜单类型',
-    propName: 'menuType',
+    label: "菜单类型",
+    propName: "menuType",
     options: menuTypes,
-    width: '180px',
+    width: "180px",
   },
   {
-    label: '菜单路径',
-    propName: 'menuPath',
-    width: '250px',
+    label: "菜单路径",
+    propName: "menuPath",
+    width: "250px",
     overflow: true,
   },
   {
-    label: '菜单图片',
-    propName: 'menuImg',
+    label: "菜单图片",
+    propName: "menuImg",
     imageProps: true, //是否是图片
     // preview: true, // 图片是否预览
     span: 2,
   },
   {
-    label: '会员权限',
-    propName: 'isDisplay',
+    label: "会员权限",
+    propName: "isDisplay",
     options: displayList,
   },
   {
-    label: '优先级',
-    propName: 'priority',
+    label: "优先级",
+    propName: "priority",
   },
   {
-    label: 'appId',
-    propName: 'appId',
+    label: "appId",
+    propName: "appId",
     overflow: true,
   },
   {
-    label: '会员权益类型',
-    propName: 'vipRightsType',
+    label: "会员权益类型",
+    propName: "vipRightsType",
     options: whetherTypes,
   },
   {
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     options: openType,
     switchProps: {
-      name: 'sysMenu:switch',
+      name: "sysMenu:switch",
       onChange: statusChg,
-      title: (scope: any) => (scope.status == '1' ? '停用' : '启用'),
+      title: (scope: any) => (scope.status == "1" ? "停用" : "启用"),
     },
-    width: '100px',
+    width: "100px",
   },
   {
-    label: '更新人',
-    propName: 'updName',
-    width: '100px',
+    label: "更新人",
+    propName: "updName",
+    width: "100px",
   },
   {
-    label: '更新时间',
-    propName: 'updTime',
-    width: '180px',
+    label: "更新时间",
+    propName: "updTime",
+    width: "180px",
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: '机构',
+    label: "机构",
     orgSelect: {},
-    propName: 'orgCode',
-    placeholder: '机构',
+    propName: "orgCode",
+    placeholder: "机构",
   },
   {
     inputProps: {},
-    label: '菜单名称',
-    propName: 'menuName',
-    placeholder: '菜单名称',
+    label: "菜单名称",
+    propName: "menuName",
+    placeholder: "菜单名称",
   },
   {
     selectProps: {},
-    label: '菜单类型',
-    propName: 'menuType',
+    label: "菜单类型",
+    propName: "menuType",
     options: menuTypes,
-    placeholder: '菜单类型',
+    placeholder: "菜单类型",
   },
   {
     numberProps: {},
-    label: '优先级',
-    propName: 'priority',
-    placeholder: '菜单名称',
+    label: "优先级",
+    propName: "priority",
+    placeholder: "菜单名称",
   },
   {
     inputProps: {},
-    label: 'appId',
-    propName: 'appId',
-    placeholder: 'appId',
+    label: "appId",
+    propName: "appId",
+    placeholder: "appId",
   },
   {
     selectProps: {},
-    label: '会员权益类型',
-    propName: 'vipRightsType',
+    label: "会员权益类型",
+    propName: "vipRightsType",
     options: whetherTypes,
-    placeholder: '会员权益类型',
+    placeholder: "会员权益类型",
   },
   {
     selectProps: {},
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     options: openType,
-    placeholder: '请选择状态',
+    placeholder: "请选择状态",
   },
   {
     datePicker: {
       showTime: true,
     },
-    label: '更新时间',
-    propName: 'updTime',
-    placeholder: '更新时间',
+    label: "更新时间",
+    propName: "updTime",
+    placeholder: "更新时间",
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: '机构名称',
-    propName: 'orgCode',
-    placeholder: '请选择机构名称',
+    label: "机构名称",
+    propName: "orgCode",
+    placeholder: "请选择机构名称",
     orgSelect: {},
     rules: [
       {
         required: true,
-        message: '请选择机构名称',
+        message: "请选择机构名称",
       },
     ],
     span: 12,
   },
   {
     inputProps: {},
-    label: '菜单名称',
-    propName: 'menuName',
-    placeholder: '菜单名称',
+    label: "菜单名称",
+    propName: "menuName",
+    placeholder: "菜单名称",
     rules: [
       {
         required: true,
-        message: '请填写菜单名称',
+        message: "请填写菜单名称",
       },
     ],
     span: 12,
   },
   {
     selectProps: {},
-    label: '菜单类型',
-    propName: 'menuType',
+    label: "菜单类型",
+    propName: "menuType",
     options: menuTypes,
-    placeholder: '菜单类型',
+    placeholder: "菜单类型",
     rules: [
       {
         required: true,
-        message: '请选择菜单类型',
+        message: "请选择菜单类型",
       },
     ],
     span: 12,
   },
   {
     inputProps: {},
-    label: 'appId',
-    propName: 'appId',
-    placeholder: 'appId',
+    label: "appId",
+    propName: "appId",
+    placeholder: "appId",
     span: 12,
   },
   {
     numberProps: {},
-    label: '优先级',
-    propName: 'priority',
-    placeholder: '优先级',
+    label: "优先级",
+    propName: "priority",
+    placeholder: "优先级",
     rules: [
       {
         required: true,
-        message: '请填写优先级',
+        message: "请填写优先级",
       },
     ],
     span: 12,
   },
   {
     selectProps: {},
-    label: '状态',
-    propName: 'status',
-    placeholder: '请选择状态',
+    label: "状态",
+    propName: "status",
+    placeholder: "请选择状态",
     options: openType,
     rules: [
       {
         required: true,
-        message: '请选择状态',
+        message: "请选择状态",
       },
     ],
-    defaultValue: '1',
+    defaultValue: "1",
     span: 12,
   },
   {
     selectProps: {},
-    label: '会员权益类型',
-    propName: 'vipRightsType',
+    label: "会员权益类型",
+    propName: "vipRightsType",
     options: whetherTypes,
-    placeholder: '会员权益类型',
+    placeholder: "会员权益类型",
     span: 12,
     rules: [
       {
         required: true,
-        message: '请选择会员权益类型',
+        message: "请选择会员权益类型",
       },
     ],
   },
   {
     selectProps: {},
-    label: '展示类型',
-    propName: 'isDisplay',
-    placeholder: '请选择展示类型',
+    label: "展示类型",
+    propName: "isDisplay",
+    placeholder: "请选择展示类型",
     options: displayList,
     rules: [
       {
         required: true,
-        message: '请选择展示类型',
+        message: "请选择展示类型",
       },
     ],
-    defaultValue: '1',
+    defaultValue: "1",
     span: 12,
   },
   {
     inputProps: {},
-    label: '菜单路径',
-    propName: 'menuPath',
-    placeholder: '菜单路径',
+    label: "菜单路径",
+    propName: "menuPath",
+    placeholder: "菜单路径",
     rules: [
       {
         required: true,
-        message: '请填写菜单路径',
+        message: "请填写菜单路径",
       },
     ],
     span: 12,
@@ -259,8 +264,8 @@ const fieldData = refdata.itemsRef([
     uploadProps: {
       uploadMethod: uploadImageInfo,
     },
-    label: '图片',
-    propName: 'menuImg',
+    label: "图片",
+    propName: "menuImg",
     span: 24,
     // rules: [
     //   {
@@ -271,7 +276,7 @@ const fieldData = refdata.itemsRef([
   },
 ]);
 
-const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+const fieldFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const tableData = ref([] as sysMenuDataFace[]);
 const form = refdata.formOper();
 let search = ref({} as { [key: string]: any });
@@ -302,13 +307,13 @@ function searchChange(searchParams: sysMenuDataFace) {
   getTableData();
 }
 
-const imagePath = ref('');
+const imagePath = ref("");
 async function uploadImageInfo(data: FormData, params: any) {
   let uploadItem = fieldFormItems.menuImg;
   params = uploadItem.uploadProps.query;
   const result: any = await uploadImage(data, params);
   imagePath.value = result[0].detail;
-  console.log('result', imagePath.value);
+  console.log("result", imagePath.value);
   // let menuImg = imagePath.value;
   // nextTick(() => {
   //   if (editForm.value) {
@@ -318,8 +323,8 @@ async function uploadImageInfo(data: FormData, params: any) {
 }
 
 function add() {
-  fieldData.value.forEach(item => {
-    if (item.propName == 'orgCode') {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "orgCode") {
       item.disabled = false;
     }
   });
@@ -331,12 +336,24 @@ function add() {
 }
 
 function edit(row: sysMenuDataFace) {
-  fieldData.value.forEach(item => {
-    if (item.propName == 'orgCode') {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "orgCode") {
       item.disabled = true;
     }
   });
-  let { id, orgCode, appId, menuImg, menuName, menuPath, menuType, priority, status, vipRightsType,isDisplay } = row;
+  let {
+    id,
+    orgCode,
+    appId,
+    menuImg,
+    menuName,
+    menuPath,
+    menuType,
+    priority,
+    status,
+    vipRightsType,
+    isDisplay,
+  } = row;
   form.value = {
     operType: false,
     id,
@@ -344,7 +361,18 @@ function edit(row: sysMenuDataFace) {
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ orgCode, appId, menuImg, menuName, menuPath, menuType, priority, status, vipRightsType,isDisplay });
+      editForm.value.setFormVal({
+        orgCode,
+        appId,
+        menuImg,
+        menuName,
+        menuPath,
+        menuType,
+        priority,
+        status,
+        vipRightsType,
+        isDisplay,
+      });
     }
   });
 }
@@ -371,28 +399,28 @@ function editFormChange(queryParams: sysMenuDataFace) {
   // return false;
   if (form.value.operType) {
     if (!imagePath.value) {
-      message.error('请上传图片');
+      message.error("请上传图片");
       return false;
     }
     params.menuImg = imagePath.value;
     delete params.id;
-    addSysMenu(params).then(res => {
+    addSysMenu(params).then((res) => {
       dlgVisible.value = false;
-      message.success('新增成功');
+      message.success("新增成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
     });
   } else {
     if (!params.menuImg && !imagePath.value) {
-      message.error('请上传图片');
+      message.error("请上传图片");
       return false;
     } else if (!params.menuImg && imagePath.value) {
       params.menuImg = imagePath.value;
     }
-    editSysMenu(params.id, params).then(res => {
+    editSysMenu(params.id, params).then((res) => {
       dlgVisible.value = false;
-      message.success('修改成功');
+      message.success("修改成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -404,10 +432,10 @@ function editFormChange(queryParams: sysMenuDataFace) {
 function del(row: sysMenuDataFace) {
   // console.log('row', row);
   Modal.confirm({
-    title: '确定删除操作？',
+    title: "确定删除操作？",
     onOk() {
       delSysMenu(row.id).then(() => {
-        message.success('删除成功');
+        message.success("删除成功");
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -420,29 +448,72 @@ function del(row: sysMenuDataFace) {
 // 状态切换
 function statusChg(checked: Boolean, row: any) {
   // console.log('checked', checked);
-  row.status = checked ? '1' : '2';
+  row.status = checked ? "1" : "2";
   editSysMenu(row.id, row).then(() => {
     getTableData();
-    message.success('状态切换成功');
+    message.success("状态切换成功");
   });
 }
 </script>
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-      <cu-button name="sysMenu:add" type="primary" @click="add"> 新 增 </cu-button>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+      name="sysMenu:query"
+    >
+      <cu-button name="sysMenu:add" type="primary" @click="add">
+        新 增
+      </cu-button>
     </cu-action>
-    <cu-table :columns="tableCols" actionWidth="150px" :dataList="tableData" :defaultExpandAll="true" :pagination="pageOptions" :loading="loading" @pagechange="getTableData">
+    <cu-table
+      :columns="tableCols"
+      actionWidth="150px"
+      :dataList="tableData"
+      :defaultExpandAll="true"
+      :pagination="pageOptions"
+      :loading="loading"
+      @pagechange="getTableData"
+    >
       <template #action="{ scope }">
         <button-grp>
-          <cu-button @click="edit(scope)" size="small" shape="round" name="sysMenu:edit" iconName="edit" color="blue"> </cu-button>
-          <cu-button @click="del(scope)" size="small" shape="round" name="sysMenu:del" iconName="del" color="red"> </cu-button>
+          <cu-button
+            @click="edit(scope)"
+            size="small"
+            shape="round"
+            name="sysMenu:edit"
+            iconName="edit"
+            color="blue"
+          >
+          </cu-button>
+          <cu-button
+            @click="del(scope)"
+            size="small"
+            shape="round"
+            name="sysMenu:del"
+            iconName="del"
+            color="red"
+          >
+          </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog width="700px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
-      <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="130px"> </cu-form>
+    <cu-dialog
+      width="700px"
+      :title="form.operType ? '新增' : '修改'"
+      :visible="dlgVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+    >
+      <cu-form
+        :form-items="fieldData"
+        ref="editForm"
+        :span="24"
+        labelWidth="130px"
+      >
+      </cu-form>
     </cu-dialog>
   </div>
 </template>

@@ -344,11 +344,11 @@ async function submitChgForm(searchParams: any) {
 }
 
 function downloadBatchTemp() {
-  downloadTemp("chargeTemplate.xlsx", "批量充值模版");
+  downloadTemp("chargeTemplate", "批量充值模版");
 }
 
 function onOrgSelect(code: String) {
-  choosed.value = false
+  choosed.value = false;
   let uploadItem = searchField.value[1];
   uploadItem.disabled = !code;
   uploadItem.uploadProps.query = {
@@ -387,21 +387,21 @@ function payOk() {
         <cu-button
           size="default"
           color="#409eff"
-          name="walletChg:charge"
+          name="vipInfo:queryVip"
           @click="chargeTap"
           >立即充值</cu-button
         >
         <cu-button
           size="default"
           color="#409eff"
-          name="walletChg:preCharge"
+          name="vipInfo:queryVip"
           @click="preChargeTap"
           >充值申请</cu-button
         >
         <cu-button
           size="default"
           color="#409eff"
-          name="walletChg:adjust"
+          name="vipInfo:queryVip"
           @click="adjustTap"
           >账户调整</cu-button
         >

@@ -137,6 +137,7 @@ onMounted(() => {
       @search="searchChange"
       ref="searchForm"
       @reset="searchReset"
+      name="statisticsOrder:queryByPayType"
     >
       <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>

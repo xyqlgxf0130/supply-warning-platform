@@ -196,6 +196,7 @@ onMounted(() => {
       @search="searchChange"
       ref="searchForm"
       :showCount="15"
+      name="tOrderMix:query"
     >
     </cu-action>
     <cu-table

@@ -840,6 +840,9 @@ function shenheFormChange(queryParams: OrderJoggleFace) {
 function fail(row: OrderJoggleFace) {
   Modal.confirm({
     title: "确定打回审核？",
+    ext: {
+      showConfirmButton: "tOrderJoggle:examine",
+    },
     onOk() {
       let params = row;
       params.img = JSON.stringify(params.img);
@@ -859,6 +862,9 @@ function fail(row: OrderJoggleFace) {
 function cancel(row: OrderJoggleFace) {
   Modal.confirm({
     title: "确定作废？",
+    ext: {
+      showConfirmButton: "tOrderJoggle:examine",
+    },
     onOk() {
       let params = row;
       params.img = JSON.stringify(params.img);
@@ -903,7 +909,7 @@ const buttons = [
     },
   },
   {
-    name: "invoice:edit",
+    name: "tOrderJoggle:joggleDataDo",
     label: "推送发票中心",
     onClick: edit,
     visible: (scope: OrderJoggleFace) => {
@@ -931,7 +937,11 @@ const buttons = [
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange">
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="tOrderJoggle:query"
+    >
       <cu-button name="invoice:add" type="primary" @click="add">
         新 增
       </cu-button>
@@ -961,6 +971,11 @@ const buttons = [
       :title="form.operType ? '新增' : '修改'"
       :visible="dlgVisible"
       @ok="handleOk"
+      :okName="
+        form.operType
+          ? 'tOrderJoggle:addJoggleData'
+          : 'tOrderJoggle:updJoggleData'
+      "
       @cancel="handleCancel"
     >
       <cu-form
@@ -1011,6 +1026,8 @@ const buttons = [
       cancelText=""
       okText="审核通过"
       slotFunText="审核不通过"
+      okName="tOrderJoggle:examine"
+      slotName="tOrderJoggle:examine"
     >
       <el-row :gutter="20" style="height: 650px">
         <el-col :span="11">

@@ -145,8 +145,8 @@ function logout(){
                 </el-form>
                 <template #footer>
                     <span class="dialog-footer">
-                        <el-button @click="handleCancel">取消</el-button>
-                        <el-button type="primary" @click="handleOk">确定</el-button>
+                        <cu-button @click="handleCancel">取消</cu-button>
+                        <cu-button type="primary" @click="handleOk" name="baseUser:chPwd">确定</cu-button>
                     </span>
                 </template>
             </el-dialog>

@@ -153,6 +153,7 @@ function putOut() {
       @search="searchChange"
       ref="searchForm"
       @reset="searchReset"
+      name="statisticsOrder:countByPosTellerAndShiftNo"
     >
       <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>

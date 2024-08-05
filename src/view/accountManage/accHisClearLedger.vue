@@ -134,7 +134,6 @@ function searchChange(searchParams: object) {
   getTableData();
 }
 
-
 async function getAccType() {
   const acctype = await sysAccTypeList<sysAccTypeFace>(
     {},
@@ -143,12 +142,13 @@ async function getAccType() {
       pageSize: 99,
     }
   );
-  searchFormItems.accType.options = tableColsItems.accType.options = acctype.rows.map((item) => {
-    return {
-      label: item.name,
-      value: item.id,
-    };
-  });
+  searchFormItems.accType.options = tableColsItems.accType.options =
+    acctype.rows.map((item) => {
+      return {
+        label: item.name,
+        value: item.id,
+      };
+    });
 }
 
 onMounted(() => {
@@ -159,7 +159,12 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange"> </cu-action>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="accHisClearLedger:query"
+    >
+    </cu-action>
 
     <cu-table
       :columns="tableCols"

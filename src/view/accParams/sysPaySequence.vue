@@ -1,70 +1,75 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { sysPaySequenceList, addPaySequence, editPaySequence, delPaySequence } from '@/api/account/sysPaySequence';
-import { sysAccTypeList } from '@/api/account/sysAccType';
-import { sysPaySequenceFace, sysAccTypeFace } from '@/interface/account';
-import { message, Modal } from '@/utils/ui';
-import jsonTool from '@/utils/jsonTool';
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import {
+  sysPaySequenceList,
+  addPaySequence,
+  editPaySequence,
+  delPaySequence,
+} from "@/api/account/sysPaySequence";
+import { sysAccTypeList } from "@/api/account/sysAccType";
+import { sysPaySequenceFace, sysAccTypeFace } from "@/interface/account";
+import { message, Modal } from "@/utils/ui";
+import jsonTool from "@/utils/jsonTool";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: '帐户类型',
-    propName: 'accType',
+    label: "帐户类型",
+    propName: "accType",
   },
   {
-    label: '序号',
-    propName: 'sequence',
+    label: "序号",
+    propName: "sequence",
   },
   {
-    label: '更新人',
-    propName: 'updName',
+    label: "更新人",
+    propName: "updName",
   },
   {
-    label: '更新时间',
-    propName: 'updTime',
+    label: "更新时间",
+    propName: "updTime",
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
     selectProps: {},
-    label: '账户类型',
-    propName: 'accType',
-    placeholder: '请选择账户类型',
+    label: "账户类型",
+    propName: "accType",
+    placeholder: "请选择账户类型",
   },
   {
     inputProps: {},
-    label: '序号',
-    propName: 'sequence',
-    placeholder: '请填写序号',
+    label: "序号",
+    propName: "sequence",
+    placeholder: "请填写序号",
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
     selectProps: {},
-    label: '帐户类型',
-    propName: 'accType',
-    placeholder: '请选择帐户类型',
+    label: "帐户类型",
+    propName: "accType",
+    placeholder: "请选择帐户类型",
     // options: openType,
     rules: [
       {
         required: true,
-        message: '请选择帐户类型',
+        message: "请选择帐户类型",
       },
     ],
     span: 12,
   },
   {
-    label: '序号',
-    propName: 'sequence',
-    placeholder: '请输入序号',
+    label: "序号",
+    propName: "sequence",
+    placeholder: "请输入序号",
     rules: [
       {
         required: true,
-        message: '请输入序号',
+        message: "请输入序号",
       },
     ],
     numberProps: {},
@@ -76,9 +81,9 @@ const tableData = ref([] as sysPaySequenceFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
-const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
-const tableColsItems = jsonTool.arrayToJson(tableCols.value, 'propName');
-const fieldItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
+const tableColsItems = jsonTool.arrayToJson(tableCols.value, "propName");
+const fieldItems = jsonTool.arrayToJson(fieldData.value, "propName");
 
 async function getTableData() {
   loading.value = true;
@@ -106,8 +111,8 @@ function searchChange(searchParams: sysPaySequenceFace) {
 }
 
 function add() {
-  fieldData.value.forEach(item => {
-    if (item.propName == 'accType') {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "accType") {
       item.disabled = false;
     }
   });
@@ -119,8 +124,8 @@ function add() {
 }
 
 function edit(row: sysPaySequenceFace) {
-  fieldData.value.forEach(item => {
-    if (item.propName == 'accType') {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "accType") {
       item.disabled = true;
     }
   });
@@ -157,17 +162,17 @@ function editFormChange(queryParams: sysPaySequenceFace) {
   let params = Object.assign(queryParams, form.value);
   if (form.value.operType) {
     delete params.id;
-    addPaySequence(params).then(res => {
+    addPaySequence(params).then((res) => {
       dlgVisible.value = false;
-      message.success('新增成功');
+      message.success("新增成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
     });
   } else {
-    editPaySequence(params.id, params).then(res => {
+    editPaySequence(params.id, params).then((res) => {
       dlgVisible.value = false;
-      message.success('修改成功');
+      message.success("修改成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -177,12 +182,12 @@ function editFormChange(queryParams: sysPaySequenceFace) {
 
 //删除操作
 function del(row: sysPaySequenceFace) {
-  console.log('row', row);
+  console.log("row", row);
   Modal.confirm({
-    title: '确定删除操作？',
+    title: "确定删除操作？",
     onOk() {
       delPaySequence(row.id).then(() => {
-        message.success('删除成功');
+        message.success("删除成功");
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -203,7 +208,7 @@ async function getAccType() {
   searchFormItems.accType.options =
     tableColsItems.accType.options =
     fieldItems.accType.options =
-      acctype.rows.map(item => {
+      acctype.rows.map((item) => {
         return {
           label: item.name,
           value: item.id,
@@ -218,18 +223,55 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-      <cu-button name="sysPaySequence:add" type="primary" @click="add"> 新 增 </cu-button>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+      name="sysPaySequence:query"
+    >
+      <cu-button name="sysPaySequence:add" type="primary" @click="add">
+        新 增
+      </cu-button>
     </cu-action>
-    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+    <cu-table
+      :columns="tableCols"
+      actionWidth="120px"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="getTableData"
+    >
       <template #action="{ scope }">
         <button-grp>
-          <cu-button @click="edit(scope)" size="small" shape="round" name="sysPaySequence:edit" iconName="edit" color="blue"> </cu-button>
-          <cu-button @click="del(scope)" size="small" shape="round" name="sysPaySequence:del" iconName="del" color="red"> </cu-button>
+          <cu-button
+            @click="edit(scope)"
+            size="small"
+            shape="round"
+            name="sysPaySequence:edit"
+            iconName="edit"
+            color="blue"
+          >
+          </cu-button>
+          <cu-button
+            @click="del(scope)"
+            size="small"
+            shape="round"
+            name="sysPaySequence:del"
+            iconName="del"
+            color="red"
+          >
+          </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog width="960px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
+    <cu-dialog
+      width="960px"
+      :title="form.operType ? '新增' : '修改'"
+      :visible="dlgVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+    >
       <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
     </cu-dialog>
   </div>

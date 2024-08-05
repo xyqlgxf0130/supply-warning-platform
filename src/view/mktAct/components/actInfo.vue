@@ -279,6 +279,19 @@ const fieldData = refdata.itemsRef([
     ],
   },
   {
+    inputProps: {},
+    label: "第三方活动id",
+    propName: "otherActId",
+    placeholder: "请输入第三方活动id",
+    span: 8,
+    rules: [
+      {
+        required: true,
+        message: "请输入第三方活动id",
+      },
+    ],
+  },
+  {
     uploadProps: {
       uploadMethod: uploadImage,
       maxCount: 1,
@@ -679,6 +692,7 @@ async function getTableData(val: string) {
     useNum,
     start,
     exp,
+    otherActId,
   } = row;
   rtext.value = row.memo;
   // 营销模式 相关显示
@@ -756,6 +770,7 @@ async function getTableData(val: string) {
         startString: start,
         expString: exp,
         txntimeRange,
+        otherActId,
       });
     }
   });

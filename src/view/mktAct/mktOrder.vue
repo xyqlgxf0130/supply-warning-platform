@@ -1,101 +1,101 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { mktOrder } from '@/api/mktAct/mktAct';
-import { MktOrderFace } from '@/interface/mktAct';
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { mktOrder } from "@/api/mktAct/mktAct";
+import { MktOrderFace } from "@/interface/mktAct";
 
-import { mktTypes, lockFlags, disStatus, checkOutStatus } from '@/api/cfg';
-import { vipInfoList } from '@/api/vip/vipManage';
-import { vipInfoFace } from '@/interface/vip';
+import { mktTypes, lockFlags, disStatus, checkOutStatus } from "@/api/cfg";
+import { vipInfoList } from "@/api/vip/vipManage";
+import { vipInfoFace } from "@/interface/vip";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: '营销机构',
-    propName: 'orgCode',
-    propCode: 'orgName',
-    width: '200px',
+    label: "营销机构",
+    propName: "orgCode",
+    propCode: "orgName",
+    width: "200px",
   },
   {
-    label: '受理机构',
-    propName: 'acqOrgCode',
-    propCode: 'acqOrgName',
-    width: '200px',
+    label: "受理机构",
+    propName: "acqOrgCode",
+    propCode: "acqOrgName",
+    width: "200px",
   },
   {
-    label: '系统订单号',
-    propName: 'orderNo',
-    width: '200px',
+    label: "系统订单号",
+    propName: "orderNo",
+    width: "200px",
   },
   {
-    label: '商户订单号',
-    propName: 'merOrderNo',
-    width: '150px',
+    label: "商户订单号",
+    propName: "merOrderNo",
+    width: "150px",
   },
   {
-    label: '营销类型',
-    propName: 'orderType',
+    label: "营销类型",
+    propName: "orderType",
     options: mktTypes,
   },
 
   {
-    label: '请求交易参数',
-    propName: 'reqParams',
-    width: '200px',
+    label: "请求交易参数",
+    propName: "reqParams",
+    width: "200px",
     overflow: true,
   },
   {
-    label: '交易金额',
-    propName: 'txnAmt',
+    label: "交易金额",
+    propName: "txnAmt",
     precision: 2,
-    width: '120px',
+    width: "120px",
   },
   {
-    label: '赠送积分',
-    propName: 'givePoint',
+    label: "赠送积分",
+    propName: "givePoint",
     // width: '200px',
   },
 
   {
-    label: '当前优惠金额',
-    propName: 'currDisAmt',
+    label: "当前优惠金额",
+    propName: "currDisAmt",
     // width: '200px',
   },
   {
-    label: '优惠券优惠金额',
-    propName: 'couponAmt',
+    label: "优惠券优惠金额",
+    propName: "couponAmt",
     // width: '200px',
   },
   {
-    label: '第三方优惠金额',
-    propName: 'otherDisAmt',
+    label: "第三方优惠金额",
+    propName: "otherDisAmt",
     // width: '200px',
   },
   {
-    label: '锁定标志',
-    propName: 'lockFlag',
+    label: "锁定标志",
+    propName: "lockFlag",
     options: lockFlags,
-    width: '150px',
+    width: "150px",
   },
   {
-    label: '优惠状态',
-    propName: 'status',
+    label: "优惠状态",
+    propName: "status",
     options: disStatus,
-    width: '100px',
+    width: "100px",
   },
 
   {
-    label: '营销活动结果',
-    propName: 'mktVo',
+    label: "营销活动结果",
+    propName: "mktVo",
     overflow: true,
-    width: '200px',
+    width: "200px",
   },
   {
-    label: '状态',
-    propName: 'checkOutStatus',
+    label: "状态",
+    propName: "checkOutStatus",
     options: checkOutStatus,
-    width: '100px',
+    width: "100px",
   },
 
   // {
@@ -107,41 +107,41 @@ const tableCols = refdata.columnsRef([
   //   propName: 'vipNo',
   // },
   {
-    label: '更新人',
-    propName: 'updName',
+    label: "更新人",
+    propName: "updName",
   },
   {
-    label: '更新时间',
-    propName: 'updTime',
-    width: '180px',
+    label: "更新时间",
+    propName: "updTime",
+    width: "180px",
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: '营销机构',
+    label: "营销机构",
     orgSelect: {},
-    propName: 'orgCode',
-    placeholder: '请选择机构',
+    propName: "orgCode",
+    placeholder: "请选择机构",
   },
   {
-    label: '受理机构',
+    label: "受理机构",
     orgSelect: {},
-    propName: 'acqOrgCode',
-    placeholder: '请选择机构',
+    propName: "acqOrgCode",
+    placeholder: "请选择机构",
   },
   {
     selectProps: {},
-    label: '营销类型',
-    propName: 'orderType',
+    label: "营销类型",
+    propName: "orderType",
     options: mktTypes,
-    placeholder: '请选择营销类型',
+    placeholder: "请选择营销类型",
   },
   {
     selectProps: {},
-    label: '优惠状态',
-    propName: 'status',
+    label: "优惠状态",
+    propName: "status",
     options: disStatus,
-    placeholder: '请选择优惠状态',
+    placeholder: "请选择优惠状态",
   },
   // {
   //   inputProps: {},
@@ -182,8 +182,23 @@ function searchChange(searchParams: vipInfoFace) {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm"> </cu-action>
-    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData"> </cu-table>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+      name="mktOrder:query"
+    >
+    </cu-action>
+    <cu-table
+      :columns="tableCols"
+      actionWidth="120px"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="getTableData"
+    >
+    </cu-table>
   </div>
 </template>
 

@@ -151,6 +151,7 @@ function putOut() {
       @search="searchChange"
       ref="searchForm"
       @reset="searchReset"
+      name="orderPre:querySumSett"
     >
       <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>

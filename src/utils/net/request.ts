@@ -11,11 +11,12 @@ const baseIP = import.meta.env.BASE_IP;
 const key = 'httpTip'
 // const BASE_URL="/api/service-admin/" //process.env.VUE_APP_BASE_API
 const BASE_URL = <string>import.meta.env.VITE_APP_BASE_URL
+const WS = <string>import.meta.env.VITE_APP_WS
 // const BASE_URL_SVIP = <string>import.meta.env.VITE_APP_BASE_SVIPURL
 
 // create an axios instance
 const toServer = axios.create({
-  baseURL: BASE_URL, // url = base url + request url
+  // baseURL: BASE_URL, // url = base url + request url
   // withCredentials: true, // send cookies when cross-domain requests
   timeout: 60 * 1000 //  requesttimeout
 })
@@ -153,19 +154,20 @@ interface requestConfig {
   headers?: { [key: string]: string },
   responseType?: ResponseType,
   transFlag?: Boolean
-  loading?:Boolean
+  loading?: Boolean
+  ws?: Boolean
   // urlType?: Boolean
 }
 
 export default function request<T>(options: requestConfig): Promise<T> {
-  // options.baseURL = options.urlType ? BASE_URL_SVIP : BASE_URL
+  options.baseURL = options.ws ? WS : BASE_URL
   if (!options.headers) {
     options.headers = { 'Content-Type': 'application/json' }
   }
   // 如果是刷新token或者登录，不需要检查token直接请求。
-  let count = options.url.indexOf('/auth/login') + options.url.indexOf('/auth/refToken') + options.url.indexOf('/baseUser/chOnePwd') + options.url.indexOf('/jwt/sendSms') + options.url.indexOf('/jwt/checkVerCode')
+  let count = options.url.indexOf('/auth/captchaImage') + options.url.indexOf('/auth/login') + options.url.indexOf('/auth/refToken') + options.url.indexOf('/baseUser/chOnePwd') + options.url.indexOf('/jwt/sendSms') + options.url.indexOf('/jwt/checkVerCode')
   // console.log('==request url=====>', count, options.url ) 
-  if (count > -5) {
+  if (count > -6) {
     return new Promise<T>((resolve, reject) => {
       toServer(options).then((resp) => {
         resolve(resp.data)

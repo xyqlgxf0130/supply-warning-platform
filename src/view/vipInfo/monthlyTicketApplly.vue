@@ -20,7 +20,7 @@ import {
 } from "@/api/cfg";
 import { message, Modal } from "@/utils/ui";
 import jsonTool from "@/utils/jsonTool";
-import { debounce } from 'lodash';
+import { debounce } from "lodash";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -529,6 +529,7 @@ onMounted(() => {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="VipMonthCar:query"
     >
       <cu-button name="tApply:add" shape="round" type="primary" @click="add">
         新 增
@@ -594,6 +595,7 @@ onMounted(() => {
       :visible="isShow"
       @ok="handleOk"
       @cancel="handleCancel"
+      okName="VipMonthCar:addApplyInfo"
     >
       <cu-form
         :form-items="addData"

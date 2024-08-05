@@ -6,9 +6,9 @@ import { userWalletInfoList } from "@/api/merchant/userWallet";
 import { userWalletInfoDataFace } from "@/interface/merchant";
 import { file } from "@/api/fileApi";
 import * as accBatch from "@/api/sys/accBatch";
-import {downloadTemp} from "@/api/export/xls"
-import {message}  from '@/utils/ui/'
-import {dateTool} from '@/utils/dateTool'
+import { downloadTemp } from "@/api/export/xls";
+import { message } from "@/utils/ui/";
+import { dateTool } from "@/utils/dateTool";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -17,24 +17,24 @@ const resultCols = refdata.columnsRef([
     label: "交易类型",
     propName: "txnType",
     width: "200px",
-  }, 
+  },
   {
     label: "交易金额",
     propName: "txnAmt",
     width: "200px",
-  }, 
+  },
   {
     label: "交易信息",
     propName: "message",
-  }, 
-])
+  },
+]);
 const vipCols = refdata.columnsRef([
   {
     label: "机构",
     propName: "orgCode",
     propCode: "orgName",
     width: "200px",
-  }, 
+  },
   {
     label: "手机号",
     propName: "mobilePhone",
@@ -56,8 +56,8 @@ const vipCols = refdata.columnsRef([
     propName: "vipType",
     options: vipType,
     width: "200px",
-  }, 
-  
+  },
+
   {
     label: "钱包名称",
     propName: "name",
@@ -135,11 +135,11 @@ const vipCols = refdata.columnsRef([
   //   width: "180px",
   // },
 ]);
-const prevDateTime = dateTool.dayEnd('-1')
-const prevDate = prevDateTime.substring(0,10)
+const prevDateTime = dateTool.dayEnd("-1");
+const prevDate = prevDateTime.substring(0, 10);
 
 const searchField = refdata.itemsRef([
-{
+  {
     label: "清算日期",
     datePicker: {},
     propName: "clearDateStr",
@@ -156,10 +156,10 @@ const searchField = refdata.itemsRef([
   },
   {
     label: "清算时间",
-    datePicker: { 
-        showTime: true,
-        // isRange:true,
-      },
+    datePicker: {
+      showTime: true,
+      // isRange:true,
+    },
     propName: "clearMaxTime",
     placeholder: "清算交易最大时间",
     rules: [
@@ -214,7 +214,10 @@ async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await userWalletInfoList<userWalletInfoDataFace>(seach.value, params);
+  let data = await userWalletInfoList<userWalletInfoDataFace>(
+    seach.value,
+    params
+  );
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
@@ -235,14 +238,14 @@ function searchChange(searchParams: userWalletInfoDataFace) {
   getTableData();
 }
 
-let vipData = ref()
-async function queryVipInfo(searchParams:any){
-  let data:any = {} // await queryVip(searchParams);  
-  if(data.code === '-1') return
-  dlgVisible.value= (data.code === undefined)
+let vipData = ref();
+async function queryVipInfo(searchParams: any) {
+  let data: any = {}; // await queryVip(searchParams);
+  if (data.code === "-1") return;
+  dlgVisible.value = data.code === undefined;
   vipData.value = {
     orgCode: data.vipInfo.orgCode,
-    vipNo: data.vipInfo.vipNo, //可用金额    
+    vipNo: data.vipInfo.vipNo, //可用金额
     mobilePhone: data.vipInfo.mobilePhone,
     nickName: data.vipInfo.nickName,
     name: data.acc.name,
@@ -250,95 +253,93 @@ async function queryVipInfo(searchParams:any){
     avaAmt: data.acc.avaAmt, //可用金额
 
     vipType: data.vipInfo.vipType,
-    status: data.acc.status
-
-
-  }
+    status: data.acc.status,
+  };
   // console.log('==>', dlgVisible.value )
 }
-const searchForm =  ref()
-const oper = ref()
-const operTitle = ref('')
-const dlgVisible = ref(false)
+const searchForm = ref();
+const oper = ref();
+const operTitle = ref("");
+const dlgVisible = ref(false);
 
-function setClearDate(){
-  oper.value = accBatch.setClearDate
-  operTitle.value = '设置清算日期'
-  searchForm?.value.submitForm(submitChkForm)
+function setClearDate() {
+  oper.value = accBatch.setClearDate;
+  operTitle.value = "设置清算日期";
+  searchForm?.value.submitForm(submitChkForm);
 }
-function initTmp(){
-  oper.value = accBatch.initTmp
-  operTitle.value = '初始化临时表'
-  searchForm?.value.submitForm(submitChkForm)
+function initTmp() {
+  oper.value = accBatch.initTmp;
+  operTitle.value = "初始化临时表";
+  searchForm?.value.submitForm(submitChkForm);
 }
-function checkAccountTrans(){
-  oper.value = accBatch.checkAccountTrans
-  operTitle.value = '账户交易检查'
-  searchForm?.value.submitForm(submitChkForm)
+function checkAccountTrans() {
+  oper.value = accBatch.checkAccountTrans;
+  operTitle.value = "账户交易检查";
+  searchForm?.value.submitForm(submitChkForm);
 }
-function checkAllAmt(){
-  oper.value = accBatch.checkAllAmt
-  operTitle.value = '账户总分平衡'
-  searchForm?.value.submitForm(submitChkForm)
+function checkAllAmt() {
+  oper.value = accBatch.checkAllAmt;
+  operTitle.value = "账户总分平衡";
+  searchForm?.value.submitForm(submitChkForm);
 }
-function toHis(){
-  oper.value = accBatch.toHis
-  operTitle.value = '交易转历史'
-  searchForm?.value.submitForm(submitChkForm)
+function toHis() {
+  oper.value = accBatch.toHis;
+  operTitle.value = "交易转历史";
+  searchForm?.value.submitForm(submitChkForm);
 }
-function nextClearReady(){
-  oper.value = accBatch.nextClearReady
-  operTitle.value = '下一个清算日'
-  searchForm?.value.submitForm(submitChkForm)
+function nextClearReady() {
+  oper.value = accBatch.nextClearReady;
+  operTitle.value = "下一个清算日";
+  searchForm?.value.submitForm(submitChkForm);
 }
-function personalLedger(){
-  oper.value = accBatch.personalLedger
-  operTitle.value = '个人账户总账'
-  searchForm?.value.submitForm(submitChkForm)
+function personalLedger() {
+  oper.value = accBatch.personalLedger;
+  operTitle.value = "个人账户总账";
+  searchForm?.value.submitForm(submitChkForm);
 }
-function companyLedger(){
-  oper.value = accBatch.companyLedger
-  operTitle.value = '公司账户总账'
-  searchForm?.value.submitForm(submitChkForm)
+function companyLedger() {
+  oper.value = accBatch.companyLedger;
+  operTitle.value = "公司账户总账";
+  searchForm?.value.submitForm(submitChkForm);
 }
-function companyBillCreate(){
-  oper.value = accBatch.companyBillCreate
-  operTitle.value = '企业账单'
-  searchForm?.value.submitForm(submitChkForm)
+function companyBillCreate() {
+  oper.value = accBatch.companyBillCreate;
+  operTitle.value = "企业账单";
+  searchForm?.value.submitForm(submitChkForm);
 }
-function personalClearCreate(){
-  oper.value = accBatch.personalClearCreate
-  operTitle.value = '个人账单'
-  searchForm?.value.submitForm(submitChkForm)
+function personalClearCreate() {
+  oper.value = accBatch.personalClearCreate;
+  operTitle.value = "个人账单";
+  searchForm?.value.submitForm(submitChkForm);
 }
-function mchClearInfo(){
-  oper.value = accBatch.mchClearInfo
-  operTitle.value = '个人账单'
-  searchForm?.value.submitForm(submitChkForm)
+function mchClearInfo() {
+  oper.value = accBatch.mchClearInfo;
+  operTitle.value = "个人账单";
+  searchForm?.value.submitForm(submitChkForm);
 }
 
-const chgForm=ref()
+const chgForm = ref();
 function handleOk() {
-  chgForm.value.submitForm(submitChkForm)
+  chgForm.value.submitForm(submitChkForm);
 }
-function handleCancel(){
-  dlgVisible.value= false
+function handleCancel() {
+  dlgVisible.value = false;
 }
 
-const res = ref()
-async function submitChkForm(searchParams: any){
-  let params =  Object.assign(searchParams, vipData.value)
+const res = ref();
+async function submitChkForm(searchParams: any) {
+  let params = Object.assign(searchParams, vipData.value);
   let data = await oper.value(params);
-  message.success('交易成功！')
-  dlgVisible.value= false
+  message.success("交易成功！");
+  dlgVisible.value = false;
   res.value = {
     txnType: operTitle.value,
-    message: '交易成功'
-  }
+    message: "交易成功",
+  };
 }
 
-function downloadBatchTemp(){
-  downloadTemp( 'chargeTemplate.xlsx', '批量充值模版')
+function downloadBatchTemp() {
+  downloadTemp("chargeTemplate", "批量充值模版");
 }
 
 function onOrgSelect(code: String) {
@@ -358,34 +359,104 @@ async function chargeUpload(data: FormData, params: any) {
     getTableData();
   }, 1000);
 }
-
 </script>
 
 <template>
   <div>
     <cu-card>
       <cu-form :form-items="searchField" ref="searchForm"></cu-form>
-    </cu-card>  
-    
+    </cu-card>
+
     <cu-card>
       <div>
-        <cu-button size="default" color="#409eff" @click="setClearDate">设置清算日期</cu-button>
-        <cu-button size="default" color="#409eff" @click="initTmp">初始化临时表</cu-button>
-        <cu-button size="default" color="#409eff" @click="checkAccountTrans">交易明细检查</cu-button>
-        <cu-button size="default" color="#409eff" @click="checkAllAmt">账户总分平衡</cu-button>
-        <cu-button size="default" color="#409eff" @click="toHis">交易转历史</cu-button>
-        <cu-button size="default" color="#409eff" @click="nextClearReady">下一个清算日</cu-button>
-        <br><br>
-        <cu-button size="default" color="#409eff" @click="companyLedger">企业账户统计</cu-button>
-        <cu-button size="default" color="#409eff" @click="personalLedger">个人账户统计</cu-button>
+        <cu-button
+          size="default"
+          color="#409eff"
+          @click="setClearDate"
+          name="check:setClearDate"
+          >设置清算日期</cu-button
+        >
+        <cu-button
+          size="default"
+          color="#409eff"
+          @click="initTmp"
+          name="check:initTmp"
+          >初始化临时表</cu-button
+        >
+        <cu-button
+          size="default"
+          color="#409eff"
+          @click="checkAccountTrans"
+          name="check:checkAccountTrans"
+          >交易明细检查</cu-button
+        >
+        <cu-button
+          size="default"
+          color="#409eff"
+          @click="checkAllAmt"
+          name="check:checkAllAmt"
+          >账户总分平衡</cu-button
+        >
+        <cu-button
+          size="default"
+          color="#409eff"
+          @click="toHis"
+          name="check:toHis"
+          >交易转历史</cu-button
+        >
+        <cu-button
+          size="default"
+          color="#409eff"
+          @click="nextClearReady"
+          name="check:nextClearReady"
+          >下一个清算日</cu-button
+        >
+        <br /><br />
+        <cu-button
+          size="default"
+          color="#409eff"
+          @click="companyLedger"
+          name="check:companyLedger"
+          >企业账户统计</cu-button
+        >
+        <cu-button
+          size="default"
+          color="#409eff"
+          @click="personalLedger"
+          name="check:personalLedger"
+          >个人账户统计</cu-button
+        >
 
-        <cu-button size="default" color="#409eff" @click="companyBillCreate">企业账单</cu-button>
-        <cu-button size="default" color="#409eff" @click="personalClearCreate">个人账单</cu-button>
-        <cu-button size="default" color="#409eff" @click="mchClearInfo">商户结算单</cu-button>
-      </div> 
+        <cu-button
+          size="default"
+          color="#409eff"
+          @click="companyBillCreate"
+          name="check:companyBillCreate"
+          >企业账单</cu-button
+        >
+        <cu-button
+          size="default"
+          color="#409eff"
+          @click="personalClearCreate"
+          name="check:personalClearCreate"
+          >个人账单</cu-button
+        >
+        <cu-button
+          size="default"
+          color="#409eff"
+          @click="mchClearInfo"
+          name="check:mchClearInfo"
+          >商户结算单</cu-button
+        >
+      </div>
     </cu-card>
-    
-    <cu-descriptions :items="resultCols" :value="res"  :column="2"></cu-descriptions><br/>
+
+    <cu-descriptions
+      :items="resultCols"
+      :value="res"
+      :column="2"
+    ></cu-descriptions
+    ><br />
     <!-- <cu-dialog
       width="680px"
       :title="operTitle"

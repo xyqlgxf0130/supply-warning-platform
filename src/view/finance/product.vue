@@ -395,6 +395,7 @@ async function getLabel() {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="financingProduct:query"
     >
       <cu-button name="financeProduct:add" type="primary" @click="add">
         新 增

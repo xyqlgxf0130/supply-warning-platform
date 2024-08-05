@@ -247,6 +247,7 @@ function del(row: ChannelDataFace) {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="deviceChannel:query"
     >
       <cu-button name="channel:add" type="primary" @click="add">
         新 增

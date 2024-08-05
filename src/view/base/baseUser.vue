@@ -383,6 +383,9 @@ async function edit(row: userInfoFace) {
 function del(row: userInfoFace) {
   Modal.confirm({
     title: "确定删除用户【" + row.loginName + "】？",
+    ext: {
+      showConfirmButton: "baseUser:delUser",
+    },
     onOk() {
       delUser({ userId: row.userId }).then(() => {
         message.success("删除成功");
@@ -427,6 +430,9 @@ function statusChange(row: userInfoFace, index: number) {
 function resetPwd(row: userInfoFace) {
   Modal.confirm({
     title: "确定重置【" + row.loginName + "】的密码？",
+    ext: {
+      showConfirmButton: "baseUser:resetPwd",
+    },
     onOk() {
       resetUserPwd({ userId: row.userId }).then((res) => {
         message.success("重置成功");
@@ -685,11 +691,11 @@ onUpdated(() => {
 });
 
 function downTmpXls() {
-  downloadTemp("baseUserImport.xlsx", "用户批量导入模版");
+  downloadTemp("baseUserImport", "用户批量导入模版");
 }
 
 function downTmpXlsOnce() {
-  downloadTemp("UserCheckPwdImport.xlsx", "初次密码批量导入模版");
+  downloadTemp("UserCheckPwdImport", "初次密码批量导入模版");
 }
 
 function batchAdd(uploadInfo: any) {
@@ -742,7 +748,7 @@ const buttons = [
     iconName: "memberAuth",
   },
   {
-    name: "baseUser:wxAuth",
+    name: "baseUser:wechatCode",
     label: "微信授权",
     onClick: wxAuth,
     shape: "round",
@@ -778,7 +784,7 @@ const buttons = [
         :show-file-list="false"
         style="float: left"
       >
-        <cu-button size="small" type="primary" name="baseUser:import"
+        <cu-button size="small" type="primary" name="baseUser:batchAddUser"
           >批量新增</cu-button
         >
       </el-upload>
@@ -792,7 +798,7 @@ const buttons = [
         :show-file-list="false"
         style="float: left"
       >
-        <cu-button size="small" type="primary" name="baseUser:importEditOnce"
+        <cu-button size="small" type="primary" name="baseUser:batchChOnePwd"
           >批量修改初次密码</cu-button
         >
       </el-upload>
@@ -812,7 +818,7 @@ const buttons = [
           :value="scope.status"
           :scope="scope"
           @change="statusChg"
-          name="baseUser:switch"
+          name="baseUser:edit"
           :disabled="scope.userId === 'root'"
         />
       </template>
@@ -826,6 +832,7 @@ const buttons = [
       :visible="dlgVisible"
       @ok="handleOk"
       @cancel="handleCancel"
+      :okName="form.operType ? 'baseUser:addUser' : 'baseUser:updateUser'"
     >
       <cu-form :form-items="fieldData" ref="editForm" :span="24"></cu-form>
     </cu-dialog>

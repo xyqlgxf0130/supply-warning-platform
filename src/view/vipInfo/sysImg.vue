@@ -390,6 +390,7 @@ function getActInfo(e: any) {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="sysImg:query"
     >
       <cu-button name="img:add" type="primary" @click="add"> 新 增 </cu-button>
     </cu-action>

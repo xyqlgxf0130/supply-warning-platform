@@ -64,6 +64,8 @@ export const file = {
 
   },
   download(downUrl: string, saveFile: string) {
+    console.log('downUrl', downUrl);
+
     if (!saveFile) saveFile = 'rpt'
     request({
       url: downUrl,
@@ -96,8 +98,11 @@ export function downBlob(downUrl: string, fileName: string) {
 
 //保存文件Blob
 export function saveBlob(res: any, fileName: string) {
+  // if (res.type == 'text/xml') {
+  //   fileName = fileName + '_' + dateTool.dateTimeStr() + ".txt"
+  // } else {
   fileName = fileName + '_' + dateTool.dateTimeStr() + ".xlsx"
-  //console.log('saveBlob============>',fileName, res ) 
+  // }
   if (!res) {
     message.error('下载文件错误！')
     return

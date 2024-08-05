@@ -39,7 +39,7 @@ const orderRefundData = refdata.itemsRef([
         message: "",
       },
     ],
-    disabled:true
+    disabled: true,
   },
   {
     inputProps: {},
@@ -224,12 +224,12 @@ async function onRefundChange(queryParams: OrderRefundFormFace) {
     queryParams.memo = "";
   }
   let params = Object.assign(queryParams, form.value);
-  let { srcMerOrderNo, amount, memo,orgCode } = params;
+  let { srcMerOrderNo, amount, memo, orgCode } = params;
   let info: OrderRefundHandleFace = {
     srcMerOrderNo,
     amount,
     memo,
-    orgCode
+    orgCode,
   };
   try {
     if (form.value.addType) {
@@ -275,6 +275,7 @@ export default defineComponent({
       :title="form.addType ? '申请退款' : '退款'"
       :visible="dlgVisible"
       @ok="handleRefundOk"
+      :okName="form.addType ? 'tOrder:orderRefund' : 'tOrder:refund'"
       @cancel="handleCancel"
     >
       <cu-descriptions :items="fieldData" :value="srcRow"></cu-descriptions>

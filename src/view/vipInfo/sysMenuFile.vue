@@ -428,6 +428,7 @@ onMounted(() => {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="sysMenuDocu:query"
     >
       <cu-button name="sysMenuFile:add" type="primary" @click="add">
         新 增

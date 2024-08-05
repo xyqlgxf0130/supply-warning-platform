@@ -446,7 +446,7 @@ function handleCancel() {
 }
 
 function downTmpXls() {
-  downloadTemp("partyQuestionImport.xlsx", "党员题库信息批量导入模版");
+  downloadTemp("partyQuestionImport", "党员题库信息批量导入模版");
 }
 
 function preQuestion(uploadInfo: any) {
@@ -500,6 +500,7 @@ function del(row: partyQuestionFace) {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="partyQuestionBank:query"
     >
       <cu-button name="partyQuestion:add" type="primary" @click="add">
         新 增
@@ -521,7 +522,7 @@ function del(row: partyQuestionFace) {
         :show-file-list="false"
         style="margin-right: 10px; float: left"
       >
-        <cu-button size="small" type="primary" name="partyQuestion:import"
+        <cu-button size="small" type="primary" name="partyQuestionBank:batch"
           >批量新增</cu-button
         >
       </el-upload>
@@ -564,6 +565,9 @@ function del(row: partyQuestionFace) {
       :visible="dlgVisible"
       @ok="handleOk"
       @cancel="handleCancel"
+      :okName="
+        form.operType ? 'partyQuestionBank:addBank' : 'partyQuestionBank:update'
+      "
     >
       <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
     </cu-dialog>

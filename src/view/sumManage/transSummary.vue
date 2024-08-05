@@ -58,19 +58,19 @@ const payTypeCols = refdata.columnsRef([
 
 const tableData = ref([] as TransSumDataFace[]);
 let search = ref({} as { [key: string]: any });
-let mapData:any = reactive({
-  accSum:''
+let mapData: any = reactive({
+  accSum: "",
 });
 
 async function getTableData() {
-    loading.value = true;
-    let { pageSize, current } = pageOptions;
-    let params = { pageSize, page: current };
-    let data = await queryTransSum<TransSumDataFace>(search.value, params);
-    tableData.value = data.rows;
-    pageOptions.total = data.total;
-    mapData.accSum = data.rows[0].accSum;
-    loading.value = false;
+  loading.value = true;
+  let { pageSize, current } = pageOptions;
+  let params = { pageSize, page: current };
+  let data = await queryTransSum<TransSumDataFace>(search.value, params);
+  tableData.value = data.rows;
+  pageOptions.total = data.total;
+  mapData.accSum = data.rows[0].accSum;
+  loading.value = false;
 }
 
 function searchChange(searchParams: TransSumDataFace) {
@@ -107,6 +107,7 @@ function putOut() {
       @search="searchChange"
       ref="searchForm"
       @reset="searchReset"
+      name="trans:querySum"
     >
       <cu-button
         size="small"

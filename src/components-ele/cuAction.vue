@@ -45,6 +45,7 @@
             iconName="search"
             type="primary"
             @click="handleSearch"
+            :name="props.name"
             >{{ props.searchLabel }}</cu-button
           >
           <cu-button plain v-if="resetLabel" @click="handleReset">{{
@@ -78,6 +79,9 @@ const props = defineProps({
   isMount: {
     default: true,
     type: Boolean,
+  },
+  name: {
+    type: String,
   },
   inline: {
     type: Boolean,

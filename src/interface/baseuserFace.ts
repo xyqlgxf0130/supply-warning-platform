@@ -60,6 +60,8 @@ export interface vipDepartFace {
     updTime: Date
     path: string
     bankId: string
+    parentNo: string
+    departFlag: string
 }
 
 export interface ArgFace {

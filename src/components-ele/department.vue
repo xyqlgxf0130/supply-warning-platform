@@ -52,6 +52,10 @@ const props = defineProps({
     type: String,
     default: "",
   },
+  departFlag: {
+    type: String,
+    default: "",
+  },
   size: {
     type: String,
     default: "small",
@@ -114,7 +118,9 @@ const emits = defineEmits(["select", "change", "update:modelValue"]);
 //const selectVal=ref()
 const departmentTree = ref();
 async function getOptions() {
-  departmentTree.value = await departTreeList<vipDepartFace>({});
+  let query: String = "";
+  if (props.departFlag) query = props.departFlag;
+  departmentTree.value = await departTreeList<vipDepartFace>({ query });
   //console.log("departmentTree.value", departmentTree.value)
   if (!props.allowClear && departmentTree.value.length > 0) {
     let node = departmentTree.value[0];

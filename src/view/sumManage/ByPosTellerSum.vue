@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref, onMounted } from "vue";
-import { queryByPosTeller,Download } from "@/api/summery/index"; //接口
+import { queryByPosTeller, Download } from "@/api/summery/index"; //接口
 import { BaseDataFace } from "@/interface/summery";
 import { queryShopList } from "@/api/merchant/shop";
 import { ShopDataFace } from "@/interface/merchant";
@@ -8,11 +8,10 @@ import { refdata } from "@/hooks/refdata";
 import jsonTool from "@/utils/jsonTool";
 import { message, Modal } from "@/utils/ui";
 
-
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
-{
+  {
     label: "交易日期",
     propName: "transDate",
   },
@@ -20,7 +19,7 @@ const tableCols = refdata.columnsRef([
     label: "站点",
     propName: "shopNo",
     propCode: "shopName",
-    width:'200px',
+    width: "200px",
   },
   {
     label: "pos",
@@ -57,13 +56,13 @@ const searchFiled = refdata.itemsRef([
       isRange: true,
       showTime: false,
     },
-    label: '交易日期',
-    propName: 'txntimeRange',
+    label: "交易日期",
+    propName: "txntimeRange",
     propNames: {
-      start: 'startTime',
-      end: 'endTime',
+      start: "startTime",
+      end: "endTime",
     },
-    placeholder: '交易日期',
+    placeholder: "交易日期",
   },
   {
     selectProps: {},
@@ -124,8 +123,8 @@ function searchChange(searchParams: BaseDataFace) {
   getTableData();
 }
 
-function searchReset(){
-  search.value = {}
+function searchReset() {
+  search.value = {};
 }
 
 onMounted(() => {
@@ -149,8 +148,9 @@ function putOut() {
       @search="searchChange"
       ref="searchForm"
       @reset="searchReset"
+      name="statisticsOrder:queryByPosTeller"
     >
-    <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
+      <cu-button size="small" type="primary" @click="putOut">导出</cu-button>
     </cu-action>
     <cu-table
       :columns="tableCols"

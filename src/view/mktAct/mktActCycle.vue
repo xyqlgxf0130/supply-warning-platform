@@ -1,20 +1,30 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { getMktActInfo, getActCycleList, addMktActCycle, editMktActCycle, mktActDetail } from '@/api/mktAct/mktAct'; //接口
-import { MktActInfoFace, DetailDataFace, CycleDataFace } from '@/interface/mktAct';
-import { refdata } from '@/hooks/refdata';
-import jsonTool from '@/utils/jsonTool';
-import { useRouter, useRoute } from 'vue-router';
-import { actStatus, cycleTypes, actCycles } from '@/api/cfg';
-import { message, Modal } from '@/utils/ui';
+import { onMounted, ref, nextTick } from "vue";
+import {
+  getMktActInfo,
+  getActCycleList,
+  addMktActCycle,
+  editMktActCycle,
+  mktActDetail,
+} from "@/api/mktAct/mktAct"; //接口
+import {
+  MktActInfoFace,
+  DetailDataFace,
+  CycleDataFace,
+} from "@/interface/mktAct";
+import { refdata } from "@/hooks/refdata";
+import jsonTool from "@/utils/jsonTool";
+import { useRouter, useRoute } from "vue-router";
+import { actStatus, cycleTypes, actCycles } from "@/api/cfg";
+import { message, Modal } from "@/utils/ui";
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: '活动名称',
-    propName: 'actName',
-    width: '150px',
+    label: "活动名称",
+    propName: "actName",
+    width: "150px",
   },
   // {
   //   label: '权益名称',
@@ -22,58 +32,58 @@ const tableCols = refdata.columnsRef([
   //   width: '150px',
   // },
   {
-    label: '周期类型',
-    propName: 'cycleType',
+    label: "周期类型",
+    propName: "cycleType",
     options: cycleTypes,
-    width: '150px',
+    width: "150px",
   },
   {
-    label: '活动周期',
-    propName: 'actCycle',
+    label: "活动周期",
+    propName: "actCycle",
     options: actCycles,
-    width: '150px',
+    width: "150px",
   },
   {
-    label: '周期数',
-    propName: 'cycleNum',
-    width: '150px',
+    label: "周期数",
+    propName: "cycleNum",
+    width: "150px",
   },
   {
-    label: '总额控制',
-    propName: 'cycleJson',
-    width: '150px',
+    label: "总额控制",
+    propName: "cycleJson",
+    width: "150px",
   },
   {
-    label: '活动状态',
-    propName: 'status',
+    label: "活动状态",
+    propName: "status",
     options: actStatus,
-    width: '100px',
+    width: "100px",
   },
 
   {
-    label: '更新人',
-    propName: 'updName',
+    label: "更新人",
+    propName: "updName",
   },
   {
-    label: '更新时间',
-    propName: 'updTime',
-    width: '180px',
+    label: "更新时间",
+    propName: "updTime",
+    width: "180px",
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
     selectProps: {},
-    label: '活动名称',
-    propName: 'actId',
+    label: "活动名称",
+    propName: "actId",
     // options:bankDefault,
-    placeholder: '请选择活动名称',
+    placeholder: "请选择活动名称",
     defaultValue: useRoute().query.actId,
     disabled: false,
     span: 12,
     rules: [
       {
         required: true,
-        message: '请选择活动名称',
+        message: "请选择活动名称",
       },
     ],
   },
@@ -95,54 +105,54 @@ const fieldData = refdata.itemsRef([
   // },
   {
     selectProps: {},
-    label: '周期类型',
-    propName: 'cycleType',
+    label: "周期类型",
+    propName: "cycleType",
     options: cycleTypes,
-    placeholder: '请选择周期类型',
+    placeholder: "请选择周期类型",
     span: 12,
     rules: [
       {
         required: true,
-        message: '请选择周期类型',
+        message: "请选择周期类型",
       },
     ],
   },
   {
     selectProps: {},
-    label: '活动周期',
-    propName: 'actCycle',
+    label: "活动周期",
+    propName: "actCycle",
     options: actCycles,
-    placeholder: '请选择活动周期',
+    placeholder: "请选择活动周期",
     span: 12,
     rules: [
       {
         required: true,
-        message: '请选择活动周期',
+        message: "请选择活动周期",
       },
     ],
   },
   {
     numberProps: {},
-    label: '周期数',
-    propName: 'cycleNum',
-    placeholder: '请输入周期数',
+    label: "周期数",
+    propName: "cycleNum",
+    placeholder: "请输入周期数",
     rules: [
       {
         required: true,
-        message: '请输入周期数',
+        message: "请输入周期数",
       },
     ],
     span: 12,
   },
   {
     numberProps: {},
-    label: '金额',
-    propName: 'amt',
-    placeholder: '请输入金额',
+    label: "金额",
+    propName: "amt",
+    placeholder: "请输入金额",
     rules: [
       {
         required: true,
-        message: '请输入金额',
+        message: "请输入金额",
       },
     ],
     span: 12,
@@ -150,56 +160,55 @@ const fieldData = refdata.itemsRef([
 
   {
     numberProps: {},
-    label: '次数',
-    propName: 'cnt',
-    placeholder: '请输入次数',
+    label: "次数",
+    propName: "cnt",
+    placeholder: "请输入次数",
     rules: [
       {
         required: true,
-        message: '请输入次数',
+        message: "请输入次数",
       },
     ],
     span: 12,
   },
   {
     numberProps: {},
-    label: '数量',
-    propName: 'num',
-    placeholder: '请输入数量',
+    label: "数量",
+    propName: "num",
+    placeholder: "请输入数量",
     span: 12,
     rules: [
       {
         required: true,
-        message: '请请输入数量',
+        message: "请请输入数量",
       },
     ],
   },
   {
     selectProps: {},
-    label: '活动状态',
-    propName: 'status',
+    label: "活动状态",
+    propName: "status",
     options: actStatus,
-    placeholder: '请选择活动状态',
-    defaultValue: 'S',
+    placeholder: "请选择活动状态",
+    defaultValue: "S",
     disabled: true,
     span: 12,
     rules: [
       {
         required: true,
-        message: '请选择活动状态',
+        message: "请选择活动状态",
       },
     ],
   },
 ]);
 
-
 const searchFiled = refdata.itemsRef([
   {
     selectProps: {},
-    label: '活动名称',
-    propName: 'actId',
-    placeholder: '请选择权益名称',
-    width: '300px',
+    label: "活动名称",
+    propName: "actId",
+    placeholder: "请选择权益名称",
+    width: "300px",
     defaultValue: useRoute().query.actId,
   },
   // {
@@ -214,8 +223,8 @@ const searchFiled = refdata.itemsRef([
 
 const tableData = ref([] as CycleDataFace[]);
 let search = ref({} as { [key: string]: any });
-const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
-const cycleFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
+const cycleFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const form = refdata.formOper();
 // const form = ref({} as CycleDataFace);
 const editForm = ref<null | HTMLFormElement>(null);
@@ -230,7 +239,10 @@ const rightsId = route.query.id;
  */
 async function getOptions() {
   //获取活动表
-  const options = await getMktActInfo<MktActInfoFace>({}, { page: 1, pageSize: 99 });
+  const options = await getMktActInfo<MktActInfoFace>(
+    {},
+    { page: 1, pageSize: 99 }
+  );
   //获取权益列表
   // const rightsOptions = await mktActDetail<DetailDataFace>({}, { page: 1, pageSize: 99 });
   let ActIdItem = cycleFormItems.actId;
@@ -238,13 +250,13 @@ async function getOptions() {
   // let rightsItem = cycleFormItems.rightsId;
   // let searchRightsItem = searchFormItems.rightsId;
 
-  ActIdItem.options = options.rows.map(item => {
+  ActIdItem.options = options.rows.map((item) => {
     return {
       label: item.actName,
       value: item.actId,
     };
   });
-  searchActIdItem.options = options.rows.map(item => {
+  searchActIdItem.options = options.rows.map((item) => {
     return {
       label: item.actName,
       value: item.actId,
@@ -317,17 +329,17 @@ function onFormListChange(queryParams: CycleDataFace) {
   params.cycleJson = JSON.stringify(cycle);
   if (form.value.operType) {
     delete params.id;
-    addMktActCycle(params).then(res => {
+    addMktActCycle(params).then((res) => {
       dlgVisible.value = false;
-      message.success('新增成功');
+      message.success("新增成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
     });
   } else {
-    editMktActCycle(params.id, params).then(res => {
+    editMktActCycle(params.id, params).then((res) => {
       dlgVisible.value = false;
-      message.success('修改成功');
+      message.success("修改成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -363,15 +375,24 @@ function add() {
 }
 //修改
 async function edit(row: CycleDataFace) {
-  fieldData.value.forEach(item => {
-    if (item.propName == 'actId') {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "actId") {
       item.disabled = true;
     }
-    if (item.propName == 'status') {
+    if (item.propName == "status") {
       item.disabled = false;
     }
   });
-  let { id, actCycle, cycleJson, cycleNum, cycleType, rightsId, status, actId } = row;
+  let {
+    id,
+    actCycle,
+    cycleJson,
+    cycleNum,
+    cycleType,
+    rightsId,
+    status,
+    actId,
+  } = row;
   let { amt, cnt, num } = JSON.parse(cycleJson);
   form.value = {
     operType: false,
@@ -380,7 +401,17 @@ async function edit(row: CycleDataFace) {
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ actCycle, cycleNum, cycleType, rightsId, status, amt, cnt, num, actId });
+      editForm.value.setFormVal({
+        actCycle,
+        cycleNum,
+        cycleType,
+        rightsId,
+        status,
+        amt,
+        cnt,
+        num,
+        actId,
+      });
     }
   });
 }
@@ -411,18 +442,54 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-      <cu-button name="mktActCycle:add" type="primary" @click="add"> 新 增 </cu-button>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+      name="MktActCycle:query"
+    >
+      <cu-button name="mktActCycle:add" type="primary" @click="add">
+        新 增
+      </cu-button>
     </cu-action>
-    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+    <cu-table
+      :columns="tableCols"
+      actionWidth="120px"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="getTableData"
+    >
       <template #action="{ scope }">
         <button-grp>
-          <cu-button @click="edit(scope)" size="small" shape="round" name="mktActCycle:edit" iconName="edit" color="blue"> </cu-button>
+          <cu-button
+            @click="edit(scope)"
+            size="small"
+            shape="round"
+            name="mktActCycle:edit"
+            iconName="edit"
+            color="blue"
+          >
+          </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
-      <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="150px" btnHidden> </cu-form>
+    <cu-dialog
+      :title="form.operType ? '新增' : '修改'"
+      :visible="dlgVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+      :okName="form.operType ? 'MktActCycle:addMktCycle' : ''"
+    >
+      <cu-form
+        :form-items="fieldData"
+        ref="editForm"
+        :span="24"
+        labelWidth="150px"
+        btnHidden
+      >
+      </cu-form>
     </cu-dialog>
   </div>
 </template>

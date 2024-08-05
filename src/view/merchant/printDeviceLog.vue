@@ -196,6 +196,7 @@ function searchChange(searchParams: PrintDeviceLogDataFace) {
       :form-items="searchFiled"
       @search="searchChange"
       ref="searchForm"
+      name="printLog:query"
     >
     </cu-action>
     <cu-table

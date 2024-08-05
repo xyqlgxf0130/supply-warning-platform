@@ -164,10 +164,10 @@ const fieldData = refdata.itemsRef([
       },
     ],
     span: 24,
-    disabledDate:true
+    disabledDate: true,
   },
   {
-  label: "车牌号",
+    label: "车牌号",
     propName: "carPlate",
     placeholder: "请输入车牌号",
     rules: [
@@ -267,7 +267,11 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange">
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="tOrderJoggle:queryTemp"
+    >
       <cu-button name="invoiceHis:add" type="primary" @click="add">
         获取数据
       </cu-button>
@@ -286,7 +290,7 @@ onMounted(() => {
           @click="edit(scope)"
           size="small"
           shape="round"
-          name="invoiceHis:send"
+          name="tOrderJoggle:doJoggleData"
           label="推送"
           color="blue"
           v-if="scope.checkFlag == '2'"
@@ -300,6 +304,7 @@ onMounted(() => {
       title="新增"
       :visible="dlgVisible"
       @ok="handleOk"
+      okName="tOrderJoggle:getAllDataHis"
       @cancel="handleCancel"
     >
       <cu-form

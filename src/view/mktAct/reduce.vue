@@ -261,7 +261,11 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange">
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="mktRandomRedu:query"
+    >
       <cu-button name="reduce:add" type="primary" icon="plus" @click="add"
         >新增</cu-button
       >

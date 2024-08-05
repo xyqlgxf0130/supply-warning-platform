@@ -3,7 +3,7 @@ import layout from '@/components/layout/index.vue'
 
 const VERSION = import.meta.env.VITE_APP_BASE_VERSION
 export const sysName = "沃付通管理后台"
-export const moduleIds = ['acqManage', 'vipInfo', 'adminSys']
+export const moduleIds: any = []
 /***
  * showItem: true,   not show subMenu, will only show children MenuItem
  * hidden: true      if set true, item will not show in the sidebar(default is false)

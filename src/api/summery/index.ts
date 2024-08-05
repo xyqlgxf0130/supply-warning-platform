@@ -125,13 +125,25 @@ export function querySumSett<T>(data: object, params: object) {
 
 // 获取用户列表
 export function getOrgUsers(data: object) {
-	return request(
-		{
-			url: "baseUser/selectUserByOrg",
-			method: "POST",
-			data,
-		}
-	)
+  return request(
+    {
+      url: "baseUser/selectUserByOrg",
+      method: "POST",
+      data,
+    }
+  )
+}
+
+// 排障发票汇总
+export function queryInvoiceTransSum<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "invoice/queryInvoiceTransSum",
+      method: "post",
+      data,
+      params,
+    }
+  )
 }
 
 // 导出

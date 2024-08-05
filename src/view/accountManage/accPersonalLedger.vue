@@ -21,7 +21,7 @@ const tableCols = refdata.columnsRef([
     label: "银行id",
     propName: "bankId",
     width: "180px",
-  },  
+  },
   {
     label: "清算日期",
     propName: "clearDate",
@@ -135,7 +135,6 @@ function searchChange(searchParams: object) {
   getTableData();
 }
 
-
 async function getAccType() {
   const acctype = await sysAccTypeList<sysAccTypeFace>(
     {},
@@ -144,12 +143,13 @@ async function getAccType() {
       pageSize: 99,
     }
   );
-  searchFormItems.accType.options = tableColsItems.accType.options = acctype.rows.map((item) => {
-    return {
-      label: item.name,
-      value: item.id,
-    };
-  });
+  searchFormItems.accType.options = tableColsItems.accType.options =
+    acctype.rows.map((item) => {
+      return {
+        label: item.name,
+        value: item.id,
+      };
+    });
 }
 
 onMounted(() => {
@@ -160,7 +160,12 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange"> </cu-action>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="accBtcPersonalLedger:query"
+    >
+    </cu-action>
 
     <cu-table
       :columns="tableCols"

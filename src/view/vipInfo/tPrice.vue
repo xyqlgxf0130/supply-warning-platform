@@ -102,7 +102,7 @@ const fieldFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const tableData = ref([] as MPriceFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
-const orgCode = ref('');
+const orgCode = ref("");
 const editForm = ref<null | HTMLFormElement>(null);
 
 function getMerNo(e: string) {
@@ -131,7 +131,7 @@ async function getTableData() {
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
-  orgCode.value = ''
+  orgCode.value = "";
 }
 function searchChange(searchParams: object) {
   if (searchParams) {
@@ -242,7 +242,11 @@ function del(row: MPriceFace) {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange">
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      name="vipCarTypePrice:query"
+    >
       <cu-button name="tPrice:add" type="primary" icon="plus" @click="add"
         >新增</cu-button
       >

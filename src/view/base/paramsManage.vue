@@ -301,7 +301,10 @@ function argPic(uploadInfo: any) {
                 :show-file-list="false"
                 style="margin-right: 10px; float: left"
               >
-                <cu-button style="margin-left: 9px" type="primary"
+                <cu-button
+                  style="margin-left: 9px"
+                  type="primary"
+                  name="file:uploadImage"
                   >上传图片</cu-button
                 >
               </el-upload>

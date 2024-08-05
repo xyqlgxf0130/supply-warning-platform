@@ -1,15 +1,19 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { accTxnType, transStatus, moneyTypes } from '@/api/cfg';
-import { transBillList, preChargeAudit,transDownload } from '@/api/order/trans';
-import { transFace } from '@/interface/order';
-import { sysTransList } from '@/api/merchant/transType';
-import { transDataFace } from '@/interface/merchant';
-import jsonTool from '@/utils/jsonTool';
-import datetool from '@/utils/dateTool';
-import { message } from '@/utils/ui/';
-import { useRoute, useRouter } from 'vue-router';
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { accTxnType, transStatus, moneyTypes } from "@/api/cfg";
+import {
+  transBillList,
+  preChargeAudit,
+  transDownload,
+} from "@/api/order/trans";
+import { transFace } from "@/interface/order";
+import { sysTransList } from "@/api/merchant/transType";
+import { transDataFace } from "@/interface/merchant";
+import jsonTool from "@/utils/jsonTool";
+import datetool from "@/utils/dateTool";
+import { message } from "@/utils/ui/";
+import { useRoute, useRouter } from "vue-router";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
@@ -18,20 +22,20 @@ const router = useRouter();
 const route = useRoute();
 const tableCols = refdata.columnsRef([
   {
-    label: '机构',
-    propName: 'orgCode',
-    propCode: 'orgName',
-    width: '200px',
+    label: "机构",
+    propName: "orgCode",
+    propCode: "orgName",
+    width: "200px",
   },
   {
-    label: '交易时间',
-    propName: 'updTime',
-    width: '180px',
+    label: "交易时间",
+    propName: "updTime",
+    width: "180px",
   },
   {
-    label: '订单号',
-    propName: 'id',
-    width: '200px',
+    label: "订单号",
+    propName: "id",
+    width: "200px",
   },
   // {
   //   label: "单据号",
@@ -39,8 +43,8 @@ const tableCols = refdata.columnsRef([
   //   width:'200px'
   // },
   {
-    label: '交易类型',
-    propName: 'txnType',
+    label: "交易类型",
+    propName: "txnType",
   },
   // {
   //   label: '钱包类型',
@@ -55,10 +59,10 @@ const tableCols = refdata.columnsRef([
   //   width: '280px',
   // },
   {
-    label: '交易金额',
-    propName: 'txnAmt',
+    label: "交易金额",
+    propName: "txnAmt",
     precision: 2,
-    width: '100px',
+    width: "100px",
   },
   // {
   //   label: '实付金额',
@@ -67,10 +71,10 @@ const tableCols = refdata.columnsRef([
   //   width: '120px',
   // },
   {
-    label: '返利金额',
-    propName: 'disctAmt',
+    label: "返利金额",
+    propName: "disctAmt",
     precision: 2,
-    width: '100px',
+    width: "100px",
   },
   // {
   //   label: '余额',
@@ -79,8 +83,8 @@ const tableCols = refdata.columnsRef([
   //   width: '100px',
   // },
   {
-    label: '订单状态',
-    propName: 'status',
+    label: "订单状态",
+    propName: "status",
     options: transStatus,
   },
   // {
@@ -142,20 +146,20 @@ const searchFiled = refdata.itemsRef([
       isRange: true,
       showTime: true,
     },
-    label: '请求时间',
-    propName: 'txntimeRange',
+    label: "请求时间",
+    propName: "txntimeRange",
     propNames: {
-      start: 'startTime',
-      end: 'endTime',
+      start: "startTime",
+      end: "endTime",
     },
     // defaultValue: txnSearchDate,
-    placeholder: '请求时间',
+    placeholder: "请求时间",
   },
   {
-    label: '机构',
+    label: "机构",
     orgSelect: {},
-    propName: 'orgCode',
-    placeholder: '请选择机构',
+    propName: "orgCode",
+    placeholder: "请选择机构",
   },
   // {
   //   inputProps: {},
@@ -177,23 +181,23 @@ const searchFiled = refdata.itemsRef([
   // },
   {
     selectProps: {},
-    label: '交易类型',
-    propName: 'txnType',
-    placeholder: '请选择交易类型',
+    label: "交易类型",
+    propName: "txnType",
+    placeholder: "请选择交易类型",
   },
   {
     selectProps: {},
-    label: '订单状态',
-    propName: 'status',
+    label: "订单状态",
+    propName: "status",
     options: transStatus,
-    placeholder: '请选择订单状态',
+    placeholder: "请选择订单状态",
   },
 ]);
 
 const tableData = ref([] as transFace[]);
 let seach = ref({} as { [key: string]: any });
-const searchFormItems = jsonTool.arrayToJson(searchFiled.value, 'propName');
-const tableColsItems = jsonTool.arrayToJson(tableCols.value, 'propName');
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
+const tableColsItems = jsonTool.arrayToJson(tableCols.value, "propName");
 
 const searchForm = ref<null | HTMLFormElement>(null);
 // 跳转到此页面默认直接搜索
@@ -206,10 +210,10 @@ async function getTableData() {
   if (route.query.walletId) {
     let walletId = route.query.walletId;
     seach.value.walletId = walletId;
-    seach.value.startTime = '';
-    seach.value.endTime = '';
-    let startTime = '';
-    let endTime = '';
+    seach.value.startTime = "";
+    seach.value.endTime = "";
+    let startTime = "";
+    let endTime = "";
     let txntimeRange = [startTime, endTime];
     if (searchForm.value) {
       searchForm.value.setFormVal({
@@ -219,7 +223,7 @@ async function getTableData() {
         txntimeRange,
       });
     }
-    route.query.walletId = '';
+    route.query.walletId = "";
   }
   let data = await transBillList<transFace>(seach.value, params);
   tableData.value = data.rows;
@@ -250,34 +254,35 @@ async function getTxnType() {
       pageSize: 99,
     }
   );
-  searchFormItems.txnType.options = tableColsItems.txnType.options = txnType.rows.map(item => {
-    return {
-      label: item.name,
-      value: item.id,
-    };
-  });
+  searchFormItems.txnType.options = tableColsItems.txnType.options =
+    txnType.rows.map((item) => {
+      return {
+        label: item.name,
+        value: item.id,
+      };
+    });
 }
 
 const txnCols = refdata.columnsRef([
   {
-    label: '机构',
-    propName: 'orgCode',
-    propCode: 'orgName',
+    label: "机构",
+    propName: "orgCode",
+    propCode: "orgName",
     // width: '100px',
   },
   {
-    label: '交易时间',
-    propName: 'updTime',
+    label: "交易时间",
+    propName: "updTime",
     // width: '180px',
   },
   {
-    label: '订单号',
-    propName: 'id',
+    label: "订单号",
+    propName: "id",
     // width: '200px',
   },
   {
-    label: '交易类型',
-    propName: 'txnType',
+    label: "交易类型",
+    propName: "txnType",
   },
   // {
   //   label: '钱包类型',
@@ -286,8 +291,8 @@ const txnCols = refdata.columnsRef([
   //   width: '110px',
   // },
   {
-    label: '交易金额',
-    propName: 'txnAmt',
+    label: "交易金额",
+    propName: "txnAmt",
     precision: 2,
     // width: '100px',
   },
@@ -298,8 +303,8 @@ const txnCols = refdata.columnsRef([
   //   width: '120px',
   // },
   {
-    label: '返利金额',
-    propName: 'disctAmt',
+    label: "返利金额",
+    propName: "disctAmt",
     precision: 2,
     // width: '100px',
   },
@@ -310,14 +315,14 @@ const txnCols = refdata.columnsRef([
   //   width: '100px',
   // },
   {
-    label: '订单状态',
-    propName: 'status',
+    label: "订单状态",
+    propName: "status",
     options: transStatus,
     span: 2,
   },
   {
-    label: '交易凭证',
-    propName: 'certificatePath',
+    label: "交易凭证",
+    propName: "certificatePath",
     imageProps: true, //是否是图片
     preview: true, // 图片是否预览
     span: 2,
@@ -327,18 +332,18 @@ const txnCols = refdata.columnsRef([
 const walletChgField = refdata.itemsRef([
   {
     inputProps: {},
-    label: '交易id',
-    propName: 'id',
-    placeholder: '请输入交易额度',
+    label: "交易id",
+    propName: "id",
+    placeholder: "请输入交易额度",
     rules: [
       {
         required: true,
-        message: '请选择机构',
+        message: "请选择机构",
       },
     ],
   },
 ]);
-const operTitle = ref('充值审核');
+const operTitle = ref("充值审核");
 const dlgVisible = ref(false);
 const chgForm = ref();
 function handleOk() {
@@ -355,12 +360,12 @@ async function submitChgForm(searchParams: any) {
   let data = await preChargeAudit(params);
   // console.log('==>', data )
   // if(data.code === '0')
-  message.success('交易成功！');
+  message.success("交易成功！");
   dlgVisible.value = false;
   res.value = {
     txnType: operTitle.value,
     txnAmt: params.txnAmt,
-    message: '交易成功',
+    message: "交易成功",
   };
   setTimeout(() => {
     getTableData();
@@ -368,7 +373,7 @@ async function submitChgForm(searchParams: any) {
 }
 function chkTxn(row: any) {
   txnData.value = row;
-  console.log('row', row);
+  console.log("row", row);
   dlgVisible.value = true;
 }
 
@@ -386,18 +391,47 @@ onMounted(() => {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+      name="transBill:query"
+    >
       <cu-button type="primary" @click="putOut"> 导 出 </cu-button>
     </cu-action>
-    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData">
+    <cu-table
+      :columns="tableCols"
+      actionWidth="120px"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="getTableData"
+    >
       <template #action="{ scope }" v-if="true">
         <button-grp style="display: flex; justify-content: center">
-          <cu-button @click="chkTxn(scope)" color="#3366FF" shape="round" size="small" icon-name="eye" label="审核" name="billCheck:apply" v-if="scope.status === 'O'"> </cu-button>
+          <cu-button
+            @click="chkTxn(scope)"
+            color="#3366FF"
+            shape="round"
+            size="small"
+            icon-name="eye"
+            label="审核"
+            name="billCheck:apply"
+            v-if="scope.status === 'O'"
+          >
+          </cu-button>
         </button-grp>
       </template>
     </cu-table>
 
-    <cu-dialog width="700px" :title="operTitle" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
+    <cu-dialog
+      width="700px"
+      :title="operTitle"
+      :visible="dlgVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+    >
       <cu-descriptions :items="txnCols" :value="txnData"> </cu-descriptions>
       <!-- <br /> -->
       <!-- <cu-form :form-items="walletChgField" ref="chgForm" :span="12"></cu-form> -->

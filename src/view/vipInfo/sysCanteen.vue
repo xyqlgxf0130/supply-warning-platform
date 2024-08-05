@@ -1,48 +1,53 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { openType, whetherTypes, menuTypes } from '@/api/cfg';
-import { sysCanteenList, addSysCanteen, editSysCanteen, delSysCanteen } from '@/api/basicInformation/sysCanteen';
-import { sysCanteenDataFace } from '@/interface/basicInformation';
-import { uploadImage } from '@/api/basicInformation/img';
-import jsonTool from '@/utils/jsonTool';
-import { message, Modal } from '@/utils/ui';
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { openType, whetherTypes, menuTypes } from "@/api/cfg";
+import {
+  sysCanteenList,
+  addSysCanteen,
+  editSysCanteen,
+  delSysCanteen,
+} from "@/api/basicInformation/sysCanteen";
+import { sysCanteenDataFace } from "@/interface/basicInformation";
+import { uploadImage } from "@/api/basicInformation/img";
+import jsonTool from "@/utils/jsonTool";
+import { message, Modal } from "@/utils/ui";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: '机构',
-    propName: 'orgCode',
-    propCode: 'orgName',
-    width: '200px',
+    label: "机构",
+    propName: "orgCode",
+    propCode: "orgName",
+    width: "200px",
   },
   {
-    label: '食堂名称',
-    propName: 'canteenNo',
-    propCode: 'canteenName',
-    width: '200px',
+    label: "食堂名称",
+    propName: "canteenNo",
+    propCode: "canteenName",
+    width: "200px",
   },
   {
-    label: '地址',
-    propName: 'canteenAddress',
-    width: '250px',
+    label: "地址",
+    propName: "canteenAddress",
+    width: "250px",
     overflow: true,
   },
   {
-    label: '经度',
-    propName: 'longitude',
+    label: "经度",
+    propName: "longitude",
   },
   {
-    label: '纬度',
-    propName: 'latitude',
+    label: "纬度",
+    propName: "latitude",
   },
 
   {
-    label: '图片路径',
-    propName: 'imgUrl',
-    width: '250px',
+    label: "图片路径",
+    propName: "imgUrl",
+    width: "250px",
     overflow: true,
   },
   // {
@@ -54,121 +59,121 @@ const tableCols = refdata.columnsRef([
   // },
 
   {
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     options: openType,
     switchProps: {
-      name: 'sysCanteen:switch',
+      name: "sysCanteen:switch",
       onChange: statusChg,
-      title: (scope: any) => (scope.status == '1' ? '停用' : '启用'),
+      title: (scope: any) => (scope.status == "1" ? "停用" : "启用"),
     },
-    width: '100px',
+    width: "100px",
   },
   {
-    label: '更新人',
-    propName: 'updName',
-    width: '100px',
+    label: "更新人",
+    propName: "updName",
+    width: "100px",
   },
   {
-    label: '更新时间',
-    propName: 'updTime',
-    width: '180px',
+    label: "更新时间",
+    propName: "updTime",
+    width: "180px",
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: '机构',
+    label: "机构",
     orgSelect: {},
-    propName: 'orgCode',
-    placeholder: '机构',
+    propName: "orgCode",
+    placeholder: "机构",
   },
   {
     inputProps: {},
-    label: '食堂名称',
-    propName: 'canteenName',
-    placeholder: '食堂名称',
+    label: "食堂名称",
+    propName: "canteenName",
+    placeholder: "食堂名称",
   },
   {
     inputProps: {},
-    label: '食堂编号',
-    propName: 'canteenNo',
-    placeholder: '食堂编号',
+    label: "食堂编号",
+    propName: "canteenNo",
+    placeholder: "食堂编号",
   },
 
   {
     selectProps: {},
-    label: '状态',
-    propName: 'status',
+    label: "状态",
+    propName: "status",
     options: openType,
-    placeholder: '请选择状态',
+    placeholder: "请选择状态",
   },
   {
     datePicker: {
       showTime: true,
     },
-    label: '更新时间',
-    propName: 'updTime',
-    placeholder: '更新时间',
+    label: "更新时间",
+    propName: "updTime",
+    placeholder: "更新时间",
   },
 ]);
 const fieldData = refdata.itemsRef([
   {
-    label: '机构名称',
-    propName: 'orgCode',
-    placeholder: '请选择机构名称',
+    label: "机构名称",
+    propName: "orgCode",
+    placeholder: "请选择机构名称",
     orgSelect: {},
     rules: [
       {
         required: true,
-        message: '请选择机构名称',
+        message: "请选择机构名称",
       },
     ],
     span: 12,
   },
   {
     inputProps: {},
-    label: '食堂编号',
-    propName: 'canteenNo',
-    placeholder: '食堂编号',
+    label: "食堂编号",
+    propName: "canteenNo",
+    placeholder: "食堂编号",
     rules: [
       {
         required: true,
-        message: '请填写食堂编号',
+        message: "请填写食堂编号",
       },
     ],
     span: 12,
   },
   {
     inputProps: {},
-    label: '食堂名称',
-    propName: 'canteenName',
-    placeholder: '食堂名称',
+    label: "食堂名称",
+    propName: "canteenName",
+    placeholder: "食堂名称",
     rules: [
       {
         required: true,
-        message: '请填写食堂名称',
+        message: "请填写食堂名称",
       },
     ],
     span: 12,
   },
   {
     inputProps: {},
-    label: '食堂地址',
-    propName: 'canteenAddress',
-    placeholder: '食堂地址',
+    label: "食堂地址",
+    propName: "canteenAddress",
+    placeholder: "食堂地址",
     rules: [
       {
         required: true,
-        message: '请填写食堂地址',
+        message: "请填写食堂地址",
       },
     ],
     span: 12,
   },
   {
     numberProps: {},
-    label: '经度',
-    propName: 'longitude',
-    placeholder: '食堂经度',
+    label: "经度",
+    propName: "longitude",
+    placeholder: "食堂经度",
     // rules: [
     //   {
     //     required: true,
@@ -179,9 +184,9 @@ const fieldData = refdata.itemsRef([
   },
   {
     numberProps: {},
-    label: '纬度',
-    propName: 'latitude',
-    placeholder: '食堂纬度',
+    label: "纬度",
+    propName: "latitude",
+    placeholder: "食堂纬度",
     // rules: [
     //   {
     //     required: true,
@@ -192,17 +197,17 @@ const fieldData = refdata.itemsRef([
   },
   {
     selectProps: {},
-    label: '状态',
-    propName: 'status',
-    placeholder: '请选择状态',
+    label: "状态",
+    propName: "status",
+    placeholder: "请选择状态",
     options: openType,
     rules: [
       {
         required: true,
-        message: '请选择状态',
+        message: "请选择状态",
       },
     ],
-    defaultValue: '1',
+    defaultValue: "1",
     span: 12,
   },
   // {
@@ -222,8 +227,8 @@ const fieldData = refdata.itemsRef([
     uploadProps: {
       uploadMethod: uploadImageInfo,
     },
-    label: '图片',
-    propName: 'imgUrl',
+    label: "图片",
+    propName: "imgUrl",
     span: 24,
     // rules: [
     //   {
@@ -234,7 +239,7 @@ const fieldData = refdata.itemsRef([
   },
 ]);
 
-const fieldFormItems = jsonTool.arrayToJson(fieldData.value, 'propName');
+const fieldFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const tableData = ref([] as sysCanteenDataFace[]);
 const form = refdata.formOper();
 let search = ref({} as { [key: string]: any });
@@ -265,13 +270,13 @@ function searchChange(searchParams: sysCanteenDataFace) {
   getTableData();
 }
 
-const imagePath = ref('');
+const imagePath = ref("");
 async function uploadImageInfo(data: FormData, params: any) {
   let uploadItem = fieldFormItems.imgUrl;
   params = uploadItem.uploadProps.query;
   const result: any = await uploadImage(data, params);
   imagePath.value = result[0].detail;
-  console.log('result', imagePath.value);
+  console.log("result", imagePath.value);
   // let menuImg = imagePath.value;
   // nextTick(() => {
   //   if (editForm.value) {
@@ -281,8 +286,8 @@ async function uploadImageInfo(data: FormData, params: any) {
 }
 
 function add() {
-  fieldData.value.forEach(item => {
-    if (item.propName == 'orgCode') {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "orgCode") {
       item.disabled = false;
     }
   });
@@ -294,12 +299,23 @@ function add() {
 }
 
 function edit(row: sysCanteenDataFace) {
-  fieldData.value.forEach(item => {
-    if (item.propName == 'orgCode') {
+  fieldData.value.forEach((item) => {
+    if (item.propName == "orgCode") {
       item.disabled = true;
     }
   });
-  let { id, orgCode, longitude, latitude, imgUrl, canteenNo, canteenName, canteenAddress, status, memo } = row;
+  let {
+    id,
+    orgCode,
+    longitude,
+    latitude,
+    imgUrl,
+    canteenNo,
+    canteenName,
+    canteenAddress,
+    status,
+    memo,
+  } = row;
   form.value = {
     operType: false,
     id,
@@ -307,7 +323,17 @@ function edit(row: sysCanteenDataFace) {
   dlgVisible.value = true;
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({ orgCode, longitude, latitude, imgUrl, canteenNo, canteenName, canteenAddress, status, memo });
+      editForm.value.setFormVal({
+        orgCode,
+        longitude,
+        latitude,
+        imgUrl,
+        canteenNo,
+        canteenName,
+        canteenAddress,
+        status,
+        memo,
+      });
     }
   });
 }
@@ -341,9 +367,9 @@ function editFormChange(queryParams: sysCanteenDataFace) {
     //   return false;
     // }
     delete params.id;
-    addSysCanteen(params).then(res => {
+    addSysCanteen(params).then((res) => {
       dlgVisible.value = false;
-      message.success('新增成功');
+      message.success("新增成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -355,9 +381,9 @@ function editFormChange(queryParams: sysCanteenDataFace) {
     // } else if (!params.imgUrl && imagePath.value) {
     //   params.imgUrl = imagePath.value;
     // }
-    editSysCanteen(params.id, params).then(res => {
+    editSysCanteen(params.id, params).then((res) => {
       dlgVisible.value = false;
-      message.success('修改成功');
+      message.success("修改成功");
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -369,10 +395,10 @@ function editFormChange(queryParams: sysCanteenDataFace) {
 function del(row: sysCanteenDataFace) {
   // console.log('row', row);
   Modal.confirm({
-    title: '确定删除操作？',
+    title: "确定删除操作？",
     onOk() {
       delSysCanteen(row.id).then(() => {
-        message.success('删除成功');
+        message.success("删除成功");
         setTimeout(() => {
           getTableData();
         }, 1000);
@@ -384,29 +410,72 @@ function del(row: sysCanteenDataFace) {
 
 // 状态切换
 function statusChg(checked: Boolean, row: any) {
-  row.status = checked ? '1' : '2';
+  row.status = checked ? "1" : "2";
   editSysCanteen(row.id, row).then(() => {
     getTableData();
-    message.success('状态切换成功');
+    message.success("状态切换成功");
   });
 }
 </script>
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm">
-      <cu-button name="sysCanteen:add" type="primary" @click="add"> 新 增 </cu-button>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+      name="sysCanteenInfo:query"
+    >
+      <cu-button name="sysCanteen:add" type="primary" @click="add">
+        新 增
+      </cu-button>
     </cu-action>
-    <cu-table :columns="tableCols" actionWidth="150px" :dataList="tableData" :defaultExpandAll="true" :pagination="pageOptions" :loading="loading" @pagechange="getTableData">
+    <cu-table
+      :columns="tableCols"
+      actionWidth="150px"
+      :dataList="tableData"
+      :defaultExpandAll="true"
+      :pagination="pageOptions"
+      :loading="loading"
+      @pagechange="getTableData"
+    >
       <template #action="{ scope }">
         <button-grp>
-          <cu-button @click="edit(scope)" size="small" shape="round" name="sysCanteen:edit" iconName="edit" color="blue"> </cu-button>
-          <cu-button @click="del(scope)" size="small" shape="round" name="sysCanteen:del" iconName="del" color="red"> </cu-button>
+          <cu-button
+            @click="edit(scope)"
+            size="small"
+            shape="round"
+            name="sysCanteen:edit"
+            iconName="edit"
+            color="blue"
+          >
+          </cu-button>
+          <cu-button
+            @click="del(scope)"
+            size="small"
+            shape="round"
+            name="sysCanteen:del"
+            iconName="del"
+            color="red"
+          >
+          </cu-button>
         </button-grp>
       </template>
     </cu-table>
-    <cu-dialog width="700px" :title="form.operType ? '新增' : '修改'" :visible="dlgVisible" @ok="handleOk" @cancel="handleCancel">
-      <cu-form :form-items="fieldData" ref="editForm" :span="24" labelWidth="130px"> </cu-form>
+    <cu-dialog
+      width="700px"
+      :title="form.operType ? '新增' : '修改'"
+      :visible="dlgVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+    >
+      <cu-form
+        :form-items="fieldData"
+        ref="editForm"
+        :span="24"
+        labelWidth="130px"
+      >
+      </cu-form>
     </cu-dialog>
   </div>
 </template>

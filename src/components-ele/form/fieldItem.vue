@@ -97,7 +97,7 @@
     />
     <department-select
       v-else-if="formItem.departmentSelect"
-      v-bind="formItem"
+      v-bind="formItem.departmentSelect"
       v-model="formVal[formItem.propName]"
       :clearable="formItem.allowClear"
       @change="formItem.onChange"
@@ -204,6 +204,22 @@
       "
       @change="dateChange"
     />
+    <el-date-picker
+      v-else-if="formItem.monthPicker"
+      v-bind="formItem.monthPicker"
+      v-model="formVal[formItem.propName]"
+      :size="formItem.size"
+      :disabled="getDisabled"
+      :type="formItem.monthPicker.isRange ? 'monthrange' : 'month'"
+      value-format="YYYY-MM"
+      :rangeSeparator="formItem.rangeSeparator"
+      start-placeholder="开始日期"
+      end-placeholder="结束日期"
+      :placeholder="
+        formItem.monthPicker.isRange ? '选择日期' : formItem.placeholder
+      "
+      @change="formItem.onChange"
+    />
     <el-time-picker
       v-else-if="formItem.timePicker"
       v-bind="formItem.timePicker"
@@ -220,22 +236,6 @@
       "
       :placeholder="
         formItem.timePicker.isRange ? '选择时间' : formItem.placeholder
-      "
-      @change="formItem.onChange"
-    />
-    <el-date-picker
-      v-else-if="formItem.monthPicker"
-      v-bind="formItem.monthPicker"
-      v-model="formVal[formItem.propName]"
-      :size="formItem.size"
-      :disabled="getDisabled"
-      :type="formItem.monthPicker.isRange ? 'monthrange' : 'month'"
-      value-format="YYYY-MM"
-      :rangeSeparator="formItem.rangeSeparator"
-      start-placeholder="开始日期"
-      end-placeholder="结束日期"
-      :placeholder="
-        formItem.monthPicker.isRange ? '选择日期' : formItem.placeholder
       "
       @change="formItem.onChange"
     />
