@@ -5,8 +5,10 @@ import { BaishiOrderFace } from "@/interface/order";
 import { custFlags } from "@/api/cfg";
 import { refdata } from "@/hooks/refdata";
 import datetool from "@/utils/dateTool";
+import { useRouter } from "vue-router";
 
 const loading = ref(false);
+const router = useRouter();
 const pageOptions = refdata.pageOptions();
 const txnSearchDate = datetool.dayRange(0);
 
@@ -141,6 +143,15 @@ function searchChange(searchParams: BaishiOrderFace) {
   pageOptions.current = 1;
   getTableData();
 }
+
+function detail(row: BaishiOrderFace) {
+  router.push({
+    path: "/orders",
+    query: {
+      transOrderId: row.id,
+    },
+  });
+}
 </script>
 
 <template>
@@ -159,7 +170,18 @@ function searchChange(searchParams: BaishiOrderFace) {
       :defaultExpandAll="true"
       @pagechange="getTableData"
       :scroll="{ x: 1500 }"
+      actionWidth="120px"
     >
+      <template #action="{ scope }">
+        <cu-button
+          @click="detail(scope)"
+          label="明细"
+          name="baishiOrder:detail"
+          iconName="detail"
+          color="blue"
+        >
+        </cu-button>
+      </template>
     </cu-table>
   </div>
 </template>

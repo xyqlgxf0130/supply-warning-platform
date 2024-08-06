@@ -560,6 +560,7 @@ function putOut() {
 
 onMounted(() => {
   let merOrderNoPay = route.query.merOrderNoPay;
+  let transOrderId = route.query.transOrderId;
   let merOrderNo = route.query.merOrderNo;
   if (merOrderNoPay) {
     nextTick(() => {
@@ -578,6 +579,15 @@ onMounted(() => {
           txntimeRange: [],
           startTime: "",
           endTime: "",
+        });
+      }
+    });
+  }
+  if (transOrderId) {
+    nextTick(() => {
+      if (searchForm.value) {
+        searchForm.value.setFormVal({
+          transOrderId: transOrderId,
         });
       }
     });
