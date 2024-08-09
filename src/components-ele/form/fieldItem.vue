@@ -101,7 +101,7 @@
       v-model="formVal[formItem.propName]"
       :clearable="formItem.allowClear"
       @change="formItem.onChange"
-      @select="formItem.onChange"
+      @select="formItem.onSelect"
     />
     <mer-select
       v-else-if="formItem.merSelect"

@@ -691,8 +691,9 @@ export const logStatus = [
 ]
 
 export const custFlags = [
-  { value: '1', label: '订单号查询', color: 'blue' },
-  { value: '2', label: '客户查询', color: 'green' },
+  { value: 'goodsPay', label: '货款', color: 'blue' },
+  { value: 'deposit', label: '押金', color: 'red' },
+  { value: 'initiateCollection', label: '发起收款', color: 'orange' },
 ]
 
 export const isFollowUps = [

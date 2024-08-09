@@ -24,7 +24,10 @@ import roleAuth from "./roleAuth.vue";
 import { authData } from "@/api/cfg";
 import { orgTableFace, paramsFace } from "@/interface/orgFace";
 import { getOrgTree } from "@/api/base/org";
+import { getmenuTree } from "@/api/base/menu";
+import eleManage from "./menuElement.vue";
 
+const moduleOptions = ref([] as OptionFace[]);
 const tableCols = refdata.columnsRef([
   // {
   //     label:'角色ID',
@@ -140,6 +143,18 @@ const fieldDataAuth = refdata.itemsRef([
     span: 24,
   },
 ]);
+let moduleFiled = refdata.itemsRef<moduleDataFace>([
+  {
+    label: "",
+    propName: "moduleId",
+    placeholder: "选择模块",
+    options: moduleOptions,
+    selectProps: {},
+    //size:"default",
+    onChange: chgSys,
+    width: "180px",
+  },
+]);
 
 const pageOptions = refdata.pageOptions();
 const loading = ref(false);
@@ -149,7 +164,6 @@ const tableData = ref([] as DataFace[]);
 const form = refdata.formOper();
 const editForm = ref<null | HTMLFormElement>(null);
 const dataForm = ref<null | HTMLFormElement>(null);
-const moduleOptions = ref([] as OptionFace[]);
 const menuOptions = ref([] as menuDataFace[]);
 const authVisible = ref<boolean>(false);
 const tabsModule = ref<string | number>("");
@@ -305,39 +319,119 @@ function getAuthByRoleId(roleId: string) {
 }
 
 const authTitle = ref("功能变更");
-const menuRef = ref();
+const treeRef = ref();
 async function showAuth(row: DataFace) {
   let { roleId, roleName } = row;
   authTitle.value = "角色【" + roleName + "】权限变更";
-  // tabsModule.value = moduleOptions.value[0].value
   authFrom.roleId = row.roleId;
   await getAuthByRoleId(roleId);
-  //await getmenuOptions()
   authVisible.value = true;
-  // nextTick(()=>{
-  //     //eleTable.value.setCheckedKeys(menuData.elementIds)
-  // })
+  tabsModule.value = moduleOptions.value[0].value;
+  getMenuOptions();
+}
+
+let menuTree = ref([] as menuDataFace[]);
+let menuData: any = {};
+async function getMenuOptions() {
+  let moduleId = tabsModule.value; //props.moduleId
+  menuTree.value = [];
+  let data = await getmenuTree<menuDataFace[]>({ moduleId });
+  menuTree.value = data;
+  chkMenu(authFrom.menu);
+}
+
+function chkMenu(roleMenu: any) {
+  menuData = [];
+  menuData = roleMenu.find((item: any) => {
+    return item.moduleId == tabsModule.value;
+  });
+  if (menuData) {
+    let tmp: any[] = [];
+    tmp = tmp.concat(menuData.menuIds ? menuData.menuIds : []);
+    // delSubMenu(menuTree.value, tmp);
+    let a = findBottomElements(menuTree.value, menuData.menuIds);
+    checkedKeys.value = a;
+  }
+}
+
+function findBottomElements(data, arr) {
+  let result = [];
+  function traverse(items) {
+    if (items) {
+      items.forEach((item) => {
+        if (item.children == null && arr.includes(item.id)) {
+          result.push(item.id);
+        } else {
+          traverse(item.children);
+        }
+      });
+    }
+  }
+  traverse(data);
+  return result;
+}
+
+function delSubMenu(data: any, ids: any[]) {
+  let tmp = [];
+  data?.forEach((item: any) => {
+    let key = item.id || item.key;
+    if (item.children && item.children.length) {
+      let pos = ids.indexOf(key);
+      if (pos > -1) {
+        ids.splice(pos, 1);
+      }
+      delSubMenu(item.children, ids);
+    }
+  });
+  // console.log("ids", ids);
+}
+
+function chgSys(val: any) {
+  tabsModule.value = val;
+  getMenuOptions();
+}
+
+function changemenu(node: any, evt: any) {
+  if (menuData) menuData.menuIds = [];
+  evt.checkedKeys?.forEach((item: String) => {
+    menuData.menuIds.push(item);
+  });
+  evt.halfCheckedKeys.forEach((x: String) => {
+    menuData.menuIds.push(x);
+  });
+  checkedKeys.value = evt.checkedKeys;
+}
+
+const menu: any = ref({});
+const eleTable = ref();
+function treeClick(data: any, node: any) {
+  menu.value = { id: data.id, title: data.label };
+  nextTick(() => {
+    eleTable.value?.search(data.id, menuData.elementIds);
+  });
+}
+
+function changeElem(Keys: string[]) {
+  if (menuData) menuData.elementIds = Keys;
+}
+const selectedRowKeys = ref([] as any);
+function setCheckedKeys(selectedKeys?: any) {
+  selectedRowKeys.value = selectedKeys ? selectedKeys : [];
+  treeRef.value.setCheckedKeys(selectedRowKeys.value);
 }
 
 function setAuthOk() {
   setRoleAuth(authFrom).then((res) => {
-    authVisible.value = false;
+    closeAuth();
     message.success("修改成功");
     getTableData();
   });
 }
 
-function changemenu(menuData: any, Keys: string[]) {
-  checkedKeys.value = Keys;
-  console.log("changemenu=====>", menuData, Keys);
+function closeAuth() {
+  setCheckedKeys([]);
+  authVisible.value = false;
 }
-const menu: any = ref("");
-// const menuLayer = ref(0)
-// function treeClick(selectedKeys:[], e:any ){//(row: menuDataFace) {
-//     //console.log("treeClick...", selectedKeys, e.node)
-//     menu.value = {id: e.node.key, title:e.node.title}
-//     eleTable.value.search(menu.value.id)
-// }
 
 function searchChange(searchParams: object) {
   if (searchParams) {
@@ -515,13 +609,40 @@ const buttons = [
       :visible="authVisible"
       @ok="setAuthOk"
       okName="baseRole:updateRoleFunc"
-      @cancel="
-        () => {
-          authVisible = false;
-        }
-      "
+      @cancel="closeAuth"
     >
-      <role-auth :roleMenu="authFrom.menu" ref="authRef"></role-auth>
+      <div style="display: flex; flex-flow: row; justify-content: flex-start">
+        <div>
+          <cu-form
+            :form-items="moduleFiled"
+            :inline="true"
+            size="default"
+            ref="sFormRefRef"
+          ></cu-form>
+          <el-tree
+            style="width: 220px"
+            ref="treeRef"
+            :height="580"
+            node-key="id"
+            :data="menuTree"
+            @check="changemenu"
+            show-checkbox
+            @node-click="treeClick"
+            :defaultExpandAll="true"
+            :expand-on-click-node="false"
+            :default-checked-keys="checkedKeys"
+          />
+        </div>
+        <ele-manage
+          style="align-items: center"
+          :menu="menu"
+          :isEditable="false"
+          @check="changeElem"
+          ref="eleTable"
+        >
+        </ele-manage>
+      </div>
+      <!-- <role-auth :roleMenu="authFrom.menu" ref="treeRef"></role-auth> -->
     </cu-dialog>
 
     <cu-dialog
@@ -537,7 +658,7 @@ const buttons = [
         <div style="margin-left: 30px">数据权限</div>
         <el-tree
           style="margin-left: 20px; margin-top: 10px"
-          ref="treeRef"
+          ref="treeRef1"
           :data="authList"
           @check="changeData"
           show-checkbox

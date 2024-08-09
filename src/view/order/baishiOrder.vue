@@ -58,11 +58,11 @@ const tableCols = refdata.columnsRef([
     width: "150px",
     precision: 2,
   },
-  {
-    label: "城市",
-    propName: "cTdm",
-    width: "150px",
-  },
+  // {
+  //   label: "城市",
+  //   propName: "cTdm",
+  //   width: "150px",
+  // },
   {
     label: "地址",
     propName: "position",

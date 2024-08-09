@@ -444,7 +444,9 @@ const buttons = [
     visible: (scope: orderFace) => {
       return scope.status == "S" &&
         scope.orderType === "02" &&
-        (scope.invoiceFlag == "0" || scope.invoiceFlag == null)
+        (scope.invoiceFlag == "0" ||
+          scope.invoiceFlag == null ||
+          scope.invoiceFlag == "6")
         ? true
         : false;
     },

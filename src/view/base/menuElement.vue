@@ -153,7 +153,7 @@ const eleditForm = ref<null | HTMLFormElement>(null);
 const elementData = ref([] as ElementFace[]);
 const editShow = ref(false);
 async function search(menuId: string, keys: [] = []) {
-  //console.log("search func...", menuId, )
+  // console.log("search func...", menuId);
   let data = await getElementList<ElementDataFace>(menuId);
   elementData.value = data.records;
   if (keys) eleTable.value.setSelectedKeys(keys);

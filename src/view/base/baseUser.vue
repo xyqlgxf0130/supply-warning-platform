@@ -480,6 +480,7 @@ async function getAllList(val: string) {
     bankKeys.value = [];
     canteenKeys.value = [];
     shopKeys.value = [];
+    departId.value = "";
     nextTick(() => {
       if (authForm.value) {
         authForm.value.setFormVal({
@@ -490,6 +491,7 @@ async function getAllList(val: string) {
   } else {
     isAdd.value = false;
     authId.value = data.id;
+    departId.value = data.departId;
     if (data.bankId) {
       bankKeys.value = findObjectsById(bankOptions.value, data.bankId);
     }
@@ -601,6 +603,8 @@ function wxElemSelect(item: any) {
 }
 
 function departmentSelect(item: any) {
+  console.log("item", item);
+
   departId.value = item;
 }
 
