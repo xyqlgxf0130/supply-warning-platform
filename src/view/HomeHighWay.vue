@@ -373,7 +373,8 @@ onMounted(async () => {
 
 <template>
   <div>
-    <el-row :gutter="8" style="margin-top: 8px">
+    首页
+    <!-- <el-row :gutter="8" style="margin-top: 8px">
       <el-col :span="4">
         <div class="box">
           <div class="top">
@@ -398,7 +399,6 @@ onMounted(async () => {
           </div>
         </div>
       </el-col>
-      <!-- 支付商户汇总 -->
       <el-col :span="20">
         <el-card class="count-card">
           <template #header>
@@ -427,7 +427,7 @@ onMounted(async () => {
         </el-card>
       </el-col>
     </el-row>
-    <!-- <el-row :gutter="8" style="margin-top: 8px">
+    <el-row :gutter="8" style="margin-top: 8px">
       <el-col :span="24">
         <el-card class="count-card">
           <template #header>
@@ -438,9 +438,8 @@ onMounted(async () => {
           <div id="amp-container" style="height: 580px; width: 100%"></div>
         </el-card>
       </el-col>
-    </el-row> -->
+    </el-row>
     <el-row :gutter="8" style="margin-top: 8px">
-      <!-- 站点收款汇总 -->
       <el-col :span="8">
         <el-card class="count-card">
           <template #header>
@@ -468,7 +467,6 @@ onMounted(async () => {
           ></div>
         </el-card>
       </el-col>
-      <!-- 站点排行榜 -->
       <el-col :span="8">
         <el-card class="count-card">
           <template #header>
@@ -527,7 +525,6 @@ onMounted(async () => {
           </cu-table>
         </el-card>
       </el-col>
-      <!-- 食堂销售汇总 -->
       <el-col :span="8">
         <el-card class="count-card">
           <template #header>
@@ -555,7 +552,7 @@ onMounted(async () => {
           ></div>
         </el-card>
       </el-col>
-    </el-row>
+    </el-row> -->
   </div>
 </template>
 

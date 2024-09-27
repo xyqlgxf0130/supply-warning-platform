@@ -51,6 +51,7 @@ export interface MktActInfoFace {
   turnUrl: string
   titleImg: string
   otherActId: string
+  wxAppId: string
 }
 
 export interface MartekType {
@@ -232,6 +233,41 @@ export interface MktActTypeFace {
   martekType: string
   updName: string
   updTime: Date
+  turnFlag: string | number
+}
+
+export interface MktRightManageFace {
+  id: string
+  orgCode: string
+  couponFlag: string | number
+  invitingFlag: string | number
+  turnFlag: string | number
+  pointFlag: string | number
+  updTime: string
+  updName: string
+}
+
+export interface MktGroupMerFace {
+  id: string
+  actId: string
+  merType: string
+  merNo: string
+  merName: string
+  merAddr: string
+  status: string
+  crtTime: string
+  crtName: string
+  updTime: string
+  updName: string
+}
+
+export interface MktWhiteListFace {
+  id: string
+  actId: string
+  mobilePhone: string
+  userName: string
+  startTime: string
+  expTime: string
 }
 
 export interface ThirdInfoFace {
@@ -256,6 +292,7 @@ export interface ThirdInfoFace {
 }
 
 export interface CouponInfoFace {
+  batchNo?: string
   couponNo: string
   couponName: string
   orgCode: string
@@ -282,7 +319,7 @@ export interface CouponInfoFace {
   couponCnt: string
   useCnt: string
   otherCouponNo: string
+  receiptImg?: string
+  receiptRemark?: string
+  id?: string
 }
-
-
-

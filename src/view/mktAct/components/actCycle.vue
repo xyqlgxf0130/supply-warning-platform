@@ -8,7 +8,14 @@
       btnHidden
     >
       <template #subBtn>
-        <div style="margin-top: 10px;display: flex;justify-content: space-between;width: 100%;">
+        <div
+          style="
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+          "
+        >
           <div></div>
           <el-button type="primary" @click="handleOk">添加</el-button>
         </div>
@@ -264,12 +271,13 @@ function onFormListChange(queryParams: CycleDataFace) {
     return;
   }
   let params = Object.assign(queryParams);
+
   let cycle = {
-    amt: params.amt.toString(),
-    cnt: params.cnt.toString(),
-    num: params.num.toString(),
+    amt: params.amt ? params.amt.toString() : "",
+    cnt: params.cnt ? params.cnt.toString() : "",
+    num: params.num ? params.num.toString() : "",
   };
-  params.cycleJson = JSON.stringify(cycle);
+  params.cycleJson = JSON.stringify(jsonTool.trim(cycle));
   delete params.id;
   addMktActCycle(params).then((res) => {
     message.success("新增成功");

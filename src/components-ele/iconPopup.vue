@@ -1,14 +1,15 @@
 <template>
   <el-popover
     popper-class="icon"
-    placement="right"
-    width="400"
-    height="200"
+    placement="bottom"
+    width="480"
     trigger="click"
+    style="height: 200px"
+    ref="popoverRef"
   >
     <ul class="ul-icon">
       <li
-        v-for="icon in incondata"
+        v-for="icon in displayedIcons"
         :key="icon"
         class="li-icon"
         @click="geticon(icon)"
@@ -17,6 +18,14 @@
         <svg-icon :name="icon" style="height: 30px; width: 16px" />
       </li>
     </ul>
+    <el-pagination
+      @size-change="handleSizeChange"
+      @current-change="handleCurrentChange"
+      :current-page="currentPage"
+      :page-size="pageSize"
+      layout="total, prev, pager, next"
+      :total="incondata.length"
+    />
     <template #reference>
       <el-input
         v-model="chkValue"
@@ -47,7 +56,9 @@ const props = defineProps({
     default: "",
   },
 });
-
+const currentPage = ref(1);
+const pageSize = ref(50);
+const popoverRef = ref(null);
 const incondata = ref([] as any);
 var chkValue = computed({
   get: () => {
@@ -58,6 +69,12 @@ var chkValue = computed({
   },
 });
 
+const displayedIcons = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value;
+  const end = start + pageSize.value;
+  return incondata.value.slice(start, end);
+});
+
 const emits = defineEmits(["update:modelValue"]);
 function iconChoose() {
   incondata.value = [...icons];
@@ -65,6 +82,14 @@ function iconChoose() {
 
 function geticon(icon: string) {
   chkValue.value = icon;
+  popoverRef.value?.hide();
+}
+
+function handleSizeChange(val: number) {
+  pageSize.value = val;
+}
+function handleCurrentChange(val: number) {
+  currentPage.value = val;
 }
 </script>
   

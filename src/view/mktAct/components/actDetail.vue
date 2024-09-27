@@ -132,6 +132,7 @@ import {
   giveTypes,
   subFlag,
   multiFlag,
+  usePoint,
   calcParams,
 } from "@/api/cfg";
 
@@ -336,6 +337,47 @@ const fieldData = refdata.itemsRef([
       {
         required: true,
         message: "请选择权益状态",
+      },
+    ],
+  },
+  {
+    radioBtn: {},
+    label: "是否白名单",
+    propName: "whiteList",
+    options: usePoint,
+    span: 8,
+    defaultValue: "1",
+    rules: [
+      {
+        required: true,
+        message: "请选择是否白名单",
+      },
+    ],
+  },
+  {
+    inputProps: {},
+    label: "权益第三方活动id",
+    propName: "otherActId",
+    placeholder: "请输入权益第三方活动id",
+    span: 8,
+  },
+  {
+    datePicker: {
+      isRange: true,
+      showTime: true,
+    },
+    label: "权益活动时间范围",
+    propName: "txntimeRange1",
+    propNames: {
+      start: "startString",
+      end: "expString",
+    },
+    placeholder: "权益活动时间范围",
+    span: 16,
+    rules: [
+      {
+        required: true,
+        message: "请选择权益活动时间范围",
       },
     ],
   },
@@ -819,7 +861,7 @@ const fieldData = refdata.itemsRef([
       showTime: true,
     },
     label: "活动时间范围",
-    propName: "txntimeRange",
+    propName: "txntimeRange2",
     propNames: {
       start: "startTime",
       end: "expTime",
@@ -846,6 +888,29 @@ const fieldData = refdata.itemsRef([
       {
         required: true,
         message: "请输入起始金额",
+      },
+    ],
+    span: 8,
+    visible: (scope: any) => {
+      return (
+        scope.rightsType == "gift" ||
+        scope.rightsType == "coupon" ||
+        scope.rightsType == "preCoupon" ||
+        scope.rightsType == "preGift"
+      );
+    },
+  },
+  {
+    numberProps: {
+      min: 0,
+    },
+    label: "使用起始金额",
+    propName: "useStartAmt",
+    placeholder: "使用起始金额",
+    rules: [
+      {
+        required: true,
+        message: "请输入使用起始金额",
       },
     ],
     span: 8,
@@ -913,7 +978,7 @@ function onFormListChange(queryParams: DetailDataFace) {
   params.memo = rtext.value;
   const { startAmt, rightsType } = params;
   let info: InfoFace = {};
-  let coupon:any = {}
+  let coupon: any = {};
   if (startAmt) {
     info.startAmt = startAmt;
   }
@@ -935,13 +1000,14 @@ function onFormListChange(queryParams: DetailDataFace) {
     case "preCoupon":
     case "preGift":
       info["amtValue"] = params.amtValue;
-      coupon["startAmt"] = params.startAmt;
+      coupon["startAmt"] = params.useStartAmt;
       // params.useCondition = JSON.stringify(params.startAmt);
       break;
     case "reduce":
       // info["giveMax"] = params.giveMaxLj;
       break;
   }
+  info["whiteList"] = params.whiteList;
   params.calcCondition = JSON.stringify(info);
   params.useCondition = JSON.stringify(coupon);
   let val = {

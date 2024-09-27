@@ -284,12 +284,13 @@ const fieldData = refdata.itemsRef([
     propName: "otherActId",
     placeholder: "请输入第三方活动id",
     span: 8,
-    rules: [
-      {
-        required: true,
-        message: "请输入第三方活动id",
-      },
-    ],
+  },
+  {
+    inputProps: {},
+    label: "微信红包appId",
+    propName: "wxAppId",
+    placeholder: "请输入微信红包appId",
+    span: 8,
   },
   {
     uploadProps: {
@@ -368,12 +369,6 @@ const fieldData = refdata.itemsRef([
     label: "显示图片",
     propName: "titleImg",
     placeholder: "请上传显示图片",
-    rules: [
-      {
-        required: true,
-        message: "请上传显示图片",
-      },
-    ],
     visible: false,
     span: 16,
   },
@@ -481,12 +476,12 @@ async function changeMartekType(
     appIdItem.visible = true;
     titleImgItem.visible = true;
     otherItem.visible = true;
-    nextTick(() => {
-      salePriceItem.rules = [{ required: true, message: "请填写售价" }];
-      typeItem.rules = [{ required: true, message: "请选择类型" }];
-      turnUrlItem.rules = [{ required: true, message: "请填写跳转地址" }];
-      titleImgItem.rules = [{ required: true, message: "请上传图片" }];
-    });
+    // nextTick(() => {
+    //   salePriceItem.rules = [{ required: true, message: "请填写售价" }];
+    //   typeItem.rules = [{ required: true, message: "请选择类型" }];
+    //   turnUrlItem.rules = [{ required: true, message: "请填写跳转地址" }];
+    //   titleImgItem.rules = [{ required: true, message: "请上传图片" }];
+    // });
   } else {
     otherItem.visible = false;
     salePriceItem.visible = false;
@@ -693,6 +688,7 @@ async function getTableData(val: string) {
     start,
     exp,
     otherActId,
+    wxAppId,
   } = row;
   rtext.value = row.memo;
   // 营销模式 相关显示
@@ -771,6 +767,7 @@ async function getTableData(val: string) {
         expString: exp,
         txntimeRange,
         otherActId,
+        wxAppId,
       });
     }
   });

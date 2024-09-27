@@ -273,6 +273,139 @@ export function delActType(id: string) {
   )
 }
 
+// 营销权限管理
+export function mktBankInfo<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "mktBankInfo/query",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
+export function addBankInfo<T>(data: object) {
+  return request<T>(
+    {
+      url: "mktBankInfo",
+      method: "post",
+      data,
+    }
+  )
+}
+
+export function editBankInfo(id: string, data: object) {
+  return request(
+    {
+      url: `mktBankInfo/${id}`,
+      method: "PUT",
+      data,
+    }
+  )
+}
+
+export function delBankInfo(id: string) {
+  return request(
+    {
+      url: `mktBankInfo/${id}`,
+      method: "DELETE",
+    }
+  )
+}
+
+// 营销商户组
+export function mktGroupMer<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "mktGroupMer/query",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
+export function addGroupMer<T>(data: object) {
+  return request<T>(
+    {
+      url: "mktGroupMer",
+      method: "post",
+      data,
+    }
+  )
+}
+
+export function editGroupMer(id: string, data: object) {
+  return request(
+    {
+      url: `mktGroupMer/${id}`,
+      method: "PUT",
+      data,
+    }
+  )
+}
+
+export function delGroupMer(id: string) {
+  return request(
+    {
+      url: `mktGroupMer/${id}`,
+      method: "DELETE",
+    }
+  )
+}
+
+// 营销白名单
+export function mktWhiteList<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "mktWhiteList/query",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
+export function addWhiteList<T>(data: object) {
+  return request<T>(
+    {
+      url: "mktWhiteList",
+      method: "post",
+      data,
+    }
+  )
+}
+
+export function editWhiteList(id: string, data: object) {
+  return request(
+    {
+      url: `mktWhiteList/${id}`,
+      method: "PUT",
+      data,
+    }
+  )
+}
+
+export function delWhiteList(id: string) {
+  return request(
+    {
+      url: `mktWhiteList/${id}`,
+      method: "DELETE",
+    }
+  )
+}
+
+export function whiteListActPay<T>(data: object) {
+  return request<T>(
+    {
+      url: "mktWhiteList/actPay",
+      method: "post",
+      data,
+    }
+  )
+}
+
 
 // 第三方活动
 export function getOtherInfo<T>(data: object, params: object) {
@@ -325,11 +458,57 @@ export function otherActNum<T>(data: object) {
   )
 }
 
-// 优惠券
+// 预制优惠券
 export function otherCouponInfo<T>(data: object, params: object) {
   return request<respFace<T>>(
     {
       url: "vipCouponPre/query",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
+// 优惠券
+export function couponInfo<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "vipCoupon/query",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
+export function sendWx<T>(data: object) {
+  return request<T>(
+    {
+      url: "vipCoupon/sendWx",
+      method: "post",
+      data,
+    }
+  )
+}
+
+// baoxian
+export function queryBx<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "vipCouponPre/queryBx",
+      method: "post",
+      data,
+      params,
+    }
+  )
+}
+
+// baoxian汇总
+export function queryBatch<T>(data: object, params: object) {
+  return request<respFace<T>>(
+    {
+      url: "vipCouponPre/queryBatch",
       method: "post",
       data,
       params,
@@ -367,6 +546,46 @@ export function getUnionCoupon<T>(data: object) {
   )
 }
 
+export function bxStatusUpdate<T>(data: object) {
+  return request<T>(
+    {
+      url: "vipCouponPre/bxStatusUpdate",
+      method: "post",
+      data,
+    }
+  )
+}
+
+export function batchBxStatusUpdate<T>(data: object) {
+  return request<T>(
+    {
+      url: "vipCouponPre/batchBxStatusUpdate",
+      method: "post",
+      data,
+    }
+  )
+}
+
+export function batchBxPayStatusUpdate<T>(data: object) {
+  return request<T>(
+    {
+      url: "vipCouponPre/batchBxPayStatusUpdate",
+      method: "post",
+      data,
+    }
+  )
+}
+
+export function updateReceipt<T>(data: object) {
+  return request<T>(
+    {
+      url: "vipCouponPre/updateReceipt",
+      method: "post",
+      data,
+    }
+  )
+}
+
 export function uploadImage(data: FormData, params: any, url = '/file/uploadImage') {
   return file.upload(data, params, url)
 }
@@ -380,7 +599,22 @@ export function couponDownload(url: string, params: any, saveFile: string) {
   return file.export(url, params, saveFile)
 }
 
+// 保险批量导入/新增
+export function uploadBx(data: FormData, params?: any, url = '/vipCouponPre/batchBx') {
+  return file.upload(data, params, url)
+}
+
+// 保险批量核销
+export function uploadHXBx(data: FormData, params?: any, url = '/vipCouponPre/batchBxStatus') {
+  return file.upload(data, params, url)
+}
+
 // 批量导入/新增
 export function upload(data: FormData, params?: any, url = '/vipCouponPre/batch') {
+  return file.upload(data, params, url)
+}
+
+// 批量导入/新增
+export function uploadWhite(data: FormData, params?: any, url = '/mktWhiteList/batch') {
   return file.upload(data, params, url)
 }

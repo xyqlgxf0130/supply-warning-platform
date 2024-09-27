@@ -124,7 +124,7 @@ export const couponsType = [
 //券状态
 export const couponsStatus = [
   { value: "O", label: '初始', color: '' },
-  { value: "R", label: '准备完成', color: 'green' },
+  { value: "R", label: '发券中', color: 'green' },
   { value: "T", label: '交易中', color: '' },
   { value: "S", label: '成功', color: 'green' },
   { value: "N", label: '未知', color: 'gray' },
@@ -134,6 +134,29 @@ export const couponsStatus = [
   { value: "CK", label: '已核销', color: 'green' },
   { value: "P", label: '退款中', color: 'orange' },
   { value: "F", label: '被禁止', color: 'red' },
+]
+
+//券类型
+export const sendStatuss = [
+  { value: "1", label: '发放成功', color: 'green' },
+  { value: "2", label: '发放失败', color: 'red' },
+]
+
+//保险代理状态
+export const InsuranceCouponStatus = [
+  { value: "T", label: '待复核', color: 'blue' },
+  { value: "S", label: '待付款', color: 'blue' },
+  { value: "E", label: '付款失败', color: 'red' },
+  { value: "C", label: '关闭', color: 'gray' },
+  { value: "CK", label: '付款成功', color: 'green' },
+]
+
+//保险代理汇总状态
+export const InsuranceSumStatus = [
+  { value: "T", label: '待复核', color: '' },
+  { value: "S", label: '复核成功', color: 'green' },
+  { value: "C", label: '复核回滚', color: 'red' },
+  { value: "R", label: '回执完成', color: 'green' },
 ]
 
 //券的适用状态
@@ -190,6 +213,11 @@ export const deviceChannelTypes = [
 export const printMethodList = [
   { value: 'print', label: '打印', color: 'green' },
   { value: 'notify', label: '播报' },
+]
+
+export const printTemplates = [
+  { value: '1', label: '招行模板', color: 'red' },
+  { value: '2', label: '加油站' },
 ]
 
 export const carPropertiesList = [
@@ -951,6 +979,30 @@ export const martekTypes = [
   { value: 'other', label: '第三方', color: 'blue' },
   { value: 'self', label: '自营', color: 'green' }
 ]
+
+export const turnFlags = [
+  { value: '1', label: '跳转', color: 'blue' },
+  { value: '2', label: '不跳转', color: 'red' }
+]
+
+export const rightCodes = [
+  { value: '1', label: '可使用', color: 'blue' },
+  { value: '0', label: '敬请期待', color: 'gray' }
+]
+
+export const groupMers = [
+  { value: 'O', label: '初始', color: 'blue' },
+  { value: 'S', label: '启用', color: 'green' },
+  { value: 'F', label: '禁止', color: 'red' }
+]
+
+export const merTypes = [
+  { value: '1', label: '微信', color: 'green' },
+  { value: '2', label: '云闪付', color: 'red' },
+  { value: '3', label: '支付宝', color: 'blue' },
+  { value: '4', label: '数字人民币', color: 'red' }
+]
+
 // 
 export const otherType = [
   { value: '1', label: 'H5', color: 'blue' },
@@ -997,8 +1049,8 @@ export const hdCycleFlags = [
 
 //是否消耗积分
 export const usePoint = [
-  { value: '0', label: '否', color: 'blue' },
-  { value: '1', label: '是', color: 'red' },
+  { value: '1', label: '是', color: 'blue' },
+  { value: '0', label: '否', color: 'red' },
 ]
 
 //giveTypes赠送有效期标识
@@ -1018,7 +1070,7 @@ export const cycleTypes = [
 // actCycle
 export const actCycles = [
   { value: 'all', label: '不限', color: 'green' },
-  { value: 'day', label: '日', color: 'cyan' },
+  { value: 'day', label: '日', color: 'orange' },
   { value: 'week', label: '周', color: 'blue' },
   { value: 'month', label: '月', color: 'purple' },
 ]
@@ -1049,7 +1101,7 @@ export const typeStr = [
 //券类型
 export const couponTypes = [
   { value: '1', label: '优惠券', color: 'green' },
-  { value: '2', label: '礼品券', color: 'cyan' },
+  { value: '2', label: '礼品券', color: 'orange' },
   { value: '3', label: '折扣券', color: 'blue' },
   { value: '4', label: '计次券', color: 'red' },
 ]

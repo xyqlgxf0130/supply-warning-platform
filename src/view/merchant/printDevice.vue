@@ -9,8 +9,9 @@ import {
   downloadTemp,
   testPushData,
   upload,
+  bindBatch,
 } from "@/api/merchant/printDevice";
-import { deviceChannelTypes, printMethodList } from "@/api/cfg";
+import { deviceChannelTypes, printMethodList, printTemplates } from "@/api/cfg";
 import { PrintDeviceDataFace } from "@/interface/merchant";
 import { message, Modal } from "@/utils/ui";
 import jsonTool from "@/utils/jsonTool";
@@ -34,6 +35,7 @@ const choosed = computed(() => {
 });
 const loading = ref(false);
 const type = ref("list");
+const channelList = ref([] as any);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
 const cardCol = refdata.columnsRef([
@@ -77,6 +79,12 @@ const tableCols = refdata.columnsRef([
     width: "200px",
   },
   {
+    label: "渠道号",
+    propName: "channelCode",
+    options: channelList,
+    width: "160px",
+  },
+  {
     label: "沃银SN号",
     propName: "woyeeSn",
     width: "160px",
@@ -106,6 +114,17 @@ const tableCols = refdata.columnsRef([
   //   propName: "printType",
   //   width: "100px",
   // },
+  {
+    label: "打印模板",
+    propName: "printTemplate",
+    options: printTemplates,
+    width: "100px",
+  },
+  {
+    label: "绑定状态",
+    propName: "bindFlag",
+    slot: "bindFlag",
+  },
   {
     label: "播报接口",
     propName: "printMethod",
@@ -197,8 +216,22 @@ const fieldData = refdata.itemsRef([
       },
     ],
     defaultValue: "1",
-    span: 24,
+    span: 12,
     onChange: getChecked,
+  },
+  {
+    selectProps: {},
+    label: "打印模板",
+    propName: "printTemplate",
+    options: printTemplates,
+    placeholder: "请选择打印模板",
+    rules: [
+      {
+        required: true,
+        message: "请选择打印模板",
+      },
+    ],
+    span: 12,
   },
   {
     label: "商户号",
@@ -252,6 +285,19 @@ const fieldData = refdata.itemsRef([
       {
         required: true,
         message: "请输入设备SN号",
+      },
+    ],
+    span: 12,
+  },
+  {
+    inputProps: {},
+    label: "设备key",
+    propName: "printSecret",
+    placeholder: "请输入设备key",
+    rules: [
+      {
+        required: true,
+        message: "请输入设备key",
       },
     ],
     span: 12,
@@ -315,22 +361,6 @@ const fieldData = refdata.itemsRef([
     disabled: true,
     span: 12,
   },
-  {
-    inputProps: {},
-    label: "用户密钥",
-    propName: "printSecret",
-    placeholder: "请输入用户密钥",
-    rules: [
-      {
-        required: true,
-        message: "请输入用户密钥",
-      },
-    ],
-    span: 12,
-    visible: () => {
-      return isShow.value;
-    },
-  },
 ]);
 const searchFiled = refdata.itemsRef([
   {
@@ -362,6 +392,12 @@ const searchFiled = refdata.itemsRef([
     label: "门店编码",
     propName: "shopNo",
     placeholder: "请填写门店编码",
+  },
+  {
+    selectProps: {},
+    label: "渠道",
+    propName: "channelCode",
+    placeholder: "请选择渠道",
   },
 ]);
 
@@ -410,6 +446,7 @@ const uploadData = refdata.itemsRef([
 
 const actFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
 const updFormItems = jsonTool.arrayToJson(uploadData.value, "propName");
+const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
 const tableData = ref([] as PrintDeviceDataFace[]);
 let seach = ref({} as { [key: string]: any });
 const form = refdata.formOper();
@@ -419,10 +456,8 @@ const tableDataForm = ref<null | HTMLFormElement>(null);
 const mchNoValue = ref("");
 const mchNoList = ref([] as any);
 const isCeked = ref("1");
-const isShow = ref(false);
 const orgCode = ref("");
 const shopNo = ref("");
-const channelList = ref([] as any);
 
 function getOrg(e: string) {
   orgCode.value = e;
@@ -437,7 +472,6 @@ function onSelectChange(selectedKeys: string | number[]) {
 }
 
 function getIsShow(e: any) {
-  isShow.value = e == "MQTT" ? true : false;
   channelList.value.forEach((item: any) => {
     if (item.value == e) {
       nextTick(() => {
@@ -472,14 +506,18 @@ async function getChannelData() {
   );
   let channelItem = actFormItems.channelCode;
   let updlItem = updFormItems.channelCode;
-  channelItem.options = updlItem.options = channelOptions.rows.map((item) => {
-    return {
-      label: item.channelName,
-      value: item.channelNo,
-      id: item.userId,
-      token: item.userToken,
-    };
-  });
+  let searchItem = searchFormItems.channelCode;
+  channelItem.options =
+    updlItem.options =
+    searchItem.options =
+      channelOptions.rows.map((item) => {
+        return {
+          label: item.channelName,
+          value: item.channelNo,
+          id: item.userId,
+          token: item.userToken,
+        };
+      });
   channelList.value = channelItem.options;
 }
 
@@ -562,6 +600,7 @@ function edit(row: PrintDeviceDataFace) {
     }
   });
   let {
+    printTemplate,
     id,
     orgCode,
     channelCode,
@@ -585,7 +624,6 @@ function edit(row: PrintDeviceDataFace) {
     operType: false,
     id,
   };
-  isShow.value = channelCode == "MQTT" ? true : false;
   let foundObj = mchNoList.value.find((obj: any) => obj.merNo === mchNo);
   dlgVisible.value = true;
   nextTick(() => {
@@ -607,6 +645,7 @@ function edit(row: PrintDeviceDataFace) {
         printVol,
         printCnt,
         printSuffix,
+        printTemplate,
       });
     }
   });
@@ -634,11 +673,7 @@ function handleOk(e: HTMLElement) {
 function handleCancel() {
   if (editForm.value) {
     editForm.value.resetForm();
-    editForm.value.setFormVal({
-      printSecret: "",
-    });
   }
-  isShow.value = false;
   mchNoValue.value = "";
   dlgVisible.value = false;
 }
@@ -752,6 +787,28 @@ function voiceTest() {
   });
 }
 
+function deviceBind() {
+  if (selectedRowKeys.value.length == 0) {
+    message.error("请选择要绑定的设备");
+    return false;
+  }
+  Modal.confirm({
+    title: "确定绑定？",
+    ext: {
+      showConfirmButton: "tPrintDevice:bindBatch",
+    },
+    onOk() {
+      bindBatch({ deviceIds: selectedRowKeys.value }).then(() => {
+        message.success("绑定成功");
+        setTimeout(() => {
+          getTableData();
+        }, 1000);
+      });
+    },
+    onCancel() {},
+  });
+}
+
 onMounted(() => {
   getChannelData();
 });
@@ -781,6 +838,9 @@ onMounted(() => {
       <cu-button name="printDevice:voice" type="primary" @click="voiceTest">
         语音测试
       </cu-button>
+      <cu-button name="printDevice:bind" type="danger" @click="deviceBind">
+        设备绑定
+      </cu-button>
       <cu-button
         type="primary"
         name="printDevice:change"
@@ -804,6 +864,10 @@ onMounted(() => {
         @select-change="onSelectChange"
         :showCheckbox="true"
       >
+        <template #bindFlag="{ scope }">
+          <el-tag type="success" v-if="scope.bindFlag == '2'">已绑定</el-tag>
+          <el-tag type="danger" v-else>未绑定</el-tag>
+        </template>
         <template #action="{ scope }">
           <button-grp>
             <cu-button
@@ -855,7 +919,7 @@ onMounted(() => {
           <div style="display: flex; margin-left: -64px">
             <span><i style="color: red; margin-right: 4px">*</i>商户号</span>
             <el-select
-              v-if="isCeked == 1"
+              v-if="isCeked == '1'"
               v-model="mchNoValue"
               class="m-2"
               placeholder="请选择商户"

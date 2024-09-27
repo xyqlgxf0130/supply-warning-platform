@@ -209,6 +209,7 @@ export interface PrintDeviceDataFace {
   printCnt: number
   qrCode: string
   isChecked: string
+  printTemplate: string
 }
 
 // 语音播报日志

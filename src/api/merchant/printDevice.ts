@@ -2,24 +2,24 @@ import request from "@/utils/net/request"
 import { respFace } from "@/interface/indexFace"
 import { file } from '../fileApi'
 
-export function printDeviceList<T>(data:object,params:object) {
+export function printDeviceList<T>(data: object, params: object) {
 	return request<respFace<T>>(
 		{
-			url:"tPrintDevice/query",
+			url: "tPrintDevice/query",
 			method: "post",
 			data,
-      		params,
+			params,
 		}
 	)
 }
 
-export function printLogList<T>(data:object,params:object) {
+export function printLogList<T>(data: object, params: object) {
 	return request<respFace<T>>(
 		{
-			url:"printLog/query",
+			url: "printLog/query",
 			method: "post",
 			data,
-      		params,
+			params,
 		}
 	)
 }
@@ -38,6 +38,16 @@ export function testPushData(data: object) {
 	return request(
 		{
 			url: "tPrintDevice/pushData",
+			method: "post",
+			data,
+		}
+	)
+}
+
+export function bindBatch(data: object) {
+	return request(
+		{
+			url: "tPrintDevice/bindBatch",
 			method: "post",
 			data,
 		}

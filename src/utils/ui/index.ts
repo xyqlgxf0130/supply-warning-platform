@@ -43,6 +43,7 @@ export const Modal = {
       title,
       {
         showConfirmButton: authBtn(ext?.showConfirmButton),
+        showCancelButton: authBtn(ext?.showCancelButton),
         confirmButtonText: ext?.confirmText || '确定',
         cancelButtonText: ext?.cancelText || '取消',
         type: ext?.type || 'warning',
