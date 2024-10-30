@@ -84,19 +84,24 @@ const tableCols = refdata.columnsRef([
     width: "160px",
   },
   {
+    label: "支付时间",
+    propName: "payTime",
+    width: "200px",
+  },
+  {
     label: "备注",
     propName: "remark",
     width: "300px",
   },
-  {
-    label: "更新人",
-    propName: "updName",
-  },
-  {
-    label: "更新时间",
-    propName: "updTime",
-    width: "180px",
-  },
+  // {
+  //   label: "更新人",
+  //   propName: "updName",
+  // },
+  // {
+  //   label: "更新时间",
+  //   propName: "updTime",
+  //   width: "180px",
+  // },
 ]);
 const fieldData = refdata.itemsRef([
   {
@@ -112,6 +117,19 @@ const fieldData = refdata.itemsRef([
     ],
     span: 12,
     onSelect: getFeeTypeForm,
+  },
+  {
+    selectProps: {},
+    label: "缴费类型",
+    propName: "feeTypeId",
+    placeholder: "请选择缴费类型",
+    rules: [
+      {
+        required: true,
+        message: "请选择缴费类型",
+      },
+    ],
+    span: 12,
   },
   {
     label: "支部名称",
@@ -142,19 +160,7 @@ const fieldData = refdata.itemsRef([
     onChange: getVip,
     span: 12,
   },
-  {
-    selectProps: {},
-    label: "缴费类型",
-    propName: "feeTypeId",
-    placeholder: "请选择缴费类型",
-    rules: [
-      {
-        required: true,
-        message: "请选择缴费类型",
-      },
-    ],
-    span: 12,
-  },
+
   {
     inputProps: {},
     label: "手机号",
@@ -315,13 +321,13 @@ const searchFiled = refdata.itemsRef([
     options: payTypes,
     placeholder: "请选择支付方式",
   },
-  // {
-  //   selectProps: {},
-  //   label: "支付状态",
-  //   propName: "payStatus",
-  //   options: txnStatus,
-  //   placeholder: "请选择支付状态",
-  // },
+  {
+    selectProps: {},
+    label: "支付状态",
+    propName: "payStatus",
+    options: txnStatus,
+    placeholder: "请选择支付状态",
+  },
   {
     selectProps: {},
     label: "缴费类型",
