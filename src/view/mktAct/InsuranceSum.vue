@@ -46,6 +46,16 @@ const tableCols = refdata.columnsRef([
     width: "100px",
   },
   {
+    label: "已付数量",
+    propName: "paidCnt",
+    width: "100px",
+  },
+  {
+    label: "已付金额",
+    propName: "paidAmt",
+    width: "100px",
+  },
+  {
     label: "状态",
     propName: "status",
     options: InsuranceSumStatus,
@@ -130,9 +140,12 @@ const huizhiData = refdata.itemsRef([
   {
     uploadProps: {
       uploadMethod: uploadImage,
-      listType: "picture-card",
-      showFileList: true,
-      maxCount: 1,
+      maxCount: 5,
+      listType: "banner",
+      showFileList: false,
+      multiple: true,
+      imgWidth: 250,
+      imgHeight: 150,
     },
     label: "图片",
     propName: "receiptImg",
@@ -281,6 +294,7 @@ function detail(row: CouponInfoFace) {
     path: "/InsuranceCoupon",
     query: {
       batchNo: row.batchNo,
+      crtTime: row.crtTime,
     },
   });
 }
@@ -330,6 +344,9 @@ function onFormListChange(queryParams: CouponInfoFace) {
     return;
   }
   let params = Object.assign(queryParams);
+  if (params.receiptImg) {
+    params.receiptImg = params.receiptImg.toString();
+  }
   updateReceipt(params).then((res) => {
     message.success("操作成功");
     isShow.value = false;
@@ -341,10 +358,17 @@ function onFormListChange(queryParams: CouponInfoFace) {
 
 // 查看图片
 const isPic = ref(false);
-const picAddr = ref("");
+const picAddr = ref([]);
 function watchPic(row: CouponInfoFace) {
   isPic.value = true;
-  picAddr.value = row.receiptImg;
+  if (
+    row.receiptImg.indexOf("[") !== -1 ||
+    row.receiptImg.indexOf("]") !== -1
+  ) {
+    picAddr.value = JSON.parse(row.receiptImg);
+  } else {
+    picAddr.value = row.receiptImg.split(",");
+  }
 }
 
 const buttons = [
@@ -455,7 +479,7 @@ const buttons = [
       @ok="handleOk"
       @cancel="handleCancel"
       okName="vipCouponPre:updateReceipt"
-      width="600px"
+      width="800px"
     >
       <cu-form
         :form-items="huizhiData"
@@ -475,7 +499,14 @@ const buttons = [
       @cancel="isPic = false"
       width="800px"
     >
-      <img :src="picAddr" alt="" srcset="" style="width: 100%; height: 400px" />
+      <img
+        :src="item"
+        alt=""
+        srcset=""
+        style="width: 100%; height: 400px"
+        v-for="(item, index) in picAddr"
+        :key="index"
+      />
     </cu-dialog>
 
     <!-- 复核 -->

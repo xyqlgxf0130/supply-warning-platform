@@ -177,6 +177,7 @@ export interface troubleInvoiceFace {
     txnAmt: number
     updName: string
     updTime: string
+    invoiceLine: string
 }
 
 export interface OrderPreFace {

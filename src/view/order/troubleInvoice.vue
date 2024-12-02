@@ -16,6 +16,7 @@ import {
   redConfirm,
   redCancel,
   red,
+  elecRed,
 } from "@/api/invoice/invoice";
 import { invoiceHeader } from "@/interface/invoice";
 import { message, Modal } from "@/utils/ui";
@@ -271,10 +272,11 @@ function handleCancel() {
 
 // 开票查询
 function searchInvoice(row: troubleInvoiceFace) {
-  let { orgCode, merOrderNo } = row;
+  let { orgCode, merOrderNo, invoiceLine } = row;
   let params = {
     orgCode,
     merOrderNo,
+    invoiceLine,
   };
   invoiceQuery(params).then((res) => {
     message.success("查询成功");
@@ -313,6 +315,7 @@ function handleDownload() {
   window.location.href = invoiceUrl.value;
 }
 
+// 红票申请
 function redApplication(row: troubleInvoiceFace) {
   let { orgCode, merOrderNo } = row;
   let params = {
@@ -320,6 +323,21 @@ function redApplication(row: troubleInvoiceFace) {
     merOrderNo,
   };
   redSave(params).then((res) => {
+    message.success("申请成功");
+    setTimeout(() => {
+      getTableData();
+    }, 1000);
+  });
+}
+
+// 电票红冲
+function elecRedApplication(row: troubleInvoiceFace) {
+  let { orgCode, merOrderNo } = row;
+  let params = {
+    orgCode,
+    merOrderNo,
+  };
+  elecRed(params).then((res) => {
     message.success("申请成功");
     setTimeout(() => {
       getTableData();
@@ -429,13 +447,23 @@ const buttons = [
     },
   },
   {
+    name: "troubleInvoice:elecRed",
+    label: "电票红冲",
+    onClick: elecRedApplication,
+    color: "red",
+    iconName: "red",
+    visible: (scope: troubleInvoiceFace) => {
+      return scope.invoiceLine == "p";
+    },
+  },
+  {
     name: "troubleInvoice:redApplication",
     label: "红冲申请",
     onClick: redApplication,
     color: "red",
     iconName: "red",
     visible: (scope: troubleInvoiceFace) => {
-      return scope.transType == "open";
+      return scope.transType == "open" && scope.invoiceLine == "pc";
     },
   },
   {
@@ -445,7 +473,7 @@ const buttons = [
     color: "red",
     iconName: "red",
     visible: (scope: troubleInvoiceFace) => {
-      return scope.transType == "red";
+      return scope.transType == "red" && scope.invoiceLine == "pc";
     },
   },
   {
@@ -455,7 +483,11 @@ const buttons = [
     color: "red",
     iconName: "red",
     visible: (scope: troubleInvoiceFace) => {
-      return scope.transType == "red" && scope.billStatus == "01";
+      return (
+        scope.transType == "red" &&
+        scope.billStatus == "01" &&
+        scope.invoiceLine == "pc"
+      );
     },
   },
   {
@@ -467,6 +499,7 @@ const buttons = [
     visible: (scope: troubleInvoiceFace) => {
       return (
         scope.transType == "red" &&
+        scope.invoiceLine == "pc" &&
         (scope.billStatus == "02" || scope.billStatus == "03")
       );
     },
@@ -480,6 +513,7 @@ const buttons = [
     visible: (scope: troubleInvoiceFace) => {
       return (
         scope.transType == "red" &&
+        scope.invoiceLine == "pc" &&
         (scope.billStatus == "02" || scope.billStatus == "03")
       );
     },

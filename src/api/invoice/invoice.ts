@@ -99,6 +99,17 @@ export function redSave<T>(data: object) {
   )
 }
 
+// 电票红冲
+export function elecRed<T>(data: object) {
+  return request<T>(
+    {
+      url: "invoice/elecRed",
+      method: "post",
+      data,
+    }
+  )
+}
+
 // 红冲申请查询
 export function redSaveQuery<T>(data: object) {
   return request<T>(

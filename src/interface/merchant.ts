@@ -443,4 +443,5 @@ export interface BaishiCheckDataFace {
   crtName: string
   updTime: string
   updName: string
+  feeCode: string
 }

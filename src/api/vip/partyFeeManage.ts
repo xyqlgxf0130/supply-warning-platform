@@ -42,6 +42,17 @@ export function delPartyFee(id: string) {
   )
 }
 
+export function partyOrderStatic(data: object, params: object) {
+  return request(
+    {
+      url: "orderParty/statistics",
+      method: "post",
+      data,
+      params
+    }
+  )
+}
+
 // 批量导入/新增
 export function upload(data: FormData, params?: any, url = '/partyFee/batch') {
   return file.upload(data, params, url)

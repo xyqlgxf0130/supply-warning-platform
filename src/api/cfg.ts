@@ -581,6 +581,7 @@ export const menuTypes = [
   { value: '3', label: 'web-view', color: 'orange' },
   { value: '4', label: '联合登陆web-view', color: 'red' },
   { value: '5', label: '第三方小程序带参数', color: 'gray' },
+  { value: '6', label: '带参数web-view', color: 'blue' },
 ]
 
 export const displayList = [
@@ -739,6 +740,13 @@ export const otherStatus = [
   { value: 'O', label: '初始', color: 'blue' },
   { value: 'S', label: '启用', color: 'green' },
   { value: 'F', label: '禁用', color: 'red' },
+]
+
+export const feeCodes = [
+  { value: 'goodsPay', label: '货款', color: 'blue' },
+  { value: 'deposit', label: '押金', color: 'red' },
+  { value: 'initiateCollection', label: '发起收款', color: 'green' },
+  { value: 'guaranteeDeposit', label: '保证金', color: 'orange' },
 ]
 
 // ---------上面为新的---------------分割-------------------

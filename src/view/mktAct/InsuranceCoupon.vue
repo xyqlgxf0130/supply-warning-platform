@@ -308,11 +308,18 @@ function update(row: CouponInfoFace) {
 
 onMounted(() => {
   let batchNo = route.query.batchNo;
+  let crtTime = route.query.crtTime.slice(0, 10);
+  let startTime = crtTime + " " + "00:00:00";
+  let endTime = crtTime + " " + "23:59:59";
+  let txntimeRange = [startTime, endTime];
   if (batchNo) {
     nextTick(() => {
       if (searchForm.value) {
         searchForm.value.setFormVal({
           batchNo: batchNo,
+          txntimeRange: txntimeRange,
+          startTime: startTime,
+          endTime: endTime,
         });
       }
     });

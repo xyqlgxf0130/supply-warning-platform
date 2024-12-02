@@ -20,7 +20,7 @@
   >
     <template #tip>
       <div class="el-upload__tip text-red">
-        <div v-show="props.maxSize > 1">
+        <div v-show="props.maxSize > 2">
           上传文件小于{{ props.maxSize }}MB！
         </div>
       </div>
@@ -62,7 +62,13 @@
               :width="props.imgWidth + 'px'"
               :height="props.imgHeight + 'px'"
             ></cu-image>
-            <div class="del-box" style="line-height: 200px">
+            <div
+              class="del-box"
+              :style="{
+                height: props.imgHeight + 'px',
+                lineHeight: props.imgHeight + 'px',
+              }"
+            >
               <el-icon @click.stop="seeDetail(img.url as string)">
                 <ZoomIn />
               </el-icon>
@@ -120,7 +126,7 @@ const props = defineProps({
   },
   maxSize: {
     type: Number,
-    default: 1,
+    default: 2,
   },
   maxCount: {
     type: Number,
@@ -369,8 +375,8 @@ function seeDetail(url: string) {
   }
 }
 .banner-box {
-  background-color: var(--el-fill-color-lighter);
-  border: 1px dashed var(--el-border-color-darker);
+  // background-color: var(--el-fill-color-lighter);
+  // border: 1px dashed var(--el-border-color-darker);
   border-radius: 6px;
   box-sizing: border-box;
   text-align: center;
@@ -394,7 +400,6 @@ function seeDetail(url: string) {
       left: 0;
       top: 0;
       width: 100%;
-      height: 200px;
       background-color: var(--el-overlay-color-lighter);
       color: #fff;
       line-height: 30px;

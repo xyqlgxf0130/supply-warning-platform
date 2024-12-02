@@ -663,6 +663,8 @@ async function getTableData(val: string) {
       item.disabled = true;
     }
   });
+  console.log("row", row);
+
   let {
     cycleFlag,
     actId,

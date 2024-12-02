@@ -8,6 +8,7 @@ import {
   UnwrapRef,
 } from "vue";
 import { useUserStore } from "@/store/user";
+import { usePermissionStore } from "@/store/permission";
 import { useRouter } from "vue-router";
 import { Md5 } from "ts-md5";
 import jsSha256 from "js-sha256";
@@ -25,6 +26,7 @@ interface formstate {
 }
 const formRef = ref<FormInstance>();
 const store = useUserStore();
+const permissionStore = usePermissionStore();
 const route = useRouter();
 const initPwdShow = ref<boolean>(false);
 const initFormRef = ref();
@@ -76,6 +78,7 @@ async function editFormChange(formEl: FormInstance | undefined) {
     if (valid) {
       let values: formstate = form;
       let password = passwdEnc(values.inputpassword, values.loginName);
+      permissionStore.asyncRouters = [];
       store
         .loginAction({
           password: password,
@@ -162,7 +165,7 @@ function convertBase64ToImage(val: any) {
       </el-col>
       <el-col :span="12" class="content-rt">
         <div class="login-box">
-          <div class="title">商管平台</div>
+          <div class="title">数字化营销平台</div>
           <el-form :model="form" :rules="rules" ref="formRef">
             <el-form-item prop="loginName">
               <el-input

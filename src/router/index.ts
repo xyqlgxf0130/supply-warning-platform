@@ -32,7 +32,7 @@ export const routes = [
     name: "login",
     hidden: true,
     component: () => import(VERSION == '1' ? '@/view/loginHighWay.vue' : '@/view/loginYXH.vue'),
-  },
+  }
 ]
 
 // 导出路由

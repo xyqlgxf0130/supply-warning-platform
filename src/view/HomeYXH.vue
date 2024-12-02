@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref } from "vue";
 
 defineProps({
   msg: String,
@@ -7,15 +7,15 @@ defineProps({
 
 const count = ref(0);
 const options = {
-  size: 'small',
-  placeholder: '请选择机构',
+  size: "small",
+  placeholder: "请选择机构",
   disabled: false,
   //data:[] //机构树
 };
 let datax = ref<any>([]);
-let val = ref<string>('01001');
+let val = ref<string>("01001");
 function change(x: any, node: any) {
-  console.log('org----home----select.node', x, node.orgName);
+  console.log("org----home----select.node", x, node.orgName);
   // datax.value = [{
   //                   children:[{
   //                     orgName:"orgName2",
@@ -26,16 +26,16 @@ function change(x: any, node: any) {
   //                   id:"id",
   //                   orgCode:"001011",
   //               }]
-  console.log('org-----home---props.vaule', val.value);
+  console.log("org-----home---props.vaule", val.value);
 }
 //const tagOptions=ref<any>([])
 let tagOptions = [
-  { value: 'x1', label: '初始', color: 'green' },
-  { value: 'x2', label: '激活', color: 'blue' },
-  { value: 'x3', label: '禁用', color: 'red' },
+  { value: "x1", label: "初始", color: "green" },
+  { value: "x2", label: "激活", color: "blue" },
+  { value: "x3", label: "禁用", color: "red" },
 ];
-const img = ref('');
-const merNo = ref('');
+const img = ref("");
+const merNo = ref("");
 </script>
 
 <template>
@@ -57,7 +57,9 @@ const merNo = ref('');
     </a-col> -->
 
     <el-col :span="24">
-      <span style="font-weight: 600; font-size: 20pt; color: lightblue">商管平台</span>
+      <span style="font-weight: 600; font-size: 20pt; color: lightblue"
+        >数字化营销平台</span
+      >
     </el-col>
   </el-row>
 </template>

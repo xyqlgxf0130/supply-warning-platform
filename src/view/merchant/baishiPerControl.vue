@@ -9,6 +9,7 @@ import {
 } from "@/api/merchant/baishiPerControl";
 import { BaishiCheckDataFace } from "@/interface/merchant";
 import { message, Modal } from "@/utils/ui";
+import { feeCodes } from "@/api/cfg";
 
 const loading = ref(false);
 const dlgVisible = ref(false);
@@ -19,6 +20,12 @@ const tableCols = refdata.columnsRef([
     propName: "orgCode",
     propCode: "orgName",
     width: "200px",
+  },
+  {
+    label: "类型",
+    propName: "feeCode",
+    options: feeCodes,
+    width: "120px",
   },
   {
     label: "开始时间",
@@ -84,6 +91,20 @@ const fieldData = refdata.itemsRef([
       },
     ],
     defaultValue: 0,
+    span: 12,
+  },
+  {
+    selectProps: {},
+    label: "类型",
+    propName: "feeCode",
+    options: feeCodes,
+    placeholder: "请选择类型",
+    rules: [
+      {
+        required: true,
+        message: "请选择类型",
+      },
+    ],
     span: 12,
   },
   {
@@ -173,7 +194,8 @@ function edit(row: BaishiCheckDataFace) {
       item.disabled = true;
     }
   });
-  let { id, orgCode, orgName, beginTime, endTime, txnAmt, useAmt } = row;
+  let { id, orgCode, orgName, beginTime, endTime, txnAmt, useAmt, feeCode } =
+    row;
   form.value = {
     operType: false,
   };
@@ -190,6 +212,7 @@ function edit(row: BaishiCheckDataFace) {
         timeRange,
         txnAmt,
         useAmt,
+        feeCode,
       });
     }
   });

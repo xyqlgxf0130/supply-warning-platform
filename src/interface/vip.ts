@@ -50,6 +50,19 @@ export interface vipPointFace {
     orgName: string
 }
 
+export interface partyOrderFace {
+    totalRecords: number
+    totalRecordsStr: string
+    totalPayAmt: number
+    statisticalDate: string
+    totalSuccRecords: number
+    totalSuccPayAmt: number
+    totalFailRecords: number
+    totalFailPayAmt: number
+    totalProcRecords: number
+    totalProcPayAmt: number
+}
+
 // 表格数据
 export interface vipCouponFace {
     couponNo: string

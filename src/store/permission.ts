@@ -59,6 +59,8 @@ export const usePermissionStore = defineStore({
         data.funcElems.forEach((item: any) => {
           this.buttons[item.code] = true
         })
+        console.log('this.buttons', this.buttons);
+
         let moduleId = Storage.getItem("moudule_index")
         if (moduleId) {
           await this.setAsyncRouter(moduleId, data.routerList)
