@@ -75,7 +75,7 @@ watch(useRouteCurrent, (to) => {
             <el-icon>
               <svg-icon name="home" />
             </el-icon>
-            <span>{{ route.children[0].title }}</span>
+            <span>{{ route.children[0].meta.title }}</span>
           </el-menu-item>
           <el-sub-menu :index="route.path" :key="route.path" v-else>
             <template #title>

@@ -9,12 +9,13 @@ export const moduleIds: any = []
  * hidden: true      if set true, item will not show in the sidebar(default is false)
  */
 // 路由信息
-export const routes: Array<RouteRecordRaw & { hidden?: boolean; showItem?: boolean }> = [
+export const routes: Array<RouteRecordRaw & { hidden?: boolean; showItem?: boolean; title?: string }> = [
   {
     path: '',
     redirect: '/index',
     showItem: true,
     component: layout,
+    title: '首页',
     children: [
       {
         path: '/index',//以“/”开头的嵌套路径会被当作根路径，所以子路由上不用加“/”;在生成路由时，主路由上的path会被自动添加到子路由之前，所以子路由上的path不用在重新声明主路由上的path了。
