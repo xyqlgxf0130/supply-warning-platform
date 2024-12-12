@@ -44,7 +44,7 @@
     "yarn": "^1.22.19"
   },
   "devDependencies": {
-    "@types/node": "^18.0.0",
+    "@types/node": "^20.12.2",
     "@vitejs/plugin-vue": "^2.3.3",
     "consola": "^2.15.3",
     "eslint": "^8.17.0",
