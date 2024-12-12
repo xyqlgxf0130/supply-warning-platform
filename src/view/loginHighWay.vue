@@ -284,7 +284,7 @@ function focusCode() {
       </el-col>
       <el-col :span="12" class="content-rt">
         <div class="login-box">
-          <div class="title">{{ sysName }}1</div>
+          <div class="title">{{ sysName }}</div>
           <el-form :model="form" :rules="rules" ref="formRef">
             <el-form-item prop="loginName">
               <el-input
