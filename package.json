@@ -3,8 +3,12 @@
   "private": true,
   "version": "0.0.0",
   "scripts": {
-    "dev": "vite --host",
-    "build": "vue-tsc --noEmit && vite build",
+    "dev:testVip": "vite --mode testVip",
+    "dev:testTplus": "vite --mode testTplus",
+    "build:devVip": "vue-tsc --noEmit --skipLibCheck && vite build --mode developmentVip",
+    "build:devTplus": "vue-tsc --noEmit --skipLibCheck && vite build --mode developmentTplus",
+    "build:prodVip": "vue-tsc --noEmit --skipLibCheck && vite build --mode productionVip",
+    "build:prodTplus": "vue-tsc --noEmit --skipLibCheck && vite build --mode productionTplus",
     "preview": "vite preview",
     "force": "vite --force"
   },

@@ -65,6 +65,7 @@ declare module '@vue/runtime-core' {
     Layout: typeof import('./src/components/layout/index.vue')['default']
     Loading: typeof import('element-plus/es')['ElLoadingDirective']
     NumberFmt: typeof import('./src/components/numberFmt.vue')['default']
+    Popover: typeof import('element-plus/es')['ElPopoverDirective']
     QrImg: typeof import('./src/components/qrImg.vue')['default']
     RightTools: typeof import('./src/components/layout/rightTools.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']

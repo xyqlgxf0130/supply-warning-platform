@@ -153,6 +153,10 @@ function convertBase64ToImage(val: any) {
     chkCode.value = imageURL;
   };
 }
+
+function focusCode() {
+  makeCode();
+}
 </script>
 
 <template>
@@ -184,6 +188,7 @@ function convertBase64ToImage(val: any) {
                 show-password
                 v-model="form.inputpassword"
                 @keyup.enter="editFormChange(formRef)"
+                @focus="focusCode"
                 type="password"
               />
             </el-form-item>

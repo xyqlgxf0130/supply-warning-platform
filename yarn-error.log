@@ -1,11 +1,11 @@
 Arguments: 
-  C:\Program Files\nodejs\node.exe D:\nodejs\node_global\node_modules\yarn\bin\yarn.js install
+  D:\nvm\nodejs\node.exe D:\nvm\nodejs\node_modules\yarn\bin\yarn.js install
 
 PATH: 
-  C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;D:\nodejs\node_global;%NVM_H;ME%;C:\Program Files\nodejs;C:\Program Files\TortoiseGit\bin;C:\Program Files\Git\cmd;D:\微信web开发者工具\dll;C:\Program Files\Docker\Docker\resources\bin;D:\vscode\Microsoft VS Code\bin;C:\Users\yufang\AppData\Local\Microsoft\WindowsApps;C:\Users\yufang\AppData\Roaming\nvm;C:\Program Files\nodejs
+  C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;D:\nvm;D:\nvm\nodejs;D:\Git\cmd;D:\TortoiseGit\bin;D:\java\jdk1.8.0_131\bin;D:\java\apache-maven-3.9.4\bin;;D:\;D:\Microsoft VS Code\bin;C:\Program Files (x86)\Tencent\微信web开发者工具\dll;C:\Program Files\Bandizip\;C:\Users\lenovo\AppData\Local\Microsoft\WindowsApps;D:\nvm;D:\nvm\nodejs;D:\futterSdk\flutter_windows_3.19.2-stable\flutter\bin;
 
 Yarn version: 
-  1.22.17
+  1.22.19
 
 Node version: 
   16.13.1
@@ -15,11 +15,11 @@ Platform:
 
 Trace: 
   Error: https://registry.npmmirror.com/Console/-/Console-0.7.2.tgz: Request failed "404 Not Found"
-      at ResponseError.ExtendableBuiltin (D:\nodejs\node_global\node_modules\yarn\lib\cli.js:696:66)
-      at new ResponseError (D:\nodejs\node_global\node_modules\yarn\lib\cli.js:802:124)
-      at Request.<anonymous> (D:\nodejs\node_global\node_modules\yarn\lib\cli.js:67099:16)
+      at ResponseError.ExtendableBuiltin (D:\nvm\v16.13.1\node_modules\yarn\lib\cli.js:696:66)
+      at new ResponseError (D:\nvm\v16.13.1\node_modules\yarn\lib\cli.js:802:124)
+      at Request.<anonymous> (D:\nvm\v16.13.1\node_modules\yarn\lib\cli.js:66215:16)
       at Request.emit (node:events:390:28)
-      at Request.module.exports.Request.onRequestResponse (D:\nodejs\node_global\node_modules\yarn\lib\cli.js:141760:10)
+      at Request.module.exports.Request.onRequestResponse (D:\nvm\v16.13.1\node_modules\yarn\lib\cli.js:141767:10)
       at ClientRequest.emit (node:events:390:28)
       at HTTPParser.parserOnIncomingClient (node:_http_client:623:27)
       at HTTPParser.parserOnHeadersComplete (node:_http_common:128:17)
@@ -53,6 +53,7 @@ npm manifest:
       "js-sha256": "^0.9.0",
       "jwt-decode": "^3.1.2",
       "node-sass": "^7.0.1",
+      "os": "^0.1.2",
       "pinia": "^2.0.13",
       "qrcode.vue": "^3.3.3",
       "save": "^2.9.0",
@@ -60,6 +61,7 @@ npm manifest:
       "tinymce": "^5.10.3",
       "ts-md5": "^1.2.11",
       "vue": "^3.2.32",
+      "vue-print-nb": "^1.7.5",
       "vue-router": "^4.0.12",
       "vue3-print-nb": "^0.1.4",
       "yarn": "^1.22.19"

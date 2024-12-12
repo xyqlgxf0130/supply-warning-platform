@@ -271,6 +271,10 @@ onUpdated(() => {
     form.inputpassword = inputpassword as string;
   }
 });
+
+function focusCode() {
+  makeCode();
+}
 </script>
 
 <template>
@@ -300,6 +304,7 @@ onUpdated(() => {
                 show-password
                 v-model="form.inputpassword"
                 @keyup.enter="editFormChange(formRef)"
+                @focus="focusCode"
                 type="password"
               />
             </el-form-item>
