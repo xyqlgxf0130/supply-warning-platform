@@ -5,10 +5,10 @@
   "scripts": {
     "dev:testVip": "vite --mode testVip",
     "dev:testTplus": "vite --mode testTplus",
-    "build:devVip": "vue-tsc --noEmit --skipLibCheck && vite build --mode developmentVip",
-    "build:devTplus": "vue-tsc --noEmit --skipLibCheck && vite build --mode developmentTplus",
-    "build:prodVip": "vue-tsc --noEmit --skipLibCheck && vite build --mode productionVip",
-    "build:prodTplus": "vue-tsc --noEmit --skipLibCheck && vite build --mode productionTplus",
+    "build:devVip": "vue-tsc --noEmit && vite build --mode developmentVip",
+    "build:devTplus": "vue-tsc --noEmit && vite build --mode developmentTplus",
+    "build:prodVip": "vue-tsc --noEmit && vite build --mode productionVip",
+    "build:prodTplus": "vue-tsc --noEmit && vite build --mode productionTplus",
     "preview": "vite preview",
     "force": "vite --force"
   },
@@ -28,7 +28,7 @@
     "js-md5": "^0.8.3",
     "js-sha256": "^0.9.0",
     "jwt-decode": "^3.1.2",
-    "node-sass": "^7.0.1",
+    "node-gyp": "^11.0.0",
     "os": "^0.1.2",
     "pinia": "^2.0.13",
     "qrcode.vue": "^3.3.3",
@@ -57,5 +57,8 @@
     "vite-plugin-style-import": "^2.0.0",
     "vite-plugin-svg-icons": "^2.0.1",
     "vue-tsc": "0.35.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

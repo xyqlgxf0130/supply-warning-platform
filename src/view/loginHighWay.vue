@@ -82,14 +82,13 @@ const initRules = reactive({
 });
 
 async function wxChat(formEl: FormInstance | undefined) {
-  if (typeof formEl == "undefined") return;
-  await formEl.validate((valid, fields) => {
-    if (!form.weChatCode) {
-      ElMessage.error("请扫描二维码");
-      return false;
-    } else if (valid) {
-    }
-  });
+  // if (typeof formEl == "undefined") return;
+  // await formEl.validate((valid: any, fields: any) => {
+  //   if (!form.weChatCode) {
+  //     ElMessage.error("请扫描二维码");
+  //     return false;
+  //   }
+  // });
 }
 
 async function checkCode(formEl: FormInstance | undefined) {

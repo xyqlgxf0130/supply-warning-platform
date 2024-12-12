@@ -1,4 +1,4 @@
-import { createRouter, createWebHashHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, Router, RouteRecordRaw } from 'vue-router'
 import layout from '@/components/layout/index.vue'
 
 const VERSION = import.meta.env.VITE_APP_BASE_VERSION
@@ -9,7 +9,7 @@ export const moduleIds: any = []
  * hidden: true      if set true, item will not show in the sidebar(default is false)
  */
 // 路由信息
-export const routes = [
+export const routes: Array<RouteRecordRaw & { hidden?: boolean; showItem?: boolean }> = [
   {
     path: '',
     redirect: '/index',
@@ -18,7 +18,6 @@ export const routes = [
     children: [
       {
         path: '/index',//以“/”开头的嵌套路径会被当作根路径，所以子路由上不用加“/”;在生成路由时，主路由上的path会被自动添加到子路由之前，所以子路由上的path不用在重新声明主路由上的path了。
-        title: '首页',
         name: "index",
         meta: {
           title: '首页',
@@ -39,6 +38,6 @@ export const routes = [
 const router = createRouter({
   history: createWebHashHistory('propay-admin'),
   routes
-});
+}) as Router;
 
 export default router;
