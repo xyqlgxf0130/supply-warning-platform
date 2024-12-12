@@ -85,8 +85,7 @@ export default defineConfig({
 	//   },
 	// },
 	build: {
-		// outDir: "tplus-manager",  //交通+
-		outDir: "vip-manager",//印象汇
+		outDir: "dist",
 		rollupOptions: {
 			output: {
 				//解决打包时Some chunks are larger警告
