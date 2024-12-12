@@ -7,7 +7,6 @@ declare global {
   }
 }
 import tokenStorage from './cookie'
-import Storage from './Storage'
 //  import store from '../store'
 import { Method } from 'axios'
 import { ElMessage, } from 'element-plus'
