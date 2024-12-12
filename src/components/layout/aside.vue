@@ -33,7 +33,7 @@ function openSub() {
         break;
       }
     }
-    // console.log('====>',currSub)
+    console.log("====>", currSub);
     sMenu.value.open(currSub);
   }
 }
