@@ -170,12 +170,12 @@ const fieldData = refdata.itemsRef([
     label: "车牌号",
     propName: "carPlate",
     placeholder: "请输入车牌号",
-    rules: [
-      {
-        required: true,
-        message: "请输入车牌号",
-      },
-    ],
+    // rules: [
+    //   {
+    //     required: true,
+    //     message: "请输入车牌号",
+    //   },
+    // ],
     span: 12,
   },
 ]);
