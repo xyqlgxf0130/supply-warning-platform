@@ -288,7 +288,7 @@ function focusCode() {
           <el-form :model="form" :rules="rules" ref="formRef">
             <el-form-item prop="loginName">
               <el-input
-                placeholder="请输入登录账号"
+                placeholder="请输入登录账号."
                 prefix-icon="User"
                 size="large"
                 v-model="form.loginName"
