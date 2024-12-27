@@ -1,21 +1,66 @@
 <script lang="ts" setup>
 import { onMounted, ref, nextTick } from "vue";
-import { shopList, addShop, editShop, delShop } from "@/api/merchant/shop";
+import {
+  shopList,
+  addShop,
+  editShop,
+  delShop,
+  shopGroupList,
+  addGroups,
+  addMember,
+  mvMember,
+} from "@/api/merchant/shop";
 import { mchPayList } from "@/api/merchant/mchPay";
 import { ShopDataFace, MchPayDataFace } from "@/interface/merchant";
 import { PaginationFace, FormItemFace } from "@/components/types/uiFace";
 import { message, Modal } from "@/utils/ui";
 import { provinceCityFace } from "@/interface/indexFace";
 import { email, mobile, integer } from "@/utils/ui/RegExp";
-import { shopStatus } from "@/api/cfg";
+import { shopStatus, memberTypes } from "@/api/cfg";
 import { getProvinceCity } from "@/api/base/index";
 import jsonTool from "@/utils/jsonTool";
 import { refdata } from "@/hooks/refdata";
+
+import { posTellerList } from "@/api/merchant/posTeller";
+import { posInfoList } from "@/api/merchant/posInfo";
+import { posTellerDataFace, posInfoDataFace } from "@/interface/merchant";
 import dayjs from "dayjs";
 
 const loading = ref(false);
+const loadingGroup = ref(false);
 const dlgVisible = ref(false);
 const pageOptions = refdata.pageOptions();
+const memberCols = refdata.columnsRef([
+  {
+    label: "名称",
+    propName: "memberName",
+  },
+  {
+    label: "编号",
+    propName: "memberId",
+  },
+  {
+    label: "类型",
+    propName: "memberType",
+    options: memberTypes,
+  },
+]);
+const groupCols = refdata.columnsRef([
+  {
+    label: "编号",
+    propName: "groupId",
+    width: "300px",
+  },
+  {
+    label: "名称",
+    propName: "groupName",
+  },
+  {
+    label: "类型",
+    propName: "memberType",
+    options: memberTypes,
+  },
+]);
 const tableCols = refdata.columnsRef([
   {
     label: "机构号",
@@ -89,6 +134,55 @@ const tableCols = refdata.columnsRef([
     label: "更新人",
     propName: "updName",
     width: "100px",
+  },
+]);
+const groupData = refdata.itemsRef([
+  {
+    inputProps: {},
+    label: "分组名称",
+    propName: "groupName",
+    placeholder: "请输入分组名称",
+    rules: [
+      {
+        required: true,
+        message: "请输入分组名称",
+      },
+    ],
+    span: 24,
+  },
+]);
+const memberData = refdata.itemsRef([
+  {
+    selectProps: {},
+    label: "类型",
+    propName: "memberType",
+    options: [
+      { value: 0, label: "操作员" },
+      { value: 1, label: "POS机" },
+    ],
+    placeholder: "请选择类型",
+    rules: [
+      {
+        required: true,
+        message: "请选择类型",
+      },
+    ],
+    span: 24,
+    onChange: changeType,
+  },
+  {
+    selectProps: {},
+    label: "编号",
+    propName: "memberId",
+    placeholder: "请选择",
+    rules: [
+      {
+        required: true,
+        message: "请选择",
+      },
+    ],
+    remoteMethod: getListData,
+    span: 24,
   },
 ]);
 const fieldData = refdata.itemsRef([
@@ -287,16 +381,65 @@ const searchFiled = refdata.itemsRef([
   },
 ]);
 const actFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
+const memberFormItems = jsonTool.arrayToJson(memberData.value, "propName");
 const tableData = ref([] as ShopDataFace[]);
 const form = refdata.formOper();
 let seach = ref({} as { [key: string]: any });
 const editForm = ref<null | HTMLFormElement>(null);
+const groupForm = ref<null | HTMLFormElement>(null);
+const memberForm = ref<null | HTMLFormElement>(null);
 const orgCode = ref("");
 
 function getOrg(e: string) {
   orgCode.value = e;
   getMchPayData();
   getLinePayData();
+}
+
+function changeType(e) {
+  nextTick(() => {
+    if (memberForm.value) {
+      memberForm.value.setFormVal({
+        memberId: "",
+      });
+    }
+  });
+}
+
+async function getListData(query?: string) {
+  let type = memberForm.value?.getFormVal().memberType;
+
+  if (type != 0 && type != 1) {
+    message.error("请先选择类型");
+    return false;
+  }
+  let memberIdItem = memberFormItems.memberId;
+
+  if (type == 0) {
+    const options = await posTellerList<posTellerDataFace>(
+      { tellerName: query },
+      { page: 1, pageSize: 50 }
+    );
+    if (memberIdItem)
+      memberIdItem.options = options.rows.map((item) => {
+        return {
+          label: item.tellerName + `[${item.id}]`,
+          value: item.id,
+        };
+      });
+  } else if (type == 1) {
+    const options = await posInfoList<posInfoDataFace>(
+      { posName: query },
+      { page: 1, pageSize: 50 }
+    );
+    if (memberIdItem)
+      memberIdItem.options = options.rows.map((item) => {
+        return {
+          label: item.posName + `[${item.id}]`,
+          value: item.id,
+        };
+      });
+  }
 }
 
 /**
@@ -584,6 +727,149 @@ function del(row: ShopDataFace) {
 onMounted(() => {
   getPrCi();
 });
+
+const isShow = ref(false);
+const shopInfo = ref({} as any);
+const groupList = ref([] as any);
+
+async function shopGroup(row: any) {
+  shopInfo.value = row;
+  isShow.value = true;
+
+  loadingGroup.value = true;
+  let data = await shopGroupList<ShopDataFace>({ shopId: row.id });
+  groupList.value = data;
+  groupList.value.forEach((item) => {
+    item.memberType = -1;
+    if (item.members != 0) {
+      item.children = item.members.map((site) => {
+        return {
+          ...site, // 保留其他属性
+          groupName: site.memberName,
+          groupId: site.memberId,
+        };
+      });
+    }
+  });
+  console.log("groupList.value", groupList.value);
+  loadingGroup.value = false;
+}
+
+const isAddG = ref(false);
+function addGroup() {
+  if (groupForm.value) {
+    groupForm.value.resetForm();
+  }
+  isAddG.value = true;
+}
+
+function editFormGroup(queryParams: any) {
+  if (!queryParams) {
+    return;
+  }
+  queryParams.shopId = shopInfo.value.id;
+  addGroups(queryParams).then((res) => {
+    isAddG.value = false;
+    message.success("新增成功");
+    setTimeout(() => {
+      shopGroup(shopInfo.value);
+    }, 1000);
+  });
+}
+
+function handleOkG() {
+  if (groupForm.value) {
+    groupForm.value.submitForm(editFormGroup);
+  }
+}
+
+function handleCancelG() {
+  if (groupForm.value) {
+    groupForm.value.resetForm();
+  }
+  isAddG.value = false;
+}
+
+const buttons = [
+  //
+  {
+    iconName: "edit",
+    label: "编辑",
+    name: "shop:edit",
+    onClick: edit,
+    shape: "round",
+    size: "small",
+  },
+  {
+    name: "shop:del",
+    onClick: del,
+    color: "red",
+    iconName: "del",
+    label: "删除",
+    shape: "round",
+    size: "small",
+  },
+  {
+    name: "shop:group",
+    label: "门店组管理",
+    onClick: shopGroup,
+    color: "blue",
+    shape: "round",
+    size: "small",
+  },
+];
+
+const isAddM = ref(false);
+const groupInfo = ref({} as any);
+function addM(row: any) {
+  groupInfo.value = row;
+  if (memberForm.value) {
+    memberForm.value.resetForm();
+  }
+  isAddM.value = true;
+}
+
+function editFormMember(queryParams: any) {
+  if (!queryParams) {
+    return;
+  }
+  queryParams.groupId = groupInfo.value.groupId;
+  addMember(queryParams).then((res) => {
+    isAddM.value = false;
+    message.success("新增成功");
+    setTimeout(() => {
+      shopGroup(shopInfo.value);
+    }, 1000);
+  });
+}
+
+function handleOkM() {
+  if (memberForm.value) {
+    memberForm.value.submitForm(editFormMember);
+  }
+}
+
+function handleCancelM() {
+  if (memberForm.value) {
+    memberForm.value.resetForm();
+  }
+  isAddM.value = false;
+}
+
+function delM(row: any) {
+  Modal.confirm({
+    title: "确定删除操作？",
+    onOk() {
+      mvMember({ id: row.id }).then(() => {
+        message.success("删除成功");
+        setTimeout(() => {
+          shopGroup(shopInfo.value);
+        }, 1000);
+      });
+    },
+    onCancel() {},
+  });
+}
 </script>
 
 <template>
@@ -608,25 +894,8 @@ onMounted(() => {
           `${scope.provinceName} - ${scope.cityName} - ${scope.areaName}`
         }}</span>
       </template>
-
       <template #action="{ scope }">
-        <cu-button
-          iconName="edit"
-          @click="edit(scope)"
-          shape="round"
-          size="small"
-          name="shop:edit"
-        >
-        </cu-button>
-        <cu-button
-          @click="del(scope)"
-          size="small"
-          shape="round"
-          name="shop:del"
-          iconName="del"
-          color="red"
-        >
-        </cu-button>
+        <cu-popup :actions="buttons" :scope="scope"></cu-popup>
       </template>
     </cu-table>
     <cu-dialog
@@ -637,6 +906,69 @@ onMounted(() => {
     >
       <cu-form :form-items="fieldData" ref="editForm" label-width="140px">
       </cu-form>
+    </cu-dialog>
+
+    <cu-dialog
+      title="门店组管理"
+      :visible="isShow"
+      :modal="false"
+      :escape="false"
+      @ok="
+        isShow = false;
+        shopInfo = {};
+      "
+      cancelText=""
+      @cancel="
+        isShow = false;
+        shopInfo = {};
+      "
+    >
+      <cu-button type="primary" icon="plus" @click="addGroup">新增</cu-button>
+      <cu-table
+        :columns="groupCols"
+        :dataList="groupList"
+        rowKey="groupId"
+        :loading="loading"
+        :pagination="null"
+        :show-number="false"
+        keepHeight="226px"
+      >
+        <template #action="{ scope }">
+          <cu-button
+            @click="addM(scope)"
+            size="small"
+            label="新增"
+            v-if="!scope.id"
+          >
+          </cu-button>
+          <cu-button @click="delM(scope)" size="small" label="删除" v-else>
+          </cu-button>
+        </template>
+      </cu-table>
+    </cu-dialog>
+
+    <cu-dialog
+      title="新增分组"
+      :visible="isAddG"
+      :modal="false"
+      :escape="false"
+      @ok="handleOkG"
+      @cancel="handleCancelG"
+      width="600px"
+    >
+      <cu-form :form-items="groupData" ref="groupForm"> </cu-form>
+    </cu-dialog>
+
+    <cu-dialog
+      title="新增组员"
+      :visible="isAddM"
+      :modal="false"
+      :escape="false"
+      @ok="handleOkM"
+      @cancel="handleCancelM"
+      width="600px"
+    >
+      <cu-form :form-items="memberData" ref="memberForm"> </cu-form>
     </cu-dialog>
   </div>
 </template>

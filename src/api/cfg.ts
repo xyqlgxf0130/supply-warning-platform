@@ -796,6 +796,14 @@ export const shopStatus = [
   { value: '3', label: '注销', color: 'red' },
 ]
 
+
+//门店分组成员状态
+export const memberTypes = [
+  { value: -1, label: '分组' },
+  { value: 0, label: '操作员', color: 'green' },
+  { value: 1, label: 'POS机', color: 'red' },
+]
+
 //支付类型
 export const payTypes = [
   { value: '3', label: '微信', color: 'green' },

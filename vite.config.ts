@@ -104,9 +104,9 @@ export default defineConfig({
 		hmr: true,
 		proxy: {
 			"/api": {
-				// target: 'http://10.34.103.83:18070/',
+				target: 'http://192.168.2.25:18070/',
 				// target: 'https://gssytest.woyeepay.com/',
-				target: 'https://fqqtest.woyeepay.com/',
+				// target: 'https://fqqtest.woyeepay.com/',
 				// target: 'https://tplus.woyeepay.com/',
 				// target: 'https://svip.woyeepay.com/',
 				rewrite: path => path.replace(/^\/api/, ''), // 重写传过来的path路径，比如 `/api/index/1?id=10&name=zs`（注意:path路径最前面有斜杠（/），因此，正则匹配的时候不要忘了是斜杠（/）开头的；选项的 key 也是斜杠（/）开头的）

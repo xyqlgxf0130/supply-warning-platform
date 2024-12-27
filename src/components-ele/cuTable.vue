@@ -66,6 +66,16 @@
       </el-table-column>
       <!--type="expand"  -->
       <slot name="left-columns"></slot>
+      <!-- <el-table-column type="expand">
+        <template #default="{ row }">
+          <slot
+            name="expandTable"
+            v-bind:scope="row"
+            v-if="props.expandTable && row.members.length != 0"
+          >
+          </slot>
+        </template>
+      </el-table-column> -->
       <el-table-column
         type="expand"
         v-if="expandCols.length && props.expandShow"
@@ -272,6 +282,10 @@ const props = defineProps({
   rowKey: {
     type: String,
     default: "id",
+  },
+  expandTable: {
+    type: Boolean,
+    default: false,
   },
   //是否展开所有子
   defaultExpandAll: {
@@ -525,6 +539,7 @@ const tmpCols = ref([] as ColumnFace<{ [key: string]: string }>[]);
 const tbColumns = computed(() => {
   tmpCols.value = [];
   expandCols.value = [];
+
   for (let col of props.columns) {
     if (col.expand) {
       expandCols.value.push(col);

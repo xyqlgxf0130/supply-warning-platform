@@ -397,7 +397,26 @@ async function getFeeTypeBatch(value: string) {
 }
 
 function selectDepForm(val: string) {
-  departNoForm.value = val;
+  nextTick(() => {
+    if (editForm.value) {
+      editForm.value.setFormVal({
+        vipNo: "",
+        mobilePhone: "",
+        payAmt: "",
+      });
+    }
+
+    const isVipNoDisabled = !val;
+    fieldData.value.forEach((item) => {
+      if (item.propName === "vipNo") {
+        item.disabled = isVipNoDisabled;
+      }
+    });
+
+    if (val) {
+      departNoForm.value = val;
+    }
+  });
 }
 
 function selectDepSearch(val: string) {
@@ -405,21 +424,32 @@ function selectDepSearch(val: string) {
 }
 
 async function getVip(e: string) {
-  let foundObject = fieldFormItems.vipNo.options.find(
-    (item: any) => item.value == e
-  );
-  let data = await partyFeeList<PartyFeeDataFace>(
-    { vipName: foundObject.label },
-    { page: 1, pageSize: 20 }
-  );
-  nextTick(() => {
-    if (editForm.value) {
-      editForm.value.setFormVal({
-        mobilePhone: data.rows[0].mobilePhone,
-        payAmt: data.rows[0].payAmt,
-      });
-    }
-  });
+  if (!e) {
+    nextTick(() => {
+      if (editForm.value) {
+        editForm.value.setFormVal({
+          mobilePhone: "",
+          payAmt: "",
+        });
+      }
+    });
+  } else {
+    let foundObject = fieldFormItems.vipNo.options.find(
+      (item: any) => item.value == e
+    );
+    let data = await partyFeeList<PartyFeeDataFace>(
+      { vipName: foundObject.label },
+      { page: 1, pageSize: 20 }
+    );
+    nextTick(() => {
+      if (editForm.value) {
+        editForm.value.setFormVal({
+          mobilePhone: data.rows[0].mobilePhone,
+          payAmt: data.rows[0].payAmt,
+        });
+      }
+    });
+  }
 }
 
 async function getTableData() {
@@ -472,8 +502,11 @@ function editFormChange(queryParams: OrderPartyFace) {
 // 新增显示
 function add() {
   fieldData.value.forEach((item) => {
-    if (item.propName == "vipNo" || item.propName == "departNo") {
+    if (item.propName == "departNo") {
       item.disabled = false;
+    }
+    if (item.propName == "vipNo") {
+      item.disabled = true;
     }
   });
   if (editForm.value) {

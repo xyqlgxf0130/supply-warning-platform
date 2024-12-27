@@ -141,11 +141,12 @@ const fieldData = refdata.itemsRef([
         message: "请选择状态",
       },
     ],
+    defaultValue: "2",
     span: 12,
   },
   {
     selectProps: {},
-    label: "是否自动生成订单",
+    label: "自动生成订单",
     propName: "isAuto",
     options: isAutos,
     placeholder: "请选择是否自动生成订单",
@@ -155,6 +156,7 @@ const fieldData = refdata.itemsRef([
         message: "请选择是否自动生成订单",
       },
     ],
+    defaultValue: "2",
     span: 12,
   },
   {
@@ -207,7 +209,25 @@ const departNoForm = ref("");
 const departNoSearch = ref("");
 
 function selectDepForm(val: string) {
-  departNoForm.value = val;
+  nextTick(() => {
+    if (editForm.value) {
+      editForm.value.setFormVal({
+        vipNo: "",
+        mobilePhone: "",
+      });
+    }
+
+    const isVipNoDisabled = !val;
+    fieldData.value.forEach((item) => {
+      if (item.propName === "vipNo") {
+        item.disabled = isVipNoDisabled;
+      }
+    });
+
+    if (val) {
+      departNoForm.value = val;
+    }
+  });
 }
 
 function selectDepSearch(val: string) {
@@ -215,14 +235,22 @@ function selectDepSearch(val: string) {
 }
 
 function getVip(e: string) {
-  let foundObject = fieldFormItems.vipNo.options.find(
-    (item: any) => item.value == e
-  );
   nextTick(() => {
     if (editForm.value) {
-      editForm.value.setFormVal({
-        mobilePhone: foundObject.mobilePhone,
-      });
+      if (!e) {
+        editForm.value.setFormVal({
+          mobilePhone: "",
+        });
+      } else {
+        let foundObject = fieldFormItems.vipNo.options.find(
+          (item: any) => item.value == e
+        );
+        if (foundObject) {
+          editForm.value.setFormVal({
+            mobilePhone: foundObject.mobilePhone,
+          });
+        }
+      }
     }
   });
 }
@@ -278,7 +306,7 @@ function editFormChange(queryParams: PartyFeeDataFace) {
 function add() {
   fieldData.value.forEach((item) => {
     if (item.propName == "vipNo") {
-      item.disabled = false;
+      item.disabled = true;
     }
     if (item.propName == "mobilePhone") {
       item.disabled = true;
@@ -502,7 +530,13 @@ function bill(row: PartyFeeDataFace) {
       @ok="handleOk"
       @cancel="handleCancel"
     >
-      <cu-form :form-items="fieldData" ref="editForm" :span="24"> </cu-form>
+      <cu-form
+        :form-items="fieldData"
+        ref="editForm"
+        :span="24"
+        labelWidth="160px"
+      >
+      </cu-form>
     </cu-dialog>
   </div>
 </template>

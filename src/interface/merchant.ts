@@ -292,7 +292,7 @@ export interface ShopDataFace {
   id: any
   orgCode: string
   orgName: string
-  shopNo: number
+  shopNo: string
   shopName: string
   merNo: number | string
   regName: string

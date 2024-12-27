@@ -5,6 +5,8 @@
     append-to-body
     @close="onCancel"
     v-model="props.visible"
+    :close-on-click-modal="props.modal"
+    :close-on-press-escape="props.escape"
     :width="width"
   >
     <slot></slot>
@@ -57,6 +59,14 @@ export default defineComponent({
 
 <script lang="ts" setup>
 const props = defineProps({
+  modal: {
+    type: Boolean,
+    default: true,
+  },
+  escape: {
+    type: Boolean,
+    default: true,
+  },
   okName: {
     type: String,
   },

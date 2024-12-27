@@ -40,6 +40,7 @@ export interface ColumnFace<T = any> extends CommonUiFace {
     overflow?: boolean //超长文本悬浮显示
     copy?: boolean //复制
     expand?: boolean //是否展开显示字段
+    expandTable?: boolean //是否展开显示字段
     slot?: string //插槽名称
     preview: boolean // 是否预览图片（单张）
 }
