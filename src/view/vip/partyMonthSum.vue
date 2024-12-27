@@ -17,6 +17,11 @@ const tableCols = refdata.columnsRef([
     width: "200px",
   },
   {
+    label: "党支部",
+    propName: "departName",
+    width: "200px",
+  },
+  {
     label: "月份",
     propName: "statisticalDate",
     width: "200px",
@@ -47,6 +52,12 @@ const tableCols = refdata.columnsRef([
   },
 ]);
 const searchFiled = refdata.itemsRef([
+  {
+    label: "党支部",
+    departmentSelect: {},
+    propName: "departNo",
+    placeholder: "请选择党支部",
+  },
   {
     monthPicker: {
       isRange: true,

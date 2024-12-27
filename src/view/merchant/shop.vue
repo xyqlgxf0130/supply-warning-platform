@@ -417,7 +417,7 @@ async function getListData(query?: string) {
 
   if (type == 0) {
     const options = await posTellerList<posTellerDataFace>(
-      { tellerName: query },
+      { tellerName: query, shopNo: shopInfo.value.shopNo },
       { page: 1, pageSize: 50 }
     );
     if (memberIdItem)
@@ -429,7 +429,7 @@ async function getListData(query?: string) {
       });
   } else if (type == 1) {
     const options = await posInfoList<posInfoDataFace>(
-      { posName: query },
+      { posName: query, shopNo: shopInfo.value.shopNo },
       { page: 1, pageSize: 50 }
     );
     if (memberIdItem)

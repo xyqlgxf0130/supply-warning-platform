@@ -119,13 +119,6 @@ export default defineConfig({
 				changeOrigin: true,
 				secure: false,
 			},
-			// "/svip": {
-			//   target: 'http://192.168.100.232:18071/', //yuan本地
-			//   // target: 'http://192.168.100.162:18071/',//邓永成本地
-			//   rewrite: path => path.replace(/^\/svip/, ''), // 重写传过来的path路径，比如 `/svip/index/1?id=10&name=zs`（注意:path路径最前面有斜杠（/），因此，正则匹配的时候不要忘了是斜杠（/）开头的；选项的 key 也是斜杠（/）开头的）
-			//   changeOrigin: true,
-			//   secure: false,
-			// },
 		}
 	},
 	define: {
