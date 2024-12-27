@@ -2,7 +2,6 @@
   <span>
     <el-tree-select
       style="min-width: 160px"
-      :size="size ? size : 'small'"
       v-model="chkValue"
       :data="departmentTree"
       :placeholder="placeholder"

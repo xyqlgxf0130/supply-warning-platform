@@ -63,6 +63,14 @@ export function feetypeList<T>(data: object, params: object) {
   )
 }
 
+export function queryPartyByOrg(params: object) {
+  return request({
+    url: "/feeType/queryPartyByOrg",
+    method: 'get',
+    params
+  });
+}
+
 // 批量导入/新增
 export function upload(data: FormData, params?: any, url = '/orderParty/batch') {
   return file.upload(data, params, url)

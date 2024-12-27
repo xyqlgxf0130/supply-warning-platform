@@ -9,6 +9,7 @@ import {
   delOrderParty,
   addBatchOrder,
   feetypeList,
+  queryPartyByOrg,
 } from "@/api/order/partyFeeOrder";
 import { OrderPartyFace } from "@/interface/order";
 import { payTypes, txnStatus } from "@/api/cfg";
@@ -93,15 +94,6 @@ const tableCols = refdata.columnsRef([
     propName: "remark",
     width: "300px",
   },
-  // {
-  //   label: "更新人",
-  //   propName: "updName",
-  // },
-  // {
-  //   label: "更新时间",
-  //   propName: "updTime",
-  //   width: "180px",
-  // },
 ]);
 const fieldData = refdata.itemsRef([
   {
@@ -115,21 +107,8 @@ const fieldData = refdata.itemsRef([
         message: "请选择机构名称",
       },
     ],
-    span: 12,
+    span: 24,
     onSelect: getFeeTypeForm,
-  },
-  {
-    selectProps: {},
-    label: "缴费类型",
-    propName: "feeTypeId",
-    placeholder: "请选择缴费类型",
-    rules: [
-      {
-        required: true,
-        message: "请选择缴费类型",
-      },
-    ],
-    span: 12,
   },
   {
     label: "支部名称",
@@ -250,19 +229,6 @@ const batchData = refdata.itemsRef([
     span: 12,
   },
   {
-    selectProps: {},
-    label: "缴费类型",
-    propName: "feeTypeId",
-    placeholder: "请选择缴费类型",
-    rules: [
-      {
-        required: true,
-        message: "请选择缴费类型",
-      },
-    ],
-    span: 12,
-  },
-  {
     monthPicker: {
       isRange: false,
     },
@@ -352,7 +318,6 @@ const tableData = ref([] as OrderPartyFace[]);
 let search = ref({} as { [key: string]: any });
 const searchFormItems = jsonTool.arrayToJson(searchFiled.value, "propName");
 const fieldFormItems = jsonTool.arrayToJson(fieldData.value, "propName");
-const batchItems = jsonTool.arrayToJson(batchData.value, "propName");
 const departNoForm = ref("");
 const departNoSearch = ref("");
 
@@ -371,29 +336,11 @@ async function getFeeTypeList(value: string) {
 }
 
 async function getFeeTypeForm(value: string) {
-  const feetypeOptions: any = await feetypeList(
-    { orgCode: value },
-    { page: 1, pageSize: 99 }
-  );
-  fieldFormItems.feeTypeId.options = feetypeOptions.rows.map((item: any) => {
-    return {
-      label: item.feeTypeName,
-      value: item.id,
-    };
-  });
+  await queryPartyByOrg({ orgCode: value });
 }
 
 async function getFeeTypeBatch(value: string) {
-  const feetypeOptions: any = await feetypeList(
-    { orgCode: value },
-    { page: 1, pageSize: 99 }
-  );
-  batchItems.feeTypeId.options = feetypeOptions.rows.map((item: any) => {
-    return {
-      label: item.feeTypeName,
-      value: item.id,
-    };
-  });
+  await queryPartyByOrg({ orgCode: value });
 }
 
 function selectDepForm(val: string) {
@@ -523,14 +470,6 @@ function addBatch() {
 }
 // 修改显示
 function edit(row: OrderPartyFace) {
-  // fieldData.value.forEach((item) => {
-  //   if (item.propName == "vipNo") {
-  //     item.disabled = true;
-  //   }
-  //   if (item.propName == "mobilePhone") {
-  //     item.disabled = false;
-  //   }
-  // });
   let {
     id,
     vipNo,
@@ -774,7 +713,7 @@ onMounted(() => {
 
     <cu-dialog
       width="700px"
-      title="新增"
+      title="党支部批量新增"
       :visible="isShow"
       okName="orderParty:addBatch"
       @ok="handleOkBatch"
