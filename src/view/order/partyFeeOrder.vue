@@ -400,6 +400,7 @@ async function getVip(e: string) {
 }
 
 async function getTableData() {
+  tableData.value = [];
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
