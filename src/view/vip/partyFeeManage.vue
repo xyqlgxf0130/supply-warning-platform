@@ -287,6 +287,7 @@ function editFormChange(queryParams: PartyFeeDataFace) {
     addPartyFee(params).then((res) => {
       dlgVisible.value = false;
       message.success("新增成功");
+      fieldFormItems.vipNo.options = [];
       setTimeout(() => {
         getTableData();
       }, 1000);
@@ -295,6 +296,7 @@ function editFormChange(queryParams: PartyFeeDataFace) {
     editPartyFee(params).then((res: any) => {
       message.success("修改成功");
       dlgVisible.value = false;
+      fieldFormItems.vipNo.options = [];
       setTimeout(() => {
         getTableData();
       }, 1000);
