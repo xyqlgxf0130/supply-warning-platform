@@ -100,6 +100,7 @@
       v-bind="formItem.departmentSelect"
       v-model="formVal[formItem.propName]"
       :clearable="formItem.allowClear"
+      :size="formItem.size"
       @change="formItem.onChange"
       @select="formItem.onSelect"
     />

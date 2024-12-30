@@ -86,6 +86,7 @@ const fieldData = refdata.itemsRef([
       },
     ],
     span: 12,
+    size: "default",
     onChange: selectDepForm,
   },
   {
