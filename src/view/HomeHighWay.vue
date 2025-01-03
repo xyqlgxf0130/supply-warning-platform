@@ -373,7 +373,7 @@ onMounted(async () => {
 
 <template>
   <div>
-    首页
+    <img src="../assets/welcome-bg.png" alt="" srcset="" class="welcome" />
     <!-- <el-row :gutter="8" style="margin-top: 8px">
       <el-col :span="4">
         <div class="box">
@@ -557,6 +557,14 @@ onMounted(async () => {
 </template>
 
 <style scoped lang="less">
+.welcome {
+  width: 100%;
+  height: 600px;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 8px;
+}
+
 .box {
   position: relative;
   // width: 100%;

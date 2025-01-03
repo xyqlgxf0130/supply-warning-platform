@@ -39,32 +39,28 @@ const merNo = ref("");
 </script>
 
 <template>
-  <h1>{{ msg }}</h1>
+  <!-- <h1>{{ msg }}</h1>
 
   <el-row>
-    <!-- <a-col :span="12">
-      <a-form layout="inline">
-        <a-form-item>
-          <org-select @select="change" v-model:value='val' style="width:500px"></org-select>
-        </a-form-item>
-        <a-form-item>
-          <mer-select v-model:value="merNo" ></mer-select>
-        </a-form-item>
-      </a-form>
-      <cu-tag :options="tagOptions" color="green" value="x3"></cu-tag>
-      <svg-icon name="del" className="my" color="green" />
-
-    </a-col> -->
-
     <el-col :span="24">
       <span style="font-weight: 600; font-size: 20pt; color: lightblue"
         >数字化营销平台</span
       >
     </el-col>
-  </el-row>
+  </el-row> -->
+  <div>
+    <img src="../assets/welcome-bg.png" alt="" srcset="" class="welcome" />
+  </div>
 </template>
 
 <style scoped>
+.welcome {
+  width: 100%;
+  height: 600px;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 8px;
+}
 a {
   color: #42b983;
 }
