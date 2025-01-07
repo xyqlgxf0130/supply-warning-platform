@@ -101,10 +101,15 @@ const tableCols = refdata.columnsRef([
     width: "200px",
   },
   {
-    label: "发票代码",
-    propName: "invoiceCode",
+    label: "错误信息",
+    propName: "invoiceFailMsg",
     width: "200px",
   },
+  // {
+  //   label: "发票代码",
+  //   propName: "invoiceCode",
+  //   width: "200px",
+  // },
   {
     label: "红字确认单编号",
     propName: "billNo",
@@ -126,11 +131,11 @@ const tableCols = refdata.columnsRef([
     propName: "updTime",
     width: "160px",
   },
-  {
-    label: "更新人",
-    propName: "updName",
-    width: "100px",
-  },
+  // {
+  //   label: "更新人",
+  //   propName: "updName",
+  //   width: "100px",
+  // },
 ]);
 
 const searchFiled = refdata.itemsRef([
