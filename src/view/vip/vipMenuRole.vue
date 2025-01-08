@@ -1,96 +1,96 @@
 <script lang="ts" setup>
-import { onMounted, ref, nextTick } from 'vue';
-import { refdata } from '@/hooks/refdata';
-import { vipMenuRoleList } from '@/api/vip/vipManage';
-import { vipMenuRoleFace } from '@/interface/vip';
+import { onMounted, ref, nextTick } from "vue";
+import { refdata } from "@/hooks/refdata";
+import { vipInfoList } from "@/api/vip/vipManage";
+import { vipMenuRoleFace } from "@/interface/vip";
 
 const loading = ref(false);
 const pageOptions = refdata.pageOptions();
 const tableCols = refdata.columnsRef([
   {
-    label: '机构',
-    propName: 'orgCode',
-    propCode: 'orgName',
-    width: '200px',
+    label: "机构",
+    propName: "orgCode",
+    propCode: "orgName",
+    width: "200px",
   },
   {
-    label: '会员号',
-    propName: 'vipNo',
+    label: "会员号",
+    propName: "vipNo",
   },
   {
-    label: '小程序菜单编号',
-    propName: 'menuId',
+    label: "小程序菜单编号",
+    propName: "menuId",
   },
   {
-    label: '菜单名称',
-    propName: 'menuName',
+    label: "菜单名称",
+    propName: "menuName",
   },
   {
-    label: '菜单类型',
-    propName: 'menuType',
+    label: "菜单类型",
+    propName: "menuType",
   },
   {
-    label: '菜单路径',
-    propName: 'menuPath',
+    label: "菜单路径",
+    propName: "menuPath",
   },
   {
-    label: '菜单图片',
-    propName: 'menuImg',
+    label: "菜单图片",
+    propName: "menuImg",
   },
   {
-    label: '优先级顺序',
-    propName: 'priority',
+    label: "优先级顺序",
+    propName: "priority",
   },
 
   {
-    label: '更新人',
-    propName: 'updName',
+    label: "更新人",
+    propName: "updName",
   },
   {
-    label: '更新时间',
-    propName: 'updTime',
-    width: '180px',
+    label: "更新时间",
+    propName: "updTime",
+    width: "180px",
   },
 ]);
 const searchFiled = refdata.itemsRef([
   {
-    label: '机构',
+    label: "机构",
     orgSelect: {},
-    propName: 'orgCode',
-    placeholder: '请选择机构',
+    propName: "orgCode",
+    placeholder: "请选择机构",
   },
   {
     inputProps: {},
-    label: '会员号',
-    propName: 'vipNo',
-    placeholder: '请填写会员编号',
+    label: "会员号",
+    propName: "vipNo",
+    placeholder: "请填写会员编号",
   },
 
   {
     inputProps: {},
-    label: '菜单编号',
-    propName: 'menuId',
-    placeholder: '小程序菜单编号',
+    label: "菜单编号",
+    propName: "menuId",
+    placeholder: "小程序菜单编号",
   },
   {
     inputProps: {},
-    label: '菜单名称',
-    propName: 'menuName',
-    placeholder: '小程序菜单名称',
+    label: "菜单名称",
+    propName: "menuName",
+    placeholder: "小程序菜单名称",
   },
 
   {
     selectProps: {},
-    label: '菜单类型',
-    propName: 'menuType',
+    label: "菜单类型",
+    propName: "menuType",
     // options: vipType,
-    placeholder: '小程序菜单类型',
+    placeholder: "小程序菜单类型",
   },
   {
     numberProps: {},
-    label: '优先级顺序',
-    propName: 'priority',
-    placeholder: '优先级顺序',
+    label: "优先级顺序",
+    propName: "priority",
+    placeholder: "优先级顺序",
   },
 ]);
 
@@ -101,7 +101,7 @@ async function getTableData() {
   loading.value = true;
   let { pageSize, current } = pageOptions;
   let params = { pageSize, page: current };
-  let data = await vipMenuRoleList<vipMenuRoleFace>(search.value, params);
+  let data = await vipInfoList<vipMenuRoleFace>(search.value, params);
   tableData.value = data.rows;
   pageOptions.total = data.total;
   loading.value = false;
@@ -125,8 +125,22 @@ function searchChange(searchParams: vipMenuRoleFace) {
 
 <template>
   <div>
-    <cu-action :form-items="searchFiled" @search="searchChange" ref="searchForm"> </cu-action>
-    <cu-table :columns="tableCols" actionWidth="120px" :dataList="tableData" :pagination="pageOptions" :loading="loading" :defaultExpandAll="true" @pagechange="getTableData"> </cu-table>
+    <cu-action
+      :form-items="searchFiled"
+      @search="searchChange"
+      ref="searchForm"
+    >
+    </cu-action>
+    <cu-table
+      :columns="tableCols"
+      actionWidth="120px"
+      :dataList="tableData"
+      :pagination="pageOptions"
+      :loading="loading"
+      :defaultExpandAll="true"
+      @pagechange="getTableData"
+    >
+    </cu-table>
   </div>
 </template>
 

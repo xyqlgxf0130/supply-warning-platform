@@ -301,12 +301,14 @@ function detail(row: CouponInfoFace) {
 
 // 批次付款
 function batchBxPay(row: CouponInfoFace) {
-  batchBxPayStatusUpdate({ batchNo: row.batchNo }).then((res) => {
-    message.success("付款成功");
-    setTimeout(() => {
-      getTableData();
-    }, 1000);
-  });
+  batchBxPayStatusUpdate({ batchNo: row.batchNo, orgCode: row.orgCode }).then(
+    (res) => {
+      message.success("付款成功");
+      setTimeout(() => {
+        getTableData();
+      }, 1000);
+    }
+  );
 }
 
 // 回执按钮

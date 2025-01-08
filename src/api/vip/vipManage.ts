@@ -66,18 +66,6 @@ export function ToParty(data: object) {
 	)
 }
 
-// 会员菜单角色
-export function vipMenuRoleList<T>(data: object, params: object) {
-	return request<respFace<T>>(
-		{
-			url: "vipInfo/query",
-			method: "post",
-			data,
-			params,
-		}
-	)
-}
-
 export function queryMenu<T>() {
 	return request<respFace<T>>(
 		{
