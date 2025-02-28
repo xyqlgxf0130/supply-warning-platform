@@ -1,47 +1,39 @@
-import { UserState } from "@/store/types";
-import jwt_decode from "jwt-decode";
-// import Cookies from 'js-cookie'
+const BaseKey = import.meta.env.VITE_MICRO_PATH + ':' //  /sys-auth-api => sys-auth:
+export default {
+  getItem(key: string) {
+    key = BaseKey + key
+    const item = sessionStorage.getItem(key)
+    if (item) {
+      const { value, expires } = JSON.parse(item)
+      if (!expires || expires >= Date.now()) {
+        return value
+      } else {
+        this.removeItem(key)
+        return null
+      }
+    }
+    return null
+  },
 
-//localStorage
-const Storage =  {
-  setItem(key:string, value:string|null){
-    if(value) localStorage.setItem(key,value)
+  /**
+   *
+   * @param key
+   * @param value
+   * @param maxAge 相对缓存时间，单位s，默认1day，转换为expires(绝对时间)存储，传null不过期
+   */
+  setItem(key: string, value: string, maxAge: number | null = 60 * 60 * 24 * 1) {
+    key = BaseKey + key
+    this.removeItem(key)
+    const expires = maxAge && Date.now() + maxAge * 1000
+    sessionStorage.setItem(key, JSON.stringify({ value, expires }))
   },
-  getItem(key:string){    
-    let value:string|null = localStorage.getItem(key)
-    // if(value && (key=="admin_access_token" || key=="admin_refresh_token")){
-    //    const expires =jwt_decode<{exp:number}>(value).exp * 1000
-    //    const time = new Date().getTime()
-    //    //判断token时间是否失效
-    //    if(time>expires){
-    //      return undefined
-    //    }
-    // }
-    
-     return value
-  },
-  removeItem(key:string, options = {}){
-    localStorage.removeItem(key)
-  }
-}
 
-//sessionStorage
-const session =  {
-  setItem(key:string, value:string|null){
-    if(value) sessionStorage.setItem(key,value)
-
-  },
-  getItem(key:string){    
-    let value:string|null = sessionStorage.getItem(key)
-    
-    return value
-  },
-  removeItem(key:string, options = {}){
+  removeItem(key: string) {
+    key = BaseKey + key
     sessionStorage.removeItem(key)
-  }
+  },
+
+  clear() {
+    sessionStorage.clear()
+  },
 }
-export default Storage
-
-
-
-

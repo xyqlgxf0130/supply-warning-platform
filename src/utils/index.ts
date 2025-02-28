@@ -1,17 +1,68 @@
-export function formatAmt(value:string|number, precision=2) {
-    if (typeof value !== 'number') return value    
-    // 获取整数部分
-    const intPart = Math.trunc(value)
-    // 整数部分处理，增加,
-    const intPartFormat = intPart.toString().replace(/(\d)(?=(?:\d{3})+$)/g, '$1,')
-    // 预定义小数部分
-    let floatPart = ''
-    // 将数值截取为小数部分和整数部分
-    value = value.toFixed(precision)
-    const valueArray = value.toString().split('.')
-    if (valueArray.length === 2) { // 有小数部分
-      floatPart = valueArray[1].toString() // 取得小数部分
-      return intPartFormat + '.' + floatPart
+const defWidth = 1920 //设计图宽度
+export function pxToRef(size: number) {
+    const clientWidth =
+        window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth
+    if (!clientWidth) {
+        return
     }
-    return intPartFormat + floatPart
-  }
+    let fontSize = clientWidth / defWidth
+    return size * fontSize
+}
+
+function getCoordinates(startArc: any, endArc: any) {
+    const posi = [Math.sin(startArc), -Math.cos(startArc), Math.sin(endArc), -Math.cos(endArc)]
+    const dx = posi[2] - posi[0]
+    const dy = posi[3] - posi[1]
+
+    return getLocation(dx, dy)
+}
+
+function getLocation(dx: any, dy: any) {
+    const tanV = dx / dy
+    const directSign = Math.abs(tanV) < 1
+    const t = directSign ? tanV : 1 / tanV
+
+    const sign1 = t > 0 ? 1 : -1
+    const sign2 = dx > 0 ? 1 : -1
+    const sign = directSign ? sign1 * sign2 : sign2
+
+    const group1 = [0.5 - (sign * t) / 2, 0.5 + (sign * t) / 2]
+    const group2 = sign > 0 ? [0, 1] : [1, 0]
+    const group = [...group1, ...group2]
+    const keys = directSign ? ['x', 'x2', 'y', 'y2'] : ['y', 'y2', 'x', 'x2']
+
+    let res = {} as any
+    keys.forEach((k, idx) => {
+        res[k] = group[idx]
+    })
+    return res
+}
+
+export function setGradientColorInItemSyle(datas: any, colorlist: any, startAlpha: any, endAlpha: any) {
+    for (let i = 0; i < datas.length; i++) {
+        const color = colorlist[i]
+        const startArc = datas[i]._startArc
+        const endArc = datas[i]._endArc
+        // 这里计算了 线性渐变的起止方向
+        const coordinates = getCoordinates(startArc, endArc)
+        datas[i].itemStyle = {
+            color: {
+                ...coordinates,
+                type: 'linear',
+                global: false,
+                // 这里给了 线性渐变的起止颜色
+                colorStops: [
+                    {
+                        offset: 0,
+                        color: `rgba(${color.r}, ${color.g}, ${color.b}, ${startAlpha})`,
+                    },
+                    {
+                        offset: 1,
+                        color: `rgba(${color.r}, ${color.g}, ${color.b}, ${endAlpha})`,
+                    },
+                ],
+            },
+        }
+    }
+    return datas
+}

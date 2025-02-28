@@ -1,23 +1,33 @@
 <script setup lang="ts">
-// This starter template is using Vue 3 <script setup> SFCs
-// Check out https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup
-//import HelloWorld from './components/HelloWorld.vue'
-import "dayjs/locale/zh-cn";
 import zhCn from "element-plus/es/locale/lang/zh-cn";
-import { ref } from "vue";
+import { ElConfigProvider } from "element-plus";
 </script>
 
 <template>
-  <el-config-provider :locale="zhCn">
+  <ElConfigProvider :locale="zhCn">
     <router-view></router-view>
-  </el-config-provider>
+  </ElConfigProvider>
 </template>
 
 <style>
+html,
+body {
+  overflow: hidden;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 #app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  /* text-align:center; */
-  color: #2c3e50;
-  margin-top: 0px;
+  height: 100%;
+  font-size: 16px;
 }
 </style>

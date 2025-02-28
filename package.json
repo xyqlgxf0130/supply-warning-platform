@@ -3,12 +3,9 @@
   "private": true,
   "version": "0.0.0",
   "scripts": {
-    "dev:testVip": "vite --mode testVip",
-    "dev:testTplus": "vite --mode testTplus",
-    "build:devVip": "vue-tsc --noEmit && vite build --mode developmentVip",
-    "build:devTplus": "vue-tsc --noEmit && vite build --mode developmentTplus",
-    "build:prodVip": "vue-tsc --noEmit && vite build --mode productionVip",
-    "build:prodTplus": "vue-tsc --noEmit && vite build --mode productionTplus",
+    "dev": "vite --mode test",
+    "build:dev": "vue-tsc --noEmit && vite build --mode development",
+    "build:prod": "vue-tsc --noEmit && vite build --mode production",
     "preview": "vite preview",
     "force": "vite --force"
   },
@@ -31,6 +28,7 @@
     "node-gyp": "^11.0.0",
     "os": "^0.1.2",
     "pinia": "^2.0.13",
+    "pinia-plugin-persistedstate": "^3.2.0",
     "qrcode.vue": "^3.3.3",
     "save": "^2.9.0",
     "screenfull": "^6.0.2",
@@ -41,7 +39,11 @@
     "vue-print-nb": "^1.7.5",
     "vue-router": "^4.0.12",
     "vue3-print-nb": "^0.1.4",
-    "yarn": "^1.22.19"
+    "yarn": "^1.22.19",
+    "@vueuse/core": "^10.11.0",
+    "amfe-flexible": "^2.2.1",
+    "dayjs": "^1.11.10",
+    "ol": "^9.2.4"
   },
   "devDependencies": {
     "@types/node": "^20.12.2",
