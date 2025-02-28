@@ -67,7 +67,7 @@ export default defineConfig({
 		}
 	},
 	build: {
-		outDir: "uav-admin",
+		outDir: "drone-data-screen",
 		rollupOptions: {
 			output: {
 				//解决打包时Some chunks are larger警告
