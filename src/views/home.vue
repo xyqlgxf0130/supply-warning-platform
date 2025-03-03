@@ -61,16 +61,6 @@ onMounted(() => {
 </script>
 
 <style lang="less" scoped>
-.iframeBox {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  top: 100px;
-  transform: translateX(-50%);
-  height: calc(100vh - 260px);
-  width: calc(100vw - 1200px);
-}
-
 .page-body {
   background-image: url("./static/img/bg.png");
   background-size: 100% 100%;
