@@ -44,7 +44,20 @@ import dangerSum from "./components/dangerSum.vue";
 import lineManage from "./components/lineManage.vue";
 import deviceManage from "./components/deviceManage.vue";
 import mainMap from "./components/mainMap.vue";
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
+import statisticsApi from "../api/statistics";
+
+const tableData = ref([] as any);
+const getAsyncData = () => {
+  statisticsApi.getWarningList({}, { page: 1, pageSize: 20 }).then((res) => {
+    console.log("res", res);
+
+    tableData.value = res.rows;
+  });
+};
+onMounted(() => {
+  getAsyncData();
+});
 </script>
 
 <style lang="less" scoped>
@@ -52,7 +65,8 @@ import { ref } from "vue";
   background-image: url("./static/img/bg.png");
   background-size: 100% 100%;
   position: relative;
-  height: 100vh;
+  // height: 100vh;
+  height: 1080px;
 }
 
 .head-row {
@@ -76,11 +90,11 @@ import { ref } from "vue";
     margin-top: 20px;
   }
   .lt {
-    height: calc(100vh - 190px);
+    // height: calc(100vh - 190px);
     margin-left: 50px;
   }
   .rt {
-    height: calc(100vh - 170px);
+    // height: calc(100vh - 170px);
     margin-right: 50px;
   }
 

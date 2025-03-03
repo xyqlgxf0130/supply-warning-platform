@@ -81,7 +81,8 @@ async function subLogin(formEl: FormInstance | undefined) {
           sessionStorage.setItem("token", res.Authorization);
           sessionStorage.setItem("loginName", res.name);
           Message.success("登录成功");
-          router.replace("/home");
+          // router.replace("/home");
+          router.push("/home");
         });
     }
   });
@@ -100,12 +101,12 @@ function passwdEnc(pwd: string, loginName: string) {
   background-image: url("./static/img/bg.png");
   background-size: 100% 100%;
   position: relative;
-  height: 100vh;
+  height: 1080px;
 
   .contain {
     background-image: url("./static/img/bgFigure.png");
     background-size: 100% 100%;
-    height: 100vh;
+    height: 100%;
     width: 100%;
     display: flex;
     flex-direction: column;

@@ -82,7 +82,7 @@ export default defineConfig({
 	server: {
 		host: '0.0.0.0',
 		port: 3102,
-		open: true,
+		// open: true,
 		hmr: true,
 		proxy: {
 			"/chtest-api": {

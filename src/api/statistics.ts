@@ -20,4 +20,8 @@ export default {
   async jobOrderInfo(data: object) {
     return await http.post(baseUrl + '/statistics/jobOrderInfo', data)
   },
+
+  async getWarningList(data: object, params?: { page: number; pageSize: number }) {
+    return await http.pagesPost(baseUrl + '/uavNotifyWarningMsg/queryList', data, params)
+  },
 }

@@ -94,8 +94,7 @@ const mapInit = () => {
 
   .map-cont {
     // height: 580px;
-    // height: 750px;
-    height: calc(100vh - 250px);
+    height: 830px;
     width: calc(100vw - 1200px);
 
     // width: 1000px;

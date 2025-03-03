@@ -56,7 +56,6 @@ onMounted(() => {
 
 <style lang="less" scoped>
 .user-row {
-  height: 100%;
   position: relative;
   background: rgba(23, 39, 66, 0.5);
   border: 1px solid;
@@ -67,11 +66,14 @@ onMounted(() => {
     )
     1 1;
 
+  overflow-y: auto;
+  height: 560px;
+  overflow-x: hidden;
+
   .top {
-    padding: 0 32px 0 32px;
+    padding: 0 32px;
+    height: 440px;
     overflow-y: auto;
-    height: calc(100% - 124px);
-    overflow-x: hidden;
 
     .top-item {
       // width: 100%;

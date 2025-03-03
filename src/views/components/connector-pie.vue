@@ -87,8 +87,8 @@ const init = () => {
     legend: {
       type: "scroll",
       orient: "vertical",
-      right: pxToRef(30),
-      top: pxToRef(24),
+      right: pxToRef(40),
+      top: pxToRef(40),
       data: data.map((item) => item.name),
       icon: "circle",
       itemStyle: {
