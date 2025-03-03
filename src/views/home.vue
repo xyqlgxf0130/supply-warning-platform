@@ -65,8 +65,8 @@ onMounted(() => {
   background-image: url("./static/img/bg.png");
   background-size: 100% 100%;
   position: relative;
-  // height: 100vh;
-  height: 1080px;
+  height: 100vh;
+  // height: 1060px;
 }
 
 .head-row {
@@ -99,6 +99,10 @@ onMounted(() => {
   }
 
   .rt::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lt::-webkit-scrollbar {
     display: none;
   }
 }

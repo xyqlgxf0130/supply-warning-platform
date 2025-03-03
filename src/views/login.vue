@@ -101,7 +101,8 @@ function passwdEnc(pwd: string, loginName: string) {
   background-image: url("./static/img/bg.png");
   background-size: 100% 100%;
   position: relative;
-  height: 1080px;
+  // height: 1080px;
+  height: 100vh;
 
   .contain {
     background-image: url("./static/img/bgFigure.png");

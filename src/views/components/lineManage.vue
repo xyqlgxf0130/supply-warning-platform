@@ -52,7 +52,8 @@ onMounted(() => {
     )
     1 1;
   overflow-y: auto;
-  height: 455px;
+  height: 435px;
+  height: calc(100vh - 600px);
   overflow-x: hidden;
 
   .top {

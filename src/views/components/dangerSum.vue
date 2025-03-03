@@ -67,12 +67,15 @@ onMounted(() => {
     1 1;
 
   overflow-y: auto;
-  height: 560px;
+  height: calc(100vh - 500px);
+  // height: 540px;
+  // height: 100%;
   overflow-x: hidden;
 
   .top {
     padding: 0 32px;
-    height: 440px;
+    // height: 420px;
+    height: calc(100vh - 610px);
     overflow-y: auto;
 
     .top-item {
