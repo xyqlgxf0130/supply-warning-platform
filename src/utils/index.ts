@@ -1,3 +1,5 @@
+import { ElLoading } from "element-plus";
+
 const defWidth = 1920 //设计图宽度
 export function pxToRef(size: number) {
     const clientWidth =
@@ -65,4 +67,14 @@ export function setGradientColorInItemSyle(datas: any, colorlist: any, startAlph
         }
     }
     return datas
+}
+
+export function iframeBlank(path: string) {
+    const link = document.createElement('a');
+    link.href = path;
+    link.target = '_blank';
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
 }

@@ -24,4 +24,8 @@ export default {
   async getWarningList(data: object, params?: { page: number; pageSize: number }) {
     return await http.pagesPost(baseUrl + '/uavNotifyWarningMsg/queryList', data, params)
   },
+
+  async menuList(data: object) {
+    return await http.get(baseUrl + '/base/menuList', data)
+  },
 }

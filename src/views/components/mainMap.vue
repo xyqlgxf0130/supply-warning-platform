@@ -5,7 +5,7 @@
     </div>
 
     <div class="bottom">
-      <div class="bitem" style="margin-right: 158px">
+      <div class="bitem" style="margin-right: 158px" @click="zuocang">
         <img src="../static/img/zuocang.png" alt="" srcset="" />
       </div>
       <div class="bitem">
@@ -21,7 +21,11 @@ import { Map, View } from "ol";
 import { defaults as defaultControls } from "ol/control";
 import { Tile as TileLayer, Vector as VectorLayer } from "ol/layer";
 import XYZ from "ol/source/XYZ";
+import { iframeBlank } from "@/utils/index";
+
 const baseURL = import.meta.env.VITE_APP_API_Map_URL;
+
+function zuocang() {}
 
 onMounted(() => {
   nextTick(() => {
@@ -51,8 +55,8 @@ const mapInit = () => {
   // 添加一个使用离线瓦片地图的层
   const offlineMapLayer = new TileLayer({
     source: new XYZ({
-      // url: baseURL + "/obs/static/roadmap/{z}/{x}/{y}.png", // 设置本地离线瓦片所在路径
-      url: "https://chtest.woyeepay.com/obs/static/roadmap/{z}/{x}/{y}.png",
+      url: baseURL + "/obs/static/roadmap/{z}/{x}/{y}.png", // 设置本地离线瓦片所在路径
+      // url: "https://chtest.woyeepay.com/obs/static/roadmap/{z}/{x}/{y}.png",
       // crossOrigin: 'anonymous',
       tileLoadFunction: (imageTile: any, src) => {
         // console.log(imageTile,src)

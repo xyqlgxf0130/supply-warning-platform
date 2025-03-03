@@ -48,19 +48,29 @@ import { ref, onMounted } from "vue";
 import statisticsApi from "../api/statistics";
 
 const tableData = ref([] as any);
+
 const getAsyncData = () => {
   statisticsApi.getWarningList({}, { page: 1, pageSize: 20 }).then((res) => {
-    console.log("res", res);
-
     tableData.value = res.rows;
   });
 };
+
 onMounted(() => {
   getAsyncData();
 });
 </script>
 
 <style lang="less" scoped>
+.iframeBox {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  top: 100px;
+  transform: translateX(-50%);
+  height: calc(100vh - 260px);
+  width: calc(100vw - 1200px);
+}
+
 .page-body {
   background-image: url("./static/img/bg.png");
   background-size: 100% 100%;
