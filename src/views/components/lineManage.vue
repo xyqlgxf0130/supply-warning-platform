@@ -1,5 +1,6 @@
 <template>
   <div class="user-row">
+    <div class="linePic">航线管理</div>
     <div class="top">
       <div class="top-item" v-for="item in tableData" :key="item.projectUuid">
         <div class="tl">
@@ -55,6 +56,23 @@ onMounted(() => {
   height: 435px;
   height: calc(100vh - 600px);
   overflow-x: hidden;
+
+  .linePic {
+    background-image: url("../static/img/line.png");
+    background-size: 100% 100%;
+    position: absolute;
+    right: 0;
+    bottom: 100px;
+    height: 255px;
+    width: 50px;
+    color: #53b5e5;
+    writing-mode: vertical-rl; /* 文字从上到下排列，从右向左阅读（传统中文竖排方式） */
+    letter-spacing: 6px;
+    text-align: center; /* 水平居中（根据实际需求调整） */
+    line-height: 3.8; /* 调整行间距 */
+    font-size: 16px;
+    cursor: pointer;
+  }
 
   .top {
     padding: 22px 30px 0 30px;

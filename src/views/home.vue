@@ -16,7 +16,7 @@
           </div>
         </el-aside>
         <el-main>
-          <main-map ref="mainMapRef" />
+          <main-map ref="mainMapRef" @zuocang="jump(menuData.virtual)" />
         </el-main>
         <el-aside class="rt">
           <div class="count-box" style="height: 375px">
@@ -29,7 +29,11 @@
         </el-aside>
       </el-container>
       <el-footer class="foot-row">
-        <myFooter />
+        <myFooter
+          @live="jump(menuData.live)"
+          @plan="jump(menuData.plan)"
+          @sikong="jump(menuData.sikong)"
+        />
       </el-footer>
     </el-container>
   </el-scrollbar>
@@ -46,8 +50,20 @@ import deviceManage from "./components/deviceManage.vue";
 import mainMap from "./components/mainMap.vue";
 import { ref, onMounted } from "vue";
 import statisticsApi from "../api/statistics";
+import { iframeBlank } from "@/utils/index";
 
 const tableData = ref([] as any);
+const menuData = ref({} as any);
+
+const getMenu = () => {
+  statisticsApi.menuList({}).then((res) => {
+    menuData.value = res;
+  });
+};
+
+function jump(path: string) {
+  iframeBlank(path);
+}
 
 const getAsyncData = () => {
   statisticsApi.getWarningList({}, { page: 1, pageSize: 20 }).then((res) => {
@@ -56,6 +72,7 @@ const getAsyncData = () => {
 };
 
 onMounted(() => {
+  getMenu();
   getAsyncData();
 });
 </script>

@@ -1,13 +1,13 @@
 <template>
   <div class="footer-box">
     <div class="icon-box">
-      <div class="icon-item" @click="jump(menuData.live)">
+      <div class="icon-item" @click="live()">
         <div class="top">
           <img src="../static/img/shipin.png" alt="" srcset="" class="pic" />
         </div>
         <div class="text">直播</div>
       </div>
-      <div class="icon-item" @click="jump(menuData.plan)">
+      <div class="icon-item" @click="plan()">
         <div class="top">
           <img src="../static/img/plan.png" alt="" srcset="" class="pic" />
         </div>
@@ -19,7 +19,7 @@
         </div>
         <div class="text">工单</div>
       </div>
-      <div class="icon-item" @click="jump(menuData.sikong)">
+      <div class="icon-item" @click="sikong()">
         <div class="top">
           <img src="../static/img/daohang.png" alt="" srcset="" class="pic" />
         </div>
@@ -36,24 +36,19 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from "vue";
-import statisticsApi from "../../api/statistics";
-import { iframeBlank } from "@/utils/index";
+const emit = defineEmits(["live", "plan", "sikong"]);
 
-const menuData = ref({} as any);
-const getMenu = () => {
-  statisticsApi.menuList({}).then((res) => {
-    menuData.value = res;
-  });
-};
-
-function jump(path: string) {
-  iframeBlank(path);
+function live() {
+  emit("live");
 }
 
-onMounted(() => {
-  getMenu();
-});
+function plan() {
+  emit("plan");
+}
+
+function sikong() {
+  emit("sikong");
+}
 </script>
 <style lang="less" scoped>
 .footer-box {
