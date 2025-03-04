@@ -25,7 +25,7 @@
         </div>
         <div class="text">司空</div>
       </div>
-      <div class="icon-item" @click="jump(menuData.virtual)">
+      <div class="icon-item">
         <div class="top">
           <img src="../static/img/AI.png" alt="" srcset="" class="pic" />
         </div>

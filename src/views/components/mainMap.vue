@@ -5,7 +5,11 @@
     </div>
 
     <div class="bottom">
-      <div class="bitem" style="margin-right: 158px" @click="zuocang">
+      <div
+        class="bitem"
+        style="margin-right: 158px"
+        @click="jump(menuData.virtual)"
+      >
         <img src="../static/img/zuocang.png" alt="" srcset="" />
       </div>
       <div class="bitem">
@@ -21,13 +25,24 @@ import { Map, View } from "ol";
 import { defaults as defaultControls } from "ol/control";
 import { Tile as TileLayer, Vector as VectorLayer } from "ol/layer";
 import XYZ from "ol/source/XYZ";
+import statisticsApi from "../../api/statistics";
 import { iframeBlank } from "@/utils/index";
 
 const baseURL = import.meta.env.VITE_APP_API_Map_URL;
 
-function zuocang() {}
+function jump(path: string) {
+  iframeBlank(path);
+}
+
+const menuData = ref({} as any);
+const getMenu = () => {
+  statisticsApi.menuList({}).then((res) => {
+    menuData.value = res;
+  });
+};
 
 onMounted(() => {
+  getMenu();
   nextTick(() => {
     mapInit();
   });
