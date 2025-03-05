@@ -5,10 +5,10 @@
     </div>
 
     <div class="bottom">
-      <div class="bitem" style="margin-right: 158px" @click="zuocang">
+      <div class="bitem1" @click="zuocang">
         <img src="../static/img/zuocang.png" alt="" srcset="" />
       </div>
-      <div class="bitem" @click="shibie">
+      <div class="bitem2" @click="shibie">
         <img src="../static/img/shibie.png" alt="" srcset="" />
       </div>
     </div>
@@ -61,8 +61,8 @@ const mapInit = () => {
   // 添加一个使用离线瓦片地图的层
   const offlineMapLayer = new TileLayer({
     source: new XYZ({
-      // url: baseURL + "/obs/static/roadmap/{z}/{x}/{y}.png", // 设置本地离线瓦片所在路径
-      url: "https://chtest.woyeepay.com/obs/static/roadmap/{z}/{x}/{y}.png",
+      url: baseURL + "/obs/static/roadmap/{z}/{x}/{y}.png", // 设置本地离线瓦片所在路径
+      // url: "https://chtest.woyeepay.com/obs/static/roadmap/{z}/{x}/{y}.png",
       // crossOrigin: 'anonymous',
       tileLoadFunction: (imageTile: any, src) => {
         // console.log(imageTile,src)
@@ -98,21 +98,11 @@ const mapInit = () => {
   width: 100%;
   height: 100%;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 
   .map-cont {
-    // height: 580px;
-    // height: 810px;
-    // height: calc(100vh - 260px);
-    // width: calc(100vw - 1200px);
-    // width: 780px;
-    // width: 1000px;
-    height: 830px;
+    height: 800px;
     width: 780px;
     margin: 0 auto;
-    position: relative;
     .map {
       width: 100%;
       height: 100%;
@@ -121,11 +111,13 @@ const mapInit = () => {
 
   .bottom {
     position: absolute;
-    bottom: 150px;
+    bottom: 250px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    padding: 0 100px;
 
-    .bitem {
+    .bitem1 {
       width: 240px;
       height: 190px;
       background-image: url("../static/img/mainBox.png");
@@ -133,6 +125,26 @@ const mapInit = () => {
       position: relative;
 
       img {
+        width: 118px;
+        height: 31px;
+        position: absolute;
+        left: 50%;
+        top: 70px;
+        transform: translateX(-50%);
+      }
+    }
+
+    .bitem2 {
+      margin-left: 196px;
+      width: 240px;
+      height: 190px;
+      background-image: url("../static/img/mainBox.png");
+      background-size: 100% 100%;
+      position: relative;
+
+      img {
+        width: 118px;
+        height: 31px;
         position: absolute;
         left: 50%;
         top: 70px;

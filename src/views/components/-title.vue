@@ -6,14 +6,14 @@
   </div>
 </template>
 <script lang="ts" setup>
-import { defineProps } from 'vue'
+import { defineProps } from "vue";
 
 const props = defineProps({
   title: {
     type: String,
-    default: '标题',
+    default: "标题",
   },
-})
+});
 </script>
 <style lang="less" scoped>
 .title {

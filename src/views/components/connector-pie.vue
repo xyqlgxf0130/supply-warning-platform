@@ -125,7 +125,7 @@ const init = () => {
         data: setGradientColorInItemSyle(data, color, startAlpha, endAlpha),
         animation: false,
         radius: ["51%", "61%"],
-        center: ["23.7%", "50.2%"],
+        center: ["26%", "50%"],
         labelLine: {
           show: false,
         },

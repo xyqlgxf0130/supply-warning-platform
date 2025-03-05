@@ -10,24 +10,15 @@ import { ElConfigProvider } from "element-plus";
 </template>
 
 <style>
-html,
-body {
-  overflow: hidden;
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+#app {
+  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizelegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
 }
-
-* {
-  box-sizing: border-box;
-}
-
-#app {
-  height: 100%;
-  font-size: 16px;
+body {
+  margin: 0;
 }
 </style>

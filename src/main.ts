@@ -6,6 +6,7 @@ import router from './router'
 import 'element-plus/dist/index.css'
 import ElementPlus from 'element-plus'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
+import 'amfe-flexible'
 
 const app = createApp(App);
 app.use(router)

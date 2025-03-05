@@ -58,10 +58,8 @@ onMounted(() => {
       rgba(73, 123, 207, 1)
     )
     1 1;
-  overflow-y: auto;
-  height: 465px;
-  // height: calc(100vh - 600px);
-  overflow-x: hidden;
+  height: 445px;
+  width: 100%;
 
   .linePic {
     background-image: url("../static/img/line.png");

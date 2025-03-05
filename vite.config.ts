@@ -3,38 +3,14 @@ import vue from '@vitejs/plugin-vue'
 import path, { resolve } from "path"
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import os from 'os';
+// 引入postCssPxToRem
+import postCssPxToRem from 'postcss-pxtorem'
+import autoprefixer from 'autoprefixer'
 
 // 按需引入element-plus
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
-
-const isProduction = process.env.NODE_ENV === 'production'
-
-function getNetworkIp() {
-	let needHost = '';
-	try {
-		const network = os.networkInterfaces();
-		for (const dev in network) {
-			const iface = network[dev];
-			if (iface) { // 添加这个条件检查，确保iface有被定义
-				for (let i = 0; i < iface.length; i++) {
-					const alias = iface[i];
-					if (
-						alias.family === 'IPv4' &&
-						alias.address !== '127.0.0.1' &&
-						!alias.internal
-					) {
-						needHost = alias.address;
-					}
-				}
-			}
-		}
-	} catch (e) {
-		needHost = 'localhost';
-	}
-	return needHost;
-}
 
 export default defineConfig({
 	base: "./",
@@ -79,6 +55,22 @@ export default defineConfig({
 			}
 		}
 	},
+	css: {
+		postcss: {
+			plugins: [
+				autoprefixer(),
+				postCssPxToRem({
+					rootValue: 192, //pc端建议：192，移动端建议：75；设计稿宽度的1 / 10,
+					unitPrecision: 5,
+					propList: ['*', '!border'],
+					selectorBlackList: [], // 过滤掉norem-开头的class，不进行rem转换，这个内容可以不写
+					replace: true, // 是否直接更换属性值而不添加备份属性
+					minPixelValue: 4,
+					mediaQuery: false,
+				}),
+			],
+		},
+	},
 	server: {
 		host: '0.0.0.0',
 		port: 3102,
@@ -99,7 +91,4 @@ export default defineConfig({
 			},
 		}
 	},
-	define: {
-		'import.meta.env.BASE_IP': JSON.stringify(`http://${getNetworkIp()}:${process.env.PORT || 3000}`),
-	}
 })

@@ -65,12 +65,8 @@ onMounted(() => {
       rgba(73, 123, 207, 1)
     )
     1 1;
-
-  overflow-y: auto;
-  // height: calc(100vh - 500px);
+  width: 100%;
   height: 570px;
-  // height: 100%;
-  overflow-x: hidden;
 
   .top {
     padding: 0 32px;
@@ -108,7 +104,7 @@ onMounted(() => {
 
           .memo {
             margin-left: 28px;
-            width: 220px;
+            width: 190px;
             font-family: MicrosoftYaHei, MicrosoftYaHei;
             font-weight: bold;
             font-size: 16px;
@@ -140,8 +136,7 @@ onMounted(() => {
 
     .bttom-item {
       padding: 14px 10px;
-      // width: 168px;
-      width: 48%;
+      width: 190px;
       background-image: url("../static/img/workBg.png");
       background-size: 100% 100%;
 

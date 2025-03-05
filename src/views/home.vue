@@ -6,11 +6,11 @@
       </el-header>
       <el-container class="content">
         <el-aside class="lt">
-          <div class="count-box" style="height: 233px">
+          <div class="count-box">
             <view-title title="警情统计" />
             <connector-pie />
           </div>
-          <div class="count-box" style="margin-top: 60px; height: 70%">
+          <div class="count-box" style="margin-top: 20px">
             <view-title title="警情信息统计" />
             <danger-sum ref="dangerSumRef" />
           </div>
@@ -23,10 +23,10 @@
           />
         </el-main>
         <el-aside class="rt">
-          <div class="count-box" style="height: 375px">
+          <div class="count-box">
             <device-manage />
           </div>
-          <div class="count-box" style="margin-top: 20px; height: 60%">
+          <div class="count-box" style="margin-top: 20px">
             <view-title title="航线管理" />
             <line-manage ref="lineManageRef" @line="jump(menuData.airline)" />
           </div>
