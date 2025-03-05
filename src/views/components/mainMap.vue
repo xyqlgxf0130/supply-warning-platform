@@ -61,8 +61,8 @@ const mapInit = () => {
   // 添加一个使用离线瓦片地图的层
   const offlineMapLayer = new TileLayer({
     source: new XYZ({
-      url: baseURL + "/obs/static/roadmap/{z}/{x}/{y}.png", // 设置本地离线瓦片所在路径
-      // url: "https://chtest.woyeepay.com/obs/static/roadmap/{z}/{x}/{y}.png",
+      // url: baseURL + "/obs/static/roadmap/{z}/{x}/{y}.png", // 设置本地离线瓦片所在路径
+      url: "https://chtest.woyeepay.com/obs/static/roadmap/{z}/{x}/{y}.png",
       // crossOrigin: 'anonymous',
       tileLoadFunction: (imageTile: any, src) => {
         // console.log(imageTile,src)
