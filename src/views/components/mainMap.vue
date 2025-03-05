@@ -111,7 +111,7 @@ const mapInit = () => {
 
   .bottom {
     position: absolute;
-    bottom: 180px;
+    bottom: 140px;
     display: flex;
     align-items: center;
     justify-content: space-between;

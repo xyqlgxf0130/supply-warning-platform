@@ -2,7 +2,7 @@
   <div class="header-box">
     <div class="useParty">
       <el-dropdown>
-        <img src="../static/img/userIcon.png" alt="" />
+        <img src="../static/img/userIcon.png" alt="" class="userIcon" />
         <template #dropdown>
           <el-dropdown-menu style="background-color: #0d1931">
             <el-dropdown-item :icon="Key" @click="editPwd">
@@ -228,6 +228,11 @@ onUnmounted(() => {
     position: absolute;
     right: 50px;
     top: 34px;
+
+    .userIcon {
+      width: 26px;
+      height: 26px;
+    }
 
     .user-name {
       font-family: SourceHanSansCN, SourceHanSansCN;
