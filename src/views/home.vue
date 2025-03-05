@@ -16,7 +16,11 @@
           </div>
         </el-aside>
         <el-main>
-          <main-map ref="mainMapRef" @zuocang="jump(menuData.virtual)" />
+          <main-map
+            ref="mainMapRef"
+            @zuocang="jump(menuData.virtual)"
+            @shibie="jump(menuData.virtual)"
+          />
         </el-main>
         <el-aside class="rt">
           <div class="count-box" style="height: 375px">
@@ -24,7 +28,7 @@
           </div>
           <div class="count-box" style="margin-top: 20px; height: 60%">
             <view-title title="航线管理" />
-            <line-manage ref="lineManageRef" />
+            <line-manage ref="lineManageRef" @line="jump(menuData.airline)" />
           </div>
         </el-aside>
       </el-container>
@@ -33,6 +37,7 @@
           @live="jump(menuData.live)"
           @plan="jump(menuData.plan)"
           @sikong="jump(menuData.sikong)"
+          @shibie="jump(menuData.identify)"
         />
       </el-footer>
     </el-container>
@@ -82,8 +87,8 @@ onMounted(() => {
   background-image: url("./static/img/bg.png");
   background-size: 100% 100%;
   position: relative;
-  height: 100vh;
-  // height: 1060px;
+  // height: 100vh;
+  height: 1080px;
 }
 
 .head-row {
@@ -103,15 +108,14 @@ onMounted(() => {
   width: 100%;
   .lt,
   .rt {
-    width: 500px;
+    width: 460px;
+    // width: 24vw;
     margin-top: 20px;
   }
   .lt {
-    // height: calc(100vh - 190px);
     margin-left: 50px;
   }
   .rt {
-    // height: calc(100vh - 170px);
     margin-right: 50px;
   }
 

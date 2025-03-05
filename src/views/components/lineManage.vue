@@ -1,6 +1,6 @@
 <template>
   <div class="user-row">
-    <div class="linePic">航线管理</div>
+    <div class="linePic" @click="line()">航线管理</div>
     <div class="top">
       <div class="top-item" v-for="item in tableData" :key="item.projectUuid">
         <div class="tl">
@@ -30,6 +30,12 @@
 import { ref, onMounted } from "vue";
 import statisticsApi from "../../api/statistics";
 
+const emit = defineEmits(["line"]);
+
+function line() {
+  emit("line");
+}
+
 const tableData = ref([] as any);
 const getAsyncData = () => {
   statisticsApi.getAirlineList({}, { page: 1, pageSize: 3 }).then((res) => {
@@ -53,8 +59,8 @@ onMounted(() => {
     )
     1 1;
   overflow-y: auto;
-  height: 435px;
-  height: calc(100vh - 600px);
+  height: 465px;
+  // height: calc(100vh - 600px);
   overflow-x: hidden;
 
   .linePic {
@@ -62,7 +68,7 @@ onMounted(() => {
     background-size: 100% 100%;
     position: absolute;
     right: 0;
-    bottom: 100px;
+    bottom: 90px;
     height: 255px;
     width: 50px;
     color: #53b5e5;

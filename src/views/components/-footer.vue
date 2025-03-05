@@ -25,7 +25,7 @@
         </div>
         <div class="text">司空</div>
       </div>
-      <div class="icon-item">
+      <div class="icon-item" @click="shibie()">
         <div class="top">
           <img src="../static/img/AI.png" alt="" srcset="" class="pic" />
         </div>
@@ -36,7 +36,7 @@
 </template>
 
 <script setup lang="ts">
-const emit = defineEmits(["live", "plan", "sikong"]);
+const emit = defineEmits(["live", "plan", "sikong", "shibie"]);
 
 function live() {
   emit("live");
@@ -48,6 +48,10 @@ function plan() {
 
 function sikong() {
   emit("sikong");
+}
+
+function shibie() {
+  emit("shibie");
 }
 </script>
 <style lang="less" scoped>

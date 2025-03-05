@@ -8,7 +8,7 @@
       <div class="bitem" style="margin-right: 158px" @click="zuocang">
         <img src="../static/img/zuocang.png" alt="" srcset="" />
       </div>
-      <div class="bitem">
+      <div class="bitem" @click="shibie">
         <img src="../static/img/shibie.png" alt="" srcset="" />
       </div>
     </div>
@@ -23,10 +23,14 @@ import { Tile as TileLayer, Vector as VectorLayer } from "ol/layer";
 import XYZ from "ol/source/XYZ";
 const baseURL = import.meta.env.VITE_APP_API_Map_URL;
 
-const emit = defineEmits(["zuocang"]);
+const emit = defineEmits(["zuocang", "shibie"]);
 
 function zuocang() {
   emit("zuocang");
+}
+
+function shibie() {
+  emit("shibie");
 }
 
 onMounted(() => {
@@ -101,10 +105,12 @@ const mapInit = () => {
   .map-cont {
     // height: 580px;
     // height: 810px;
-    height: calc(100vh - 260px);
-    width: calc(100vw - 1200px);
-
+    // height: calc(100vh - 260px);
+    // width: calc(100vw - 1200px);
+    // width: 780px;
     // width: 1000px;
+    height: 830px;
+    width: 780px;
     margin: 0 auto;
     position: relative;
     .map {

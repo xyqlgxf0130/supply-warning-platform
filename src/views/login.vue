@@ -1,47 +1,54 @@
 <template>
-  <el-container class="page-body">
-    <div class="contain">
-      <div class="title">石知韵无人机监控大屏</div>
-      <div class="loginContain">
-        <div class="userTitle">用户登录</div>
-        <el-form :model="form" :rules="rules" ref="formRef" class="formBox">
-          <el-form-item prop="loginName">
-            <el-input
-              placeholder="请输入用户名"
-              v-model="form.loginName"
-              class="inputClass"
-            >
-              <template #prefix>
-                <img
-                  src="./static/img/user.png"
-                  width="26"
-                  height="26"
-                  alt=""
-                />
-              </template>
-            </el-input>
-          </el-form-item>
-          <el-form-item prop="password">
-            <el-input
-              placeholder="请输入登录密码"
-              v-model="form.password"
-              type="password"
-              class="inputClass"
-            >
-              <template #prefix>
-                <img src="./static/img/pwd.png" width="26" height="26" alt="" />
-              </template>
-            </el-input>
-          </el-form-item>
-          <el-form-item>
-            <el-button class="sub-btn" @click="subLogin(formRef)">
-              登录
-            </el-button>
-          </el-form-item>
-        </el-form>
+  <el-scrollbar height="100vh">
+    <el-container class="page-body">
+      <div class="contain">
+        <div class="title">石知韵无人机监控大屏</div>
+        <div class="loginContain">
+          <div class="userTitle">用户登录</div>
+          <el-form :model="form" :rules="rules" ref="formRef" class="formBox">
+            <el-form-item prop="loginName">
+              <el-input
+                placeholder="请输入用户名"
+                v-model="form.loginName"
+                class="inputClass"
+              >
+                <template #prefix>
+                  <img
+                    src="./static/img/user.png"
+                    width="26"
+                    height="26"
+                    alt=""
+                  />
+                </template>
+              </el-input>
+            </el-form-item>
+            <el-form-item prop="password">
+              <el-input
+                placeholder="请输入登录密码"
+                v-model="form.password"
+                type="password"
+                class="inputClass"
+              >
+                <template #prefix>
+                  <img
+                    src="./static/img/pwd.png"
+                    width="26"
+                    height="26"
+                    alt=""
+                  />
+                </template>
+              </el-input>
+            </el-form-item>
+            <el-form-item>
+              <el-button class="sub-btn" @click="subLogin(formRef)">
+                登录
+              </el-button>
+            </el-form-item>
+          </el-form>
+        </div>
       </div>
-    </div>
-  </el-container>
+    </el-container>
+  </el-scrollbar>
 </template>
   
   <script lang="ts" setup>
@@ -101,8 +108,8 @@ function passwdEnc(pwd: string, loginName: string) {
   background-image: url("./static/img/bg.png");
   background-size: 100% 100%;
   position: relative;
-  // height: 1080px;
-  height: 100vh;
+  height: 1080px;
+  // height: 100vh;
 
   .contain {
     background-image: url("./static/img/bgFigure.png");
