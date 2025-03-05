@@ -61,8 +61,8 @@ const mapInit = () => {
   // 添加一个使用离线瓦片地图的层
   const offlineMapLayer = new TileLayer({
     source: new XYZ({
-      // url: baseURL + "/obs/static/roadmap/{z}/{x}/{y}.png", // 设置本地离线瓦片所在路径
-      url: "https://chtest.woyeepay.com/obs/static/roadmap/{z}/{x}/{y}.png",
+      url: baseURL + "/obs/static/roadmap/{z}/{x}/{y}.png", // 设置本地离线瓦片所在路径
+      // url: "https://chtest.woyeepay.com/obs/static/roadmap/{z}/{x}/{y}.png",
       // crossOrigin: 'anonymous',
       tileLoadFunction: (imageTile: any, src) => {
         // console.log(imageTile,src)
@@ -111,11 +111,13 @@ const mapInit = () => {
 
   .bottom {
     position: absolute;
-    bottom: 250px;
+    bottom: 180px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 100px;
+    width: 600px;
+    left: 50%;
+    transform: translateX(-50%);
 
     .bitem1 {
       width: 240px;
@@ -125,8 +127,8 @@ const mapInit = () => {
       position: relative;
 
       img {
-        width: 118px;
-        height: 31px;
+        width: 90px;
+        height: 23px;
         position: absolute;
         left: 50%;
         top: 70px;
@@ -143,8 +145,8 @@ const mapInit = () => {
       position: relative;
 
       img {
-        width: 118px;
-        height: 31px;
+        width: 90px;
+        height: 23px;
         position: absolute;
         left: 50%;
         top: 70px;
