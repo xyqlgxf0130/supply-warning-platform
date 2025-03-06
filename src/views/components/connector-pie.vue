@@ -54,30 +54,18 @@ const data = [
   {
     name: "拥堵侦察",
     value: 100,
-    _startArc: 0,
-    _endArc: 1.0471975511965976,
-    _percent: 0.16666666666666666,
   },
   {
     name: "逃犯抓捕",
     value: 100,
-    _startArc: 1.0471975511965976,
-    _endArc: 3.665191429188092,
-    _percent: 0.4166666666666667,
   },
   {
     name: "重大安保",
     value: 100,
-    _startArc: 3.665191429188092,
-    _endArc: 3.9269908169872414,
-    _percent: 0.041666666666666664,
   },
   {
     name: "人员搜救",
     value: 100,
-    _startArc: 3.9269908169872414,
-    _endArc: 5.759586531581288,
-    _percent: 0.2916666666666667,
   },
 ];
 
@@ -88,7 +76,7 @@ const init = () => {
       type: "scroll",
       orient: "vertical",
       right: pxToRef(40),
-      top: pxToRef(40),
+      top: pxToRef(50),
       data: data.map((item) => item.name),
       icon: "circle",
       itemStyle: {

@@ -16,11 +16,7 @@
           </div>
         </el-aside>
         <el-main>
-          <main-map
-            ref="mainMapRef"
-            @zuocang="jump(menuData.virtual)"
-            @shibie="jump(menuData.virtual)"
-          />
+          <main-map ref="mainMapRef" @zuocang="jump(menuData.virtual)" />
         </el-main>
         <el-aside class="rt">
           <div class="count-box">
