@@ -38,7 +38,7 @@ function line() {
 
 const tableData = ref([] as any);
 const getAsyncData = () => {
-  statisticsApi.getAirlineList({}, { page: 1, pageSize: 3 }).then((res) => {
+  statisticsApi.getAirlineList({}, { page: 1, pageSize: 20 }).then((res) => {
     tableData.value = res.rows;
   });
 };
@@ -80,6 +80,8 @@ onMounted(() => {
 
   .top {
     padding: 22px 30px 0 30px;
+    height: 410px;
+    overflow-y: auto;
 
     .top-item {
       height: 114px;
@@ -147,11 +149,15 @@ onMounted(() => {
           }
         }
       }
-
-      .tr :first-child {
-        margin-top: 0px;
-      }
     }
+  }
+
+  .top :last-child {
+    margin-bottom: 0;
+  }
+
+  .top::-webkit-scrollbar {
+    display: none;
   }
 }
 

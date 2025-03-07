@@ -53,7 +53,6 @@ import { ref, onMounted } from "vue";
 import statisticsApi from "../api/statistics";
 import { iframeBlank } from "@/utils/index";
 
-const tableData = ref([] as any);
 const menuData = ref({} as any);
 
 const getMenu = () => {
@@ -66,15 +65,8 @@ function jump(path: string) {
   iframeBlank(path);
 }
 
-const getAsyncData = () => {
-  statisticsApi.getWarningList({}, { page: 1, pageSize: 20 }).then((res) => {
-    tableData.value = res.rows;
-  });
-};
-
 onMounted(() => {
   getMenu();
-  getAsyncData();
 });
 </script>
 

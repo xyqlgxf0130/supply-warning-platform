@@ -20,28 +20,28 @@
       <div class="bt">设备动态</div>
       <div className="planet">
         <div className="ball">
-          <div class="num">1</div>
-          <div class="text">飞行时长统计(h)</div>
+          <div class="num">{{ deviceSum.totalFlightDistance }}</div>
+          <div class="text">飞行总航程</div>
         </div>
         <div className="ball">
-          <div class="num">2</div>
-          <div class="text">执行中任务数</div>
+          <div class="num">{{ deviceSum.totalFlightSorties }}</div>
+          <div class="text">飞行总架次</div>
         </div>
         <div className="ball">
-          <div class="num">3</div>
-          <div class="text">飞行任务统计</div>
+          <div class="num">{{ deviceSum.totalFlightStorage }}</div>
+          <div class="text">飞行器总存储容量</div>
         </div>
         <div className="ball">
-          <div class="num">4</div>
-          <div class="text">飞行坐标数</div>
+          <div class="num">{{ deviceSum.totalFlightTime }}</div>
+          <div class="text">飞行总时长</div>
         </div>
         <div className="ball">
-          <div class="num">5</div>
-          <div class="text">航线数</div>
+          <div class="num">{{ deviceSum.totalUsedStorage }}</div>
+          <div class="text">飞行器已使用容量</div>
         </div>
         <div className="ball">
-          <div class="num">6</div>
-          <div class="text">飞行距离统计</div>
+          <div class="num">{{ deviceSum.totalProject }}</div>
+          <div class="text">飞行项目数</div>
         </div>
       </div>
     </div>
@@ -52,8 +52,9 @@
 import { reactive, ref, onMounted } from "vue";
 import statisticsApi from "../../api/statistics";
 const deviceSum = ref({} as any);
+
 const getAsyncData = () => {
-  statisticsApi.getEquipInfo({}).then((res) => {
+  statisticsApi.sumUavDeviceStatusFlights({}).then((res) => {
     deviceSum.value = res;
   });
 };
@@ -231,7 +232,7 @@ onMounted(() => {
       }
     }
     .ball:nth-child(6) {
-      top: 140px;
+      top: 156px;
       right: 0px;
       transform: rotateZ(-45deg) scaleY(2);
       .num {

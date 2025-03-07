@@ -5,10 +5,6 @@ export default {
   async getAirlineList(data: object, params?: { page: number; pageSize: number }) {
     return await http.pagesPost(baseUrl + '/uavAirlineFileInfo/queryList', data, params)
   },
-  async getEquipInfo(data: object) {
-    return await http.post(baseUrl + '/statistics/equipInfo', data)
-  },
-
   async doLogin(data: object) {
     return await http.post(baseUrl + '/uavUserInfo/doLogin', data)
   },
@@ -27,5 +23,13 @@ export default {
 
   async menuList(data: object) {
     return await http.get(baseUrl + '/base/menuList', data)
+  },
+
+  async sumUavDeviceStatusFlights(data: object) {
+    return await http.post(baseUrl + '/statistics/sumUavDeviceStatusFlights', data)
+  },
+
+  async insertJobOrder(data: object) {
+    return await http.post(baseUrl + '/uavJobOrder/insert', data)
   },
 }
