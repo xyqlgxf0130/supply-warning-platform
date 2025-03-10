@@ -11,7 +11,7 @@
             <connector-pie />
           </div>
           <div class="count-box" style="margin-top: 20px">
-            <view-title title="警情信息统计" />
+            <view-title title="警情信息" />
             <danger-sum ref="dangerSumRef" />
           </div>
         </el-aside>
