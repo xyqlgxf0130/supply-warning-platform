@@ -4,6 +4,8 @@
       <div id="map" class="map"></div>
     </div>
 
+    <!-- <video ref="hlsPlayer" controls width="800"></video> -->
+
     <div class="bottom">
       <div class="bitem1" @click="zuocang">
         <img src="../static/img/zuocang.png" alt="" srcset="" />
@@ -16,12 +18,16 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, nextTick, ref } from "vue";
+import { onMounted, nextTick, ref, reactive } from "vue";
 import { Map, View } from "ol";
 import { defaults as defaultControls } from "ol/control";
 import { Tile as TileLayer, Vector as VectorLayer } from "ol/layer";
 import XYZ from "ol/source/XYZ";
+import Hls from "hls.js";
+
 const baseURL = import.meta.env.VITE_APP_API_Map_URL;
+const hls = ref(null);
+const hlsPlayer = ref(null);
 
 const emit = defineEmits(["zuocang", "shibie"]);
 
@@ -34,6 +40,15 @@ function shibie() {
 }
 
 onMounted(() => {
+  // if (Hls.isSupported()) {
+  //   hls.value = new Hls();
+  //   hls.value.loadSource("rtmp://58.213.86.2:11935/live/HWjYfFzK");
+  //   hls.value.attachMedia(hlsPlayer.value);
+  //   // hlsPlayer.value.play();
+  // } else if (hlsPlayer.value.canPlayType("application/vnd.apple.mpegurl")) {
+  //   hlsPlayer.value.src = "rtmp://58.213.86.2:11935/live/HWjYfFzK";
+  // }
+
   nextTick(() => {
     mapInit();
   });

@@ -32,4 +32,8 @@ export default {
   async insertJobOrder(data: object) {
     return await http.post(baseUrl + '/uavJobOrder/insert', data)
   },
+
+  async sumWarningByApp(data: object) {
+    return await http.post(baseUrl + '/statistics/sumWarningByApp', data)
+  },
 }

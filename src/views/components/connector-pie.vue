@@ -19,9 +19,9 @@ const loading = ref(false);
 onMounted(() => {
   init();
 
-  timeInterval = setInterval(() => {
-    init();
-  }, 60000);
+  // timeInterval = setInterval(() => {
+  //   init();
+  // }, 60000);
 });
 
 const startAlpha = 1;
@@ -50,95 +50,85 @@ const color = [
   },
 ];
 
-const data = [
-  {
-    name: "拥堵侦察",
-    value: 100,
-    _startArc: 0,
-    _endArc: 1.0471975511965976,
-  },
-  {
-    name: "逃犯抓捕",
-    value: 100,
-    _startArc: 1.0471975511965976,
-    _endArc: 3.665191429188092,
-  },
-  {
-    name: "重大安保",
-    value: 100,
-    _startArc: 3.665191429188092,
-    _endArc: 3.9269908169872414,
-  },
-  {
-    name: "人员搜救",
-    value: 100,
-    _startArc: 3.9269908169872414,
-    _endArc: 5.759586531581288,
-  },
-];
-
 const init = () => {
-  const eChartsInit = ECharts.init(EChartsRef.value);
-  let options = {
-    legend: {
-      type: "scroll",
-      orient: "vertical",
-      right: pxToRef(40),
-      top: pxToRef(50),
-      data: data.map((item) => item.name),
-      icon: "circle",
-      itemStyle: {
-        borderWidth: 0,
-      },
-      formatter: (name: string) => {
-        // 查找对应系列数据
-        for (var i = 0; i < data.length; i++) {
-          if (data[i].name == name) {
-            return `{a|${name}}{b|${data[i].value}}`;
-          }
-        }
-      },
-      textStyle: {
-        rich: {
-          a: {
-            padding: [0, pxToRef(10), 0, pxToRef(5)],
-            fontSize: pxToRef(12),
-            width: pxToRef(48),
-            color: "#6C91B5",
+  statisticsApi.sumWarningByApp({}).then((res) => {
+    console.log("res", res);
+    let cntData: { name: string; value: number }[] = [];
+    if (res.length > 0) {
+      cntData = res.map((item: any) => {
+        return { name: item.appName, value: item.totalRecords };
+      });
+    }
+    nextTick(() => {
+      const eChartsInit = ECharts.init(EChartsRef.value);
+      let options = {
+        legend: {
+          type: "scroll",
+          orient: "vertical",
+          right: pxToRef(40),
+          top: pxToRef(50),
+          data: cntData.map((item) => item.name),
+          icon: "circle",
+          itemStyle: {
+            borderWidth: 0,
           },
-          b: {
-            padding: [0, 0, 0, pxToRef(13)],
-            color: "#fff",
-            fontSize: pxToRef(26),
-            width: pxToRef(53),
+          formatter: (name: string) => {
+            // 查找对应系列数据
+            for (var i = 0; i < cntData.length; i++) {
+              if (cntData[i].name == name) {
+                return `{a|${name}}{b|${cntData[i].value}}`;
+              }
+            }
+          },
+          textStyle: {
+            rich: {
+              a: {
+                padding: [0, pxToRef(10), 0, pxToRef(5)],
+                fontSize: pxToRef(12),
+                width: pxToRef(48),
+                color: "#6C91B5",
+              },
+              b: {
+                padding: [0, 0, 0, pxToRef(60)],
+                color: "#fff",
+                fontSize: pxToRef(26),
+                width: pxToRef(53),
+              },
+            },
           },
         },
-      },
-    },
-    series: [
-      {
-        type: "pie",
-        data: setGradientColorInItemSyle(data, color, startAlpha, endAlpha),
-        animation: false,
-        radius: ["51%", "61%"],
-        center: ["26%", "50%"],
-        labelLine: {
-          show: false,
-        },
-        label: {
-          show: false,
-        },
-        tooltip: {
-          show: false,
-        },
-        itemStyle: {
-          linearGradient: true,
-        },
-        hoverAnimation: false,
-      },
-    ],
-  };
-  eChartsInit.setOption(options);
+        series: [
+          {
+            type: "pie",
+            // data: setGradientColorInItemSyle(
+            //   cntData,
+            //   color,
+            //   startAlpha,
+            //   endAlpha
+            // ),
+            data: cntData,
+            animation: false,
+            radius: ["51%", "61%"],
+            center: ["26%", "50%"],
+            labelLine: {
+              show: false,
+            },
+            label: {
+              show: false,
+            },
+            tooltip: {
+              show: false,
+            },
+            itemStyle: {
+              linearGradient: true,
+            },
+            hoverAnimation: false,
+          },
+        ],
+      };
+      eChartsInit.setOption(options);
+    });
+  });
 };
 
 onUnmounted(() => {
