@@ -26,6 +26,10 @@
                 {{ item.ruleName }}
               </div>
             </div>
+            <div class="line" style="margin-top: 10px">
+              <div class="title">告警时间</div>
+              <div class="memo">{{ item.alarmTime }}</div>
+            </div>
           </div>
         </div>
       </div>

@@ -51,12 +51,12 @@ const color = [
 ];
 
 const init = () => {
-  statisticsApi.sumWarningByApp({}).then((res) => {
+  statisticsApi.sumWarningByRule({}).then((res) => {
     console.log("res", res);
     let cntData: { name: string; value: number }[] = [];
     if (res.length > 0) {
       cntData = res.map((item: any) => {
-        return { name: item.appName, value: item.totalRecords };
+        return { name: item.ruleName, value: item.totalRecords };
       });
     }
     nextTick(() => {

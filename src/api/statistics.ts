@@ -33,7 +33,15 @@ export default {
     return await http.post(baseUrl + '/uavJobOrder/insert', data)
   },
 
-  async sumWarningByApp(data: object) {
-    return await http.post(baseUrl + '/statistics/sumWarningByApp', data)
+  async sumWarningByRule(data: object) {
+    return await http.post(baseUrl + '/statistics/sumWarningByRule', data)
+  },
+
+  async getDeviceList(data: object, params?: { page: number; pageSize: number }) {
+    return await http.pagesPost(baseUrl + '/uavEquipInfo/queryList', data, params)
+  },
+
+  async getOrderList(data: object, params?: { page: number; pageSize: number }) {
+    return await http.pagesPost(baseUrl + '/uavJobOrder/queryList', data, params)
   },
 }
