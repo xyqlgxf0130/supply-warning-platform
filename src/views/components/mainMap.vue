@@ -1,10 +1,10 @@
 <template>
   <div class="map-box">
-    <!-- <div class="map-cont">
+    <div class="map-cont">
       <div id="map" class="map"></div>
-    </div> -->
+    </div>
 
-    <video ref="hlsPlayer" controls width="800"></video>
+    <!-- <video ref="hlsPlayer" controls width="800"></video> -->
 
     <div class="bottom">
       <div class="bitem1" @click="zuocang">
@@ -40,14 +40,14 @@ function shibie() {
 }
 
 onMounted(() => {
-  if (Hls.isSupported()) {
-    hls.value = new Hls();
-    hls.value.loadSource("rtmp://chtest.woyeepay.com/live/eC0tVKbn");
-    hls.value.attachMedia(hlsPlayer.value);
-    // hlsPlayer.value.play();
-  } else if (hlsPlayer.value.canPlayType("application/vnd.apple.mpegurl")) {
-    hlsPlayer.value.src = "rtmp://chtest.woyeepay.com/live/eC0tVKbn";
-  }
+  // if (Hls.isSupported()) {
+  //   hls.value = new Hls();
+  //   hls.value.loadSource("rtmp://chtest.woyeepay.com/live/eC0tVKbn");
+  //   hls.value.attachMedia(hlsPlayer.value);
+  //   // hlsPlayer.value.play();
+  // } else if (hlsPlayer.value.canPlayType("application/vnd.apple.mpegurl")) {
+  //   hlsPlayer.value.src = "rtmp://chtest.woyeepay.com/live/eC0tVKbn";
+  // }
 
   nextTick(() => {
     mapInit();
@@ -77,7 +77,7 @@ const mapInit = () => {
   const offlineMapLayer = new TileLayer({
     source: new XYZ({
       // url: baseURL + "/obs/static/roadmap/{z}/{x}/{y}.png", // 设置本地离线瓦片所在路径
-      // url: "https://chtest.woyeepay.com/obs/static/roadmap/{z}/{x}/{y}.png",
+      url: "https://chtest.woyeepay.com/obs/static/roadmap/{z}/{x}/{y}.png",
       // crossOrigin: 'anonymous',
       tileLoadFunction: (imageTile: any, src) => {
         // console.log(imageTile,src)
