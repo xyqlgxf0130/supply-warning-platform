@@ -52,7 +52,6 @@ const color = [
 
 const init = () => {
   statisticsApi.sumWarningByRule({}).then((res) => {
-    console.log("res", res);
     let cntData: { name: string; value: number }[] = [];
     if (res.length > 0) {
       cntData = res.map((item: any) => {

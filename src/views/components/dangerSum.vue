@@ -160,7 +160,6 @@ const getAsyncData = () => {
   });
   statisticsApi.getWarningList({}, { page: 1, pageSize: 20 }).then((res) => {
     tableData.value = res.rows;
-    console.log("tableData.value", tableData.value);
   });
 };
 

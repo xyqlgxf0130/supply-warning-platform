@@ -51,8 +51,7 @@
         </el-table>
       </div>
       <div class="btns">
-        <el-button class="cancel-btn" @click="cancel"> 取消 </el-button>
-        <el-button class="sub-btn"> 确定 </el-button>
+        <el-button class="sub-btn" @click="cancel"> 确定 </el-button>
       </div>
     </div>
   </div>
@@ -164,20 +163,6 @@ onMounted(() => {
     display: flex;
     justify-content: space-between;
     bottom: 30px;
-    width: 500px;
-
-    .cancel-btn {
-      width: 200px;
-      text-align: center;
-      background: #fff;
-      color: #1f608e;
-      border: none;
-      height: 44px;
-      line-height: 44px;
-      font-weight: bold;
-      font-size: 22px;
-      letter-spacing: 8px;
-    }
 
     .sub-btn {
       width: 200px;

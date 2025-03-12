@@ -4,13 +4,11 @@
       <div id="map" class="map"></div>
     </div>
 
-    <!-- <video ref="hlsPlayer" controls width="800"></video> -->
-
     <div class="bottom">
       <div class="bitem1" @click="zuocang">
         <img src="../static/img/zuocang.png" alt="" srcset="" />
       </div>
-      <div class="bitem2" @click="shibie">
+      <div class="bitem2" @click="shishi">
         <img src="../static/img/shibie.png" alt="" srcset="" />
       </div>
     </div>
@@ -23,32 +21,20 @@ import { Map, View } from "ol";
 import { defaults as defaultControls } from "ol/control";
 import { Tile as TileLayer, Vector as VectorLayer } from "ol/layer";
 import XYZ from "ol/source/XYZ";
-import Hls from "hls.js";
 
 const baseURL = import.meta.env.VITE_APP_API_Map_URL;
-const hls = ref(null);
-const hlsPlayer = ref(null);
 
-const emit = defineEmits(["zuocang", "shibie"]);
+const emit = defineEmits(["zuocang", "shishi"]);
 
 function zuocang() {
   emit("zuocang");
 }
 
-function shibie() {
-  emit("shibie");
+function shishi() {
+  emit("shishi");
 }
 
 onMounted(() => {
-  // if (Hls.isSupported()) {
-  //   hls.value = new Hls();
-  //   hls.value.loadSource("rtmp://chtest.woyeepay.com/live/eC0tVKbn");
-  //   hls.value.attachMedia(hlsPlayer.value);
-  //   // hlsPlayer.value.play();
-  // } else if (hlsPlayer.value.canPlayType("application/vnd.apple.mpegurl")) {
-  //   hlsPlayer.value.src = "rtmp://chtest.woyeepay.com/live/eC0tVKbn";
-  // }
-
   nextTick(() => {
     mapInit();
   });

@@ -37,8 +37,16 @@ export default {
     return await http.post(baseUrl + '/statistics/sumWarningByRule', data)
   },
 
-  async getDeviceList(data: object, params?: { page: number; pageSize: number }) {
-    return await http.pagesPost(baseUrl + '/uavEquipInfo/queryList', data, params)
+  async queryTopology(data: object) {
+    return await http.post(baseUrl + '/uavProjectInfo/queryTopology', data)
+  },
+
+  async getVirtualUrl(data: object) {
+    return await http.get(baseUrl + '/base/getVirtualUrl', data)
+  },
+
+  async getAnalysisTaskUrl(data: object) {
+    return await http.get(baseUrl + '/base/getAnalysisTaskUrl', data)
   },
 
   async getOrderList(data: object, params?: { page: number; pageSize: number }) {
