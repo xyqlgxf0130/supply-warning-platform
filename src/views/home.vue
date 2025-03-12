@@ -179,14 +179,27 @@ function close() {
 function shishi() {
   statisticsApi.getAnalysisTaskUrl({}).then((res) => {
     if (res) {
+      // const res = "rtmp://rtmp.woyeepay.com/live/mJ97rycp";
+
       isShowVideo.value = true;
       if (Hls.isSupported()) {
         hls.value = new Hls();
+        hls.value.on(Hls.Events.ERROR, (event, data) => {
+          if (data.fatal) {
+            console.error("HLS.js fatal error:", data);
+          }
+        });
         hls.value.loadSource(res);
         hls.value.attachMedia(hlsPlayer.value);
-        hlsPlayer.value.play();
+        // hlsPlayer.value.play();
+        hlsPlayer.value.play().catch((error) => {
+          console.error("播放失败:", error);
+        });
       } else if (hlsPlayer.value.canPlayType("application/vnd.apple.mpegurl")) {
         hlsPlayer.value.src = res;
+        hlsPlayer.value.play().catch((error) => {
+          console.error("播放失败:", error);
+        });
       }
     } else {
       Message.error("暂无飞行任务！");
