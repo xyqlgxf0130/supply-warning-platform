@@ -70,11 +70,12 @@ export function setGradientColorInItemSyle(datas: any, colorlist: any, startAlph
 }
 
 export function iframeBlank(path: string) {
-    const link = document.createElement('a');
-    link.href = path;
-    link.target = '_blank';
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    window.open(path, 'newwindow', 'height=600,width=800,top=60,left=60,toolbar=no,menubar=no,location=no, status=no')
+    // const link = document.createElement('a');
+    // link.href = path;
+    // link.target = '_blank';
+    // link.style.display = 'none';
+    // document.body.appendChild(link);
+    // link.click();
+    // document.body.removeChild(link);
 }

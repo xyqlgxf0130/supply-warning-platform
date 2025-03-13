@@ -19,9 +19,9 @@ const loading = ref(false);
 onMounted(() => {
   init();
 
-  // timeInterval = setInterval(() => {
-  //   init();
-  // }, 60000);
+  timeInterval = setInterval(() => {
+    init();
+  }, 600000);
 });
 
 const startAlpha = 1;
@@ -99,12 +99,6 @@ const init = () => {
         series: [
           {
             type: "pie",
-            // data: setGradientColorInItemSyle(
-            //   cntData,
-            //   color,
-            //   startAlpha,
-            //   endAlpha
-            // ),
             data: cntData,
             animation: false,
             radius: ["51%", "61%"],

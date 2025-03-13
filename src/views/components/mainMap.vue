@@ -23,7 +23,6 @@ import { Tile as TileLayer, Vector as VectorLayer } from "ol/layer";
 import XYZ from "ol/source/XYZ";
 
 const baseURL = import.meta.env.VITE_APP_API_Map_URL;
-
 const emit = defineEmits(["zuocang", "shishi"]);
 
 function zuocang() {
@@ -47,11 +46,11 @@ const mapInit = () => {
     target: dom, // 绑定html元素
     view: new View({
       // 地图视图
-      projection: "EPSG:4326", // 坐标系，有EPSG:4326 =WGS84和EPSG:3857=Web墨卡托投影坐标
+      projection: "EPSG:4326",
       center: [118.796877, 32.060255],
-      zoom: 10, // 地图缩放级别（打开页面时默认级别）
+      zoom: 10, // 调整初始缩放级别
       minZoom: 6,
-      maxZoom: 10,
+      maxZoom: 10, // 调整最大缩放级别
     }),
     controls: defaultControls({
       zoom: false,

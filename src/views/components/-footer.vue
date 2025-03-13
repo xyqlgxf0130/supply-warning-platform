@@ -13,7 +13,7 @@
         </div>
         <div class="text">计划</div>
       </div>
-      <div class="icon-item" @click="order()">
+      <div class="icon-item" @click.stop="order()">
         <div class="top">
           <img src="../static/img/work.png" alt="" srcset="" class="pic" />
         </div>
@@ -33,33 +33,14 @@
       </div>
     </div>
 
-    <div class="loginContain" v-if="isShow">
-      <div class="userTitle">工单列表</div>
-      <div class="tableBox">
-        <el-table
-          :data="tableData"
-          border
-          style="width: 100%"
-          ref="singleTableRef"
-          highlight-current-row
-        >
-          <el-table-column prop="jobNo" label="工单编号" width="200px" />
-          <el-table-column prop="jobTypeFmt" label="工单类型" />
-          <el-table-column prop="jobStatusFmt" label="工单状态" />
-          <el-table-column prop="priorityFmt" label="优先级" />
-          <el-table-column prop="jobDesc" label="情况说明" />
-        </el-table>
-      </div>
-      <div class="btns">
-        <el-button class="sub-btn" @click="cancel"> 确定 </el-button>
-      </div>
-    </div>
+    <addOrder v-if="isShow" @cancel="cancel" :data="tableData"></addOrder>
   </div>
 </template>
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 import statisticsApi from "../../api/statistics";
+import addOrder from "../components/addOrder.vue";
 
 const emit = defineEmits(["live", "plan", "sikong", "shibie"]);
 const isShow = ref(false);
@@ -82,22 +63,15 @@ function shibie() {
 }
 
 function order() {
-  isShow.value = true;
+  statisticsApi.getOrderList({}, { page: 1, pageSize: 50 }).then((res) => {
+    isShow.value = true;
+    tableData.value = res.rows;
+  });
 }
 
 function cancel() {
   isShow.value = false;
 }
-
-function getOrder() {
-  statisticsApi.getOrderList({}, { page: 1, pageSize: 20 }).then((res) => {
-    tableData.value = res.rows;
-  });
-}
-
-onMounted(() => {
-  getOrder();
-});
 </script>
 
 <style>
@@ -118,67 +92,6 @@ onMounted(() => {
 </style>
 
 <style lang="less" scoped>
-.loginContain {
-  background-image: url("../static/img/loginBox.png");
-  background-size: 100% 100%;
-  width: 800px;
-  height: 600px;
-  padding-bottom: 60px;
-  position: absolute;
-  left: 50%;
-  bottom: 280px;
-  transform: translateX(-50%);
-  z-index: 9999;
-  padding: 0 30px;
-
-  .userTitle {
-    color: #63bbf8;
-    font-size: 26px;
-    font-weight: bold;
-    font-family: Helvetica;
-    letter-spacing: 8px;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    top: 30px;
-  }
-
-  .tableBox {
-    position: absolute;
-    top: 80px;
-    bottom: 90px;
-    left: 30px;
-    right: 30px;
-    overflow: auto;
-  }
-
-  .tableBox::-webkit-scrollbar {
-    display: none;
-  }
-
-  .btns {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    justify-content: space-between;
-    bottom: 30px;
-
-    .sub-btn {
-      width: 200px;
-      text-align: center;
-      background: #63bbf8;
-      color: #1f608e;
-      border: none;
-      height: 44px;
-      line-height: 44px;
-      font-weight: bold;
-      font-size: 22px;
-      letter-spacing: 8px;
-    }
-  }
-}
-
 .footer-box {
   position: relative;
   width: 100%;

@@ -39,6 +39,7 @@
     "screenfull": "^6.0.2",
     "tinymce": "^5.10.3",
     "ts-md5": "^1.2.11",
+    "video-js": "^0.7.0",
     "video.js": "^8.21.0",
     "videojs-contrib-hls": "^5.15.0",
     "videojs-flash": "^2.2.1",

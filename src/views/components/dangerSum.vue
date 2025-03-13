@@ -34,7 +34,7 @@
         </div>
       </div>
       <div class="bottom">
-        <div class="bttom-item">
+        <div class="bttom-item" @click.stop="order('0')">
           <div class="btitle">待处理工单</div>
           <div class="nums">
             <div>{{ jobOrder.todoJobCnt }}</div>
@@ -43,7 +43,7 @@
           </div> -->
           </div>
         </div>
-        <div class="bttom-item">
+        <div class="bttom-item" @click.stop="order('1')">
           <div class="btitle">已处理工单</div>
           <div class="nums">
             <div>{{ jobOrder.doneJobCnt }}</div>
@@ -63,9 +63,9 @@
         class="formBox"
         label-width="120px"
       >
-        <el-form-item label="处理人" prop="handleUser">
+        <el-form-item label="手机号" prop="handleUser">
           <el-input
-            placeholder="请输入处理人姓名"
+            placeholder="请输入手机号"
             v-model="initform.handleUser"
             class="inputClass"
           >
@@ -106,6 +106,8 @@
       :initial-index="0"
       @close="closeViewer"
     />
+
+    <addOrder v-if="isShowOrder" @cancel="cancel" :data="orderList"></addOrder>
   </div>
 </template>
 
@@ -114,9 +116,13 @@ import { ref, onMounted, reactive, onUnmounted } from "vue";
 import type { FormInstance } from "element-plus";
 import statisticsApi from "../../api/statistics";
 import { Message } from "@/utils/message";
+import addOrder from "../components/addOrder.vue";
+
 let timeInterval: any = null;
+const isShowOrder = ref(false);
 const showPreview = ref(false);
 const srcList = ref([]);
+const orderList = ref([]);
 
 function openViewer(val: any) {
   showPreview.value = true;
@@ -147,9 +153,7 @@ const initform = reactive({
 });
 
 const pwdRules = reactive({
-  handleUser: [
-    { required: true, message: "请输入处理人姓名", trigger: "blur" },
-  ],
+  handleUser: [{ required: true, message: "请输入手机号", trigger: "blur" }],
   priority: [{ required: true, message: "请选择优先级", trigger: "blur" }],
   jobDesc: [{ required: true, message: "请输入情况说明", trigger: "blur" }],
 });
@@ -200,6 +204,19 @@ function handleCancel() {
   workInfo.value = {};
 }
 
+function order(val) {
+  statisticsApi
+    .getOrderList({ jobStatus: val }, { page: 1, pageSize: 50 })
+    .then((res) => {
+      isShowOrder.value = true;
+      orderList.value = res.rows;
+    });
+}
+
+function cancel() {
+  isShowOrder.value = false;
+}
+
 onUnmounted(() => {
   clearInterval(timeInterval);
 });
@@ -212,6 +229,13 @@ onUnmounted(() => {
 
 .el-radio {
   color: #fff;
+}
+
+.el-image-viewer__wrapper {
+  max-width: 60%;
+  max-height: 40%;
+  margin: 0 auto;
+  padding-top: 30vh;
 }
 </style>
 

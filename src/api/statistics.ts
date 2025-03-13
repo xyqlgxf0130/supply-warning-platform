@@ -52,4 +52,8 @@ export default {
   async getOrderList(data: object, params?: { page: number; pageSize: number }) {
     return await http.pagesPost(baseUrl + '/uavJobOrder/queryList', data, params)
   },
+
+  async getParentsDevice(data: object) {
+    return await http.get(baseUrl + '/uavEquipInfo/getParentsDevice', data)
+  },
 }

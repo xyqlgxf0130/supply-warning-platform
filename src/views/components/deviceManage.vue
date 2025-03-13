@@ -1,19 +1,38 @@
 <template>
   <div class="device-row">
-    <div class="top">
-      <div class="top-item">
-        <img src="../static/img/deviceSucc.png" alt="" srcset="" class="tl" />
-        <div class="tr">
-          <div>设备在线数</div>
-          <div>{{ deviceSum.onlineCnt }}</div>
+    <div style="margin-bottom: 10px">
+      <div class="top">
+        <div class="top-item">
+          <img src="../static/img/deviceSucc.png" alt="" srcset="" class="tl" />
+          <div class="tr">
+            <div>设备在线数</div>
+            <div>{{ deviceSum.onlineCnt }}</div>
+          </div>
+        </div>
+        <div class="top-item">
+          <img src="../static/img/deviceFail.png" alt="" srcset="" class="tl" />
+          <div class="tr">
+            <div>设备离线数</div>
+            <div>{{ deviceSum.offlineCnt }}</div>
+          </div>
         </div>
       </div>
-      <div class="top-item">
-        <img src="../static/img/deviceFail.png" alt="" srcset="" class="tl" />
-        <div class="tr">
-          <div>设备离线数</div>
-          <div>{{ deviceSum.offlineCnt }}</div>
-        </div>
+      <div class="selectBox">
+        <el-select
+          v-model="value"
+          placeholder="请选择"
+          style="width: 100%"
+          size="small"
+          @change="chooseProd"
+        >
+          <el-option
+            style="background-color: #0d1931"
+            v-for="item in options"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+          />
+        </el-select>
       </div>
     </div>
     <div class="bottom">
@@ -49,21 +68,86 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive, ref, onMounted } from "vue";
+import { reactive, ref, onMounted, onUnmounted } from "vue";
 import statisticsApi from "../../api/statistics";
 const deviceSum = ref({} as any);
+const value = ref("");
+const options = ref([]);
+let timeInterval: any = null;
 
-const getAsyncData = () => {
-  statisticsApi.sumUavDeviceStatusFlights({}).then((res) => {
+const getAsyncData = (val: string) => {
+  statisticsApi.sumUavDeviceStatusFlights({ parentsSn: val }).then((res) => {
     deviceSum.value = res;
   });
 };
+
+function getProds() {
+  statisticsApi.getParentsDevice({}).then((res) => {
+    options.value = res;
+    value.value = res[0].value;
+    sessionStorage.setItem("value", value.value);
+    getAsyncData(value.value);
+  });
+}
+
+function chooseProd(val) {
+  getAsyncData(val);
+  value.value = val;
+  sessionStorage.setItem("value", val);
+}
+
 onMounted(() => {
-  getAsyncData();
+  getProds();
+
+  timeInterval = setInterval(() => {
+    getAsyncData(value.value);
+  }, 60000);
+});
+
+onUnmounted(() => {
+  clearInterval(timeInterval);
 });
 </script>
 
+<style>
+.el-select__placeholder {
+  color: #fff;
+}
+
+.el-select-dropdown {
+  background: #0d1931 !important;
+  border: 1px solid #666;
+}
+
+.el-select-dropdown__item {
+  color: #fff !important;
+  background: rgb(13, 25, 49) !important;
+}
+
+.el-select-dropdown__item:hover {
+  color: #409eff !important;
+  background: rgb(235.9, 245.3, 255) !important;
+}
+
+.el-select {
+  --el-select-border-color-hover: #63bbf8;
+  --el-select-input-color: #fff;
+  --el-select-input-focus-border-color: #63bbf8;
+}
+
+.el-select__wrapper {
+  background-color: transparent;
+}
+</style>
+
 <style lang="less" scoped>
+.selectBox {
+  width: 140px;
+  position: absolute;
+  right: 35px;
+  margin-top: 6px;
+}
+
 .device-row {
   width: 100%;
   height: 400px;
