@@ -160,7 +160,7 @@ onMounted(() => {
     position: absolute;
     right: 10px;
     top: 10px;
-    z-index: 9999;
+    z-index: 99999;
   }
 }
 

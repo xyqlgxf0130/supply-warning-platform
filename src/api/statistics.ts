@@ -6,7 +6,7 @@ export default {
     return await http.pagesPost(baseUrl + '/uavAirlineFileInfo/queryList', data, params)
   },
   async doLogin(data: object) {
-    return await http.post(baseUrl + '/uavUserInfo/doLogin', data)
+    return await http.post(baseUrl + '/uavUserInfo/doLogin?type=2', data)
   },
 
   async editPwd(data: object) {

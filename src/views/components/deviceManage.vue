@@ -1,22 +1,6 @@
 <template>
   <div class="device-row">
     <div style="margin-bottom: 10px">
-      <div class="top">
-        <div class="top-item">
-          <img src="../static/img/deviceSucc.png" alt="" srcset="" class="tl" />
-          <div class="tr">
-            <div>设备在线数</div>
-            <div>{{ deviceSum.onlineCnt }}</div>
-          </div>
-        </div>
-        <div class="top-item">
-          <img src="../static/img/deviceFail.png" alt="" srcset="" class="tl" />
-          <div class="tr">
-            <div>设备离线数</div>
-            <div>{{ deviceSum.offlineCnt }}</div>
-          </div>
-        </div>
-      </div>
       <div class="selectBox">
         <el-select
           v-model="value"
@@ -34,33 +18,49 @@
           />
         </el-select>
       </div>
+      <div class="top">
+        <div class="top-item">
+          <img src="../static/img/deviceSucc.png" alt="" srcset="" class="tl" />
+          <div class="tr">
+            <div>设备在线数</div>
+            <div>{{ deviceSum.onlineCnt }}</div>
+          </div>
+        </div>
+        <div class="top-item">
+          <img src="../static/img/deviceFail.png" alt="" srcset="" class="tl" />
+          <div class="tr">
+            <div>设备离线数</div>
+            <div>{{ deviceSum.offlineCnt }}</div>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="bottom">
       <div class="bt">设备动态</div>
       <div className="planet">
         <div className="ball">
-          <div class="num">{{ deviceSum.totalFlightDistance }}</div>
-          <div class="text">飞行总航程</div>
+          <div class="num">{{ airports.windSpeed }}</div>
+          <div class="text">机场风速</div>
+        </div>
+        <div className="ball">
+          <div class="num">{{ airports.temperature }}</div>
+          <div class="text">机场温度</div>
+        </div>
+        <div className="ball">
+          <div class="num">{{ devices.totalSearchStarNum }}</div>
+          <div class="text">飞机卫星数</div>
+        </div>
+        <div className="ball">
+          <div class="num">{{ devices.capacityPercent }}</div>
+          <div class="text">飞机电量</div>
         </div>
         <div className="ball">
           <div class="num">{{ deviceSum.totalFlightSorties }}</div>
-          <div class="text">飞行总架次</div>
+          <div class="text">总架次</div>
         </div>
         <div className="ball">
-          <div class="num">{{ deviceSum.totalFlightStorage }}</div>
-          <div class="text">飞行器总存储容量</div>
-        </div>
-        <div className="ball">
-          <div class="num">{{ deviceSum.totalFlightTime }}</div>
-          <div class="text">飞行总时长</div>
-        </div>
-        <div className="ball">
-          <div class="num">{{ deviceSum.totalUsedStorage }}</div>
-          <div class="text">飞行器已使用容量</div>
-        </div>
-        <div className="ball">
-          <div class="num">{{ deviceSum.totalProject }}</div>
-          <div class="text">飞行项目数</div>
+          <div class="num">{{ deviceSum.totalFlightDistance }}</div>
+          <div class="text">总里程</div>
         </div>
       </div>
     </div>
@@ -71,6 +71,8 @@
 import { reactive, ref, onMounted, onUnmounted } from "vue";
 import statisticsApi from "../../api/statistics";
 const deviceSum = ref({} as any);
+const airports = ref({} as any);
+const devices = ref({} as any);
 const value = ref("");
 const options = ref([]);
 let timeInterval: any = null;
@@ -78,14 +80,24 @@ let timeInterval: any = null;
 const getAsyncData = (val: string) => {
   statisticsApi.sumUavDeviceStatusFlights({ parentsSn: val }).then((res) => {
     deviceSum.value = res;
+    airports.value = res.airports[0];
+    devices.value = res.devices[0];
   });
 };
 
 function getProds() {
+  let addr = [] as any;
   statisticsApi.getParentsDevice({}).then((res) => {
     options.value = res;
+    res.forEach((item) => {
+      addr.push({
+        lat: item.lat,
+        lng: item.lng,
+      });
+    });
     value.value = res[0].value;
     sessionStorage.setItem("value", value.value);
+    sessionStorage.setItem("addr", JSON.stringify(addr));
     getAsyncData(value.value);
   });
 }
@@ -145,7 +157,7 @@ onUnmounted(() => {
   width: 140px;
   position: absolute;
   right: 35px;
-  margin-top: 6px;
+  margin-bottom: 10px;
 }
 
 .device-row {

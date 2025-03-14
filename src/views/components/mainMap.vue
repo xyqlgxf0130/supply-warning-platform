@@ -1,7 +1,7 @@
 <template>
   <div class="map-box">
     <div class="map-cont">
-      <div id="map" class="map"></div>
+      <div id="mapContainer" class="map"></div>
     </div>
 
     <div class="bottom">
@@ -33,11 +33,54 @@ function shishi() {
   emit("shishi");
 }
 
+const mapInstance = ref(null);
+
 onMounted(() => {
-  nextTick(() => {
-    mapInit();
-  });
+  setTimeout(() => {
+    let addr = JSON.parse(sessionStorage.getItem("addr"));
+    // // 初始化地图实例
+    const map = new T.Map("mapContainer", {
+      projection: "EPSG:4326",
+    });
+    map.centerAndZoom(new T.LngLat(118.796877, 32.060255), 15);
+    const baseLayer = new T.TileLayer();
+    map.addLayer(baseLayer);
+    const mapTypeControl = new T.Control.MapType([
+      {
+        title: "矢量图",
+        icon: "http://api.tianditu.gov.cn/v4.0/image/map/maptype/vector.png",
+        layer: TMAP_NORMAL_MAP,
+      },
+      // {
+      //   title: "卫星图",
+      //   icon: "http://api.tianditu.gov.cn/v4.0/image/map/maptype/satellite.png",
+      //   layer: TMAP_SATELLITE_MAP,
+      // },
+    ]);
+    map.addControl(mapTypeControl);
+    addr.forEach((point) => {
+      const marker = new window.T.Marker(
+        new window.T.LngLat(point.lng, point.lat)
+      );
+      map.addOverLay(marker);
+      // 添加标记的标签
+      const label = new window.T.Label({
+        text: point.title,
+        position: new window.T.LngLat(point.lng, point.lat),
+        offset: new window.T.Point(0, -20), // 标签偏移量，避免与标记重叠
+      });
+      map.addOverLay(label);
+    });
+    // 保存实例
+    mapInstance.value = map;
+  }, 500);
 });
+
+// onMounted(() => {
+//   nextTick(() => {
+//     mapInit();
+//   });
+// });
 
 const mapObj = ref();
 const mapInit = () => {
@@ -106,10 +149,14 @@ const mapInit = () => {
     .map {
       width: 100%;
       height: 100%;
+      filter: grayscale(60%) invert(88%) sepia(15%) hue-rotate(205deg)
+        saturate(220%) contrast(1.3) brightness(0.85)
+        drop-shadow(0 0 1px rgba(4, 27, 84, 0.4));
     }
   }
 
   .bottom {
+    z-index: 9999;
     position: absolute;
     bottom: 140px;
     display: flex;

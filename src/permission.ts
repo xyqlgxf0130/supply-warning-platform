@@ -14,8 +14,6 @@ router.beforeEach((to, from, next) => {
             next()
         }
     } else {
-        console.log('to', to);
-
         // 2. 用户未登录，则只允许进入login
         // 判断要跳转的页面有没有再白名单内,不在的话就跳转login页面
         next('/login')
