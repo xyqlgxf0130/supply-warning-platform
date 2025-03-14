@@ -36,6 +36,8 @@ function shishi() {
 const mapInstance = ref(null);
 
 onMounted(() => {
+  const T = (window as any).T;
+  let TMAP_NORMAL_MAP = "";
   setTimeout(() => {
     let addr = JSON.parse(sessionStorage.getItem("addr"));
     // // 初始化地图实例
@@ -58,16 +60,20 @@ onMounted(() => {
       // },
     ]);
     map.addControl(mapTypeControl);
+
     addr.forEach((point) => {
-      const marker = new window.T.Marker(
-        new window.T.LngLat(point.lng, point.lat)
-      );
+      const icon = new T.Icon({
+        iconUrl: "../../../../static/img/AI.png", // 替换为图标路径
+        iconSize: new T.Point(32, 32), // 图标尺寸
+        iconAnchor: new T.Point(16, 32), // 锚点位置（底部中心）
+      });
+
+      const marker = new T.Marker(new T.LngLat(point.lng, point.lat));
       map.addOverLay(marker);
       // 添加标记的标签
-      const label = new window.T.Label({
-        text: point.title,
-        position: new window.T.LngLat(point.lng, point.lat),
-        offset: new window.T.Point(0, -20), // 标签偏移量，避免与标记重叠
+      const label = new T.Label({
+        position: new T.LngLat(point.lng, point.lat),
+        offset: new T.Point(0, -20), // 标签偏移量，避免与标记重叠
       });
       map.addOverLay(label);
     });

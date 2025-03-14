@@ -60,7 +60,7 @@
         </div>
         <div className="ball">
           <div class="num">{{ deviceSum.totalFlightDistance }}</div>
-          <div class="text">总里程</div>
+          <div class="text">总里程(km)</div>
         </div>
       </div>
     </div>
