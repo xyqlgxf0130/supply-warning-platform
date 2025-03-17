@@ -23,7 +23,7 @@
       <div>{{ currentTime }}</div>
       <div>{{ currentWeek }}</div>
     </div>
-    <div class="header-title">石知韵无人机监控大屏</div>
+    <div class="header-title">{{screenTitle}}</div>
 
     <div class="loginContain" v-if="isShow">
       <div class="userTitle">修改密码</div>
@@ -108,7 +108,15 @@ const pwdRules = reactive({
   newPassword1: [{ required: true, validator: validPwd, trigger: "blur" }],
 });
 
+const screenTitle = ref("");
+const getScreenName = () => {
+  statisticsApi.getBaseList({keys:"dataScreenTitle"}).then((res) => {
+    screenTitle.value = res.dataScreenTitle;
+  });
+};
+
 onMounted(() => {
+  getScreenName();
   // 获取当前日期和时间
   const updateDateTime = () => {
     const now = new Date();
