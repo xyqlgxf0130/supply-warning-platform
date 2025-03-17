@@ -56,4 +56,8 @@ export default {
   async getParentsDevice(data: object) {
     return await http.get(baseUrl + '/uavEquipInfo/getParentsDevice', data)
   },
+
+  async getBaseList(data: object) {
+    return await http.get(baseUrl + '/base/queryList', data)
+  },
 }

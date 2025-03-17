@@ -2,7 +2,7 @@
   <el-scrollbar height="100vh">
     <el-container class="page-body">
       <div class="contain">
-        <div class="title">石知韵无人机监控大屏</div>
+        <div class="title">{{screenTitle}}</div>
         <div class="loginContain">
           <div class="userTitle">用户登录</div>
           <el-form :model="form" :rules="rules" ref="formRef" class="formBox">
@@ -52,13 +52,20 @@
 </template>
   
   <script lang="ts" setup>
-import { reactive, ref } from "vue";
+import { reactive, ref , onMounted} from "vue";
 import type { FormRules, FormInstance } from "element-plus";
 import statisticsApi from "../api/statistics";
 import { Md5 } from "ts-md5";
 import jsSha256 from "js-sha256";
 import { Message } from "@/utils/message";
 import { useRouter } from "vue-router";
+
+const screenTitle = ref("");
+const getScreenName = () => {
+  statisticsApi.getBaseList({keys:"dataScreenTitle"}).then((res) => {
+    screenTitle.value = res.dataScreenTitle;
+  });
+};
 
 interface formstate {
   loginName: string;
@@ -101,6 +108,10 @@ function passwdEnc(pwd: string, loginName: string) {
   let pwdEnc = sha256(MD5PWD);
   return pwdEnc;
 }
+
+onMounted(() => {
+  getScreenName();
+});
 </script>
 
   <style lang="less" scoped>
