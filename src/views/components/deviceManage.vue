@@ -113,7 +113,7 @@ onMounted(() => {
 
   timeInterval = setInterval(() => {
     getAsyncData(value.value);
-  }, 60000);
+  }, 3000);
 });
 
 onUnmounted(() => {
