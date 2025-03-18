@@ -162,7 +162,7 @@ const mapInit = () => {
   }
 
   .bottom {
-    z-index: 9999;
+    z-index: 999;
     position: absolute;
     bottom: 140px;
     display: flex;

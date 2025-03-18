@@ -17,7 +17,7 @@
       </el-table>
     </div>
     <div class="btns1">
-      <el-button class="sub-btn1" @click="cancel"> 确定 </el-button>
+      <el-button class="sub-btn1" @click.stop="cancel"> 确定 </el-button>
     </div>
   </div>
 </template>

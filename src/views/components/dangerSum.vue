@@ -407,6 +407,7 @@ onUnmounted(() => {
     justify-content: space-between;
     position: absolute;
     bottom: 20px;
+    z-index: 999;
 
     .bttom-item {
       padding: 14px 10px;
