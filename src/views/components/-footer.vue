@@ -42,7 +42,7 @@ import { onMounted, ref } from "vue";
 import statisticsApi from "../../api/statistics";
 import addOrder from "../components/addOrder.vue";
 
-const emit = defineEmits(["live", "plan", "sikong", "shibie"]);
+const emit = defineEmits(["live", "plan", "sikong", "shibie","jumpOrder"]);
 const isShow = ref(false);
 const tableData = ref([]);
 
@@ -63,10 +63,11 @@ function shibie() {
 }
 
 function order() {
-  statisticsApi.getOrderList({}, { page: 1, pageSize: 50 }).then((res) => {
-    isShow.value = true;
-    tableData.value = res.rows;
-  });
+  emit("jumpOrder");
+  // statisticsApi.getOrderList({}, { page: 1, pageSize: 50 }).then((res) => {
+  //   isShow.value = true;
+  //   tableData.value = res.rows;
+  // });
 }
 
 function cancel() {

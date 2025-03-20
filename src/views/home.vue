@@ -34,6 +34,7 @@
           @plan="jump(menuData.plan)"
           @sikong="jump(menuData.sikong)"
           @shibie="jump(menuData.identify)"
+          @jumpOrder="jump(currentDomain)"
         />
       </el-footer>
 
@@ -76,6 +77,8 @@ const getMenu = () => {
     menuData.value = res;
   });
 };
+const currentDomain = window.location.hostname+'/uav-admin';
+console.log("currentDomain", currentDomain);
 
 function jump(path: string) {
   iframeBlank(path);

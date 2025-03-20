@@ -63,14 +63,14 @@
         class="formBox"
         label-width="120px"
       >
-        <el-form-item label="手机号" prop="handleUser">
+        <!-- <el-form-item label="手机号" prop="handleUser">
           <el-input
             placeholder="请输入手机号"
             v-model="initform.handleUser"
             class="inputClass"
           >
           </el-input>
-        </el-form-item>
+        </el-form-item> -->
         <el-form-item label="优先级" prop="priority">
           <el-radio-group v-model="initform.priority">
             <el-radio value="1">低</el-radio>
@@ -147,13 +147,13 @@ const jobOrder = ref({} as any);
 const tableData = ref([] as any);
 const initFormRef = ref();
 const initform = reactive({
-  handleUser: "",
-  priority: "",
+  // handleUser: "",
+  priority: "1",
   jobDesc: "",
 });
 
 const pwdRules = reactive({
-  handleUser: [{ required: true, message: "请输入手机号", trigger: "blur" }],
+  // handleUser: [{ required: true, message: "请输入手机号", trigger: "blur" }],
   priority: [{ required: true, message: "请选择优先级", trigger: "blur" }],
   jobDesc: [{ required: true, message: "请输入情况说明", trigger: "blur" }],
 });
@@ -182,7 +182,7 @@ async function handleOk(formEl: FormInstance | undefined) {
       let params = {
         warningId: workInfo.value.id,
         taskId: workInfo.value.taskId,
-        handleUser: values.handleUser,
+        // handleUser: values.handleUser,
         priority: values.priority,
         jobDesc: values.jobDesc,
       };
