@@ -77,7 +77,7 @@ const getMenu = () => {
     menuData.value = res;
   });
 };
-const currentDomain = window.location.hostname+'/uav-admin';
+const currentDomain = window.location.origin+'/uav-admin';
 console.log("currentDomain", currentDomain);
 
 function jump(path: string) {
