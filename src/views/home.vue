@@ -118,8 +118,7 @@ function shishi() {
   statisticsApi.getAnalysisTaskUrl({}).then((res) => {
     if (res) {
       isShowVideo.value = true;
-      iframeUrl.value = res+'&protocol=RTMP&stretch=yes&iframe=yes';
-      // if (Hls.isSupported()) {
+      iframeUrl.value = res+'&protocol=FLV&stretch=yes&iframe=yes';
       //   hls.value = new Hls({
       //     maxBufferLength: targetBuffer,
       //     maxBufferSize: Math.ceil(bitrate * 125 * targetBuffer),
