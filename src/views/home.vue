@@ -45,7 +45,8 @@
           srcset=""
           @click="close"
         />
-        <video ref="hlsPlayer" controls style="width: 100%"></video>
+        <iframe :src="iframeUrl" width="640" height="360" allowfullscreen allow="autoplay; fullscreen"></iframe>
+        <!-- <video ref="hlsPlayer" controls style="width: 100%"></video> -->
       </div>
     </el-container>
   </el-scrollbar>
@@ -112,31 +113,33 @@ function close() {
 
 const bitrate = 5000; // 根据实际码率动态获取
 const targetBuffer = 60; // 目标缓冲秒数
+const iframeUrl = ref("");
 function shishi() {
   statisticsApi.getAnalysisTaskUrl({}).then((res) => {
     if (res) {
       isShowVideo.value = true;
-      if (Hls.isSupported()) {
-        hls.value = new Hls({
-          maxBufferLength: targetBuffer,
-          maxBufferSize: Math.ceil(bitrate * 125 * targetBuffer),
-        });
-        hls.value.on(Hls.Events.ERROR, (event, data) => {
-          if (data.fatal) {
-            console.error("HLS.js fatal error:", data);
-          }
-        });
-        hls.value.loadSource(res);
-        hls.value.attachMedia(hlsPlayer.value);
-        hlsPlayer.value.play().catch((error) => {
-          console.error("播放失败:", error);
-        });
-      } else if (hlsPlayer.value.canPlayType("application/vnd.apple.mpegurl")) {
-        hlsPlayer.value.src = res;
-        hlsPlayer.value.play().catch((error) => {
-          console.error("播放失败:", error);
-        });
-      }
+      iframeUrl.value = res+'&protocol=RTMP&stretch=yes&iframe=yes';
+      // if (Hls.isSupported()) {
+      //   hls.value = new Hls({
+      //     maxBufferLength: targetBuffer,
+      //     maxBufferSize: Math.ceil(bitrate * 125 * targetBuffer),
+      //   });
+      //   hls.value.on(Hls.Events.ERROR, (event, data) => {
+      //     if (data.fatal) {
+      //       console.error("HLS.js fatal error:", data);
+      //     }
+      //   });
+      //   hls.value.loadSource(res);
+      //   hls.value.attachMedia(hlsPlayer.value);
+      //   hlsPlayer.value.play().catch((error) => {
+      //     console.error("播放失败:", error);
+      //   });
+      // } else if (hlsPlayer.value.canPlayType("application/vnd.apple.mpegurl")) {
+      //   hlsPlayer.value.src = res;
+      //   hlsPlayer.value.play().catch((error) => {
+      //     console.error("播放失败:", error);
+      //   });
+      // }
     } else {
       Message.error("暂无飞行任务！");
       return false;
