@@ -43,7 +43,7 @@ function shishi() {
 
 const mapInstance = ref(null);
 
-onMounted(() => {
+function getRefrsh() {
   const T = (window as any).T;
   let TMAP_NORMAL_MAP = "";
   setTimeout(() => {
@@ -53,7 +53,7 @@ onMounted(() => {
     const map = new T.Map("mapContainer", {
       projection: "EPSG:4326",
     });
-    map.centerAndZoom(new T.LngLat(lat, lng), 15);
+    map.centerAndZoom(new T.LngLat(lng, lat), 15);
     const baseLayer = new T.TileLayer();
     map.addLayer(baseLayer);
     const mapTypeControl = new T.Control.MapType([
@@ -96,7 +96,7 @@ onMounted(() => {
     // 保存实例
     mapInstance.value = map;
   }, 500);
-});
+}
 
 // onMounted(() => {
 //   nextTick(() => {
@@ -168,6 +168,7 @@ watch(
         lat = 118.796877;
         lng = 32.060255;
       }
+      getRefrsh();
     } else {
       lat = 118.796877;
       lng = 32.060255;
