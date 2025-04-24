@@ -28,8 +28,8 @@ const props = defineProps({
     default: {},
   },
 });
-const lat = ref(118.796877);
-const lng = ref(32.060255);
+let lat = 118.796877;
+let lng = 32.060255;
 const baseURL = import.meta.env.VITE_APP_API_Map_URL;
 const emit = defineEmits(["zuocang", "shishi"]);
 
@@ -47,13 +47,13 @@ onMounted(() => {
   const T = (window as any).T;
   let TMAP_NORMAL_MAP = "";
   setTimeout(() => {
-    // let addr = JSON.parse(sessionStorage.getItem("addr"));
-    let addr = [{ lng: 118.7, lat: 32.060255 }];
+    let addr = JSON.parse(sessionStorage.getItem("addr"));
+    // let addr = [{ lng: 118.7, lat: 32.060255 }];
     // // 初始化地图实例
     const map = new T.Map("mapContainer", {
       projection: "EPSG:4326",
     });
-    map.centerAndZoom(new T.LngLat(lat.value, lng.value), 15);
+    map.centerAndZoom(new T.LngLat(lat, lng), 15);
     const baseLayer = new T.TileLayer();
     map.addLayer(baseLayer);
     const mapTypeControl = new T.Control.MapType([
@@ -161,11 +161,16 @@ watch(
   () => props.pointInfo,
   (newValue) => {
     if (newValue) {
-      lat.value = newValue.lat;
-      lng.value = newValue.lng;
+      if (newValue.lat && newValue.lng) {
+        lat = newValue.lat;
+        lng = newValue.lng;
+      } else {
+        lat = 118.796877;
+        lng = 32.060255;
+      }
     } else {
-      lat.value = 118.796877;
-      lng.value = 32.060255;
+      lat = 118.796877;
+      lng = 32.060255;
     }
   },
   { immediate: true, deep: true }
