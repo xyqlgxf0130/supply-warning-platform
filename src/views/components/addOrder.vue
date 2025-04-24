@@ -49,7 +49,7 @@ function cancel() {
   left: 50%;
   bottom: 280px;
   transform: translateX(-50%);
-  z-index: 9999;
+  z-index: 99;
   padding: 0 30px;
 
   .userTitle1 {

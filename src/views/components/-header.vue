@@ -23,7 +23,7 @@
       <div>{{ currentTime }}</div>
       <div>{{ currentWeek }}</div>
     </div>
-    <div class="header-title">{{screenTitle}}</div>
+    <div class="header-title">{{ screenTitle }}</div>
 
     <div class="loginContain" v-if="isShow">
       <div class="userTitle">修改密码</div>
@@ -110,7 +110,7 @@ const pwdRules = reactive({
 
 const screenTitle = ref("");
 const getScreenName = () => {
-  statisticsApi.getBaseList({keys:"dataScreenTitle"}).then((res) => {
+  statisticsApi.getBaseList({ keys: "dataScreenTitle" }).then((res) => {
     screenTitle.value = res.dataScreenTitle;
   });
 };
@@ -284,7 +284,7 @@ onUnmounted(() => {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 111;
+    z-index: 9;
 
     .userTitle {
       color: #63bbf8;

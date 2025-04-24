@@ -3,10 +3,10 @@
     <div class="linePic" @click="line()">航线管理</div>
     <div class="top">
       <div class="top-item" v-for="item in tableData" :key="item.projectUuid">
-        <div class="tl">
+        <!-- <div class="tl">
           <img src="../static/img/succ.png" alt="" srcset="" class="icon" />
           <img src="../static/img/lineBox.png" alt="" srcset="" class="box" />
-        </div>
+        </div> -->
         <div class="tr">
           <div class="line">
             <div class="title">航线内容</div>
@@ -15,6 +15,10 @@
           <div class="line">
             <div class="title">动作类型</div>
             <div class="memo2">{{ item.actionTypeFmt }}</div>
+          </div>
+          <div class="line">
+            <div class="title">更新时间</div>
+            <div class="memo2">{{ item.modiTime }}</div>
           </div>
           <!-- <div class="line">
             <div class="title">数据</div>
@@ -126,7 +130,7 @@ onMounted(() => {
 
           .memo1 {
             margin-left: 28px;
-            width: 143px;
+            width: 270px;
             font-family: MicrosoftYaHei, MicrosoftYaHei;
             font-weight: bold;
             font-size: 16px;
@@ -140,7 +144,7 @@ onMounted(() => {
           }
           .memo2 {
             margin-left: 28px;
-            width: 143px;
+            width: 270px;
             font-family: MicrosoftYaHei, MicrosoftYaHei;
             font-weight: bold;
             font-size: 16px;

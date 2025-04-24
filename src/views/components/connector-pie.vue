@@ -21,7 +21,7 @@ onMounted(() => {
 
   timeInterval = setInterval(() => {
     init();
-  }, 600000);
+  }, 3000);
 });
 
 const startAlpha = 1;

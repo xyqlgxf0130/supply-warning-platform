@@ -2,12 +2,7 @@
   <div class="contain">
     <div class="user-row">
       <div class="top">
-        <div
-          class="top-item"
-          v-for="item in tableData"
-          :key="item"
-          @click="addWork(item)"
-        >
+        <div class="top-item" v-for="item in tableData" :key="item">
           <!-- <img src="../static/img/dangerIcon.png" alt="" srcset="" class="tl" /> -->
           <img
             :src="`data:image/png;base64,` + item.warningImage"
@@ -43,7 +38,11 @@
           </div> -->
           </div>
         </div>
-        <div class="bttom-item" @click.stop="order('1')">
+        <div
+          class="bttom-item"
+          @click.stop="order('1')"
+          style="margin-left: 20px"
+        >
           <div class="btitle">已处理工单</div>
           <div class="nums">
             <div>{{ jobOrder.doneJobCnt }}</div>
@@ -99,15 +98,29 @@
       </el-form>
     </div>
 
-    <el-image-viewer
-      v-if="showPreview"
-      :url-list="srcList"
-      show-progress
-      :initial-index="0"
-      @close="closeViewer"
-    />
+    <div v-if="showPreview" class="dangerBox">
+      <el-image-viewer
+        :url-list="srcList"
+        show-progress
+        :initial-index="0"
+        @close="closeViewer"
+      />
+      <div class="dangerBottom">
+        <div>
+          实现类型:{{ dangerInfo.appName }} 巡检状态:{{
+            dangerInfo.ruleName
+          }}
+          警告时间:{{ dangerInfo.alarmTime }}
+        </div>
+        <div>
+          经度:{{ dangerInfo.frameLongitude }} 纬度:{{
+            dangerInfo.frameLatitude
+          }}
+        </div>
+      </div>
+    </div>
 
-    <addOrder v-if="isShowOrder" @cancel="cancel" :data="orderList"></addOrder>
+    <!-- <addOrder v-if="isShowOrder" @cancel="cancel" :data="orderList"></addOrder> -->
   </div>
 </template>
 
@@ -117,17 +130,20 @@ import type { FormInstance } from "element-plus";
 import statisticsApi from "../../api/statistics";
 import { Message } from "@/utils/message";
 import addOrder from "../components/addOrder.vue";
+import { emit } from "process";
 
 let timeInterval: any = null;
 const isShowOrder = ref(false);
 const showPreview = ref(false);
 const srcList = ref([]);
+const dangerInfo = ref({} as any);
 const orderList = ref([]);
 
 function openViewer(val: any) {
   showPreview.value = true;
   let pic = `data:image/png;base64,` + val.warningImage;
   srcList.value.push(pic);
+  dangerInfo.value = val;
 }
 
 function closeViewer() {
@@ -140,7 +156,7 @@ onMounted(() => {
 
   timeInterval = setInterval(() => {
     getAsyncData();
-  }, 600000);
+  }, 3000);
 });
 
 const jobOrder = ref({} as any);
@@ -204,18 +220,21 @@ function handleCancel() {
   workInfo.value = {};
 }
 
+const emits = defineEmits(["order"]);
 function order(val) {
-  statisticsApi
-    .getOrderList({ jobStatus: val }, { page: 1, pageSize: 50 })
-    .then((res) => {
-      isShowOrder.value = true;
-      orderList.value = res.rows;
-    });
+  emits("order", val);
+
+  // statisticsApi
+  //   .getOrderList({ jobStatus: val }, { page: 1, pageSize: 50 })
+  //   .then((res) => {
+  //     isShowOrder.value = true;
+  //     orderList.value = res.rows;
+  //   });
 }
 
-function cancel() {
-  isShowOrder.value = false;
-}
+// function cancel() {
+//   isShowOrder.value = false;
+// }
 
 onUnmounted(() => {
   clearInterval(timeInterval);
@@ -231,16 +250,34 @@ onUnmounted(() => {
   color: #fff;
 }
 
-.el-image-viewer__wrapper {
-  max-width: 60%;
-  max-height: 40%;
-  margin: 0 auto;
-  padding-top: 30vh;
+.el-image-viewer__img {
+  width: 800px;
+  height: 500px;
+  position: absolute;
+  top: 300px;
 }
 </style>
 
 <style lang="less" scoped>
 .contain {
+  .dangerBox {
+    z-index: 999;
+    // position: relative;
+
+    .dangerBottom {
+      position: fixed;
+      left: calc(50% - 130px);
+      z-index: 9999;
+      bottom: 120px;
+      // position: absolute;
+      // left: 90%;
+      // top: 800px;
+      font-size: 16px;
+      transform: translateX(-50%);
+      color: #fff;
+    }
+  }
+
   .loginContain {
     background-image: url("../static/img/loginBox.png");
     background-size: 100% 100%;
@@ -400,18 +437,16 @@ onUnmounted(() => {
   }
 
   .bottom {
-    width: 100%;
     padding: 0 15px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     position: absolute;
     bottom: 20px;
-    z-index: 999;
 
     .bttom-item {
       padding: 14px 10px;
-      width: 190px;
+      width: 180px;
       background-image: url("../static/img/workBg.png");
       background-size: 100% 100%;
 

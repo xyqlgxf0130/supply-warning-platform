@@ -85,6 +85,7 @@ const getAsyncData = (val: string) => {
   });
 };
 
+const emits = defineEmits(["point"]);
 function getProds() {
   let addr = [] as any;
   statisticsApi.getParentsDevice({}).then((res) => {
@@ -98,6 +99,7 @@ function getProds() {
     value.value = res[0].value;
     sessionStorage.setItem("value", value.value);
     sessionStorage.setItem("addr", JSON.stringify(addr));
+    emits("point", addr[0]);
     getAsyncData(value.value);
   });
 }
@@ -106,6 +108,15 @@ function chooseProd(val) {
   getAsyncData(val);
   value.value = val;
   sessionStorage.setItem("value", val);
+  options.value.forEach((item) => {
+    if (val == item.value) {
+      let params = {
+        lat: item.lat,
+        lng: item.lng,
+      };
+      emits("point", params);
+    }
+  });
 }
 
 onMounted(() => {
@@ -113,7 +124,7 @@ onMounted(() => {
 
   timeInterval = setInterval(() => {
     getAsyncData(value.value);
-  }, 3000);
+  }, 1000);
 });
 
 onUnmounted(() => {

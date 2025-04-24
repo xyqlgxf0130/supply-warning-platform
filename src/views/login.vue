@@ -2,7 +2,7 @@
   <el-scrollbar height="100vh">
     <el-container class="page-body">
       <div class="contain">
-        <div class="title">{{screenTitle}}</div>
+        <div class="title">{{ screenTitle }}</div>
         <div class="loginContain">
           <div class="userTitle">用户登录</div>
           <el-form :model="form" :rules="rules" ref="formRef" class="formBox">
@@ -26,7 +26,6 @@
               <el-input
                 placeholder="请输入登录密码"
                 v-model="form.password"
-                type="password"
                 class="inputClass"
               >
                 <template #prefix>
@@ -52,7 +51,7 @@
 </template>
   
   <script lang="ts" setup>
-import { reactive, ref , onMounted} from "vue";
+import { reactive, ref, onMounted } from "vue";
 import type { FormRules, FormInstance } from "element-plus";
 import statisticsApi from "../api/statistics";
 import { Md5 } from "ts-md5";
@@ -62,7 +61,7 @@ import { useRouter } from "vue-router";
 
 const screenTitle = ref("");
 const getScreenName = () => {
-  statisticsApi.getBaseList({keys:"dataScreenTitle"}).then((res) => {
+  statisticsApi.getBaseList({ keys: "dataScreenTitle" }).then((res) => {
     screenTitle.value = res.dataScreenTitle;
   });
 };

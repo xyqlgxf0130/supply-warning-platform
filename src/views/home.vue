@@ -12,15 +12,20 @@
           </div>
           <div class="count-box" style="margin-top: 20px">
             <view-title title="警情信息" />
-            <danger-sum ref="dangerSumRef" />
+            <danger-sum ref="dangerSumRef" @order="order" />
           </div>
         </el-aside>
         <el-main>
-          <main-map ref="mainMapRef" @zuocang="openDevice" @shishi="shishi" />
+          <main-map
+            ref="mainMapRef"
+            @zuocang="openDevice"
+            @shishi="shishi"
+            :pointInfo="pointInfo"
+          />
         </el-main>
         <el-aside class="rt">
           <div class="count-box">
-            <device-manage />
+            <device-manage @point="point" />
           </div>
           <div class="count-box" style="margin-top: 20px">
             <view-title title="航线管理" />
@@ -45,9 +50,21 @@
           srcset=""
           @click="close"
         />
-        <iframe :src="iframeUrl" width="640" height="360" allowfullscreen allow="autoplay; fullscreen"></iframe>
+        <iframe
+          :src="iframeUrl"
+          width="640"
+          height="360"
+          allowfullscreen
+          allow="autoplay; fullscreen"
+        ></iframe>
         <!-- <video ref="hlsPlayer" controls style="width: 100%"></video> -->
       </div>
+
+      <addOrder
+        v-if="isShowOrder"
+        @cancel="cancel"
+        :data="orderList"
+      ></addOrder>
     </el-container>
   </el-scrollbar>
 </template>
@@ -66,20 +83,43 @@ import statisticsApi from "../api/statistics";
 import { iframeBlank } from "@/utils/index";
 import { ElTable } from "element-plus";
 import { Message } from "@/utils/message";
+import addOrder from "./components/addOrder.vue";
 import Hls from "hls.js";
 
 const menuData = ref({} as any);
 const hls = ref(null);
 const hlsPlayer = ref(null);
 const isShowVideo = ref(false);
+const token = sessionStorage.getItem("token");
+const isShowOrder = ref(false);
+const orderList = ref([]);
+const pointInfo = ref();
+
+function point(e) {
+  pointInfo.value = { ...e };
+}
+
+function order(val) {
+  statisticsApi
+    .getOrderList({ jobStatus: val }, { page: 1, pageSize: 50 })
+    .then((res) => {
+      isShowOrder.value = true;
+      orderList.value = res.rows;
+    });
+}
+
+function cancel() {
+  isShowOrder.value = false;
+}
 
 const getMenu = () => {
   statisticsApi.menuList({}).then((res) => {
     menuData.value = res;
   });
 };
-const currentDomain = window.location.origin+'/uav-admin';
-console.log("currentDomain", currentDomain);
+const currentDomain =
+  window.location.origin + "/uav-admin/#/jobOrderInfo?token=" + token;
+// const currentDomain = " http://localhost:3101/#/jobOrderInfo?token=" + token;
 
 function jump(path: string) {
   iframeBlank(path);
@@ -118,7 +158,7 @@ function shishi() {
   statisticsApi.getAnalysisTaskUrl({}).then((res) => {
     if (res) {
       isShowVideo.value = true;
-      iframeUrl.value = res+'&protocol=FLV&stretch=yes&iframe=yes';
+      iframeUrl.value = res + "&protocol=FLV&stretch=yes&iframe=yes";
       //   hls.value = new Hls({
       //     maxBufferLength: targetBuffer,
       //     maxBufferSize: Math.ceil(bitrate * 125 * targetBuffer),
@@ -165,7 +205,7 @@ onMounted(() => {
     position: absolute;
     right: 10px;
     top: 10px;
-    z-index: 99999;
+    z-index: 999;
   }
 }
 
@@ -192,17 +232,22 @@ onMounted(() => {
 
 .content {
   width: 100%;
+  position: relative;
   .lt,
   .rt {
     width: 460px;
     // width: 24vw;
     margin-top: 20px;
+    position: absolute;
   }
   .lt {
-    margin-left: 50px;
+    left: 50px;
+    z-index: 9;
+    // margin-left: 50px;
   }
   .rt {
-    margin-right: 50px;
+    right: 50px;
+    // margin-right: 50px;
   }
 
   .rt::-webkit-scrollbar {
