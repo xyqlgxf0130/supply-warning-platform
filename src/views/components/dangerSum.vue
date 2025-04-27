@@ -266,9 +266,9 @@ onUnmounted(() => {
 
     .dangerBottom {
       position: fixed;
-      left: calc(50% - 130px);
+      left: calc(50% - 54px);
       z-index: 9999;
-      bottom: 120px;
+      bottom: 126px;
       // position: absolute;
       // left: 90%;
       // top: 800px;
