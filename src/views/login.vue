@@ -27,6 +27,8 @@
                 placeholder="请输入登录密码"
                 v-model="form.password"
                 class="inputClass"
+                type="password"
+                show-password
               >
                 <template #prefix>
                   <img
