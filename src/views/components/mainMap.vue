@@ -28,8 +28,8 @@ const props = defineProps({
     default: {},
   },
 });
-let lat = 118.796877;
-let lng = 32.060255;
+let lat = 0;
+let lng = 0;
 const baseURL = import.meta.env.VITE_APP_API_Map_URL;
 const emit = defineEmits(["zuocang", "shishi"]);
 
@@ -48,11 +48,12 @@ function getRefrsh() {
   let TMAP_NORMAL_MAP = "";
   setTimeout(() => {
     let addr = JSON.parse(sessionStorage.getItem("addr"));
-    // let addr = [{ lng: 118.7, lat: 32.060255 }];
     // // 初始化地图实例
     const map = new T.Map("mapContainer", {
       projection: "EPSG:4326",
     });
+    console.log(lng, lat);
+
     map.centerAndZoom(new T.LngLat(lng, lat), 15);
     const baseLayer = new T.TileLayer();
     map.addLayer(baseLayer);
@@ -165,13 +166,14 @@ watch(
         lat = newValue.lat;
         lng = newValue.lng;
       } else {
-        lat = 118.796877;
-        lng = 32.060255;
+        lat = 32.060255;
+        lng = 118.796877;
       }
       getRefrsh();
     } else {
-      lat = 118.796877;
-      lng = 32.060255;
+      lat = 32.060255;
+      lng = 118.796877;
+      getRefrsh();
     }
   },
   { immediate: true, deep: true }
