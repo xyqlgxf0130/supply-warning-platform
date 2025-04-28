@@ -99,7 +99,15 @@ function getProds() {
     value.value = res[0].value;
     sessionStorage.setItem("value", value.value);
     sessionStorage.setItem("addr", JSON.stringify(addr));
-    emits("point", addr[0]);
+    if (addr[0]) {
+      emits("point", addr[0]);
+    } else {
+      let params = {
+        lat: 32.060255,
+        lng: 118.796877,
+      };
+      emits("point", params);
+    }
     getAsyncData(value.value);
   });
 }
