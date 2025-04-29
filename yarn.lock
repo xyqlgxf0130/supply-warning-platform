@@ -2380,7 +2380,7 @@ flatted@^3.2.9:
   resolved "https://registry.npmmirror.com/flatted/-/flatted-3.3.2.tgz"
   integrity sha512-AiwGJM8YcNOaobumgtng+6NHuOqC3A7MixFeDafM3X9cIUM+xUXoS5Vfgf+OihAYe20fxqNM9yPBXJzRtZ/4eA==
 
-flv.js@^1:
+flv.js@^1, flv.js@^1.6.2:
   version "1.6.2"
   resolved "https://registry.npmmirror.com/flv.js/-/flv.js-1.6.2.tgz"
   integrity sha512-xre4gUbX1MPtgQRKj2pxJENp/RnaHaxYvy3YToVVCrSmAWUu85b9mug6pTXF6zakUjNP2lFWZ1rkSX7gxhB/2A==
@@ -5781,6 +5781,11 @@ webpack@^5.0.0, webpack@^5.1.0, "webpack@4 || 5":
     terser-webpack-plugin "^5.3.10"
     watchpack "^2.4.1"
     webpack-sources "^3.2.3"
+
+webrtc-player@^1.0.3:
+  version "1.0.3"
+  resolved "https://registry.npmmirror.com/webrtc-player/-/webrtc-player-1.0.3.tgz"
+  integrity sha512-NXfNFDpulRUNclMRIigFCDhwlg1R5fvD2XteDa/4jtXnJ3tzMht3O6erCngKyGwReZXZIZjUcwBquvUhUcwQgQ==
 
 webwackify@0.1.6:
   version "0.1.6"

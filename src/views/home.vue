@@ -43,21 +43,29 @@
         />
       </el-footer>
 
-      <div v-show="isShowVideo" class="videoBox">
-        <img
-          src="../views/static/img/close.png"
-          alt=""
-          srcset=""
-          @click="close"
-        />
-        <iframe
-          :src="iframeUrl"
-          width="640"
-          height="360"
-          allowfullscreen
-          allow="autoplay; fullscreen"
-        ></iframe>
-        <!-- <video ref="hlsPlayer" controls style="width: 100%"></video> -->
+      <div
+        v-show="isShowVideo"
+        class="videoBox"
+        @mouseenter="isHovering = true"
+        @mouseleave="isHovering = false"
+      >
+        <video ref="hlsPlayer" controls class="video-js"></video>
+        <!-- 刷新按钮 -->
+        <el-icon
+          v-show="isHovering"
+          class="btn refreshBtn"
+          :size="iconSize"
+          @click="refreshStream"
+          ><Refresh
+        /></el-icon>
+        <!-- 关闭按钮 -->
+        <el-icon
+          v-show="isHovering"
+          class="btn closeBtn"
+          :size="iconSize"
+          @click="closePlayer"
+          ><Close
+        /></el-icon>
       </div>
 
       <addOrder
@@ -78,21 +86,28 @@ import dangerSum from "./components/dangerSum.vue";
 import lineManage from "./components/lineManage.vue";
 import deviceManage from "./components/deviceManage.vue";
 import mainMap from "./components/mainMap.vue";
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
 import statisticsApi from "../api/statistics";
 import { iframeBlank } from "@/utils/index";
 import { ElTable } from "element-plus";
 import { Message } from "@/utils/message";
 import addOrder from "./components/addOrder.vue";
 import Hls from "hls.js";
+import WebRTCPlayer from "webrtc-player";
+import { detectStreamType } from "@/utils/streamTypeDetector";
+import flvjs from "flv.js";
 
 const menuData = ref({} as any);
 const hls = ref(null);
 const hlsPlayer = ref(null);
 const isShowVideo = ref(false);
 const token = sessionStorage.getItem("token");
+const player = ref(null);
+const webrtcPlayer = ref(null); // WebRTC播放器实例
 const isShowOrder = ref(false);
 const orderList = ref([]);
+const isHovering = ref(false);
+const iconSize = ref(18);
 const pointInfo = ref();
 
 function point(e) {
@@ -137,20 +152,6 @@ function openDevice() {
     });
 }
 
-function close() {
-  isShowVideo.value = false;
-  if (hls.value) {
-    hls.value.destroy();
-    hls.value = null;
-  }
-  if (hlsPlayer.value) {
-    hlsPlayer.value.pause();
-    hlsPlayer.value.src = "";
-    hlsPlayer.value.removeAttribute("src");
-    hlsPlayer.value.load();
-  }
-}
-
 const bitrate = 5000; // 根据实际码率动态获取
 const targetBuffer = 60; // 目标缓冲秒数
 const iframeUrl = ref("");
@@ -158,7 +159,9 @@ function shishi() {
   statisticsApi.getAnalysisTaskUrl({}).then((res) => {
     if (res) {
       isShowVideo.value = true;
-      iframeUrl.value = res + "&protocol=FLV&stretch=yes&iframe=yes";
+      iframeUrl.value = res;
+      initPlayer(iframeUrl.value);
+      // iframeUrl.value = res + "&protocol=FLV&stretch=yes&iframe=yes";
       //   hls.value = new Hls({
       //     maxBufferLength: targetBuffer,
       //     maxBufferSize: Math.ceil(bitrate * 125 * targetBuffer),
@@ -186,9 +189,86 @@ function shishi() {
   });
 }
 
+async function initPlayer(videoUrl) {
+  let streamType = await detectStreamType(videoUrl);
+  if (streamType == "whep") {
+    webrtcFn(videoUrl);
+  } else {
+    flvFn(videoUrl);
+  }
+}
+
+function flvFn(flvUrl) {
+  if (flvjs.isSupported()) {
+    isShowVideo.value = true;
+    player.value = flvjs.createPlayer({
+      type: flvUrl.includes(".mp4") ? "mp4" : "flv", // 指定 FLV 格式
+      url: flvUrl,
+      isLive: flvUrl.includes(".mp4") ? false : true, // 声明是直播流
+    });
+    player.value.attachMediaElement(hlsPlayer.value!);
+    player.value.load();
+    player.value.play().catch((e) => console.error("播放失败:", e));
+  } else {
+    alert("浏览器不支持 flv.js");
+  }
+}
+// 初始化WebRTC连接
+const webrtcFn = async (url) => {
+  webrtcPlayer.value = new WebRTCPlayer({
+    url: url,
+    video: hlsPlayer.value,
+    // streamingMediaType: 'srs', //如果是srs需要加上这个参数
+    autoplay: true,
+    onPlay: (e) => {
+      console.log("开始播放", e);
+    },
+    onPause: (e) => {
+      console.log("暂停", e);
+    },
+  });
+};
+
+// 关闭播放器
+function closePlayer() {
+  if (player.value) {
+    player.value.pause();
+    player.value.unload();
+    player.value.detachMediaElement();
+    player.value.destroy();
+    player.value = null;
+  }
+  if (webrtcPlayer.value) {
+    webrtcPlayer.value.pause();
+    webrtcPlayer.value.destroy();
+    webrtcPlayer.value = null;
+  }
+  isShowVideo.value = false;
+}
+// 刷新视频流
+function refreshStream() {
+  if (!player.value) return;
+
+  // 记录当前播放时间（适用于非直播流）
+  const currentTime = hlsPlayer.value.currentTime;
+
+  // 重新加载播放器
+  closePlayer();
+  initPlayer(iframeUrl.value);
+
+  // 恢复播放进度（非直播流）
+  if (!player.value.isLive) {
+    hlsPlayer.value.currentTime = currentTime;
+  }
+}
+
 onMounted(() => {
   getMenu();
 });
+
+onUnmounted(() => {
+  closePlayer();
+}); // 组件卸载时释放资源
 </script>
 
 <style lang="less" scoped>
@@ -206,6 +286,26 @@ onMounted(() => {
     right: 10px;
     top: 10px;
     z-index: 999;
+  }
+
+  .btn {
+    position: absolute;
+    top: 10px;
+    z-index: 99999;
+    color: #fff;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 6px;
+    border-radius: 50%;
+  }
+  .closeBtn {
+    right: 10px;
+  }
+  .refreshBtn {
+    right: 50px;
+  }
+  .video-js {
+    width: 100%;
   }
 }
 

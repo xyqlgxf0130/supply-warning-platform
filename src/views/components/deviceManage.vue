@@ -91,10 +91,12 @@ function getProds() {
   statisticsApi.getParentsDevice({}).then((res) => {
     options.value = res;
     res.forEach((item) => {
-      addr.push({
-        lat: item.lat,
-        lng: item.lng,
-      });
+      if (item.lat && item.lng) {
+        addr.push({
+          lat: item.lat,
+          lng: item.lng,
+        });
+      }
     });
     value.value = res[0].value;
     sessionStorage.setItem("value", value.value);
