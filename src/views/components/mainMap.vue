@@ -1,6 +1,6 @@
 <template>
   <div class="map-box">
-    <div class="map-cont">
+    <div id="mainMap" class="map-cont">
       <div id="mapContainer" class="map"></div>
     </div>
 
@@ -42,6 +42,7 @@ function shishi() {
 }
 
 const mapInstance = ref(null);
+let map: any = null;
 
 function getRefrsh() {
   const T = (window as any).T;
@@ -49,7 +50,7 @@ function getRefrsh() {
   setTimeout(() => {
     let addr = JSON.parse(sessionStorage.getItem("addr"));
     // // 初始化地图实例
-    const map = new T.Map("mapContainer", {
+    map = new T.Map("mapContainer", {
       projection: "EPSG:4326",
     });
     console.log("lng", lng);
@@ -157,10 +158,30 @@ const mapInit = () => {
   mapObj.value.addLayer(offlineMapLayer);
 };
 
+async function destructionTMap() {
+  if (map) {
+    map = null;
+    // 直接将节点给删掉
+    const parentEl = document.getElementById("mainMap");
+    const cahildrenEl = document.getElementById("mapContainer");
+    if (cahildrenEl) parentEl.removeChild(cahildrenEl);
+    // 然后再手动将节点加进来
+    const newCahildrenEl = document.createElement("div");
+    newCahildrenEl.id = "mapContainer";
+    newCahildrenEl.style.cssText =
+      "height: 100%; width: 100%; position: relative; z-index: 1;" +
+      "filter: grayscale(60%) invert(88%) sepia(15%) hue-rotate(205deg)" +
+      "saturate(220%) contrast(1.3) brightness(0.85)" +
+      "drop-shadow(0 0 1px rgba(4, 27, 84, 0.4));";
+    parentEl.appendChild(newCahildrenEl);
+  }
+}
+
 watch(
   () => props.pointInfo,
   (newValue) => {
     if (newValue) {
+      destructionTMap();
       if (newValue.lat && newValue.lng) {
         lat = newValue.lat;
         lng = newValue.lng;
@@ -187,9 +208,6 @@ watch(
   position: relative;
 
   .map-cont {
-    // height: 800px;
-    // width: 780px;
-    // margin: 0 auto;
     width: 100%;
     height: 100%;
 
@@ -203,7 +221,7 @@ watch(
   }
 
   .bottom {
-    // z-index: 99;
+    z-index: 5;
     position: absolute;
     bottom: 140px;
     display: flex;

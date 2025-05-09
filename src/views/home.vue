@@ -156,7 +156,8 @@ const bitrate = 5000; // 根据实际码率动态获取
 const targetBuffer = 60; // 目标缓冲秒数
 const iframeUrl = ref("");
 function shishi() {
-  statisticsApi.getAnalysisTaskUrl({}).then((res) => {
+  let parentsSn = sessionStorage.getItem("value");
+  statisticsApi.getAnalysisTaskUrl({ parentsSn: parentsSn }).then((res) => {
     if (res) {
       isShowVideo.value = true;
       iframeUrl.value = res;
@@ -328,6 +329,7 @@ onUnmounted(() => {
   height: 130px;
   position: absolute;
   bottom: 0;
+  z-index: 5;
 }
 
 .content {
@@ -335,6 +337,7 @@ onUnmounted(() => {
   position: relative;
   .lt,
   .rt {
+    z-index: 5;
     width: 460px;
     // width: 24vw;
     margin-top: 20px;
