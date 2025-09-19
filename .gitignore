@@ -5,5 +5,4 @@ dist-ssr
 *.local
 /propay-admin
 /vite.config.ts
-/.env.development
 /components.d.ts

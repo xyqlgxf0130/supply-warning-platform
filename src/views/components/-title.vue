@@ -1,7 +1,6 @@
 <template>
   <div class="title">
     <img src="../static/img/title-bg.png" alt="" class="img-line" />
-
     <span>{{ title }}</span>
   </div>
 </template>
@@ -33,13 +32,12 @@ const props = defineProps({
 }
 .title .img-line {
   position: absolute;
-  bottom: -8px;
   width: 100%;
 }
 .title span {
   position: absolute;
   left: 30px;
-  top: 15px;
+  top: 7px;
   font-family: MicrosoftYaHei;
   font-size: 18px;
   font-style: normal;

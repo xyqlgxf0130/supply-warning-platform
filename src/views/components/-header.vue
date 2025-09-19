@@ -18,12 +18,16 @@
       </el-dropdown>
       <span class="user-name">用户名</span>
     </div>
+    <div class="left">
+      <div class="left1">系统管理</div>
+      <div class="left2" @click="goEvent">事件列表</div>
+    </div>
     <div class="right">
       <div>{{ currentDate }}</div>
       <div>{{ currentTime }}</div>
       <div>{{ currentWeek }}</div>
     </div>
-    <div class="header-title">{{ screenTitle }}</div>
+    <div class="header-title">沃银平安交通AI感知与防控平台</div>
 
     <div class="loginContain" v-if="isShow">
       <div class="userTitle">修改密码</div>
@@ -108,15 +112,7 @@ const pwdRules = reactive({
   newPassword1: [{ required: true, validator: validPwd, trigger: "blur" }],
 });
 
-const screenTitle = ref("");
-const getScreenName = () => {
-  statisticsApi.getBaseList({ keys: "dataScreenTitle" }).then((res) => {
-    screenTitle.value = res.dataScreenTitle;
-  });
-};
-
 onMounted(() => {
-  getScreenName();
   // 获取当前日期和时间
   const updateDateTime = () => {
     const now = new Date();
@@ -195,6 +191,10 @@ function passwdEnc(pwd: string, loginName: string) {
   return pwdEnc;
 }
 
+function goEvent() {
+  router.push("/event");
+}
+
 // 在组件卸载时清除计时器
 onUnmounted(() => {
   clearInterval(intervalId);
@@ -261,11 +261,43 @@ onUnmounted(() => {
     padding-top: 10px;
   }
 
+  .left {
+    position: absolute;
+    left: 206px;
+    top: 58px;
+    display: flex;
+    align-items: center;
+    font-family: PingFangSC, PingFang SC;
+    font-weight: 400;
+    font-size: 18px;
+    color: #ffffff;
+    line-height: 24px;
+
+    .left1 {
+      text-align: center;
+      background-image: url("../static/img/left1.png");
+      background-size: 100% 100%;
+      width: 142px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+    .left2 {
+      text-align: center;
+      margin-left: 25px;
+      background-image: url("../static/img/left2.png");
+      background-size: 100% 100%;
+      width: 142px;
+      height: 30px;
+      cursor: pointer;
+    }
+  }
+
   .right {
     width: 348px;
     position: absolute;
     right: 184px;
-    top: 52px;
+    top: 50px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
