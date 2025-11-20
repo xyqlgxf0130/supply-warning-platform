@@ -7,7 +7,8 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, defineProps, watch } from "vue";
+import { ref, defineProps, watch, createVNode, render } from "vue";
+import EventInfoComponent from "./EventInfoComponent.vue";
 
 const props = defineProps({
   pointInfo: {
@@ -30,26 +31,31 @@ function getRefrsh() {
         lat: 32.060255,
         lng: 118.796877,
         type: "primary",
+        name: "1",
       },
       {
         lat: 32.080255,
         lng: 118.796877,
         type: "primary",
+        name: "2",
       },
       {
         lat: 32.040255,
         lng: 118.796877,
         type: "primary",
+        name: "3",
       },
       {
         lat: 32.060455,
         lng: 118.822877,
         type: "danger",
+        name: "4",
       },
       {
         lat: 32.040455,
         lng: 118.822877,
         type: "danger",
+        name: "5",
       },
     ];
     // // 初始化地图实例
@@ -70,11 +76,8 @@ function getRefrsh() {
     map.addControl(mapTypeControl);
 
     addr.forEach((item) => {
-      let point = "";
-      let icon = "";
-
-      point = new T.LngLat(item?.lng, item?.lat);
-      icon = new T.Icon({
+      let point = new T.LngLat(item?.lng, item?.lat);
+      let icon = new T.Icon({
         iconUrl:
           item.type == "danger"
             ? "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAABeCAMAAABIHocRAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAMAUExURUdwTMAAAM8AAMAAANEAAMUAAMAAAP8QEMcAANgAAL0BAb4AAL8AAL0AAMYAAMcGBrwAALwAAL4AAL0AAL0BAcoMDNASErwAALsAAP9lZbsAALsAALsAALsAAL0AALsAALsAALwAAOc4OLsAAP9hYbsAALsAALsAALsAALwAAOMZGftycsoVFeMcHPdzc+o4OOAUFOxWVrsAAM8MDOEgIPh3d70AAPVvb+AVFe5YWLsAANwYGLsAALsAAOAdHb4AAO5PT/qFhd8VFfdzc98UFN8UFPRoaOQqKuYiIulJSf2GhvFkZOUtLetKSv+amt8TE+EcHOpAQOEuLvl+ft8WFu9VVeU8PPh+fvZ0dOk8POUtLfqFhd4TE/JiYvFcXOMkJPVoaN8WFuk/P/FfX/6VldsSEtwaGuM+Pvd3d/2Hh+9VVd8fH/6Xl/FaWulAQO1MTOpcXPNqavRubvuKiu9lZe1NTeEeHuA3N+lBQdwYGOIjI+tJSedERPuJiepGRts0NN8gIOYuLv2Pj/Vzc/Nzc+c4ONstLeUwMPd8fPFeXuk8POtMTPuLi88mJv+dnfmDg+1UVPmFhec0NPVubuUyMtMMDPd4eOFOTvl+fskMDM0KCs0gIPVoaPd4eP+Xl98UFP+Vle9aWskMDOtGRuU8POUyMv9+fulEROtsbPFiYuk6OvFgYP+Tk/mJifFoaN8UFO1OTu5SUuk+PutGRu9YWOxKSutISO1QUPBaWvFgYOlAQOc4OPNoaPFiYuc2Nuc0NPVwcPFeXuUuLvNqauMoKPNmZvd2dutERO9UVO9WVvZycuMkJOUwMPd6evVubuk8PPd4ePmBgeMmJulCQuEgIO1MTOc6OuEeHuUsLPFcXN8YGPuHh+UyMuMqKuEcHPl+fvmDg/qFhfVsbN8WFuEiIvFkZPuJieEaGvNkZPNsbPh8fOUqKucyMu5UVO9cXPV0dOtMTPuLi/l8fPd0dPyNjf2Rkf2Pj+MiIt8aGupEROtCQuk6Ov6Wlv2Tk+c8PPd+fidICMcAAACvdFJOUwAQChQGCBcCBAYaIAwkEg5QPi9JHR8MYTgJl3RviCldgDMsqwRnnpBCVzMVzR8lGNfpsjj5kyziiV+5ZKZ8SzZF+flbxKbjghBBPtj+8/1s+5zt7ujRSNF1Yb3yvrTzm0JQ1ZlXPlbv4C/LzN189rdRzfHNaMGjaoHb1dzsvaU86PXH9cznje/3/d/9661isamvdIHTUPFWo49sxXSvoa/R163NtcESUj7naN9K28FQM7AcAAAI0klEQVRYCZWXeVATWR7HO4QECSQBwhCQw8ghMLoqLorHIMrMrFOKuh7jMercp3M7p1NzOdfKuru1987UzOw5e8xeDQST4QrIVYUEl6uAgsTCSkJVqIKQKrBIlcL+fu91pzvaHUP/AS+d9+nv+73+/n6/F4YJc+14440dYb4O99Urp6utMxf/8vdwc6S/y93yp9ougC3mwOPHY6TnyNxNe/1f09O1U9VVMxfNgYH6H/8zTWbi7bfTvvq2o46DLeaB+pqhhk9/mXL7PIk7f/vVmbaOprpL33VxyvU1Cw02x492PSAxOfTW6o1nWtoaAZ7+jiwbYkblZkdr67nP1oXOveXT2o0f+y57vRTumrJWwYYN1C8QuKK9v/iR790CCB+f+/z8ZI+v5Yq30YPKHIzKNlAecfb3D/7wzWxhvmj03C/6Fid7faDMLZvCsNlUeaS9v3tweH70D3eLIDrc/d7E+PhiT2+nrwVgT9MlkfICVeZgF3vyqRD83x/5/dfG+xYXEb5C4VpRzLZme6uzvd/tBmUX62Lv287jMU/+ce767ATCkyJlDg4M1FBlhAevzo+y5Fr/NOK5P3vhxs256/6JMYB7en2XYdkdnjpcNlrbgnADKo+0d7shZpeLwC52/bZlzO/37dt3g1cOwhAzWLt6ZobAEDMuG+CrPAxPKH+fefInH90A2E+WjTC8KaIMHrFWobXJsmnMwrJd5acP3cswr42deO26APuucMtGWLxsVB7mYy4+faLvKAS9+1rf4vmj/jHcMKpMrI3LJklFrW0f4ZcNCy7ec3588fxu3DIwR0/vx8/upHBLC102WHuKZiRY2+bgY4Y3VbyHTP0aWWYtmBK9UdKD/0nMmFR02TQvAAZ3kmU7S9BNMHMtgZmN4Epg2jp+4Osl1uaTihQS8bKHbSUTO8FLEN5GyjKrf+vjTFn5rRcNxsNczCSpULn+WeIGZM+s5mDmWCdG6vFUQvko6uAyUpzOZNmWQxOcDUHrGM8yaSU0GyqJM/ZWkowk8EVahZoddushakKU9bWUiIravShMchiMccGydwoNxtcC3O3aE7PURpi0sEzwh3C9Cn5GSxJjwA6/VFXLLRvSecGz8/qsfww2mcp6G18NKcaPtqEwVmqoPIEAOHLIzFk70DhL3culO0b4qCCLo1OYSLwvQMxmc5xbgLy40DJHUu5aUBYCPBXKMmthq0UZ3NDgsNudTlvnzZtzEC2m6yI6CdwAb4Xzh/CIJ7iIg7XWjtl/Y27O7x/jnAtm8LZ5PHVPCBQ3Wv0wCmMCE0s12yuczm43yu6EzEFZNCG+k4eD/hAe8mJtlxX9SNqLw9HqdELZmZ3gKwz1Le7MiwITHKUV4YslyQ9Z5Khwtrvdg0E7YprTolok8kcQZrYEhaHqwG5BsZznkpxEy1W2LQIhGsU8eIETBjfS3J8PviASLXbOB0P8IeA7sJVDfyDlDiMenqfFGNOVFtSp6h3C/NDRy5j6C9ASHZCApMKTLIDOBy8I7V5tfTmUEH3KpsI2WiqHoT1g6xJkp6wXpPscecYB7MW05uCiR124UygL0ZIsOyCSunW47iVRd7g6OsqCLH1BJN9m9kr4Q3jG27ww6aYsyzcALrnfFmZKjNI+JYvmOgvLimUt5ncl/SE85riNnAG6ucbCvyBawY8L8yRHub+m5R0aC7bDS+REhfliHhh4PFcSEd08QlIRtxpbKZ4PuKNczcIR0TSZ4UMjpDVAX4ELN7mKptr/vpEBxLezqTFpDyeyUNTwUJMt42oxHPMI9CQ8euBFZOkx7kAELMOsK3bzbZglDZqcpc6tiwiO2RUUZklFQ9fZdolXF2ac8iF/5mHhCEfdfjAtImGGidnGRcyykKG0R74VRiz0q9z1ZLfgD3cqGHnnjv4QnrCdh/HgCJZzBk98whz50UmOJsfd9v6H5GdKfHM3B5NK2O++/aArwQi37qc0Pce8KdyPaKQpJzQ5rRbLn+9lnrWZwOTUt1lmivxt/WGkoQwOH9bLz5L7Zj/CWFD2y80Ic3/ZWYCvjrrWL8EfwuMeAxhq0WPCnaWMiFPuWwohmvt9LAhL9IeAg1PuFz4tcXRXefldS0RE0zcv3R+EjsFL8QD5J3pcBENElgUv/BQBRKdQMlqlioJLpYqGp0SKEzRaFaVXKHTZ2TqFQh+FfCQ4QWNV8QqdWvPBz7v2vv+BRq1TxKti74wHUaUm+cipyump6hnzN9uTNco74xyqVyg1cb/7b2NTXe2U9SK0qb8+HQe4Pqw6stGwYEC3fOK70uapq61GeKi5+fltiMdD7DBJcuMJq1eok18/Otnp8zY2XQJlSwAOdRUV/e9si1ODONJSML5ZVbxOfew/Y32LvZfhBAWHRTxBDznsTvfw6Nn9Gl28CvdNggY4NkXxjxfm/GN9k52XvR0cDG3O7uwenGfZw08pUmJlYBDWK5Nfec9/rW+yF34rNU1DzJZAzRAcn0GZPfkbjVKP0lLKy6KjFOq4TalvfTLeA3AHwjOWgYUGR2u7e/D5jNRNEHYURC0Npyg02pWJCcbP9nTysDkAcIXz7BfGhMQkrUaRIgmTkHUAFyQY0zN/WuRtrJuG3xygbHN8+GdTujGhYKVWo5MOOgiDcrop/54vi+BHmnXGXD908Mt78jMBRmUZmAGHYMxJiYYVGaX5q3K2rnm3C+CDa7bmrMovzSg0JCaFi5nsdlYZrDvDBPSGrWueeWbN1g3AmjJg1WVZyfK7De85XqeB7TYAXZq5fFVOzoYNOTmrlmeWZhgLC2CzwSVy7xmdDS9am5QK2nnppsz85XDlZ5rS81YkFKRCxCAs40/Mi9goSAvtprJEQyHg6SaTqbQ0I89YaCgoA12lIgqFpd4zAzDQeqU6DsQTDQmFRmNennHFigRDIsjGqZV6YKXdCbZBmsvJLMALDAlwGQoAzeIzUpZFWsC1WStXpsJVlrRJK0Il18z5leCxUVAR1MlxWm1WllYbl6yOoApRnuAqLChKtQYutVK+/v0fV4AvS2ZIcu0AAAAASUVORK5CYII="
@@ -84,18 +87,30 @@ function getRefrsh() {
       });
 
       const marker = new T.Marker(point, { icon });
+      // const infoWindow = createInfoWindow(item);
+      // marker.addEventListener("click", function () {
+      //   marker.openInfoWindow(infoWindow);
+      // });
       map.addOverLay(marker);
-      // 添加标记的标签
-      const label = new T.Label({
-        position: new T.LngLat(item.lng, item.lat),
-        offset: new T.Point(0, -20), // 标签偏移量，避免与标记重叠
-      });
-      map.addOverLay(label);
     });
     // 保存实例
     mapInstance.value = map;
   }, 500);
 }
+
+const createInfoWindow = (eventData) => {
+  const container = document.createElement("div");
+  const vnode = createVNode(EventInfoComponent, {
+    eventName: eventData.name,
+    lng: eventData.lng,
+    lat: eventData.lat,
+    eventType: eventData.type,
+  });
+
+  render(vnode, container);
+  //@ts-ignore
+  return new T.InfoWindow(container.innerHTML);
+};
 
 async function destructionTMap() {
   if (map) {

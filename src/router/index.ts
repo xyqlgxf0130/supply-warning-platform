@@ -3,10 +3,18 @@ import { createRouter, createWebHashHistory, Router, RouteRecordRaw } from 'vue-
 // 路由信息
 export const routes: Array<RouteRecordRaw & { hidden?: boolean; showItem?: boolean; title?: string }> = [
   {
-    path: "/",
+    path: "/login",
     children: [
       {
-        path: '/',
+        path: '/login',
+        name: 'login',
+        meta: {
+          title: '登录'
+        },
+        component: () => import('@/views/login.vue'),
+      },
+      {
+        path: '/home',
         name: 'home',
         meta: {
           title: '首页'

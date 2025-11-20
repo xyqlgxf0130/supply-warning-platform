@@ -41,10 +41,31 @@ import trafficEvent from "./components/trafficEvent.vue";
 import bodyBox from "./components/bodyBox.vue";
 import actItem from "./components/actItem.vue";
 import { onMounted, ref } from "vue";
+import AsyncEventSource from "./EventSource";
 
 const isShow = ref(false);
 
-onMounted(() => {});
+onMounted(() => {
+  new AsyncEventSource(setData); // 实例化通讯SSE
+});
+
+const setData = (data: { type: string; msg: any }) => {
+  if (["businessData", "incomeEcc", "incomeEbc"].includes(data.type)) {
+    for (let key in data.msg) {
+      // statisticData.value[key] = data.msg[key]
+    }
+    return false;
+  }
+
+  switch (data.type) {
+    case "userData":
+      // userNumRef.value.setUserNum(data.msg.countToday)
+      break;
+    case "chargerData":
+      // chargeRealRef.value.pushSetData(data.msg)
+      break;
+  }
+};
 
 function see() {
   isShow.value = true;

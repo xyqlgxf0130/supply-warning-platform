@@ -56,7 +56,7 @@ service.interceptors.response.use(
         break
       case '200': // 无权限
         errMessage = '账号登录失效请重新登录'
-        router.replace('/')
+        router.replace('/login')
         break
       default:
         errMessage = message

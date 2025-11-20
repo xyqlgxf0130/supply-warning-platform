@@ -9,7 +9,7 @@ router.beforeEach((to, from, next) => {
     if (token) {
         // 1. 用户已登录，则不允许进入login
         if (to.path === '/login') {
-            next('/')
+            next('/home')
         } else {
             next()
         }

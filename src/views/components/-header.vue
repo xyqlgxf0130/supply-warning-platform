@@ -19,9 +19,13 @@
       <span class="user-name">用户名</span>
     </div>
     <div class="left">
-      <div class="left1">系统管理</div>
-      <div class="left2" @click="goEvent">事件列表</div>
+      <div class="left1" @click="btnClick('system')">系统管理</div>
+      <div class="left1" @click="btnClick('event')">事件列表</div>
     </div>
+    <!-- <div class="left" v-else-if="(btnIdx = 'event')">
+      <div class="left1" @click="btnClick('system')">系统管理</div>
+      <div class="left1 pic" @click="btnClick('event')">事件列表</div>
+    </div> -->
     <div class="right">
       <div>{{ currentDate }}</div>
       <div>{{ currentTime }}</div>
@@ -88,6 +92,7 @@ import { Md5 } from "ts-md5";
 import jsSha256 from "js-sha256";
 import statisticsApi from "../../api/statistics";
 import { Message } from "@/utils/message";
+import { nextTick } from "process";
 
 const currentDate = ref("");
 const currentTime = ref("");
@@ -111,6 +116,7 @@ const pwdRules = reactive({
   newPassword: [{ required: true, validator: validPwd, trigger: "blur" }],
   newPassword1: [{ required: true, validator: validPwd, trigger: "blur" }],
 });
+const btnIdx = ref("system");
 
 onMounted(() => {
   // 获取当前日期和时间
@@ -155,7 +161,7 @@ onMounted(() => {
 
 const userOut = () => {
   sessionStorage.clear();
-  router.replace("/");
+  router.replace("/login");
 };
 
 const isShow = ref(false);
@@ -173,7 +179,7 @@ async function handleOk(formEl: FormInstance | undefined) {
       let newPassword = passwdEnc(values.newPassword, loginName);
       statisticsApi.editPwd({ oldPassword, newPassword }).then((res) => {
         Message.success("修改成功");
-        router.replace("/");
+        router.replace("/login");
       });
     }
   });
@@ -191,8 +197,13 @@ function passwdEnc(pwd: string, loginName: string) {
   return pwdEnc;
 }
 
-function goEvent() {
-  router.push("/event");
+function btnClick(val) {
+  btnIdx.value = val;
+  if (val == "system") {
+    router.push("/home");
+  } else {
+    router.push("/event");
+  }
 }
 
 // 在组件卸载时清除计时器
@@ -282,15 +293,20 @@ onUnmounted(() => {
       cursor: pointer;
     }
 
-    .left2 {
-      text-align: center;
-      margin-left: 25px;
+    .pic {
       background-image: url("../static/img/left2.png");
       background-size: 100% 100%;
-      width: 142px;
-      height: 30px;
-      cursor: pointer;
     }
+
+    // .left2 {
+    //   text-align: center;
+    //   margin-left: 25px;
+    //   background-image: url("../static/img/left2.png");
+    //   background-size: 100% 100%;
+    //   width: 142px;
+    //   height: 30px;
+    //   cursor: pointer;
+    // }
   }
 
   .right {
