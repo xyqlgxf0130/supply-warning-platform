@@ -51,7 +51,7 @@
           <el-row :gutter="10" v-if="list.length">
             <el-col :span="12">
               <div class="title">
-                <img src="./static/img/bodybg.png" alt="" class="img-line" />
+                <img src="./static/img/titleBg.png" alt="" class="img-line" />
                 <span>{{ leftItem?.cameraName || 'XXX摄像头' }}</span>
               </div>
               <div class="lBody" v-if="leftItem">

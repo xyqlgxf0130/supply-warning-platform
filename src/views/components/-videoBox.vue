@@ -3,7 +3,7 @@
     <!-- 当list只有1个数据时，显示contain1 -->
     <div class="contain1" v-if="list.length === 1">
       <div class="title1">
-        <img src="../static/img/bodybg.png" alt="" class="img-line1" />
+        <img src="../static/img/titleBg.png" alt="" class="img-line1" />
         <span>{{ list[0]?.cameraName }} {{ list[0]?.startTime }}</span>
       </div>
       <div class="body1">
@@ -25,7 +25,7 @@
     <!-- 当list有2个及以上数据时，显示contain2，只取前两个 -->
     <div class="contain2" v-for="(item, index) in displayList" :key="index" v-else-if="list.length >= 2">
       <div class="title2">
-        <img src="../static/img/bodybg.png" alt="" class="img-line2" />
+        <img src="../static/img/titleBg.png" alt="" class="img-line2" />
         <span>{{ item?.cameraName }} {{ item?.startTime }}</span>
       </div>
       <div class="body2">
@@ -60,6 +60,8 @@ const props = defineProps({
   // },
 });
 const list = ref([])
+console.log('123');
+
 
 // 处理状态
 function submit(val, status) {
