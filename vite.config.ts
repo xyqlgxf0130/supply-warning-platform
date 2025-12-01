@@ -43,7 +43,7 @@ export default defineConfig({
 		}
 	},
 	build: {
-		outDir: "drone-data-screen",
+		outDir: "traffic-AI-platform",
 		rollupOptions: {
 			output: {
 				//解决打包时Some chunks are larger警告
