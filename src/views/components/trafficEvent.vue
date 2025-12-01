@@ -1,35 +1,26 @@
 <template>
   <div class="contain">
-    <div class="searchBox">
-      <el-input
-        class="custom-input"
-        v-model="searchValue"
-        :style="{ '--border-color': '#0d58ec' }"
-      ></el-input>
+    <div class="searchBox" @click.stop>
+      <el-input class="custom-input" v-model="searchValue" :style="{ '--border-color': '#0d58ec' }"></el-input>
       <img src="../static/img/search.png" alt="" srcset="" class="pic" />
     </div>
-    <view-title title="当日统计" />
+    <view-title title="交通事件" />
     <div class="body">
       <div class="dailyBox">
-        <div
-          class="dailyItem"
-          v-for="(item, index) in 20"
-          :key="index"
-          @click="see(item)"
-        >
-          <img src="../static/img/bg.png" alt="" srcset="" />
+        <div class="dailyItem" v-for="(item, index) in list" :key="index" @click="see(item)">
+          <img :src="item.pic" alt="" srcset="" />
           <div class="dailyItemRight">
             <div style="display: flex; align-items: center">
               <div class="left">事件类型</div>
-              <div class="right">交通事故</div>
+              <div class="right">{{ item.alarmName }}</div>
             </div>
             <div style="display: flex; align-items: center; margin: 10px 0">
               <div class="left">时间</div>
-              <div class="right">2025.09.10 21:20:34</div>
+              <div class="right">{{ item.startTime }}</div>
             </div>
             <div style="display: flex; align-items: center">
               <div class="left">相机名称</div>
-              <div class="right">xxx相机</div>
+              <div class="right">{{ item.cameraName }}</div>
             </div>
           </div>
         </div>
@@ -39,16 +30,43 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import viewTitle from "./-title.vue";
+import statisticsApi from "@/api/statistics";
 
 const searchValue = ref("");
+const list = ref([])
 
 const emit = defineEmits(["see"]);
 function see(val) {
-  emit("see");
+  emit("see", val);
 }
+
+function getInfo() {
+  statisticsApi.alarmList({}).then(res => {
+    list.value = res.map(item => {
+      if (item.imgAddress) {
+        try {
+          const data = JSON.parse(item.imgAddress);
+          return { ...item, pic: Array.isArray(data) ? data[0] : data };
+        } catch (e) {
+          return { ...item, pic: null };
+        }
+      }
+      return { ...item, pic: null };
+    });
+  })
+}
+
+onMounted(() => {
+  getInfo()
+})
+
+defineExpose({
+  getInfo,
+});
 </script>
+
 
 <style scoped>
 ::v-deep .el-input__inner {
@@ -59,6 +77,7 @@ function see(val) {
   box-shadow: 0 0 0 1px var(--border-color) inset;
   background-color: #0b1a30;
 }
+
 .custom-input :deep(.el-input__wrapper) {
   box-shadow: 0 0 0 1px var(--border-color) inset;
   color: #fff;
@@ -89,12 +108,9 @@ function see(val) {
     height: 740px;
     background: rgba(23, 39, 66, 0.5);
     border: 1px solid;
-    border-image: linear-gradient(
-        180deg,
+    border-image: linear-gradient(180deg,
         rgba(255, 255, 255, 0),
-        rgba(73, 123, 207, 1)
-      )
-      1 1;
+        rgba(73, 123, 207, 1)) 1 1;
 
     .dailyBox {
       height: 100%;
@@ -132,16 +148,16 @@ function see(val) {
         }
 
         .right {
-          overflow: auto;
           margin-left: 17px;
-          font-family: MicrosoftYaHei, MicrosoftYaHei;
+          font-family: MicrosoftYaHei;
           font-weight: bold;
           font-size: 14px;
           color: #ffffff;
-        }
-
-        .right::-webkit-scrollbar {
-          display: none;
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+          display: block;
+          width: 140px;
         }
       }
     }

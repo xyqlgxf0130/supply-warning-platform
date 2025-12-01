@@ -1,9 +1,10 @@
 <template>
   <div>
-    <!-- <div class="contain1">
+    <!-- 当list只有1个数据时，显示contain1 -->
+    <div class="contain1" v-if="list.length === 1">
       <div class="title1">
         <img src="../static/img/bodybg.png" alt="" class="img-line1" />
-        <span>XXX摄像头 2025-08-23 12:20:45</span>
+        <span>{{ list[0]?.cameraName }} {{ list[0]?.startTime }}</span>
       </div>
       <div class="body1">
         <div class="btop1"></div>
@@ -13,27 +14,28 @@
         </div>
       </div>
       <div class="buttons1">
-        <div class="left1" @click="go">苏A1GH1Z0</div>
+        <div class="left1"></div>
         <div class="right1">
-          <div class="btn1">误报</div>
-          <div class="btn1">确认</div>
+          <div class="btn1" @click="submit(list[0]?.alarmId, '2')">误报</div>
+          <div class="btn1" @click="submit(list[0]?.alarmId, '1')">确认</div>
           <img src="../static/img/more.png" alt="" srcset="" class="pic1" />
         </div>
       </div>
-    </div> -->
-    <div class="contain2" v-for="(item, index) in 2" :key="index">
+    </div>
+    <!-- 当list有2个及以上数据时，显示contain2，只取前两个 -->
+    <div class="contain2" v-for="(item, index) in displayList" :key="index" v-else-if="list.length >= 2">
       <div class="title2">
         <img src="../static/img/bodybg.png" alt="" class="img-line2" />
-        <span>XXX摄像头 2025-08-23 12:20:45</span>
+        <span>{{ item?.cameraName }} {{ item?.startTime }}</span>
       </div>
       <div class="body2">
         <div class="bLeft2">
           <div class="leftVideo"></div>
           <div class="buttons2">
-            <div class="left2" @click="go">苏A1GH1Z0</div>
+            <div class="left2"></div>
             <div class="right2">
-              <div class="btn2">误报</div>
-              <div class="btn2">确认</div>
+              <div class="btn2" @click="submit(item?.alarmId, '2')">误报</div>
+              <div class="btn2" @click="submit(item?.alarmId, '1')">确认</div>
               <img src="../static/img/more.png" alt="" srcset="" class="pic2" />
             </div>
           </div>
@@ -47,7 +49,9 @@
   </div>
 </template>
 <script lang="ts" setup>
-import { defineProps } from "vue";
+import { defineProps, onMounted, ref, computed } from "vue";
+import statisticsApi from "@/api/statistics";
+import { ElLoading, ElMessage, ElMessageBox } from 'element-plus'
 
 const props = defineProps({
   // title: {
@@ -55,10 +59,44 @@ const props = defineProps({
   //   default: "标题",
   // },
 });
+const list = ref([])
 
-function go() {
-  console.log("1231313");
+// 处理状态
+function submit(val, status) {
+  statisticsApi.confirmStatus({ alarmId: val, confirmMethod: status }).then(res => {
+    ElMessage.success("处理成功")
+    getInfo()
+  })
 }
+
+// 计算属性：当list有2个及以上数据时，只取前两个
+const displayList = computed(() => {
+  if (list.value.length >= 2) {
+    return list.value.slice(0, 2);
+  }
+  return [];
+});
+
+function getInfo() {
+  statisticsApi.alarmList({}).then(res => {
+    list.value = res.map(item => {
+      if (item.imgAddress) {
+        try {
+          const data = JSON.parse(item.imgAddress);
+          return { ...item, pic: Array.isArray(data) ? data[0] : data };
+        } catch (e) {
+          return { ...item, pic: null };
+        }
+      }
+      return { ...item, pic: null };
+    });
+  })
+}
+
+onMounted(() => {
+  getInfo()
+})
+
 </script>
 <style lang="less" scoped>
 .contain1 {
@@ -77,11 +115,13 @@ function go() {
     -ms-flex-align: center;
     align-items: center;
   }
+
   .title1 .img-line1 {
     position: absolute;
     bottom: -8px;
     width: 100%;
   }
+
   .title1 span {
     position: absolute;
     left: 30px;
@@ -90,20 +130,19 @@ function go() {
     font-size: 18px;
     font-style: normal;
     background: linear-gradient(to bottom, #eeeeee 0%, #a6e1fe 100%);
-    -webkit-background-clip: text; /* 仅对文本应用背景 */
-    -webkit-text-fill-color: transparent; /* 使文本颜色透明 */
+    -webkit-background-clip: text;
+    /* 仅对文本应用背景 */
+    -webkit-text-fill-color: transparent;
+    /* 使文本颜色透明 */
   }
 
   .body1 {
     height: 760px;
     background: rgba(23, 39, 66, 0.5);
     border: 1px solid;
-    border-image: linear-gradient(
-        180deg,
+    border-image: linear-gradient(180deg,
         rgba(255, 255, 255, 0),
-        rgba(73, 123, 207, 1)
-      )
-      1 1;
+        rgba(73, 123, 207, 1)) 1 1;
 
     .btop1 {
       height: 55%;
@@ -137,7 +176,6 @@ function go() {
       margin-left: 10px;
       width: 100px;
       height: 40px;
-      background: #0d58ec;
       border-radius: 4px;
       font-family: MicrosoftYaHei;
       font-size: 14px;
@@ -193,11 +231,13 @@ function go() {
     -ms-flex-align: center;
     align-items: center;
   }
+
   .title2 .img-line2 {
     position: absolute;
     bottom: -8px;
     width: 100%;
   }
+
   .title2 span {
     position: absolute;
     left: 30px;
@@ -206,20 +246,19 @@ function go() {
     font-size: 18px;
     font-style: normal;
     background: linear-gradient(to bottom, #eeeeee 0%, #a6e1fe 100%);
-    -webkit-background-clip: text; /* 仅对文本应用背景 */
-    -webkit-text-fill-color: transparent; /* 使文本颜色透明 */
+    -webkit-background-clip: text;
+    /* 仅对文本应用背景 */
+    -webkit-text-fill-color: transparent;
+    /* 使文本颜色透明 */
   }
 
   .body2 {
     height: 389px;
     background: rgba(23, 39, 66, 0.5);
     border: 1px solid;
-    border-image: linear-gradient(
-        180deg,
+    border-image: linear-gradient(180deg,
         rgba(255, 255, 255, 0),
-        rgba(73, 123, 207, 1)
-      )
-      1 1;
+        rgba(73, 123, 207, 1)) 1 1;
     display: flex;
 
     .bLeft2 {
@@ -241,7 +280,6 @@ function go() {
           margin-left: 10px;
           width: 100px;
           height: 40px;
-          background: #0d58ec;
           border-radius: 4px;
           font-family: MicrosoftYaHei;
           font-size: 14px;

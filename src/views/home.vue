@@ -1,7 +1,9 @@
 <template>
   <el-scrollbar height="100vh">
     <el-container class="page-body">
-      <el-header class="head-row"> <myHeader /> </el-header>
+      <el-header class="head-row">
+        <myHeader />
+      </el-header>
       <el-container class="content">
         <el-aside class="lt">
           <div class="count-box">
@@ -22,11 +24,11 @@
         </el-main>
         <el-aside class="rt">
           <div class="count-box">
-            <traffic-event @click="see"></traffic-event>
+            <traffic-event @see="see" ref="trafficRef"></traffic-event>
           </div>
         </el-aside>
       </el-container>
-      <actItem v-if="isShow" @close="close"></actItem>
+      <actItem v-if="isShow" @close="close" @closePost="closePost" :eventInfo="eventInfo"></actItem>
     </el-container>
   </el-scrollbar>
 </template>
@@ -40,39 +42,58 @@ import dailyStatistics from "./components/dailyStatistics.vue";
 import trafficEvent from "./components/trafficEvent.vue";
 import bodyBox from "./components/bodyBox.vue";
 import actItem from "./components/actItem.vue";
-import { onMounted, ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import AsyncEventSource from "./EventSource";
 
 const isShow = ref(false);
+const eventInfo = ref({})
+const trafficRef = ref(null)
+const eventSourceClient = ref<AsyncEventSource | null>(null)
 
 onMounted(() => {
-  new AsyncEventSource(setData); // 实例化通讯SSE
+  // 保持实例引用，避免被垃圾回收导致 SSE 断开
+  eventSourceClient.value = new AsyncEventSource(setData);
+});
+
+onUnmounted(() => {
+  eventSourceClient.value?.close();
 });
 
 const setData = (data: { type: string; msg: any }) => {
-  if (["businessData", "incomeEcc", "incomeEbc"].includes(data.type)) {
-    for (let key in data.msg) {
-      // statisticData.value[key] = data.msg[key]
-    }
-    return false;
-  }
+  console.log('type', data.type);
+  console.log('msg', data.msg);
 
-  switch (data.type) {
-    case "userData":
-      // userNumRef.value.setUserNum(data.msg.countToday)
-      break;
-    case "chargerData":
-      // chargeRealRef.value.pushSetData(data.msg)
-      break;
-  }
+  // if (["businessData", "incomeEcc", "incomeEbc"].includes(data.type)) {
+  //   for (let key in data.msg) {
+  //     // statisticData.value[key] = data.msg[key]
+  //   }
+  //   return false;
+  // }
+
+  // switch (data.type) {
+  //   case "userData":
+  //     // userNumRef.value.setUserNum(data.msg.countToday)
+  //     break;
+  //   case "chargerData":
+  //     // chargeRealRef.value.pushSetData(data.msg)
+  //     break;
+  // }
 };
 
-function see() {
+function see(e) {
+  eventInfo.value = e
   isShow.value = true;
 }
 
 function close() {
+  eventInfo.value = {}
   isShow.value = false;
+}
+
+function closePost() {
+  eventInfo.value = {}
+  isShow.value = false;
+  trafficRef.value.getInfo()
 }
 </script>
 
@@ -93,6 +114,7 @@ function close() {
 .content {
   width: 100%;
   position: relative;
+
   .lt,
   .rt {
     z-index: 5;
@@ -100,10 +122,12 @@ function close() {
     margin-top: 35px;
     position: absolute;
   }
+
   .lt {
     left: 50px;
     z-index: 9;
   }
+
   .rt {
     right: 50px;
   }

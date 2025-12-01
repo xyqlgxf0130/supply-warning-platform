@@ -1,63 +1,66 @@
 import http from '../utils/http'
 
-const baseUrl = '/uavAdmin'
+const baseUrl = '/aiStreetAdmin'
 export default {
-  async getAirlineList(data: object, params?: { page: number; pageSize: number }) {
-    return await http.pagesPost(baseUrl + '/uavAirlineFileInfo/queryList', data, params)
-  },
   async doLogin(data: object) {
-    return await http.post(baseUrl + '/uavUserInfo/doLogin?type=2', data)
+    return await http.post(baseUrl + '/auth/login', data)
   },
 
   async editPwd(data: object) {
-    return await http.post(baseUrl + '/uavUserInfo/chPwd', data)
+    return await http.post(baseUrl + '/authUser/chPwd', data)
   },
 
-  async jobOrderInfo(data: object) {
-    return await http.post(baseUrl + '/statistics/jobOrderInfo', data)
+  async getLoginCode(data: object) {
+    return await http.get(baseUrl + '/verify/getCode', data)
   },
 
-  async getWarningList(data: object, params?: { page: number; pageSize: number }) {
-    return await http.pagesPost(baseUrl + '/uavNotifyWarningMsg/queryList', data, params)
+  // 设备信息
+  async getDeviceStatus(data: object) {
+    return await http.post(baseUrl + '/screen/getDeviceStatus', data)
   },
 
-  async menuList(data: object) {
-    return await http.get(baseUrl + '/base/menuList', data)
+  // 当日统计
+  async confirmAlarm(data: object) {
+    return await http.post(baseUrl + '/screen/confirmAlarm', data)
   },
 
-  async sumUavDeviceStatusFlights(data: object) {
-    return await http.post(baseUrl + '/statistics/sumUavDeviceStatusFlights', data)
+  // 交通事件
+  async alarmList(data: object) {
+    return await http.post(baseUrl + '/screen/alarmList', data)
   },
 
-  async insertJobOrder(data: object) {
-    return await http.post(baseUrl + '/uavJobOrder/insert', data)
+  // 相机设备列表
+  async cameraList(data: object) {
+    return await http.post(baseUrl + '/screen/cameraList', data)
   },
 
-  async sumWarningByRule(data: object) {
-    return await http.post(baseUrl + '/statistics/sumWarningByRule', data)
+  // 备注保存
+  async updateConfirmNote(data: object) {
+    return await http.post(baseUrl + '/screen/updateConfirmNote', data)
   },
 
-  async queryTopology(data: object) {
-    return await http.post(baseUrl + '/uavProjectInfo/queryTopology', data)
+  // 路段
+  async getRoadList(data: object, params: object) {
+    return await http.pagesPost(baseUrl + '/roadInfo/queryList', data, params)
   },
 
-  async getVirtualUrl(data: object) {
-    return await http.get(baseUrl + '/base/getVirtualUrl', data)
+  // 事件
+  async getAlarmList(data: object, params: object) {
+    return await http.pagesPost(baseUrl + '/alarmSetting/queryList', data, params)
   },
 
-  async getAnalysisTaskUrl(data: object) {
-    return await http.get(baseUrl + '/base/getAnalysisTaskUrl', data)
+  // 相机
+  async getCameraList(data: object, params: object) {
+    return await http.pagesPost(baseUrl + '/cameraInfo/queryList', data, params)
   },
 
-  async getOrderList(data: object, params?: { page: number; pageSize: number }) {
-    return await http.pagesPost(baseUrl + '/uavJobOrder/queryList', data, params)
-  },
-
-  async getParentsDevice(data: object) {
-    return await http.get(baseUrl + '/uavEquipInfo/getParentsDevice', data)
-  },
-
-  async getBaseList(data: object) {
+  // 枚举基类
+  async baseOptionsInfo(data: object) {
     return await http.get(baseUrl + '/base/queryList', data)
+  },
+
+  // 处理状态
+  async confirmStatus(data: object) {
+    return await http.post(baseUrl + '/screen/confirmStatus', data)
   },
 }

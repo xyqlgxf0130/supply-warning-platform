@@ -4,12 +4,8 @@
     <main-map v-else-if="current == 'map'"></main-map>
 
     <div class="btns">
-      <div
-        :class="current == item.value ? 'choosed' : 'unChoosed'"
-        v-for="item in list"
-        :key="item.value"
-        @click="choose(item.value)"
-      >
+      <div :class="current == item.value ? 'choosed' : 'unChoosed'" v-for="item in list" :key="item.value"
+        @click="choose(item.value)">
         {{ item.label }}
       </div>
     </div>

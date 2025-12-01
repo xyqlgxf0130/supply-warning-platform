@@ -27,7 +27,6 @@ const service = axios.create({
   // 根据不同env设置不同的baseURL
   baseURL,
 })
-
 // axios实例拦截请求
 service.interceptors.request.use(
   async (config: any) => {
@@ -42,7 +41,7 @@ service.interceptors.request.use(
 service.interceptors.response.use(
   // 2xx时触发
   async (response) => {
-    // response.data就是后端返回的数据，结构根据你们的约定来定义
+    // 如果已经检测到登录失效，直接返回，不执行后续逻辑
     const { code, message, data } = response.data
     if (code === '0') return Promise.resolve(response)
     let errMessage = ''

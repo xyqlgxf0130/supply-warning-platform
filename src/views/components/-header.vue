@@ -19,13 +19,15 @@
       <span class="user-name">用户名</span>
     </div>
     <div class="left">
-      <div class="left1" @click="btnClick('system')">系统管理</div>
-      <div class="left1" @click="btnClick('event')">事件列表</div>
+      <div
+        v-for="item in systemList"
+        :key="item.value"
+        :class="path == item.path ? 'left1 pic' : 'left1'"
+        @click="btnClick(item.value)"
+      >
+        {{ item.label }}
+      </div>
     </div>
-    <!-- <div class="left" v-else-if="(btnIdx = 'event')">
-      <div class="left1" @click="btnClick('system')">系统管理</div>
-      <div class="left1 pic" @click="btnClick('event')">事件列表</div>
-    </div> -->
     <div class="right">
       <div>{{ currentDate }}</div>
       <div>{{ currentTime }}</div>
@@ -84,7 +86,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, reactive } from "vue";
+import { ref, onMounted, onUnmounted, reactive, watch } from "vue";
 import type { FormRules, FormInstance } from "element-plus";
 import { Avatar, Key, SwitchButton, Lock } from "@element-plus/icons-vue";
 import router from "@/router";
@@ -92,8 +94,9 @@ import { Md5 } from "ts-md5";
 import jsSha256 from "js-sha256";
 import statisticsApi from "../../api/statistics";
 import { Message } from "@/utils/message";
-import { nextTick } from "process";
+import { useRoute } from "vue-router";
 
+const route = useRoute();
 const currentDate = ref("");
 const currentTime = ref("");
 const currentWeek = ref("");
@@ -116,7 +119,18 @@ const pwdRules = reactive({
   newPassword: [{ required: true, validator: validPwd, trigger: "blur" }],
   newPassword1: [{ required: true, validator: validPwd, trigger: "blur" }],
 });
-const btnIdx = ref("system");
+const systemList = ref([
+  {
+    label: "系统管理",
+    value: "system",
+    path: "/home",
+  },
+  {
+    label: "事件列表",
+    value: "event",
+    path: "/event",
+  },
+]);
 
 onMounted(() => {
   // 获取当前日期和时间
@@ -198,13 +212,21 @@ function passwdEnc(pwd: string, loginName: string) {
 }
 
 function btnClick(val) {
-  btnIdx.value = val;
   if (val == "system") {
     router.push("/home");
   } else {
     router.push("/event");
   }
 }
+
+const path = ref("/home");
+watch(
+  () => route.path,
+  (newPath, oldPath) => {
+    path.value = newPath;
+  },
+  { immediate: true }
+);
 
 // 在组件卸载时清除计时器
 onUnmounted(() => {

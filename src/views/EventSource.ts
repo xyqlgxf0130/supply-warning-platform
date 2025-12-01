@@ -1,4 +1,4 @@
-const eventSourceUrl: string = 'https://chtest.woyeepay.com/estateSse/sse/sseEvent/meilin'
+const eventSourceUrl: string = 'https://chtest.woyeepay.com/aiStreetSse/sse/sseEvent/root'
 class AsyncEventSource {
   public setCallback: (data: { type: string; msg: any }) => void
   public eventSource: null | EventSource
@@ -38,16 +38,11 @@ class AsyncEventSource {
         }
       }
 
-      //EventSource关闭
-      this.eventSource.close = function () {
-        console.log('EventSource连接断开', eventSourceUrl)
-      }
-
       //EventSource错误
       this.eventSource.onerror = function (error) {
         // 监听错误
         console.log('EventSource连接错误', error)
-        this.close()
+        _this.close()
       }
     } else {
       throw new Error('当前浏览器不支持EventSource对象')
@@ -56,6 +51,7 @@ class AsyncEventSource {
 
   //关闭eventSource
   close() {
+    console.log('EventSource连接断开', eventSourceUrl)
     this.eventSource?.close()
     this.eventSource = null
     this.setCallback = () => { }
