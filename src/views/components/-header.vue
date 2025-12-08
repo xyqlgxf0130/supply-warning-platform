@@ -33,7 +33,7 @@
       <div>{{ currentTime }}</div>
       <div>{{ currentWeek }}</div>
     </div>
-    <div class="header-title">沃银平安交通AI感知与防控平台</div>
+    <div class="header-title">沃银平安交通AI感知防控平台</div>
 
     <div class="loginContain" v-if="isShow">
       <div class="userTitle">修改密码</div>
