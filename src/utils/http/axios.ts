@@ -22,6 +22,7 @@ interface myAxiosError extends AxiosResponse {
 
 // 创建axios实例
 //在外层不可用pinia只能使用全局变量或者windows
+let isLoginInvalid = false
 const baseURL = import.meta.env.VITE_APP_API_BASE_URL
 const service = axios.create({
   // 根据不同env设置不同的baseURL
@@ -43,6 +44,12 @@ service.interceptors.response.use(
   async (response) => {
     // 如果已经检测到登录失效，直接返回，不执行后续逻辑
     const { code, message, data } = response.data
+
+    // 如果已经检测到登录失效，直接返回，不执行后续逻辑
+    if (isLoginInvalid) {
+      return Promise.reject(new Error('登录已失效，正在跳转登录页面'))
+    }
+
     if (code === '0') return Promise.resolve(response)
     let errMessage = ''
     switch (code.slice(0, 3)) {
@@ -54,8 +61,9 @@ service.interceptors.response.use(
         }
         break
       case '200': // 无权限
+        isLoginInvalid = true
         errMessage = '账号登录失效请重新登录'
-        router.replace('/login')
+        window.location.href = '/login'
         break
       default:
         errMessage = message

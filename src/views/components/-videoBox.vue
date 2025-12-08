@@ -60,8 +60,6 @@ const props = defineProps({
   // },
 });
 const list = ref([])
-console.log('123');
-
 
 // 处理状态
 function submit(val, status) {
