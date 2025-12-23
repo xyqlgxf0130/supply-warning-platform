@@ -79,3 +79,13 @@ export function iframeBlank(path: string) {
     // link.click();
     // document.body.removeChild(link);
 }
+
+export function throttle(fn, wait = 2000) {
+    let inThrottle = false
+    return function (...args) {
+        if (inThrottle) return
+        inThrottle = true
+        fn.apply(this, args)
+        setTimeout(() => { inThrottle = false }, wait)
+    }
+}

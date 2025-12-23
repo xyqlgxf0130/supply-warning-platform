@@ -46,9 +46,6 @@
           </div>
         </div>
       </div>
-      <!-- <div class="footer"> -->
-
-
 
       <el-row :gutter="10" class="footer">
         <el-col :span="12" class="fl">
@@ -58,7 +55,6 @@
             <el-input v-else class="custom-input" v-model="memo" :style="{ '--border-color': '#7F7F7F' }"
               style="width: 250px; height: 40px; margin-left: 10px" placeholder="请输入备注"></el-input>
           </div>
-
           <div class="btn edit" @click="edit" v-if="isShow">修改</div>
           <div class="btn save" @click="save" v-else>保存</div>
         </el-col>
@@ -79,6 +75,7 @@
 <script setup lang="ts">
 import { watch, ref } from 'vue'
 import statisticsApi from "@/api/statistics";
+import { throttle } from '@/utils/index'
 import { ElLoading, ElMessage, ElMessageBox } from 'element-plus'
 
 const props = defineProps({
@@ -93,10 +90,10 @@ const eventInfo = ref({} as any)
 const emit = defineEmits(["close", "closePost"]);
 
 
-function edit() {
+const edit = throttle(function () {
   isShow.value = false
   memo.value = eventInfo.value.confirmNote
-}
+}, 2000)
 
 // 无需刷新接口关闭
 function close() {
@@ -104,22 +101,21 @@ function close() {
   emit("close");
 }
 
-function save() {
+const save = throttle(function () {
   statisticsApi.updateConfirmNote({ alarmId: eventInfo.value.alarmId, confirmNote: memo.value }).then(res => {
     ElMessage.success("保存成功")
     memo.value = ''
     emit("closePost");
   })
-}
+}, 2000)
 
-// 处理状态
-function submit(val, status) {
+const submit = throttle(function (val, status) {
   statisticsApi.confirmStatus({ alarmId: val, confirmMethod: status }).then(res => {
     ElMessage.success("处理成功")
     memo.value = ''
     emit("closePost");
   })
-}
+}, 2000)
 
 watch(
   () => props.eventInfo,

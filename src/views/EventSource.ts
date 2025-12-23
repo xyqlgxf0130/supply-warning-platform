@@ -1,7 +1,11 @@
-const eventSourceUrl: string = 'https://chtest.woyeepay.com/aiStreetSse/sse/sseEvent/root'
+import { EventSourcePolyfill } from 'event-source-polyfill'
+
+const eventSourceUrl: string = 'https://chtest.woyeepay.com/aiStreetSse/sse/sseEvent'
+type EventSourceClient = EventSource | EventSourcePolyfill
+
 class AsyncEventSource {
   public setCallback: (data: { type: string; msg: any }) => void
-  public eventSource: null | EventSource
+  public eventSource: null | EventSourceClient
 
   constructor(setCallback: (data: { type: string; msg: any }) => void) {
     this.setCallback = setCallback
@@ -12,8 +16,14 @@ class AsyncEventSource {
   initEventSource() {
     let _this = this
     if ('EventSource' in window) {
-      //实例化EventSource
-      this.eventSource = new EventSource(eventSourceUrl)
+      const token = sessionStorage.getItem('token') || ''
+      const headers: Record<string, string> = {}
+      if (token) headers.Authorization = token
+
+      // 使用 polyfill 以便附带自定义请求头传递 token
+      this.eventSource = new EventSourcePolyfill(eventSourceUrl, {
+        headers,
+      })
       console.log('EventSource', this.eventSource)
 
       //EventSource打开

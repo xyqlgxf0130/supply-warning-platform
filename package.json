@@ -24,6 +24,7 @@
     "dayjs": "^1.11.10",
     "echarts": "^5.4.3",
     "element-plus": "^2.2.4",
+    "event-source-polyfill": "^1.0.31",
     "flv.js": "^1.6.2",
     "hls.js": "^1.5.20",
     "js-cookie": "^3.0.1",
