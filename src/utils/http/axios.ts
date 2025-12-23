@@ -63,7 +63,10 @@ service.interceptors.response.use(
       case '200': // 无权限
         isLoginInvalid = true
         errMessage = '账号登录失效请重新登录'
-        window.location.href = '/login'
+        const { VITE_URL } =
+          import.meta.env
+        let hrefParams = '/#/login'
+        window.location.href = VITE_URL + hrefParams
         break
       default:
         errMessage = message
