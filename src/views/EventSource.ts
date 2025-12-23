@@ -25,8 +25,11 @@ class AsyncEventSource {
       // 使用 polyfill 以便附带自定义请求头传递 token
       this.eventSource = new EventSourcePolyfill(eventSourceUrl, {
         headers,
-        // 设置为 0 禁用心跳超时检查，连接将一直保持有效，不会因超时而断开
-        heartbeatTimeout: 0,
+        // 增加心跳超时时间，默认是 45000ms (45秒)
+        // 设置为 120000ms (2分钟)，避免频繁重连
+        heartbeatTimeout: 3600000,
+        // 可选：配置连接超时
+        // connectionTimeout: 5000,
       })
       console.log('EventSource', this.eventSource)
 
@@ -44,9 +47,9 @@ class AsyncEventSource {
             console.log('EventSource的data', JSON.parse(event.data))
             let data = JSON.parse(event.data)
             //业务逻辑回调
-            // if (typeof _this.setCallback === 'function') {
-            _this.setCallback(data)
-            // }
+            if (typeof _this.setCallback === 'function') {
+              _this.setCallback(data)
+            }
           }
         } catch (error) {
           console.log('EventSource初始化异常', error)

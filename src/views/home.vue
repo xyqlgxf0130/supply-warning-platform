@@ -60,8 +60,7 @@ onUnmounted(() => {
 });
 
 const setData = (data: { type: string; msg: any }) => {
-  console.log('type', data.type);
-  console.log('msg', data.msg);
+  console.log('data', data);
 
   // if (["businessData", "incomeEcc", "incomeEbc"].includes(data.type)) {
   //   for (let key in data.msg) {
