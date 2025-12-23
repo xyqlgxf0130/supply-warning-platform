@@ -26,7 +26,6 @@ class AsyncEventSource {
       this.eventSource = new EventSourcePolyfill(eventSourceUrl, {
         headers,
         // 增加心跳超时时间，默认是 45000ms (45秒)
-        // 设置为 120000ms (2分钟)，避免频繁重连
         heartbeatTimeout: 3600000,
         // 可选：配置连接超时
         // connectionTimeout: 5000,

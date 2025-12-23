@@ -60,7 +60,7 @@ onUnmounted(() => {
 });
 
 const setData = (data: { type: string; msg: any }) => {
-  console.log('data', data);
+  trafficRef.value?.pushSetData?.(data);
 
   // if (["businessData", "incomeEcc", "incomeEbc"].includes(data.type)) {
   //   for (let key in data.msg) {

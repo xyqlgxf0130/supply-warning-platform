@@ -64,6 +64,20 @@ onMounted(() => {
 
 defineExpose({
   getInfo,
+  pushSetData: (row) => {
+    let processedRow = { ...row };
+    if (row.imgAddress) {
+      try {
+        const data = JSON.parse(row.imgAddress);
+        processedRow.pic = Array.isArray(data) ? data[0] : data;
+      } catch (e) {
+        processedRow.pic = null;
+      }
+    } else {
+      processedRow.pic = null;
+    }
+    list.value = [processedRow, ...list.value];
+  }
 });
 </script>
 
