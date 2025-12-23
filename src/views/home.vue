@@ -60,23 +60,14 @@ onUnmounted(() => {
 });
 
 const setData = (data: { type: string; msg: any }) => {
-  trafficRef.value?.pushSetData?.(data);
-
-  // if (["businessData", "incomeEcc", "incomeEbc"].includes(data.type)) {
-  //   for (let key in data.msg) {
-  //     // statisticData.value[key] = data.msg[key]
-  //   }
-  //   return false;
-  // }
-
-  // switch (data.type) {
-  //   case "userData":
-  //     // userNumRef.value.setUserNum(data.msg.countToday)
-  //     break;
-  //   case "chargerData":
-  //     // chargeRealRef.value.pushSetData(data.msg)
-  //     break;
-  // }
+  console.log('data', data);
+  switch (data.type) {
+    // 交通告警事件
+    case 'alarmInfo':
+      let msg = JSON.parse(data.msg)
+      trafficRef.value?.pushSetData?.(msg);
+      break
+  }
 };
 
 function see(e) {
