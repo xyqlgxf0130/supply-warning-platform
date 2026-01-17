@@ -43,7 +43,7 @@ export default defineConfig({
 		}
 	},
 	build: {
-		outDir: "traffic-AI-platform",
+		outDir: "supply-warning-platform",
 		rollupOptions: {
 			output: {
 				//解决打包时Some chunks are larger警告

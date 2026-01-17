@@ -1,7 +1,5 @@
 import router from './router'
 
-const whiteList = ['/login']
-
 router.beforeEach((to, from, next) => {
     const token = sessionStorage.getItem('token')
 
@@ -16,6 +14,6 @@ router.beforeEach((to, from, next) => {
     } else {
         // 2. 用户未登录，则只允许进入login
         // 判断要跳转的页面有没有再白名单内,不在的话就跳转login页面
-        next('/login')
+        next('/home')
     }
 })

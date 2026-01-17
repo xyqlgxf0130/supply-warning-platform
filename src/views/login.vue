@@ -2,7 +2,7 @@
   <el-scrollbar height="100vh">
     <el-container class="page-body">
       <div class="contain">
-        <div class="title">交通AI感知与防控平台</div>
+        <div class="title">供应链全链路数据监控与预警平台</div>
         <div class="loginContain">
           <div class="userTitle">用户登录</div>
           <el-form :model="form" :rules="rules" ref="formRef" class="formBox">

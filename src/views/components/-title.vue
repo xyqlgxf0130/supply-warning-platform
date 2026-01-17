@@ -1,48 +1,26 @@
 <template>
   <div class="title">
-    <img src="../static/img/title-bg.png" alt="" class="img-line" />
-    <span>{{ title }}</span>
+    <img :src="pic" alt="" class="img-line" />
   </div>
 </template>
 <script lang="ts" setup>
 import { defineProps } from "vue";
 
 const props = defineProps({
-  title: {
+  pic: {
     type: String,
-    default: "标题",
+    default: "",
   },
 });
 </script>
 <style lang="less" scoped>
 .title {
-  width: 100%;
-  height: 40px;
-  flex-basis: 0.427083rem;
-  position: relative;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-pack: start;
-  -ms-flex-pack: start;
-  justify-content: flex-start;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
+  width: 450rpx;
+  height: 50rpx;
 }
+
 .title .img-line {
-  position: absolute;
   width: 100%;
-}
-.title span {
-  position: absolute;
-  left: 30px;
-  top: 7px;
-  font-family: MicrosoftYaHei;
-  font-size: 18px;
-  font-style: normal;
-  background: linear-gradient(to bottom, #eeeeee 0%, #a6e1fe 100%);
-  -webkit-background-clip: text; /* 仅对文本应用背景 */
-  -webkit-text-fill-color: transparent; /* 使文本颜色透明 */
+  height: 100%;
 }
 </style>
